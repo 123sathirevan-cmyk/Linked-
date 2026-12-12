@@ -132,6 +132,10 @@ class TeamsDb(context: Context, file: File) : SQLiteOpenHelper(context, file.abs
     fun chats(): List<ai.antigem.data.teams.TeamChat> =
         readableDatabase.query("chats", null, null, null, null, null, "updatedAt DESC").use { c -> generateSequence { if (c.moveToNext()) chatOf(c) else null }.toList() }
 
+    fun renameGroup(id: String, title: String): Boolean =
+        writableDatabase.update("chats", ContentValues().apply { put("title", title) },
+            "id = ? AND kind = ?", arrayOf(id, ai.antigem.data.teams.ChatKind.GROUP)) > 0
+
     fun chat(id: String): ai.antigem.data.teams.TeamChat? =
         readableDatabase.query("chats", null, "id = ?", arrayOf(id), null, null, null).use { c -> if (c.moveToNext()) chatOf(c) else null }
 

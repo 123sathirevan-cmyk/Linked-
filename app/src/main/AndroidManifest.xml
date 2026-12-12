@@ -292,6 +292,16 @@
             android:taskAffinity=""
             android:configChanges="uiMode|orientation|screenSize|screenLayout|smallestScreenSize" />
 
+        <activity
+            android:name=".ui.homescreen.GroupMiniChatActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AntiGem.FloatingTranslucent"
+            android:windowSoftInputMode="stateHidden|adjustResize"
+            android:excludeFromRecents="true"
+            android:autoRemoveFromRecents="true"
+            android:taskAffinity="${applicationId}.groupminichat"
+            android:configChanges="uiMode|orientation|screenSize|screenLayout|smallestScreenSize" />
+
         <!-- Termux Open Activity (termux-open / termux-open-url / xdg-open activity intent targets) -->
         <activity
             android:name="ai.antigem.app.TermuxOpenActivity"
@@ -504,7 +514,20 @@
             </intent-filter>
         </service>
 
-        <!-- Home-screen widgets: Chats, Quick actions, One chat, Scripts -->
+        <receiver
+            android:name="ai.antigem.ui.homescreen.GroupWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_group_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_group_info" />
+        </receiver>
+        <receiver android:name="ai.antigem.ui.homescreen.GroupWidgetPinnedReceiver" android:exported="false" />
+
+        <!-- Other home-screen widgets -->
         <receiver
             android:name="ai.antigem.ui.homescreen.ChatsWidgetReceiver"
             android:exported="true"

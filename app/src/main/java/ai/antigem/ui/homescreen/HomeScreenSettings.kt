@@ -310,7 +310,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
                                 IconButton(onClick = { moreOpen = true }) {
                                     Icon(Icons.Outlined.MoreVert, L.homescreen.settings.moreForName(s.label))
                                 }
-                                DropdownMenu(expanded = moreOpen, onDismissRequest = { moreOpen = false }) {
+                                DropdownMenu(expanded = moreOpen, onDismissRequest = { moreOpen = false }, shape = RoundedCornerShape(18.dp)) {
                                     if (hasIconMenu) {
                                         DropdownMenuItem(
                                             text = { Text(L.homescreen.settings.inAppIconMenu) },

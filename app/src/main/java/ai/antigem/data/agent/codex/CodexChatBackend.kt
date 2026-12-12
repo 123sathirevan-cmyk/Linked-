@@ -1775,7 +1775,10 @@ class CodexChatBackend(
             return
         }
         when (method) {
-            "serverRequest/resolved" -> if (key != null && pendingAll.remove(key) != null && tid == attachedId) emitNow()
+            "serverRequest/resolved" -> {
+                val resolved = key?.let(pendingAll::remove)
+                if (resolved != null && resolved.threadId == attachedId) emitNow()
+            }
             "thread/status/changed" -> if (tid != null) {
                 val active = p.o("status").str("type") == "active"
                 if (if (active) running.add(tid) else running.remove(tid)) publishConversations()

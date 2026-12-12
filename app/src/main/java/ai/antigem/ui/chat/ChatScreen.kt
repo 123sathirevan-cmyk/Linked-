@@ -293,14 +293,15 @@ private fun ChatFeedItem.messageIdOrNull(): String? = when (this) {
 
 /** A jump to the newest message that stays within reach while the reader is away from the end. */
 @Composable
-private fun BoxScope.ChatJumpButton(
+internal fun BoxScope.ChatJumpButton(
     listState: LazyListState,
     isAtBottom: () -> Boolean,
     rowCount: Int,
+    minimumRows: Int = 3,
     onJump: () -> Unit
 ) {
     val config by ai.antigem.data.preferences.JumpButtonSetting.config.collectAsState()
-    val visible = !isAtBottom() && rowCount > 2
+    val visible = !isAtBottom() && rowCount >= minimumRows
     val enterOffset = with(LocalDensity.current) { 8.dp.roundToPx() }
     val bottomGap = config.bottomOffsetDp.dp
     val sideGap = config.sideOffsetDp.dp

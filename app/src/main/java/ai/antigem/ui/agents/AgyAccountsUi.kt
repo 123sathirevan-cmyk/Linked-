@@ -51,6 +51,7 @@ import ai.antigem.ui.settings.SettingsSection
 import ai.antigem.ui.settings.search.searchableSetting
 import ai.antigem.ui.components.LocalTalkBackOn
 import ai.antigem.ui.components.a11yMinTouchTarget
+import kotlinx.coroutines.delay
 
 /** A question before an action: what is asked and what each answer does. */
 private class AccountsAsk(val title: String, val text: String, val confirm: String, val destructive: Boolean = false,
@@ -59,7 +60,7 @@ private class AccountsAsk(val title: String, val text: String, val confirm: Stri
 /**
  * Settings > Antigravity > Account & CLI, under the account card: saved Antigravity logins and switching between them.
  * The bridge keeps the copies (~/.gemini/antigem-accounts) and swaps agy's login file; after a switch the app re-checks
- * the sign-in at once, so the new account is used without restarting anything.
+ * the sign-in at once. Account changes wait until active work finishes.
  */
 @Composable
 fun AgyAccountsCard(
@@ -70,6 +71,13 @@ fun AgyAccountsCard(
     val state by AgyAccounts.state.collectAsState()
     val error by AgyAccounts.error.collectAsState()
     val busy by AgyAccounts.busy.collectAsState()
+    var workRunning by remember { mutableStateOf(AgyAccounts.accountChangeBlocked()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            workRunning = AgyAccounts.accountChangeBlocked()
+            delay(500)
+        }
+    }
     val subtle = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     var ask by remember { mutableStateOf<AccountsAsk?>(null) }
     // Add account: once agy shows signed out, Google sign-in starts on its own
@@ -113,27 +121,17 @@ fun AgyAccountsCard(
     }
 
     fun switchTo(acc: AgyAccounts.Account) {
-        val go = {
-            AgyAccounts.saveNextSignIn = false
-            withCurrentKept(L.agents.agyAccountsUi.switch, { save, force, done -> AgyAccounts.switchTo(acc.email, save, force, done) }) {
-                AppToastHelper.showToast(L.agents.agyAccountsUi.switchedToName(acc.name), ChatToastType.SUCCESS)
-            }
+        AgyAccounts.saveNextSignIn = false
+        withCurrentKept(L.agents.agyAccountsUi.switch, { save, force, done -> AgyAccounts.switchTo(acc.email, save, force, done) }) {
+            AppToastHelper.showToast(L.agents.agyAccountsUi.switchedToName(acc.name), ChatToastType.SUCCESS)
         }
-        if (AgyAccounts.replyRunning()) {
-            ask = AccountsAsk(L.agents.agyAccountsUi.aReplyIsRunning, L.agents.agyAccountsUi.switchingTheAccountNowMayStop, L.agents.agyAccountsUi.switchAnyway, onConfirm = go)
-        } else go()
     }
 
     fun addAccount() {
-        val go = {
-            withCurrentKept(L.common.signOut, { save, force, done -> AgyAccounts.clearForNewSignIn(save, force, done) }) {
-                signInWhenSignedOut = true
-                AppToastHelper.showToast(L.agents.agyAccountsUi.signInWithTheOtherGoogle, ChatToastType.INFO)
-            }
+        withCurrentKept(L.common.signOut, { save, force, done -> AgyAccounts.clearForNewSignIn(save, force, done) }) {
+            signInWhenSignedOut = true
+            AppToastHelper.showToast(L.agents.agyAccountsUi.signInWithTheOtherGoogle, ChatToastType.INFO)
         }
-        if (AgyAccounts.replyRunning()) {
-            ask = AccountsAsk(L.agents.agyAccountsUi.aReplyIsRunning, L.agents.agyAccountsUi.signingOutToAddAnAccount, L.agents.agyAccountsUi.goOn, onConfirm = go)
-        } else go()
     }
 
     Surface(
@@ -162,6 +160,11 @@ fun AgyAccountsCard(
                     Text(
                         L.agents.agyAccountsUi.keepSeveralGoogleAccountsAndSwitch,
                         fontSize = 12.sp, color = subtle
+                    )
+                    if (workRunning) Text(
+                        L.agents.agyAccountsUi.waitBeforeSwitching,
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.tertiary,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                     )
                     // signed in with a login that has no saved copy
                     if (st.current.signedIn && !st.current.saved) {
@@ -197,7 +200,7 @@ fun AgyAccountsCard(
                             if (acc.active) {
                                 Text(L.common.active, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(horizontal = 8.dp))
                             } else {
-                                TextButton(enabled = !busy, onClick = { switchTo(acc) }) { Text(L.agents.agyAccountsUi.switch) }
+                                TextButton(enabled = !busy && !workRunning, onClick = { switchTo(acc) }) { Text(L.agents.agyAccountsUi.switch) }
                             }
                             IconButton(enabled = !busy, onClick = {
                                 ask = AccountsAsk(
@@ -218,7 +221,7 @@ fun AgyAccountsCard(
                     }
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        OutlinedButton(enabled = !busy, onClick = { addAccount() }) { Text(L.agents.agyAccountsUi.addAccount) }
+                        OutlinedButton(enabled = !busy && !workRunning, onClick = { addAccount() }) { Text(L.agents.agyAccountsUi.addAccount) }
                         if (error != null) Text(error.orEmpty(), fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error, maxLines = 2, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                 }

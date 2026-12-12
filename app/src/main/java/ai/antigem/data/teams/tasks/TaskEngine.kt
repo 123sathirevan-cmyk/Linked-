@@ -164,12 +164,26 @@ object TaskEngine {
      * A task settled: its card, the tasks that needed it, and — when everything its requester handed out from the same place
      * has settled — one report to the requester.
      */
+    fun chatFor(t: TeamTask): String? =
+        t.cardChat ?: t.requesterSession?.let { c.db.session(it)?.chatId }
+            ?: c.db.task(t.rootId)?.takeIf { it.id != t.id }?.let {
+                it.cardChat ?: it.requesterSession?.let { session -> c.db.session(session)?.chatId }
+            }
+
     fun settle(t: TeamTask) {
         refreshCards(t)
         // a routine's run: its words go to the routine's chat (or nowhere: NOTHING NEW), no report
         if (t.routineId != null && t.parent == null) {
             ai.antigem.data.teams.timers.Routines.onRunSettled(t)
             return
+        }
+        if (t.status == TaskStatus.DONE) {
+            chatFor(t)?.let { chatId ->
+                val summary = ai.antigem.i18n.L.teams.teamNotifier.memberCompletedTask(nameOf(t.owner), t.title)
+                val seq = c.db.addLine(ChatLine(chatId = chatId, speaker = "core", text = summary, taskRef = t.id, level = 2))
+                c.db.chat(chatId)?.let { ai.antigem.data.teams.attention.TeamNotifier.onCompletion(it, summary, seq) }
+                c.bump()
+            }
         }
         val fails = if (t.status == TaskStatus.FAILED) (failsInRow[t.rootId] ?: 0) + 1 else 0
         failsInRow[t.rootId] = fails
@@ -182,7 +196,9 @@ object TaskEngine {
             val chat = t.cardChat ?: siblings.firstNotNullOfOrNull { it.cardChat }
             if (chat != null) {
                 val seq = c.db.addLine(ChatLine(chatId = chat, speaker = "core", text = report, taskRef = t.id, level = 2))
-                c.db.chat(chat)?.let { ai.antigem.data.teams.attention.TeamNotifier.onCore(it, "Task #${t.num}", report, seq) }
+                if (t.status != TaskStatus.DONE) {
+                    c.db.chat(chat)?.let { ai.antigem.data.teams.attention.TeamNotifier.onCore(it, "Task #${t.num}", report, seq) }
+                }
             }
             c.bump()
             return

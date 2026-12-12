@@ -4,6 +4,7 @@ import ai.antigem.data.agent.claude.ClaudeChatBackend
 import ai.antigem.data.agent.codex.CodexChatBackend
 import ai.antigem.data.agent.dsh.DshChatBackend
 import ai.antigem.data.agent.opencode.OpenCodeChatBackend
+import ai.antigem.data.attention.AttentionHub
 import ai.antigem.data.remote.AgyHubClient
 import ai.antigem.domain.model.AgentKind
 import ai.antigem.domain.model.ChatMessage
@@ -23,7 +24,8 @@ abstract class EngineSession(val agent: AgentKind, val nativeId: String) {
         val error: String?,
         /** Changes whenever the chat visibly moves (new text, a tool started or finished). */
         val sig: String,
-        val messageCount: Int
+        val messageCount: Int,
+        val reply: ChatMessage? = null
     )
 
     abstract fun snapshot(): Snapshot
@@ -48,7 +50,8 @@ abstract class EngineSession(val agent: AgentKind, val nativeId: String) {
 
     protected fun sigOf(msgs: List<ChatMessage>): String {
         val last = msgs.lastOrNull()
-        return "${msgs.size}:${last?.content?.length}:${last?.toolCalls?.size}:${last?.toolCalls?.lastOrNull()?.status}"
+        val tool = last?.toolCalls?.lastOrNull()
+        return "${msgs.size}:${last?.content?.length}:${last?.thoughtText?.length}:${last?.toolCalls?.size}:${tool?.status}:${tool?.output?.length}"
     }
 
     /** Agents report a failed turn as an error card in the reply. */
@@ -61,7 +64,7 @@ class ClaudeSession(val b: ClaudeChatBackend, id: String) : EngineSession(AgentK
     override fun snapshot(): Snapshot {
         val msgs = b.messages.value
         val running = b.isCurrentChatActivelyRunning.value
-        return Snapshot(running, b.pendingPermissions.value.isNotEmpty(), b.conversationError.value, sigOf(msgs), msgs.size)
+        return Snapshot(running, b.pendingPermissions.value.isNotEmpty(), b.conversationError.value, sigOf(msgs), msgs.size, msgs.lastOrNull())
     }
     override suspend fun messages() = b.messages.value
     override suspend fun send(text: String) = b.sendMessage(text)
@@ -73,7 +76,9 @@ class CodexSession(val b: CodexChatBackend, id: String) : EngineSession(AgentKin
     override fun snapshot(): Snapshot {
         val msgs = b.messages.value
         val running = b.isCurrentChatActivelyRunning.value
-        return Snapshot(running, b.pendingApprovals.value.isNotEmpty(), b.conversationError.value ?: errorCard(msgs, running), sigOf(msgs), msgs.size)
+        val attention = AttentionHub.chats.value[nativeId]
+        val waiting = attention?.isWaiting ?: b.pendingApprovals.value.isNotEmpty()
+        return Snapshot(running, waiting, b.conversationError.value ?: errorCard(msgs, running), sigOf(msgs), msgs.size, msgs.lastOrNull())
     }
     override suspend fun messages() = b.messages.value
     override suspend fun send(text: String) = b.sendMessage(text)
@@ -85,7 +90,7 @@ class OpenCodeSession(val b: OpenCodeChatBackend, id: String) : EngineSession(Ag
     override fun snapshot(): Snapshot {
         val msgs = b.messages.value
         val running = b.isCurrentChatActivelyRunning.value
-        return Snapshot(running, b.pendingPermissions.value.isNotEmpty(), b.conversationError.value ?: errorCard(msgs, running), sigOf(msgs), msgs.size)
+        return Snapshot(running, b.pendingPermissions.value.isNotEmpty(), b.conversationError.value ?: errorCard(msgs, running), sigOf(msgs), msgs.size, msgs.lastOrNull())
     }
     override suspend fun messages() = b.messages.value
     override suspend fun send(text: String) = b.sendMessage(text)
@@ -97,7 +102,7 @@ class DshSession(val b: DshChatBackend, id: String) : EngineSession(AgentKind.DS
     override fun snapshot(): Snapshot {
         val msgs = b.messages.value
         val running = b.isCurrentChatActivelyRunning.value
-        return Snapshot(running, b.pendingApprovals.value.isNotEmpty(), b.conversationError.value ?: errorCard(msgs, running), sigOf(msgs), msgs.size)
+        return Snapshot(running, b.pendingApprovals.value.isNotEmpty(), b.conversationError.value ?: errorCard(msgs, running), sigOf(msgs), msgs.size, msgs.lastOrNull())
     }
     override suspend fun messages() = b.messages.value
     override suspend fun send(text: String) = b.sendMessage(text)
@@ -113,17 +118,25 @@ class DshSession(val b: DshChatBackend, id: String) : EngineSession(AgentKind.DS
 /** Antigravity: chats live in the hub; the app's AGY backend lists them, the hub holds their steps. */
 class AgySession(private val vm: ChatViewModel, private val hub: AgyHubClient, id: String, private val modelEnum: String) :
     EngineSession(AgentKind.AGY, id) {
+    private var sentAt = 0L
+
     override fun snapshot(): Snapshot {
         val hubOnline = vm.systemConnectionState.value.isHubOnline
         val c = vm.agyBackend.conversations.value.find { it.id == nativeId }
         val running = hubOnline && c != null && (c.isRunning || c.notFullyIdle)
-        return Snapshot(running, false, null, "${c?.stepCount}:${c?.updatedAt}", c?.stepCount ?: 0)
+        val attention = AttentionHub.chats.value[nativeId]
+        val error = attention?.error?.takeIf {
+            attention.state == AttentionHub.FAILED && attention.ended >= sentAt && it.isNotBlank()
+        }
+        return Snapshot(running, attention?.isWaiting == true, error,
+            "${c?.stepCount}:${c?.updatedAt}:${attention?.step}", c?.stepCount ?: 0)
     }
     override suspend fun messages(): List<ChatMessage> {
         val steps = hub.getCascadeTrajectorySteps(nativeId).getOrNull().orEmpty()
         return ai.antigem.domain.chat.TrajectoryEngine().ingestStepsDirect(steps, nativeId)
     }
     override suspend fun send(text: String) {
+        sentAt = System.currentTimeMillis()
         hub.sendUserPrompt(nativeId, text, modelEnum).getOrThrow()
         vm.agyBackend.syncAgyConversations(force = true)
     }

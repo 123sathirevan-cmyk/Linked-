@@ -113,6 +113,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
                         Header(kind)
                         when (kind) {
                             WidgetKind.CHATS -> ChatsSetup()
+                            WidgetKind.GROUP -> GroupSetup()
                             WidgetKind.ACTIONS -> ActionsSetup()
                             WidgetKind.SCRIPTS -> Unit
                         }
@@ -156,6 +157,45 @@ class WidgetConfigActivity : SafeComponentActivity() {
 
     private fun enabledAgents(): List<AgentKind> =
         HomeSnapshot.state.value?.enabledAgents?.takeIf { it.isNotEmpty() } ?: AgentKind.entries
+
+    @Composable
+    private fun GroupSetup() {
+        val version by ai.antigem.data.teams.TeamCore.version.collectAsState()
+        var groups by remember { mutableStateOf(emptyList<ai.antigem.data.teams.TeamChat>()) }
+        LaunchedEffect(version) { groups = GroupWidget.groups(this@WidgetConfigActivity) }
+        var selected by remember { mutableStateOf<String?>(null) }
+        var showMessages by remember { mutableStateOf(true) }
+        LaunchedEffect(Unit) {
+            val state = currentState()
+            selected = state?.get(GroupWidget.CHAT_ID)
+            showMessages = state?.get(GroupWidget.SHOW_MESSAGES) != "0"
+        }
+        Column(Modifier.fillMaxSize().padding(16.dp)) {
+            LazyColumn(Modifier.weight(1f)) {
+                items(groups, key = { it.id }) { group ->
+                    Row(Modifier.fillMaxWidth().selectable(selected == group.id, role = Role.RadioButton) {
+                        selected = group.id
+                    }, verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(selected == group.id, onClick = null)
+                        Text(group.title, modifier = Modifier.padding(10.dp))
+                    }
+                }
+                if (groups.isEmpty()) item { Text(getString(ai.antigem.R.string.widget_group_open_app)) }
+            }
+            Row(Modifier.fillMaxWidth().toggleRowSemantics(showMessages, { showMessages = it }),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text(getString(ai.antigem.R.string.widget_group_show_messages), modifier = Modifier.weight(1f))
+                Switch(checked = showMessages, onCheckedChange = null, modifier = Modifier.mergedIntoRow())
+            }
+            Button(enabled = groups.any { it.id == selected }, onClick = {
+                val id = selected ?: return@Button
+                save(WidgetKind.GROUP) {
+                    it[GroupWidget.CHAT_ID] = id
+                    it[GroupWidget.SHOW_MESSAGES] = if (showMessages) "1" else "0"
+                }
+            }, modifier = Modifier.fillMaxWidth()) { Text(L.common.done) }
+        }
+    }
 
     // ------------------------------------------------------------------ Chats
 

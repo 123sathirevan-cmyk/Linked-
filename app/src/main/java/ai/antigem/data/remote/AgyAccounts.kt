@@ -1,6 +1,9 @@
 package ai.antigem.data.remote
 
 import ai.antigem.data.preferences.AuthPreferences
+import ai.antigem.data.attention.AttentionHub
+import ai.antigem.data.teams.TeamCore
+import ai.antigem.domain.model.AgentKind
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -43,6 +46,12 @@ object AgyAccounts {
     /** Set by the Antigravity backend while it lives (reset in its dispose): a reply is running right now. */
     @Volatile
     var replyRunning: () -> Boolean = { false }
+
+    fun accountChangeBlocked(): Boolean = replyRunning() ||
+        TeamCore.working.keys.any { TeamCore.member(it)?.agentKind == AgentKind.AGY } ||
+        AttentionHub.chats.value.values.any {
+        it.agent == AgentKind.AGY && (it.state == AttentionHub.WORKING || it.isWaiting)
+    }
 
     /**
      * After "Add account" cleared the login: the next account that signs in is saved on its own. Only for that
@@ -100,7 +109,10 @@ object AgyAccounts {
         if (_busy.value) return
         _busy.value = true
         scope.launch {
-            val res = runCatching { call(action, body) }
+            val res = runCatching {
+                check(!accountChanged || !accountChangeBlocked()) { L.agents.agyAccountsUi.waitBeforeSwitching }
+                call(action, body)
+            }
             res.onSuccess { _state.value = it; _error.value = null }
             if (res.isSuccess && accountChanged) AgyBridgeService.instance.notifyAgyAccountChanged()
             _busy.value = false

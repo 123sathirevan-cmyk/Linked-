@@ -144,13 +144,14 @@ type Manager struct {
 	// BinPath is the --codex-bin flag ("" = look it up).
 	BinPath string
 
-	mu       sync.Mutex
-	proc     *process
-	gen      int64
-	starting chan struct{} // closed when the current start attempt is over
-	startErr error
-	initInfo json.RawMessage
-	logs     []string
+	mu        sync.Mutex
+	proc      *process
+	gen       int64
+	starting  chan struct{} // closed when the current start attempt is over
+	startErr  error
+	initInfo  json.RawMessage
+	logs      []string
+	accountMu sync.RWMutex // serialize credential changes against app-server requests
 
 	// event buffer + subscribers (evMu)
 	evMu       sync.Mutex
@@ -163,7 +164,9 @@ type Manager struct {
 	reqCounter int64
 	threads    map[string]time.Time // subscribed thread id → last activity
 	// attnFinal: each working thread's last answer so far, for the attention feed (attention.go)
-	attnFinal map[string]string
+	attnFinal    map[string]string
+	activeTurns  map[string]bool // protected by evMu
+	loginPending bool            // protected by evMu
 
 	verMu      sync.Mutex
 	verBin     string
@@ -200,6 +203,7 @@ func NewManager(homeDir, workspaceDir, binPath string) *Manager {
 		threads:      make(map[string]time.Time),
 		catalogFresh: make(map[string]bool),
 		threadProv:   make(map[string]string),
+		activeTurns:  make(map[string]bool),
 	}
 }
 
@@ -458,8 +462,8 @@ func (m *Manager) start() (*process, error) {
 		// Wait closes the pipes, so it may only run once everything on stdout has been read
 		<-readerDone
 		_ = cmd.Wait()
-		close(p.exited)
 		m.onExit(p)
+		close(p.exited)
 	}()
 
 	ctx, cancel := context.WithTimeout(context.Background(), startTimeout)
@@ -512,6 +516,8 @@ func (m *Manager) onExit(p *process) {
 	}
 	m.threads = make(map[string]time.Time)
 	m.attnFinal = nil
+	clear(m.activeTurns)
+	m.loginPending = false
 	m.evMu.Unlock()
 
 	errText := ""
@@ -606,6 +612,16 @@ func (m *Manager) call(ctx context.Context, p *process, method string, params in
 // Call makes one app-server request, starting it if needed, and re-subscribing to the thread first when the
 // method needs the thread's events.
 func (m *Manager) Call(ctx context.Context, method string, params json.RawMessage) (json.RawMessage, error) {
+	if method == "account/login/start" || method == "account/logout" {
+		m.accountMu.Lock()
+		defer m.accountMu.Unlock()
+		if m.turnsActive() {
+			return nil, errors.New(codexAccountBusy)
+		}
+	} else {
+		m.accountMu.RLock()
+		defer m.accountMu.RUnlock()
+	}
 	p, err := m.Ensure(ctx)
 	if err != nil {
 		return nil, err
@@ -620,7 +636,31 @@ func (m *Manager) Call(ctx context.Context, method string, params json.RawMessag
 			return nil, err
 		}
 	}
+	if method == "turn/start" || method == "account/login/start" {
+		m.evMu.Lock()
+		if method == "turn/start" {
+			if m.activeTurns[head.ThreadID] {
+				m.evMu.Unlock()
+				return nil, errors.New("Codex is already working in this chat")
+			}
+			m.activeTurns[head.ThreadID] = true
+		} else {
+			m.loginPending = true
+		}
+		m.evMu.Unlock()
+	}
 	res, err := m.callProv(ctx, p, method, params)
+	var rpcErr *RPCError
+	if method == "turn/start" && errors.As(err, &rpcErr) {
+		m.evMu.Lock()
+		delete(m.activeTurns, head.ThreadID)
+		m.evMu.Unlock()
+	}
+	if (method == "account/login/start" && err != nil) || (method == "account/login/cancel" && err == nil) {
+		m.evMu.Lock()
+		m.loginPending = false
+		m.evMu.Unlock()
+	}
 	if err == nil && head.ThreadID != "" {
 		switch method {
 		// these end the bridge's subscription (app-server unloads the thread once it is idle)
@@ -785,7 +825,6 @@ func (m *Manager) ReplyRequest(key string, result json.RawMessage, rpcErr *RPCEr
 	if !ok {
 		return errors.New("this request was already answered or has expired")
 	}
-	attention.Default().RemoveWaiting(attention.Codex, "", key)
 	m.mu.Lock()
 	p := m.proc
 	m.mu.Unlock()
@@ -801,7 +840,22 @@ func (m *Manager) ReplyRequest(key string, result json.RawMessage, rpcErr *RPCEr
 		}
 		msg["result"] = result
 	}
-	return m.write(p, msg)
+	if err := m.write(p, msg); err != nil {
+		return err
+	}
+	// The request ID mapping is already gone. Publish a keyed resolution so every
+	// connected client clears its copy, including when Teams answered via Attention.
+	line, err := json.Marshal(map[string]interface{}{
+		"method": "serverRequest/resolved",
+		"params": map[string]interface{}{"threadId": req.ThreadID, "requestId": req.rawID},
+	})
+	if err == nil {
+		m.evMu.Lock()
+		m.appendLocked(line, key)
+		m.evMu.Unlock()
+	}
+	attention.Default().RemoveWaiting(attention.Codex, req.ThreadID, key)
+	return nil
 }
 
 // PendingRequests lists the server→client requests still waiting for an answer, oldest first.

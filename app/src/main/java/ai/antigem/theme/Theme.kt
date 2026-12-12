@@ -99,7 +99,8 @@ fun GeminiTheme(
     val view = LocalView.current
     if (!view.isInEditMode) {
         val activity = view.context as? Activity
-        if (activity != null && activity !is ai.antigem.ui.bubble.FloatingChatActivity) {
+        if (activity != null && activity !is ai.antigem.ui.bubble.FloatingChatActivity &&
+            activity !is ai.antigem.ui.homescreen.GroupMiniChatActivity) {
             SideEffect {
                 val window = activity.window
                 // Transparent, not the theme colour: the app paints its own background behind the status bar

@@ -63,8 +63,10 @@ object HomeLinks {
         data class RunEntry(val id: String) : Target
         /** A Teams chat (group, team chat, side chat). */
         data class TeamChat(val id: String) : Target
+        data class GroupMiniChat(val chatId: String, val requestId: String? = null) : Target
         /** Teams' Needs-you list. */
         data object TeamNeeds : Target
+        data class TeamNeed(val id: String) : Target
         data object TerminalWindow : Target
         data object VoiceCall : Target
         data object Jarvis : Target
@@ -87,7 +89,11 @@ object HomeLinks {
                 .apply { if (target.chroot) appendQueryParameter("rt", "chroot") }
             is Target.RunEntry -> b.authority("run").appendPath(target.id)
             is Target.TeamChat -> b.authority("team").appendPath(target.id)
+            is Target.GroupMiniChat -> b.authority("group-mini-chat").appendPath(target.chatId).apply {
+                target.requestId?.let { appendQueryParameter("request", it) }
+            }
             Target.TeamNeeds -> b.authority("team-needs")
+            is Target.TeamNeed -> b.authority("team-need").appendPath(target.id)
             Target.TerminalWindow -> b.authority("terminal-window")
             Target.VoiceCall -> b.authority("voice")
             Target.Jarvis -> b.authority("jarvis")
@@ -119,7 +125,12 @@ object HomeLinks {
                 )
                 "run" -> Target.RunEntry(seg.getOrNull(0) ?: return null)
                 "team" -> Target.TeamChat(seg.getOrNull(0) ?: return null)
+                "group-mini-chat" -> Target.GroupMiniChat(
+                    seg.singleOrNull()?.takeIf(String::isNotBlank) ?: return null,
+                    uri.getQueryParameter("request")?.takeIf(String::isNotBlank)
+                )
                 "team-needs" -> Target.TeamNeeds
+                "team-need" -> Target.TeamNeed(seg.singleOrNull()?.takeIf { it.isNotBlank() } ?: return null)
                 "terminal-window" -> Target.TerminalWindow
                 "voice" -> Target.VoiceCall
                 "jarvis" -> Target.Jarvis

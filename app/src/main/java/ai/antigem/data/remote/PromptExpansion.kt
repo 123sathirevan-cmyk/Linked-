@@ -15,7 +15,7 @@ object PromptExpansion {
     private val BLOCK = Regex("<$TAG command=\"([^\"]*)\">[\\s\\S]*?</$TAG>")
 
     /** [jarvis]: the message goes to a Jarvis chat (the EGM commands then tell Jarvis to run the reviewers as task chats). */
-    fun expand(text: String, jarvis: Boolean = false): String {
+    fun expand(text: String, jarvis: Boolean = false, pluginsOnly: Boolean = false): String {
         if (!text.contains('/')) return text
         val out = StringBuilder()
         var last = 0
@@ -31,6 +31,7 @@ object PromptExpansion {
                 last = match.range.last + 1
                 continue
             }
+            if (pluginsOnly) continue
             // Settings → Agents → EGM: /egm, /egm-lite and /egm-review take the rest of the message as the task
             val egm = ai.antigem.data.egm.EgmManager.command(token)
             if (egm != null) {

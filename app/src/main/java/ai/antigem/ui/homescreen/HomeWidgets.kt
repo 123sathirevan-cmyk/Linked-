@@ -28,12 +28,14 @@ import ai.antigem.i18n.L
 enum class WidgetKind(private val titleText: () -> String, private val descriptionText: () -> String, val receiver: Class<out GlanceAppWidgetReceiver>) {
     CHATS({ L.homescreen.homeWidgets.chats }, { L.homescreen.homeWidgets.yourNewestOrPinnedChatsLive }, ChatsWidgetReceiver::class.java),
     ACTIONS({ L.homescreen.homeWidgets.quickActions }, { L.homescreen.homeWidgets.oneTapButtonsYouChooseNew }, ActionsWidgetReceiver::class.java),
+    GROUP({ "Group chat" }, { "Latest messages, working members, and approvals" }, GroupWidgetReceiver::class.java),
     SCRIPTS({ L.homescreen.homeWidgets.scripts }, { L.homescreen.homeWidgets.yourScriptsFromShortcutsLikeTermux }, ScriptsWidgetReceiver::class.java);
     val title: String get() = titleText()
     val description: String get() = descriptionText()
 
     fun widget(): GlanceAppWidget = when (this) {
         CHATS -> ChatsWidget()
+        GROUP -> GroupWidget()
         ACTIONS -> ActionsWidget()
         SCRIPTS -> ScriptsWidget()
     }

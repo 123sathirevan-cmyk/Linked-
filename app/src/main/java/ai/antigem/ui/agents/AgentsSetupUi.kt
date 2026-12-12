@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -192,6 +192,7 @@ fun AgentsSettingsPage(
     enabled: Set<AgentKind>,
     isApplying: Boolean,
     onApply: (Set<AgentKind>) -> Unit,
+    scrollState: ScrollState,
     modifier: Modifier = Modifier,
     onOpenGlobalContext: (() -> Unit)? = null,
     onOpenAgentMemory: (() -> Unit)? = null,
@@ -199,7 +200,7 @@ fun AgentsSettingsPage(
 ) {
     var selected by remember(enabled) { mutableStateOf(enabled) }
     var confirm by remember { mutableStateOf(false) }
-    Column(modifier.fillMaxSize().bouncyVerticalScroll(rememberScrollState()).padding(16.dp)) {
+    Column(modifier.fillMaxSize().bouncyVerticalScroll(scrollState).padding(16.dp)) {
         Text(
             L.agents.setupUi.agentsYouTurnOffDoNot,
             fontSize = 12.5.sp,

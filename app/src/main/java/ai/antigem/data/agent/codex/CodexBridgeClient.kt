@@ -90,6 +90,19 @@ sealed class CodexSocketEvent {
  * the one the VSCode extension speaks) for every Codex chat: [rpc] calls one of its methods, [events] follows every
  * notification and request it sends, and [reply] answers a request (approval, question).
  */
+@kotlinx.serialization.Serializable
+data class CodexSavedAccount(val id: String, val email: String)
+
+@kotlinx.serialization.Serializable
+data class CodexSavedAccounts(
+    val success: Boolean = false,
+    val profiles: List<CodexSavedAccount> = emptyList(),
+    val activeId: String = "",
+    val canSave: Boolean = false,
+    val busy: Boolean = false,
+    val error: String? = null
+)
+
 class CodexBridgeClient(private val bridge: AgyBridgeService = AgyBridgeService.instance) {
     private val jsonType = "application/json".toMediaType()
 
@@ -230,6 +243,22 @@ class CodexBridgeClient(private val bridge: AgyBridgeService = AgyBridgeService.
     suspend fun restart(): Result<Unit> = runCatching {
         val r = CodexJson.decodeFromString<SimpleResponse>(execute(post("/restart", JsonObject(emptyMap()))))
         if (!r.success) error(r.error ?: "Codex did not restart")
+    }
+
+    suspend fun accounts(): Result<CodexSavedAccounts> = runCatching {
+        val response = execute(Request.Builder().url(url("/accounts")).get().build())
+        CodexJson.decodeFromString<CodexSavedAccounts>(response).also {
+            if (!it.success) error(it.error ?: "Could not read Codex accounts")
+        }
+    }
+
+    suspend fun saveOrSwitchAccount(id: String? = null): Result<Unit> = runCatching {
+        val request = if (id == null) post("/accounts/save", JsonObject(emptyMap()))
+        else post("/accounts/switch", kotlinx.serialization.json.buildJsonObject {
+            put("id", kotlinx.serialization.json.JsonPrimitive(id))
+        })
+        val response = CodexJson.decodeFromString<SimpleResponse>(execute(request))
+        if (!response.success) error(response.error ?: "Could not update Codex account")
     }
 
     /** Starts installing ("install") or updating ("update") Codex on the server. */

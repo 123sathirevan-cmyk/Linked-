@@ -49,10 +49,16 @@ object HomeRouter {
                 if (!trusted) return
                 if (target.background) HomeScripts.runInBackground(activity, target) else HomeScripts.runInTerminal(activity, vm, target)
             }
+            is HomeLinks.Target.TeamNeed -> {
+                if (!trusted) return
+                ai.antigem.ui.teams.TeamsNav.openNeed(target.id)
+                vm.requestViewMode("TEAMS")
+            }
             HomeLinks.Target.TeamNeeds -> {
                 ai.antigem.ui.teams.TeamsNav.openNeeds()
                 vm.requestViewMode("TEAMS")
             }
+            is HomeLinks.Target.GroupMiniChat -> Unit
             is HomeLinks.Target.TeamChat -> {
                 ai.antigem.ui.teams.TeamsNav.openChat(target.id)
                 vm.requestViewMode("TEAMS")

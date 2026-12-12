@@ -16,6 +16,26 @@
     <string name="no_urls_found">No URLs found in transcript</string>
     <!-- Home-screen widgets: names and descriptions in the launcher's widget picker -->
     <string name="widget_chats_label">Chats</string>
+    <string name="widget_group_title">Group chat</string>
+    <string name="widget_group_description">Latest chats, working members, and approvals</string>
+    <string name="widget_group_add">Add to Home Screen</string>
+    <string name="widget_group_open_app">Open AntiGem to load your groups</string>
+    <string name="widget_group_choose">Choose a group</string>
+    <string name="widget_group_missing">This group is unavailable</string>
+    <string name="widget_group_show_messages">Show chat messages</string>
+    <string name="widget_group_messages_hidden">Chat messages hidden</string>
+    <string name="widget_group_close_review">Back to messages</string>
+    <string name="widget_group_approve">Approve</string>
+    <string name="widget_group_deny">Deny</string>
+    <string name="widget_group_waiting">Approval needed</string>
+    <string name="widget_group_permission">Permission needed</string>
+    <string name="widget_group_working">%1$d working</string>
+    <string name="widget_group_idle">No members working</string>
+    <string name="widget_group_no_messages">No messages yet</string>
+    <string name="widget_group_you">You</string>
+    <string name="group_mini_open">Open chat</string>
+    <string name="group_mini_resize">Resize chat</string>
+    <string name="group_mini_review">Review request</string>
     <string name="widget_chats_description">Your newest or pinned chats, live: what\'s working and what\'s done</string>
     <string name="widget_actions_label">Quick actions</string>
     <string name="widget_actions_description">One-tap buttons: new chats, Terminal, Browser, Code, Files and more</string>

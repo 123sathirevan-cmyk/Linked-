@@ -1,5 +1,6 @@
 package ai.antigem.data.teams.chats
 
+import ai.antigem.data.files.AttachedFiles
 import ai.antigem.data.teams.ChatKind
 import ai.antigem.data.teams.ChatLine
 import ai.antigem.data.teams.Letter
@@ -27,7 +28,8 @@ object ChatEngine {
 
     private val c get() = TeamCore
 
-    private class Round(val chatId: String, val userSeq: Long, val everyone: Boolean, val addressed: Set<String>) {
+    private class Round(val chatId: String, val userSeq: Long, val everyone: Boolean, val addressed: Set<String>,
+                        val deliveringFiles: Boolean = false) {
         val queue = ArrayDeque<Pair<String, String>>() // member → why
         var hops = 0
         var lines = 0
@@ -38,9 +40,45 @@ object ChatEngine {
     private val _speaking = MutableStateFlow<Map<String, String>>(emptyMap())
     /** Chat id → the member speaking now (the "Raj is working…" row). */
     val speaking: StateFlow<Map<String, String>> = _speaking.asStateFlow()
-    private val _queued = MutableStateFlow<Map<String, List<String>>>(emptyMap())
+    private val _queued = MutableStateFlow<Map<String, List<Draft>>>(emptyMap())
     /** Chat id → the user's messages waiting for the speaker to finish (the strip above the composer). */
-    val queued: StateFlow<Map<String, List<String>>> = _queued.asStateFlow()
+    val queued: StateFlow<Map<String, List<Draft>>> = _queued.asStateFlow()
+
+    data class Draft(val text: String, val attachments: List<ai.antigem.data.files.AttachedFiles.Ref> = emptyList(),
+                     val forwardTo: String? = null)
+
+    private fun hostFiles() = c.app.getSharedPreferences("teams_host_attachments", android.content.Context.MODE_PRIVATE)
+
+    fun attachments(chat: TeamChat, seq: Long): List<AttachedFiles.Ref> =
+        hostFiles().let { prefs ->
+            AttachedFiles.parse(prefs.getString("${chat.id}:$seq:preview", null)
+                ?: prefs.getString("${chat.id}:$seq:${chat.hostId}", null).orEmpty())
+        }
+
+    fun canForward(chat: TeamChat, seq: Long): Boolean =
+        hostFiles().contains("${chat.id}:$seq:${chat.hostId}")
+
+    @Synchronized
+    fun forwardAttachment(chatId: String, seq: Long, memberId: String) {
+        val chat = c.db.chat(chatId) ?: return
+        if (memberId !in chat.memberIds || memberId == chat.hostId) return
+        val member = c.member(memberId) ?: return
+        val entry = hostFiles().getString("$chatId:$seq:${chat.hostId}", null) ?: return
+        val refs = ai.antigem.data.files.AttachedFiles.parse(entry)
+        if (refs.isNotEmpty()) {
+            postUser(chatId, ai.antigem.i18n.L.teams.teamChat.forwardedTo(member.name), attachments = refs, forwardTo = memberId)
+        }
+    }
+
+    fun attachmentRecipients(chat: TeamChat, text: String): List<String> {
+        val tags = ChatRouter.mentions(text, chat.memberIds.mapNotNull { c.member(it) }, emptyList())
+        if (tags.ambiguous.isNotEmpty() || tags.unknown.isNotEmpty()) return emptyList()
+        return when {
+            tags.all -> chat.memberIds.filter { c.member(it) != null }
+            tags.members.isNotEmpty() -> tags.members
+            else -> listOfNotNull((chat.hostId ?: chat.memberIds.firstOrNull())?.takeIf { c.member(it) != null })
+        }
+    }
 
     private fun publish() {
         _speaking.value = rounds.mapNotNull { (k, r) -> r.speaking?.let { k to it } }.toMap()
@@ -48,13 +86,21 @@ object ChatEngine {
 
     // ------------------------------------------------------------------ the user
 
+    @Synchronized
+    fun renameGroup(chatId: String, title: String) {
+        val name = title.trim()
+        if (name.isNotEmpty() && c.db.renameGroup(chatId, name)) c.bump()
+    }
+
     /** The user writes in [chatId] (a group, team chat, or a side chat they joined). */
     @Synchronized
-    fun postUser(chatId: String, text: String, replyTo: Long? = null) {
+    fun postUser(chatId: String, text: String, replyTo: Long? = null,
+                 attachments: List<ai.antigem.data.files.AttachedFiles.Ref> = emptyList(), forwardTo: String? = null) {
         val chat0 = c.db.chat(chatId) ?: return
         val chat = if (chat0.kind == ChatKind.SIDE) chat0.copy(kind = ChatKind.GROUP, hostId = chat0.memberIds.firstOrNull()).also { c.db.putChat(it) } else chat0
         // "/task @Raj fix the login": a task for that member (or the host), its card in this chat
-        if (text.trimStart().startsWith("/task ", true)) {
+        if (attachments.isNotEmpty() && forwardTo == null && attachmentRecipients(chat, text).isEmpty()) return
+        if (attachments.isEmpty() && text.trimStart().startsWith("/task ", true)) {
             val body = text.trimStart().substring(6).trim()
             val mt = ChatRouter.mentions(body, c.members.value, c.teams.value)
             val to = mt.teams.firstOrNull() ?: mt.members.firstOrNull() ?: chat.hostId ?: chat.memberIds.firstOrNull() ?: return
@@ -68,10 +114,10 @@ object ChatEngine {
         }
         val busy = rounds[chatId]?.speaking != null
         if (busy) {
-            _queued.value = _queued.value + (chatId to (_queued.value[chatId].orEmpty() + text))
+            _queued.value = _queued.value + (chatId to (_queued.value[chatId].orEmpty() + Draft(text, attachments, forwardTo)))
             return
         }
-        startRound(chat, text, replyTo)
+        startRound(chat, text, replyTo, attachments, forwardTo)
     }
 
     fun dropQueued(chatId: String, index: Int) {
@@ -80,16 +126,32 @@ object ChatEngine {
         _queued.value = _queued.value + (chatId to list)
     }
 
-    private fun startRound(chat: TeamChat, text: String, replyTo: Long?) {
-        val seq = c.db.addLine(ChatLine(chatId = chat.id, speaker = "user", text = text, replyTo = replyTo))
+    private fun startRound(chat: TeamChat, text: String, replyTo: Long?,
+                           attachments: List<ai.antigem.data.files.AttachedFiles.Ref> = emptyList(), forwardTo: String? = null) {
+        val recipients = if (attachments.isEmpty()) emptyList() else
+            forwardTo?.let { listOf(it).filter { id -> id in chat.memberIds && c.member(id) != null } }
+                ?: attachmentRecipients(chat, text)
+        if (attachments.isNotEmpty() && recipients.isEmpty()) return
+        val publicText = text.ifBlank { ai.antigem.i18n.L.teams.teamChat.attachedFiles }
+        val seq = c.db.addLine(ChatLine(chatId = chat.id, speaker = "user", text = publicText, replyTo = replyTo))
+        if (attachments.isNotEmpty()) {
+            val block = AttachedFiles.block(attachments)
+            val editor = hostFiles().edit().putString("${chat.id}:$seq:preview", block)
+            if (chat.hostId != null && chat.hostId in recipients) editor.putString("${chat.id}:$seq:${chat.hostId}", block)
+            editor.apply()
+        }
         c.db.putChat(chat.copy(lastReadSeq = seq, updatedAt = System.currentTimeMillis()))
         val replied = replyTo?.let { r -> c.db.line(r) }?.takeIf { it.chatId == chat.id }
         val replySpeaker = replied?.speaker
         // a reply that starts like a correction is feedback for that member (docs/teams/05-growth.md)
         if (replied != null && c.member(replied.speaker) != null) ai.antigem.data.teams.growth.Growth.onChatReply(chat, replied, text)
-        val pick = ChatRouter.pick(chat, text, replySpeaker, c.members.value, c.teams.value) { id -> unavailable(id) }
+        val pick = if (attachments.isEmpty()) {
+            ChatRouter.pick(chat, text, replySpeaker, c.members.value, c.teams.value) { id -> unavailable(id) }
+        } else {
+            ChatRouter.Pick(recipients, false, emptyList())
+        }
         pick.notes.forEach { note(chat.id, it, seq) }
-        val round = Round(chat.id, seq, pick.everyone, pick.responders.toSet())
+        val round = Round(chat.id, seq, pick.everyone, pick.responders.toSet(), attachments.isNotEmpty())
         pick.responders.forEachIndexed { i, id ->
             val why = when {
                 pick.everyone -> "The user asked everyone in this chat. Say only what is new compared with what others already said; answer PASS alone if you have nothing to add."
@@ -97,7 +159,9 @@ object ChatEngine {
                 id == chat.hostId && pick.responders.size == 1 && !text.contains("@") -> "You host this chat: answer the user. Pull a colleague in by writing @Name when they own the topic."
                 else -> "The user mentioned you."
             }
-            round.queue.addLast(id to why)
+            val delivery = if (attachments.isEmpty()) why else
+                "$why\nThe user's message for you: $text\n" + ai.antigem.data.files.AttachedFiles.block(attachments)
+            round.queue.addLast(id to delivery)
         }
         rounds[chat.id] = round
         c.bump()
@@ -112,14 +176,22 @@ object ChatEngine {
         round.speaking = null
         // the user wrote meanwhile: their messages go out together and start a new round
         val waiting = _queued.value[chatId].orEmpty()
-        if (waiting.isNotEmpty()) {
-            _queued.value = _queued.value - chatId
+        if (waiting.isNotEmpty() && (!round.deliveringFiles || round.queue.isEmpty())) {
+            val textBatch = waiting.takeWhile { it.attachments.isEmpty() }
+            val consumed = textBatch.size.coerceAtLeast(1)
+            _queued.value = _queued.value + (chatId to waiting.drop(consumed))
             rounds.remove(chatId)
             publish()
-            c.db.chat(chatId)?.let { startRound(it, waiting.joinToString("\n\n"), null) }
+            c.db.chat(chatId)?.let {
+                if (textBatch.isEmpty()) {
+                    val draft = waiting.first()
+                    startRound(it, draft.text, null, draft.attachments, draft.forwardTo)
+                }
+                else startRound(it, textBatch.joinToString("\n\n") { draft -> draft.text }, null)
+            }
             return
         }
-        if (round.lines >= MAX_LINES_PER_ROUND && round.queue.isNotEmpty()) {
+        if (!round.deliveringFiles && round.lines >= MAX_LINES_PER_ROUND && round.queue.isNotEmpty()) {
             round.queue.clear()
             note(chatId, "The team is waiting for you.", round.userSeq, level = 1)
         }
@@ -171,8 +243,10 @@ object ChatEngine {
                     }
                 }
             }
-        } else if (error != null) {
-            note(chatId, "${m.name} could not answer: ${error.take(160)}", round?.userSeq)
+        }
+        if (error != null) {
+            val who = if (text.isNullOrBlank() || pass) "${m.name} could not answer" else m.name
+            note(chatId, "$who: ${error.take(160)}", round?.userSeq)
         }
         // a side-chat question: the answer resumes the asker where it asked
         for (l in letters) {

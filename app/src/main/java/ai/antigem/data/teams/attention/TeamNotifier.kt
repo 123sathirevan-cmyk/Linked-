@@ -75,19 +75,20 @@ object TeamNotifier {
         wasQuiet = quiet
     }
 
-    fun onLine(chat: TeamChat, m: Member, text: String, level: Int, seq: Long) {
+    fun onLine(chat: TeamChat, m: Member, text: String, level: Int, seq: Long, completion: Boolean = false) {
         if (level < 2 || chat.kind == ChatKind.SIDE) return
         if (chat.notifyMode == "off" || chat.mutedUntil > System.currentTimeMillis()) return
         val mode = TeamCore.company.value.notifyMode
         if (mode != "smart") return
         if (TeamCore.member(m.id)?.notify == "off") return
         // the app is open: the chat's dot and the pet show it, never a system notification (06 § Being-there rule)
-        if (AttentionHub.appVisible.value) {
+        val app = runCatching { TeamCore.app }.getOrNull() ?: return
+        val screenOn = app.getSystemService(android.os.PowerManager::class.java)?.isInteractive != false
+        if (AttentionHub.appVisible.value && screenOn) {
             ai.antigem.data.attention.AgentNotifier.teamPet(ai.antigem.data.attention.AgentNotifier.PetCue.DONE, "${m.name}: ${text.take(60)}")
             return
         }
         if (isQuiet()) { heldUpdates++; return }
-        val app = runCatching { TeamCore.app }.getOrNull() ?: return
         val nm = NotificationManagerCompat.from(app)
         if (!nm.areNotificationsEnabled()) return
         ensureChannel(app)
@@ -95,8 +96,8 @@ object TeamNotifier {
         val list = unseen.getOrPut(chat.id) { mutableListOf() }
         synchronized(list) { list += Msg(m.name, text, now); while (list.size > 6) list.removeAt(0) }
         // rate: at most PER_HOUR new alerts; beyond, one quiet summary line
-        val fresh = now - (lastPosted[chat.id] ?: 0) > WINDOW_MS
-        if (fresh) {
+        val fresh = completion || now - (lastPosted[chat.id] ?: 0) > WINDOW_MS
+        if (fresh && !completion) {
             synchronized(posts) {
                 while (posts.isNotEmpty() && now - posts.first() > 3_600_000) posts.removeFirst()
                 if (posts.size >= PER_HOUR) { folded++; postSummary(app); return }
@@ -129,6 +130,9 @@ object TeamNotifier {
     /** A level-2 line from the core (a task report or question for the user). */
     fun onCore(chat: TeamChat, title: String, text: String, seq: Long) =
         onLine(chat, Member(id = "core", name = title, agent = "CLAUDE"), text, 2, seq)
+
+    fun onCompletion(chat: TeamChat, text: String, seq: Long) =
+        onLine(chat, Member(id = "core", name = chat.title, agent = "CLAUDE"), text, 2, seq, completion = true)
 
     /** The chat was opened: its notification goes, its lines are seen. */
     fun clear(chatId: String) {
@@ -168,6 +172,10 @@ object TeamNotifier {
     private const val ID_NEEDS = 7804
 
     fun onNeeds(item: ai.antigem.data.teams.safety.TeamNeeds.Item) {
+        val groupId = item.taskId?.let { TeamCore.db.task(it) }?.let { ai.antigem.data.teams.tasks.TaskEngine.chatFor(it) }
+            ?: item.chatId?.let { TeamCore.db.sessionByNative(it)?.chatId }
+        val group = groupId?.let { TeamCore.chat(it) }
+        if (group != null && (group.notifyMode == "off" || group.mutedUntil > System.currentTimeMillis())) return
         val name = item.memberId?.let { TeamCore.member(it)?.name } ?: L.teams.teamNotifier.teams
         ai.antigem.data.attention.AgentNotifier.teamPet(ai.antigem.data.attention.AgentNotifier.PetCue.NEEDS_YOU, L.teams.teamNotifier.nameNeedsYou(name))
         if (TeamCore.company.value.notifyMode == "off") return

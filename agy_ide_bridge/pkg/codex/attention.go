@@ -53,16 +53,20 @@ func (m *Manager) attnRequestLocked(req *PendingRequest) {
 // attnNotificationLocked reads one notification. evMu is held.
 func (m *Manager) attnNotificationLocked(method, tid string, params json.RawMessage, resolvedKey string) {
 	switch method {
+	case "account/login/completed":
+		m.loginPending = false
 	case "serverRequest/resolved":
 		if resolvedKey != "" {
 			attention.Default().RemoveWaiting(attention.Codex, tid, resolvedKey)
 		}
 	case "turn/started":
+		m.activeTurns[tid] = true
 		if m.attnFinal != nil {
 			delete(m.attnFinal, tid)
 		}
 		attention.Default().TurnStarted(attention.Codex, tid)
 	case "turn/completed":
+		delete(m.activeTurns, tid)
 		var p struct {
 			Turn struct {
 				Status string `json:"status"`

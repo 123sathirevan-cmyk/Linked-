@@ -31,7 +31,15 @@ object TeamNeeds {
         val why: String,
         val options: List<String>,
         val createdAt: Long
-    )
+    ) {
+        // Codex's attention feed reports MCP permission prompts as questions.
+        val isMcpPermission: Boolean
+            get() = tool == "mcpServer/elicitation/request" &&
+                (kind == "approval" || (kind == "question" && options.isEmpty() &&
+                    text.trim().startsWith("Allow ", ignoreCase = true) && text.trimEnd().endsWith('?')))
+
+        val responseKind: String get() = if (isMcpPermission) "approval" else kind
+    }
 
     private val c get() = TeamCore
     private val _items = MutableStateFlow<List<Item>>(emptyList())
@@ -76,14 +84,20 @@ object TeamNeeds {
      */
     fun answer(item: Item, action: String, text: String? = null) {
         c.scope.launch {
-            when (item.kind) {
+            when (item.responseKind) {
                 "approval" -> {
+                    if (item.isMcpPermission && action != "approve" && action != "deny") return@launch
                     if (action == "always" && item.memberId != null) c.db.addAllow(item.memberId, Policy.keyOf(item.tool, item.text))
                     val chat = item.chatId
-                    if (chat != null) AttentionHub.answer(chat, item.itemId, if (action == "deny") "deny" else "approve",
-                        message = if (action == "deny") text ?: "The user said no." else null)
+                    if (chat != null) {
+                        val result = AttentionHub.answer(chat, item.itemId, if (action == "deny") "deny" else "approve",
+                            message = if (action == "deny") text ?: "The user said no." else null)
+                        if (result.isFailure) return@launch
+                    }
                 }
-                "question" -> item.chatId?.let { AttentionHub.answer(it, item.itemId, "answer", answer = text ?: action) }
+                "question" -> item.chatId?.let {
+                    if (AttentionHub.answer(it, item.itemId, "answer", answer = text ?: action).isFailure) return@launch
+                }
                 "setup" -> {
                     val agent = runCatching { ai.antigem.domain.model.AgentKind.valueOf(item.itemId) }.getOrNull()
                     if (agent != null) {

@@ -16,6 +16,7 @@ import ai.antigem.data.voice.VoiceCallLauncher
 import ai.antigem.ui.bubble.FloatingChatActivity
 import ai.antigem.ui.chat.ChatViewModelHolder
 import ai.antigem.ui.miniapps.MiniAppsActivity
+import ai.antigem.ui.homescreen.GroupMiniChatActivity
 
 /**
  * The invisible screen every home-screen shortcut, app-icon menu entry and widget tap opens (see [HomeLinks]). It
@@ -54,6 +55,11 @@ class HomeLaunchActivity : SafeActivity() {
             HomeLinks.Target.MiniApps ->
                 startActivity(Intent(this, MiniAppsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             HomeLinks.Target.FloatingChat -> if (trusted && appRunning()) openFloating() else openApp(intent)
+            is HomeLinks.Target.GroupMiniChat -> if (trusted) {
+                startActivity(Intent(this, GroupMiniChatActivity::class.java)
+                    .setData(intent.data)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+            }
             is HomeLinks.Target.Reply -> {
                 // the floating window shows the chat on screen: open this one first (the app opens it instead when it
                 // is not running yet: the floating chat needs its server)

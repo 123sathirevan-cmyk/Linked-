@@ -1,5 +1,6 @@
 package ai.antigem.ui.teams
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -214,7 +215,7 @@ internal fun ModelPicker(vm: ChatViewModel, agent: AgentKind, label: String, mod
         val shown = models.firstOrNull { it.id == model }?.displayName ?: model.ifBlank { L.teams.memberEditor.agentsDefault }
         val missing = model.isNotBlank() && models.isNotEmpty() && models.none { it.id == model }
         TextButton(onClick = { open = true }) { Text(if (missing) L.teams.memberEditor.shownNoLongerOffered(shown) else shown, color = if (missing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = RoundedCornerShape(18.dp)) {
             DropdownMenuItem(text = { Text(L.teams.memberEditor.agentsDefault) }, onClick = { open = false; onModel("") })
             models.forEach { m -> DropdownMenuItem(text = { Text(m.displayName.ifBlank { m.id }) }, onClick = { open = false; onModel(m.id) }) }
             if (models.isEmpty()) DropdownMenuItem(text = { Text(L.teams.memberEditor.theModelListIsNotLoaded) }, onClick = { open = false }, enabled = false)
@@ -223,7 +224,7 @@ internal fun ModelPicker(vm: ChatViewModel, agent: AgentKind, label: String, mod
     val levels = MemberHealth.effortLevels(vm, agent, model)
     if (levels.isNotEmpty()) Box {
         TextButton(onClick = { openEffort = true }) { Text(L.teams.memberEditor.thinkingValue(effort.ifBlank { L.teams.memberEditor.modelDefault2 })) }
-        DropdownMenu(expanded = openEffort, onDismissRequest = { openEffort = false }) {
+        DropdownMenu(expanded = openEffort, onDismissRequest = { openEffort = false }, shape = RoundedCornerShape(18.dp)) {
             DropdownMenuItem(text = { Text(L.teams.memberEditor.modelDefault) }, onClick = { openEffort = false; onEffort("") })
             levels.forEach { l -> DropdownMenuItem(text = { Text(l) }, onClick = { openEffort = false; onEffort(l) }) }
         }

@@ -2,12 +2,25 @@ package ai.antigem.data.teams
 
 import ai.antigem.data.teams.safety.Policy
 import ai.antigem.data.teams.safety.Policy.Decision
+import ai.antigem.data.teams.safety.TeamNeeds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TeamsPhase4Test {
+    @Test fun mcpPermissionUsesApprovalWithoutChangingQuestions() {
+        val permission = TeamNeeds.Item(
+            id = "need", kind = "question", memberId = "alex", taskId = null,
+            chatId = "chat", itemId = "request", text = "Allow GitHub to create a pull request?",
+            tool = "mcpServer/elicitation/request", why = "in a team chat", options = emptyList(), createdAt = 0L
+        )
+        assertEquals("approval", permission.responseKind)
+        assertEquals("question", permission.copy(text = "What should the pull request be called?").responseKind)
+        assertEquals("question", permission.copy(options = listOf("Draft", "Ready for review")).responseKind)
+        assertEquals("question", permission.copy(tool = "item/tool/requestUserInput").responseKind)
+    }
+
     @Test fun editRunsEverydayWorkAndAsksForRiskyAndOutward() {
         assertEquals(Decision.ALLOW, Policy.decide(Access.EDIT, "approval", "bash", "npm test"))
         assertEquals(Decision.ALLOW, Policy.decide(Access.EDIT, "approval", "edit", "src/app.ts"))

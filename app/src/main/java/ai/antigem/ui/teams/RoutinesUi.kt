@@ -1,5 +1,6 @@
 package ai.antigem.ui.teams
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -149,7 +150,7 @@ private fun RoutineRow(r: Routine, onEdit: () -> Unit, onDelete: () -> Unit, onC
             modifier = Modifier.mergedIntoRow())
         Box {
             IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = L.teams.routinesUi.more) }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = RoundedCornerShape(18.dp)) {
                 DropdownMenuItem(text = { Text(L.teams.routinesUi.runNow) }, onClick = {
                     menu = false
                     Routines.runNow(r.id).fold(

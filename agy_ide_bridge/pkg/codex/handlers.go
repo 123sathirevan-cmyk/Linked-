@@ -34,6 +34,8 @@ var upgrader = websocket.Upgrader{
 func (m *Manager) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	path := strings.TrimPrefix(r.URL.Path, "/api/codex")
 	switch {
+	case path == "/accounts" || strings.HasPrefix(path, "/accounts/"):
+		m.handleAccounts(w, r, strings.TrimPrefix(path, "/accounts"))
 	case path == "/ws":
 		m.serveWS(w, r)
 	case path == "/rpc" && r.Method == http.MethodPost:
@@ -53,6 +55,8 @@ func (m *Manager) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		writeJSON(w, http.StatusOK, map[string]interface{}{"success": true})
 	case path == "/restart" && r.Method == http.MethodPost:
+		m.accountMu.Lock()
+		defer m.accountMu.Unlock()
 		m.Stop()
 		if _, err := m.Ensure(r.Context()); err != nil {
 			writeJSON(w, http.StatusOK, map[string]interface{}{"success": false, "error": err.Error()})

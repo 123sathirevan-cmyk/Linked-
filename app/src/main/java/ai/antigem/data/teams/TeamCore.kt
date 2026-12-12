@@ -84,6 +84,7 @@ object TeamCore {
         AgentTeamLinks.claude = { id -> screenSetup(id)?.let { engine.claudeSetup(it) } }
         AgentTeamLinks.codex = { id -> screenSetup(id)?.let { engine.codexSetup(it) } }
         attached = true
+        ai.antigem.ui.homescreen.GroupWidget.observe(this.app, scope)
         scope.launch {
             runCatching { reload(); refreshHidden() }.onFailure { Log.w(TAG, "load: ${it.message}") }
             ai.antigem.data.teams.mail.Scheduler.start()

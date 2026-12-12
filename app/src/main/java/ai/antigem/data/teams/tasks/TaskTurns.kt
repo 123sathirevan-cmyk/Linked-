@@ -9,6 +9,7 @@ import ai.antigem.data.teams.TeamCore
 import ai.antigem.data.teams.TeamSession
 import ai.antigem.data.teams.TeamTask
 import ai.antigem.data.teams.TeamTurns
+import ai.antigem.data.teams.chats.ChatRouter
 import ai.antigem.data.teams.run.FreshChats
 import ai.antigem.data.teams.run.TurnNotes
 import ai.antigem.data.teams.run.TurnRunner
@@ -91,11 +92,18 @@ object TaskTurns {
             append(if (t.routineId != null) ROUTINE_RULES else TASK_RULES)
         }
         val visible = if (first) "Task #${t.num}: ${t.title}" else "Task #${t.num}: news"
+        val pluginRequest = t.userWords?.takeIf { words ->
+            first && t.requester == "user" && t.parent == null && "/plu:" in words &&
+                m.id in ChatRouter.mentions(words, c.members.value, c.teams.value).members
+        }?.let { words -> PromptExpansion.expand(words, pluginsOnly = true).takeIf { it != words } }
         c.turnState[row.id] = 0L
         c.setWorking(m.id, "on task #${t.num}")
+        val progressChat = TaskEngine.chatFor(t)
         val out = try {
-            TurnRunner.run(session, PromptExpansion.hidden(notes) + visible)
+            TurnRunner.run(session, PromptExpansion.hidden(notes) + visible + pluginRequest?.let { "\n\n$it" }.orEmpty(),
+                onProgress = progressChat?.let { ai.antigem.data.teams.chats.ChatTurns.watchProgress(it, m.id) })
         } finally {
+            progressChat?.let { ai.antigem.data.teams.chats.ChatTurns.clearProgress(it, m.id) }
             c.turnState[row.id] = System.currentTimeMillis()
             c.setWorking(m.id, null)
         }
@@ -155,9 +163,12 @@ object TaskTurns {
         }
         c.turnState[row.id] = 0L
         c.setWorking(m.id, "reviewing #${t.num}")
+        val progressChat = TaskEngine.chatFor(t)
         val out = try {
-            TurnRunner.run(session, PromptExpansion.hidden(notes) + "Review task #${t.num}: ${t.title}")
+            TurnRunner.run(session, PromptExpansion.hidden(notes) + "Review task #${t.num}: ${t.title}",
+                onProgress = progressChat?.let { ai.antigem.data.teams.chats.ChatTurns.watchProgress(it, m.id) })
         } finally {
+            progressChat?.let { ai.antigem.data.teams.chats.ChatTurns.clearProgress(it, m.id) }
             c.turnState[row.id] = System.currentTimeMillis()
             c.setWorking(m.id, null)
         }

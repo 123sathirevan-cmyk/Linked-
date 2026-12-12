@@ -58,11 +58,13 @@ import ai.antigem.data.agent.codex.CodexChatBackend
 import ai.antigem.data.agent.codex.CodexLimitWindow
 import ai.antigem.data.agent.codex.CodexPreferences
 import ai.antigem.data.agent.codex.CodexState
+import ai.antigem.data.agent.codex.CodexSavedAccounts
 import ai.antigem.domain.model.AgentKind
 import ai.antigem.ui.components.label
 import ai.antigem.ui.claude.ClaudeCard
 import ai.antigem.ui.components.CodexAccent
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import ai.antigem.i18n.L
 import ai.antigem.ui.settings.SettingsSection
 import ai.antigem.ui.settings.search.searchableSetting
@@ -339,6 +341,67 @@ fun CodexSettingsScreen(
                             onConfirm = { backend.logout() }, onDismiss = { confirmSignOut = false }
                         )
                     }
+                }
+            }
+        }
+
+        if (page == CodexSettingsPage.ACCOUNT && (state == CodexState.READY || state == CodexState.SIGNED_OUT)) {
+            var saved by remember(backend) { mutableStateOf<CodexSavedAccounts?>(null) }
+            var requestError by remember(backend) { mutableStateOf<String?>(null) }
+            var changingAccount by remember(backend) { mutableStateOf(false) }
+            LaunchedEffect(backend, account, login) {
+                while (true) {
+                    if (!changingAccount) backend.client.accounts().onSuccess { saved = it }.onFailure { saved = null }
+                    delay(2_000)
+                }
+            }
+            ClaudeCard(Modifier.searchableSetting(
+                SettingsSection.CODEX_PAGE, L.codex.settings.chatgptAccounts, page = "ACCOUNT",
+                keywords = "login switch saved account"
+            )) {
+                Text(L.codex.settings.chatgptAccounts, style = MaterialTheme.typography.titleMedium)
+                val accounts = saved
+                val busy = accounts?.busy == true || login != null
+                if (busy) Text(L.codex.settings.waitBeforeSwitching, style = MaterialTheme.typography.bodySmall)
+                requestError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                if (accounts == null && requestError == null) {
+                    Text(L.codex.settings.accountsUnavailable, style = MaterialTheme.typography.bodySmall)
+                }
+                fun update(id: String? = null, add: Boolean = false) {
+                    changingAccount = true
+                    requestError = null
+                    scope.launch {
+                        try {
+                            backend.client.saveOrSwitchAccount(id).onSuccess {
+                                saved = backend.client.accounts().getOrNull()
+                                if (add) backend.startLogin(deviceCode = remote)
+                                else if (id != null) backend.refreshAccount()
+                            }.onFailure { requestError = it.message }
+                        } finally {
+                            changingAccount = false
+                        }
+                    }
+                }
+                accounts?.profiles.orEmpty().forEach { profile ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(profile.email, modifier = Modifier.weight(1f))
+                        if (profile.id == accounts?.activeId) Text(L.common.active)
+                        else TextButton(enabled = !busy && !changingAccount, onClick = { update(profile.id) }) {
+                            Text(L.codex.settings.switchAccount)
+                        }
+                    }
+                }
+                if (accounts?.canSave == true) {
+                    TextButton(enabled = !busy && !changingAccount, onClick = { update() },
+                        modifier = Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.codex.settings.saveCurrentAccount, page = "ACCOUNT")) {
+                        Text(L.codex.settings.saveCurrentAccount)
+                    }
+                    TextButton(enabled = !busy && !changingAccount, onClick = { update(add = true) },
+                        modifier = Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.codex.settings.addChatgptAccount, page = "ACCOUNT")) {
+                        Text(L.codex.settings.addChatgptAccount)
+                    }
+                } else if (accounts != null && account != null) {
+                    Text(L.codex.settings.fileSignInRequired, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

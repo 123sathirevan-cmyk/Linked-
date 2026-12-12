@@ -464,8 +464,9 @@ fun SettingsDialog(
         }
     }
     LaunchedEffect(initialSection) { if (initialSection != null) currentSection = initialSection }
-    // Hoisted so the main list keeps its position while a sub-section is open
+    // Keep the parent lists' positions while their subpages are open.
     val mainMenuScrollState = rememberScrollState()
+    val agentsScrollState = rememberScrollState()
 
     // ---- search: open over the pages; a result opens its page, and Back from there comes back to the results
     var searchOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -710,7 +711,7 @@ fun SettingsDialog(
                     }
                     TextButton(onClick = { leave(onDismiss) }) {
                         Text(
-                            text = L.common.done,
+                            text = L.common.close,
                             color = ClaudeTerracotta,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
@@ -996,6 +997,7 @@ fun SettingsDialog(
                         enabled = enabledAgents,
                         isApplying = isApplyingAgents,
                         onApply = onApplyAgents,
+                        scrollState = agentsScrollState,
                         onOpenGlobalContext = { currentSection = SettingsSection.GLOBAL_CONTEXT },
                         onOpenAgentMemory = { currentSection = SettingsSection.AGENT_MEMORY },
                         onOpenEgm = { currentSection = SettingsSection.EGM }

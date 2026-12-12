@@ -523,6 +523,14 @@ val deleteLegacyNetcapAsset = tasks.register<Delete>("deleteLegacyNetcapAsset") 
 }
 
 val copyScriptsToAssets = tasks.register<Copy>("copyScriptsToAssets") {
+  // Android shells require LF even when Git checks out the scripts with CRLF on Windows.
+  val lineEnding = "lf"
+  inputs.property("scriptLineEnding", lineEnding)
+  filteringCharset = "UTF-8"
+  filter(
+    mapOf("eol" to org.apache.tools.ant.filters.FixCrLfFilter.CrLf.newInstance(lineEnding), "fixlast" to false),
+    org.apache.tools.ant.filters.FixCrLfFilter::class.java
+  )
   from(layout.projectDirectory.file("../scripts/backup_bootstrap.sh")) {
     rename { "backup_bootstrap" }
   }

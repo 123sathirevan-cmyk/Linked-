@@ -39,8 +39,9 @@ import ai.antigem.i18n.L
 
 /** The Needs-you strip: only when something waits on the user (docs/teams/08-ui.md, no status cards otherwise). */
 @Composable
-fun NeedsStrip(onOpen: () -> Unit) {
-    val items by TeamNeeds.items.collectAsState()
+fun NeedsStrip(matches: (TeamNeeds.Item) -> Boolean = { true }, onOpen: () -> Unit) {
+    val allItems by TeamNeeds.items.collectAsState()
+    val items = allItems.filter(matches)
     val first = items.firstOrNull() ?: return
     val name = first.memberId?.let { TeamCore.member(it)?.name } ?: L.teams.needsUi.teams
     Row(
@@ -61,8 +62,9 @@ fun NeedsStrip(onOpen: () -> Unit) {
 /** Every waiting item: who, what, why, and the user's answer. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun NeedsDialog(onDismiss: () -> Unit) {
-    val items by TeamNeeds.items.collectAsState()
+fun NeedsDialog(matches: (TeamNeeds.Item) -> Boolean = { true }, onDismiss: () -> Unit) {
+    val allItems by TeamNeeds.items.collectAsState()
+    val items = allItems.filter(matches)
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text(L.teams.needsUi.close) } },
@@ -88,7 +90,7 @@ internal fun NeedRow(item: TeamNeeds.Item) {
             if (m != null) { MemberFace(m, 30.dp); Spacer(Modifier.width(8.dp)) }
             Column(Modifier.weight(1f)) {
                 Text(
-                    when (item.kind) {
+                    when (item.responseKind) {
                         "approval" -> L.teams.needsUi.valueWantsToRun(m?.name ?: L.teams.needsUi.aMember)
                         "question" -> L.teams.needsUi.nameAsks(m?.name ?: L.teams.needsUi.aMember)
                         "budget" -> L.teams.needsUi.dailyBudgetUsed
@@ -103,10 +105,12 @@ internal fun NeedRow(item: TeamNeeds.Item) {
             }
         }
         if (!editing) Text(item.text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 6.dp))
-        when (item.kind) {
+        when (item.responseKind) {
             "approval" -> FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                OutlinedButton(onClick = { TeamNeeds.answer(item, "approve") }) { Text(L.teams.needsUi.allowOnce) }
-                OutlinedButton(onClick = { TeamNeeds.answer(item, "always") }) { Text(L.teams.needsUi.alwaysForValue(m?.name ?: "this member")) }
+                OutlinedButton(onClick = { TeamNeeds.answer(item, "approve") }) { Text(L.attention.notifier.approve) }
+                if (!item.isMcpPermission) {
+                    OutlinedButton(onClick = { TeamNeeds.answer(item, "always") }) { Text(L.teams.needsUi.alwaysForValue(m?.name ?: "this member")) }
+                }
                 OutlinedButton(onClick = { TeamNeeds.answer(item, "deny", text.ifBlank { null }) }) { Text(L.teams.needsUi.deny) }
             }
             "question" -> {

@@ -166,6 +166,25 @@ class MainActivity : ComponentActivity() {
         // Home-screen shortcuts and widgets: the chat / page / script they asked for (not again when recreated); the
         // chat list they show is kept up to date from here on
         if (savedInstanceState == null) ai.antigem.data.homescreen.HomeRouter.handle(this, chatViewModel, intent)
+        if (savedInstanceState == null && intent.action == Intent.ACTION_MAIN &&
+            intent.hasCategory(Intent.CATEGORY_LAUNCHER) && intent.data == null
+        ) {
+            val recent = getSharedPreferences("last_open_chat", MODE_PRIVATE)
+            val id = recent.getString("id", null)
+            if (id != null) {
+                val kind = recent.getString("kind", null)
+                if (kind == "team") {
+                    if (ai.antigem.data.teams.TeamCore.chat(id) != null) {
+                        ai.antigem.ui.teams.TeamsNav.openChat(id)
+                        chatViewModel.requestViewMode("TEAMS")
+                    }
+                } else {
+                    ai.antigem.domain.model.AgentKind.entries.firstOrNull { it.name == kind }?.let { agent ->
+                        if (agent in chatViewModel.enabledAgents.value) chatViewModel.openChatFromOutside(id, agent)
+                    }
+                }
+            }
+        }
         ai.antigem.data.homescreen.HomeSnapshot.start(application, chatViewModel)
         // links are signed one by one now: shortcuts and widgets made before get their signature once
         lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { ai.antigem.data.homescreen.HomeLinks.resignOnce(applicationContext) }
@@ -244,6 +263,17 @@ class MainActivity : ComponentActivity() {
                 }
             }
             var previousViewMode by remember { mutableStateOf(AppViewMode.CHAT) }
+            val visibleChat by chatViewModel.currentConversation.collectAsState()
+            val knownChats by chatViewModel.allConversations.collectAsState()
+            val conversation = visibleChat
+            LaunchedEffect(currentViewMode, conversation?.id, knownChats.any { it.id == conversation?.id }) {
+                if (currentViewMode == AppViewMode.CHAT && conversation != null &&
+                    knownChats.any { it.id == conversation.id && it.agent == conversation.agent }
+                ) {
+                    getSharedPreferences("last_open_chat", MODE_PRIVATE).edit()
+                        .putString("id", conversation.id).putString("kind", conversation.agent.name).apply()
+                }
+            }
 
             LaunchedEffect(requestedMode) {
                 requestedMode?.let { mode ->

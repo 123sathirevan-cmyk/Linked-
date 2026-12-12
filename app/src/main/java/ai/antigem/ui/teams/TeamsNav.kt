@@ -46,6 +46,16 @@ object TeamsNav {
 
     fun taskShown() { _task.value = null }
 
+    private val _need = MutableStateFlow<String?>(null)
+    val need = _need.asStateFlow()
+
+    fun openNeed(id: String) {
+        _need.value = id
+        _pageWanted.value = true
+    }
+
+    fun closeNeed() { _need.value = null }
+
     private val _needs = MutableStateFlow(false)
     /** Show the Needs-you list (a notification, the pet). */
     val needs: StateFlow<Boolean> = _needs.asStateFlow()
