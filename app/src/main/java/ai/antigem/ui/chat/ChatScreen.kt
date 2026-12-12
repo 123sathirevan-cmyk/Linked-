@@ -109,6 +109,7 @@ import ai.antigem.ui.components.LocalTerminalDialog
 import ai.antigem.ui.components.LocalTerminalContent
 import ai.antigem.ui.settings.LocalToolsInstallDialog
 import ai.antigem.data.local.LocalEnvironmentManager
+import ai.antigem.ui.onboarding.FirstSetup
 import ai.antigem.ui.drawer.ChatHistoryDrawer
 import ai.antigem.ui.models.ModelSelectorBottomSheet
 import ai.antigem.ui.models.ThinkingSelectorBottomSheet
@@ -142,6 +143,7 @@ import ai.antigem.ui.drawer.ArtifactsDrawerContent
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import java.io.File
 import kotlinx.coroutines.CancellationException
@@ -1079,45 +1081,54 @@ fun ChatScreen(
             viewModel.addAttachmentsFromUris(uris, context)
         }
     }
-    var activeConversationKey by remember { mutableStateOf(currentConv?.id ?: "new") }
+    val conversationKey = currentConv?.id ?: "new"
+    val newChatDraftId by viewModel.newChatDraftId.collectAsState()
+    val draftKey = if (conversationKey == newChatDraftId) "new" else conversationKey
+    var activeConversationKey by remember { mutableStateOf(conversationKey) }
+    var activeDraftKey by remember { mutableStateOf(draftKey) }
     // The keyboard edits this buffer directly (like a native EditText). Holding the text as a TextFieldValue here made
     // every key press round-trip through this screen; with long text that lagged and some keyboards (e.g. Samsung)
     // lost track of the word being typed, merging words ("I a" -> "Ia").
     val inputState = remember {
-        viewModel.getDraft(currentConv?.id ?: "new").let { TextFieldState(it.text, it.selection) }
+        viewModel.getDraft(draftKey).let { TextFieldState(it.text, it.selection) }
     }
     // the text box expanded over the whole screen (its button shows from the third line); the same inputState, so the
     // text, cursor and keyboard stay as they are
     var inputExpanded by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(currentConv?.id) {
-        val newKey = currentConv?.id ?: "new"
-        if (newKey != activeConversationKey) {
-            // only into a new chat: a switch that ends up in an existing chat keeps that chat's own draft
-            val carry = carryDraftToNewChat[0] && currentConv?.title == "New Chat"
-            carryDraftToNewChat[0] = false
-            if (carry) {
-                // the new chat started again with another agent: the text stays in the box and becomes this chat's
-                // draft (the left chat is gone, so is its copy)
-                viewModel.clearDraft(activeConversationKey)
-                activeConversationKey = newKey
+    LaunchedEffect(conversationKey, draftKey) {
+        val chatChanged = conversationKey != activeConversationKey
+        if (draftKey != activeDraftKey) {
+            // The first send can keep the conversation ID. Any text already typed for the next turn stays in the box.
+            val carry = if (chatChanged) {
+                carryDraftToNewChat[0] && currentConv?.title == "New Chat"
             } else {
-                viewModel.setDraft(activeConversationKey, TextFieldValue(inputState.text.toString(), inputState.selection))
-                activeConversationKey = newKey
-                val draft = viewModel.getDraft(newKey)
+                activeDraftKey == "new"
+            }
+            if (carry) {
+                viewModel.clearDraft(activeDraftKey)
+            } else {
+                viewModel.setDraft(activeDraftKey, TextFieldValue(inputState.text.toString(), inputState.selection))
+                val draft = viewModel.getDraft(draftKey)
                 inputState.edit {
                     replace(0, length, draft.text)
                     selection = draft.selection
                 }
             }
+            activeDraftKey = draftKey
+        }
+        if (chatChanged) {
+            carryDraftToNewChat[0] = false
+            activeConversationKey = conversationKey
             inputExpanded = false
-            ToolCallExpansionCache.setChat(newKey)
-            CodeBlockExpansionCache.setChat(newKey)
+            ToolCallExpansionCache.setChat(conversationKey)
+            CodeBlockExpansionCache.setChat(conversationKey)
+            ai.antigem.data.audio.ChatReadAloud.stop()
         }
     }
     // Keep the open chat's draft in step with the input, after each frame rather than inside the key press
     LaunchedEffect(inputState) {
-        snapshotFlow { activeConversationKey to TextFieldValue(inputState.text.toString(), inputState.selection) }
+        snapshotFlow { activeDraftKey to TextFieldValue(inputState.text.toString(), inputState.selection) }
             .collect { (key, value) ->
                 viewModel.setDraft(key, value)
                 if (value.text.isNotEmpty()) viewModel.onUserStartedTyping()
@@ -1727,6 +1738,26 @@ fun ChatScreen(
         mutableStateListOf<String>()
     }
 
+    val startJarvisChat: (ai.antigem.domain.model.AgentKind?) -> Unit = { agent ->
+        conversationBackStack.clear()
+        val problem = ai.antigem.data.jarvis.JarvisController.startTextChat(agent)
+        if (problem != null) android.widget.Toast.makeText(context, problem, android.widget.Toast.LENGTH_LONG).show()
+        else scope.launch { drawerState.close() }
+    }
+    val showJarvisShortcut = jarvisEnabled && !isJarvisTextChat
+    var showJarvisModeConfirmation by rememberSaveable { mutableStateOf(false) }
+    val newChatAgentPicker: @Composable () -> Unit = {
+        ai.antigem.ui.components.AgentPicker(
+            selected = currentConv?.agent ?: newChatAgent,
+            onSelect = pickAgent,
+            modifier = Modifier.padding(top = 16.dp),
+            agents = enabledAgents,
+            statusColors = agentEntries.associate { it.agent to it.color },
+            statusLabels = agentEntries.associate { it.agent to it.label },
+            onNewJarvisChat = if (showJarvisShortcut) { { showJarvisModeConfirmation = true } } else null
+        )
+    }
+
     /** Opens a chat Jarvis points at (a task of its team) and keeps the way back to the Jarvis chat. */
     // made once (it goes to the Jarvis cards in the list): reads the chat, rows and scroll position when tapped
     val openJarvisLinkedChat: (String) -> Unit = remember(viewModel, conversationBackStack) {
@@ -1865,6 +1896,8 @@ fun ChatScreen(
         ai.antigem.ui.components.ActiveFileLinkHandlerHolder.current = fileLinkHandler
     }
 
+    var pendingChatLinkUrl by remember { mutableStateOf<String?>(null) }
+    val currentOnNavigateToBrowser by rememberUpdatedState(onNavigateToBrowser)
     val safeUriHandler = remember(currentUriHandler, fileLinkHandler) {
         object : androidx.compose.ui.platform.UriHandler {
             override fun openUri(uri: String) {
@@ -1873,6 +1906,15 @@ fun ChatScreen(
                 } else if (uri.startsWith("conversation://", ignoreCase = true)) {
                     val convId = uri.removePrefix("conversation://").substringBefore("#").substringBefore("/").trim()
                     fileLinkHandler.onOpenConversation(convId)
+                } else if (uri.startsWith("http://", ignoreCase = true) || uri.startsWith("https://", ignoreCase = true)) {
+                    when (viewModel.authPreferences.getChatLinkOpenModeSync().uppercase()) {
+                        "IN_APP" -> ai.antigem.ui.components.openUrlInBuiltInBrowser(context, uri, currentOnNavigateToBrowser)
+                        "EXTERNAL" -> runCatching { currentUriHandler.openUri(uri) }.onFailure { e ->
+                            Log.e("ChatScreen", "Failed to open external URI: $uri", e)
+                            AppToastHelper.showToast(L.chat.linkOpener.couldNotOpenExternal, ChatToastType.ERROR)
+                        }
+                        else -> pendingChatLinkUrl = uri
+                    }
                 } else {
                     try {
                         currentUriHandler.openUri(uri)
@@ -1903,12 +1945,7 @@ fun ChatScreen(
                 conversations = conversations,
                 jarvisEnabled = jarvisEnabled,
                 jarvisConversations = jarvisConversations,
-                onNewJarvisChat = { agent ->
-                    conversationBackStack.clear()
-                    val problem = ai.antigem.data.jarvis.JarvisController.startTextChat(agent)
-                    if (problem != null) android.widget.Toast.makeText(context, problem, android.widget.Toast.LENGTH_LONG).show()
-                    else scope.launch { drawerState.close() }
-                },
+                onNewJarvisChat = startJarvisChat,
                 enabledAgents = enabledAgents,
                 currentConversationId = currentConv?.id,
                 activeInstances = activeInstances,
@@ -1997,7 +2034,7 @@ fun ChatScreen(
             var callbackStatus by remember(targetUrl) { mutableStateOf<String?>(null) }
             var callbackBusy by remember(targetUrl) { mutableStateOf(false) }
             AlertDialog(
-                onDismissRequest = { viewModel.clearPendingLoginUrl() },
+                onDismissRequest = viewModel::cancelAgyLogin,
                 title = {
                     Text(
                         text = L.chat.screen.signInWithBrowser,
@@ -2053,7 +2090,7 @@ fun ChatScreen(
                                 onClick = {
                                     callbackBusy = true
                                     callbackStatus = L.chat.screen.sendingToTheServer
-                                    viewModel.forwardLoginCallback(pastedCallback) { result ->
+                                    viewModel.forwardLoginCallback(targetUrl, pastedCallback) { result ->
                                         callbackBusy = false
                                         result.fold(
                                             {
@@ -2090,7 +2127,7 @@ fun ChatScreen(
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { viewModel.clearPendingLoginUrl() }) {
+                    TextButton(onClick = viewModel::cancelAgyLogin) {
                         Text(L.common.cancel)
                     }
                 }
@@ -2586,6 +2623,11 @@ fun ChatScreen(
                     val sysStatus = systemConnectionState.status
                     val isServerInitializing = sysStatus == ai.antigem.data.remote.SystemStatus.STARTING || sysStatus == ai.antigem.data.remote.SystemStatus.ACQUIRING_CSRF || (sysStatus == ai.antigem.data.remote.SystemStatus.OFFLINE && isInitialGracePeriod)
                     val isServerStopped = sysStatus == ai.antigem.data.remote.SystemStatus.OFFLINE && !isInitialGracePeriod
+                    val needsSkippedBootstrap = sysStatus == ai.antigem.data.remote.SystemStatus.OFFLINE &&
+                        FirstSetup.linux == FirstSetup.Linux.SKIPPED && !AuthPreferences.isRemoteEndpoint() &&
+                        remember(context, isLocalToolsInstalled, showLocalToolsInstallDialog) {
+                            !LocalEnvironmentManager.isInstalled(context)
+                        }
                     // Jarvis' chats are not in `conversations` (they are hidden and listed apart, under Jarvis), but they are
                     // existing chats too: while one loads, show the loading skeleton like for any other chat
                     val isExistingConversation = currentConv != null && currentConv?.title != "New Chat" &&
@@ -2598,7 +2640,7 @@ fun ChatScreen(
                         feedNotReady
                     Log.d("CHAT_OPEN_DEBUG", "🖥️ [ChatScreen Render] convId=${currentConv?.id}, title='${currentConv?.title}', isLoading=$isLoadingConversation, isExisting=$isExistingChat, msgCount=${messages.size}, error=$conversationError, isServerStopped=$isServerStopped")
 
-                    if (isAgyChat && isServerStopped && messages.isEmpty()) {
+                    if (isAgyChat && (needsSkippedBootstrap || isServerStopped) && messages.isEmpty()) {
                         BoxWithConstraints(
                             modifier = Modifier.fillMaxSize()
                         ) {
@@ -2614,18 +2656,31 @@ fun ChatScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = ai.antigem.ui.components.CenteredAbovePinnedLast
                             ) {
-                                ai.antigem.ui.components.ServerStoppedPromptCard()
+                                if (needsSkippedBootstrap) {
+                                    val supportsBootstrap = !LocalEnvironmentManager.isUnsupported32BitDevice()
+                                    ai.antigem.ui.agents.AgentSetupPrompt(
+                                        agent = ai.antigem.domain.model.AgentKind.AGY,
+                                        title = L.chat.screen.linuxSetupWasSkipped,
+                                        message = if (supportsBootstrap) L.chat.screen.antigravityNeedsBootstrap
+                                            else L.onboarding.linuxSetup.unsupportedText,
+                                        actionLabel = if (supportsBootstrap) L.chat.screen.installBootstrap
+                                            else L.settings.dialog.connectToPc,
+                                        onAction = {
+                                            if (supportsBootstrap) {
+                                                showLocalToolsInstallDialog = true
+                                            } else {
+                                                requestedSettingsSection = ai.antigem.ui.settings.SettingsSection.CONNECT_PC
+                                                showSettingsDialog = true
+                                            }
+                                        }
+                                    )
+                                } else {
+                                    ai.antigem.ui.components.ServerStoppedPromptCard()
+                                }
                                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                     if (isFreshNewChat) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            ai.antigem.ui.components.AgentPicker(
-                                                selected = currentConv?.agent ?: newChatAgent,
-                                                onSelect = pickAgent,
-                                                modifier = Modifier.padding(top = 16.dp),
-                                                agents = enabledAgents,
-                                                statusColors = agentEntries.associate { it.agent to it.color },
-                                                statusLabels = agentEntries.associate { it.agent to it.label }
-                                            )
+                                            newChatAgentPicker()
                                             // Teams: this empty chat can be a team member's new chat instead
                                             if (!isInFloatingWindow) ai.antigem.ui.teams.TeamMemberPickerRow(viewModel, Modifier.padding(top = 12.dp))
                                         }
@@ -2634,7 +2689,7 @@ fun ChatScreen(
                             }
                         }
                     } else if (isAgyChat && isServerInitializing && messages.isEmpty()) {
-                        if (isFreshNewChat && enabledAgents.size > 1) {
+                        if (isFreshNewChat && (enabledAgents.size > 1 || showJarvisShortcut)) {
                             // a new chat keeps its agent picker while Antigravity starts (Claude can be picked and used
                             // meanwhile); before, the whole view was replaced and the picker vanished until the hub was up
                             BoxWithConstraints(
@@ -2652,14 +2707,7 @@ fun ChatScreen(
                                     verticalArrangement = ai.antigem.ui.components.CenteredAbovePinnedLast
                                 ) {
                                     ai.antigem.ui.components.EngineWarmingUpView()
-                                    ai.antigem.ui.components.AgentPicker(
-                                        selected = currentConv?.agent ?: newChatAgent,
-                                        onSelect = pickAgent,
-                                        modifier = Modifier.padding(top = 16.dp),
-                                        agents = enabledAgents,
-                                        statusColors = agentEntries.associate { it.agent to it.color },
-                                        statusLabels = agentEntries.associate { it.agent to it.label }
-                                    )
+                                    newChatAgentPicker()
                                 }
                             }
                         } else {
@@ -2857,14 +2905,7 @@ fun ChatScreen(
                                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                     if (isFreshNewChat) {
                                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            ai.antigem.ui.components.AgentPicker(
-                                                selected = currentConv?.agent ?: newChatAgent,
-                                                onSelect = pickAgent,
-                                                modifier = Modifier.padding(top = 16.dp),
-                                                agents = enabledAgents,
-                                                statusColors = agentEntries.associate { it.agent to it.color },
-                                                statusLabels = agentEntries.associate { it.agent to it.label }
-                                            )
+                                            newChatAgentPicker()
                                             // Teams: this empty chat can be a team member's new chat instead
                                             if (!isInFloatingWindow) ai.antigem.ui.teams.TeamMemberPickerRow(viewModel, Modifier.padding(top = 12.dp))
                                         }
@@ -3248,7 +3289,7 @@ fun ChatScreen(
                                         // e.g. /compact: Claude Code runs a command sent as a message
                                         viewModel.sendMessage(item.command)
                                         userSentMessageTrigger++
-                                        viewModel.clearDraft(activeConversationKey)
+                                        viewModel.clearDraft(activeDraftKey)
                                         inputState.clearText()
                                         focusManager.clearFocus(force = true)
                                         keyboardController?.hide()
@@ -3356,6 +3397,9 @@ fun ChatScreen(
                         }
                     }
                 }
+
+                // Active Read Aloud Mini-Bar (Pause / Stop / Speed for both full replies and selected text)
+                ai.antigem.ui.components.ChatReadAloudBar(visible = !inputExpanded)
 
                 // Dynamic Bridge / Project / Model Initialization Banner
                 AnimatedVisibility(
@@ -3695,7 +3739,7 @@ fun ChatScreen(
                     onSendMessage = { text ->
                         // dsh's "/model", "/settings"…: the app's screens
                         if (attachments.isEmpty() && ai.antigem.ui.dsh.runDshAppCommand(text) { showModelSelector = true }) {
-                            viewModel.clearDraft(activeConversationKey)
+                            viewModel.clearDraft(activeDraftKey)
                             inputState.clearText()
                             inputExpanded = false
                             return@ChatInputBar
@@ -3704,7 +3748,7 @@ fun ChatScreen(
                         val codexCmd = if (isCodexChat && attachments.isEmpty()) viewModel.codexBackend.appCommand(text) else null
                         if (codexCmd != null) {
                             handleCodexCommand(codexCmd)
-                            viewModel.clearDraft(activeConversationKey)
+                            viewModel.clearDraft(activeDraftKey)
                             inputState.clearText()
                             inputExpanded = false
                             return@ChatInputBar
@@ -3713,7 +3757,7 @@ fun ChatScreen(
                         if (isAgyChat && attachments.isEmpty() && text.trim().equals("/${ai.antigem.data.remote.SlashCommandsCache.APP_CONTEXT}", ignoreCase = true) &&
                             !ai.antigem.data.remote.SlashCommandsCache.isHubCommand(ai.antigem.data.remote.SlashCommandsCache.APP_CONTEXT)) {
                             showAgyContext = true
-                            viewModel.clearDraft(activeConversationKey)
+                            viewModel.clearDraft(activeDraftKey)
                             inputState.clearText()
                             inputExpanded = false
                             return@ChatInputBar
@@ -3735,7 +3779,7 @@ fun ChatScreen(
                             viewModel.sendMessage(text)
                             userSentMessageTrigger++
                         }
-                        viewModel.clearDraft(activeConversationKey)
+                        viewModel.clearDraft(activeDraftKey)
                         inputState.clearText()
                         inputExpanded = false
                     },
@@ -3777,7 +3821,7 @@ fun ChatScreen(
                 showCloudProjects = false
                 showCloudCreate = false
                 ai.antigem.data.agent.agy.AgyCloud.select(projectId)
-                viewModel.startNewChat(ai.antigem.domain.model.AgentKind.AGY)
+                viewModel.startNewChat(ai.antigem.domain.model.AgentKind.AGY, useSharedDraft = true)
                 viewModel.agyBackend.setNewChatCloudProject(projectId)
             },
             onDismiss = { showCloudProjects = false; showCloudCreate = false }
@@ -4168,6 +4212,24 @@ fun ChatScreen(
         }
     }
 
+    if (showJarvisModeConfirmation) {
+        AlertDialog(
+            onDismissRequest = { showJarvisModeConfirmation = false },
+            properties = DialogProperties(dismissOnClickOutside = false),
+            title = { Text(L.chat.screen.startJarvisModeTitle) },
+            text = { Text(L.chat.screen.startJarvisModeMessage(L.chat.screen.newChat)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showJarvisModeConfirmation = false
+                    startJarvisChat(null)
+                }) { Text(L.common.start) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showJarvisModeConfirmation = false }) { Text(L.common.cancel) }
+            }
+        )
+    }
+
     // Confirmation Dialog for Edit / Retry when deleting subsequent output
     pendingMessageAction?.let { action ->
         AlertDialog(
@@ -4549,6 +4611,33 @@ fun ChatScreen(
 
     // "Open with" sheet, archive contents and progress for tapped file paths
     ai.antigem.ui.files.FileLinkOpenerHost(fileLinkOpener)
+
+    // Built-in vs external browser chooser for tapped http(s) links in chat
+    pendingChatLinkUrl?.let { tappedUrl ->
+        ai.antigem.ui.components.ChatLinkOpenSheet(
+            url = tappedUrl,
+            onChooseBuiltIn = { rememberChoice ->
+                pendingChatLinkUrl = null
+                if (rememberChoice) {
+                    scope.launch { viewModel.authPreferences.saveChatLinkOpenMode("IN_APP") }
+                    AppToastHelper.showToast(L.chat.linkOpener.savedBuiltIn, ChatToastType.INFO)
+                }
+                ai.antigem.ui.components.openUrlInBuiltInBrowser(context, tappedUrl, currentOnNavigateToBrowser)
+            },
+            onChooseExternal = { rememberChoice ->
+                pendingChatLinkUrl = null
+                if (rememberChoice) {
+                    scope.launch { viewModel.authPreferences.saveChatLinkOpenMode("EXTERNAL") }
+                    AppToastHelper.showToast(L.chat.linkOpener.savedExternal, ChatToastType.INFO)
+                }
+                runCatching { currentUriHandler.openUri(tappedUrl) }.onFailure { e ->
+                    Log.e("ChatScreen", "Failed to open external URI: $tappedUrl", e)
+                    AppToastHelper.showToast(L.chat.linkOpener.couldNotOpenExternal, ChatToastType.ERROR)
+                }
+            },
+            onDismiss = { pendingChatLinkUrl = null }
+        )
+    }
 
     // File Details & Quick Action Dialog (Long press / metadata)
     activeFileDetailsPath?.let { path ->

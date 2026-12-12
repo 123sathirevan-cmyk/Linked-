@@ -26,11 +26,16 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 162,
-    "version_name": "2.0.9-beta.1",
+    "version_code": 164,
+    "version_name": "2.0.9-beta.3",
     "changelog": [
-      "Jump-to-bottom button (↓) in chats: now sits on the bottom-right by default with a translucent look, gently fades after 1s while you read, brightens again as soon as you scroll, and stays at full contrast with TalkBack on",
-      "Customize the jump-to-bottom button in Settings → Appearance → Jump to Bottom Button: set Left, Center or Right, edge distance, height above the input box, background opacity, idle opacity and fade delay with a live preview"
+      "Built-in browser now supports file uploads with the system file picker (single and multiple files, accept-type filtering, and camera capture). Toggle it anytime under File uploads in the browser menu; the menu button now uses a three-line menu icon",
+      "Agent logos now appear in New Chat, Settings, onboarding, and the Sessions drawer (with icon filters), and Jarvis is available in the New Chat agent picker",
+      "Added an optional Disable AGY telemetry uploads setting for Antigravity to block Clearcut uploads on metered connections",
+      "Antigravity sign-in can now be retried cleanly after canceling the browser prompt",
+      "Unsent New Chat drafts are now preserved when switching conversations",
+      "Chat input card is now slightly translucent when a theme wallpaper is active",
+      "Fixed a crash on some devices during beta update initialization"
     ]
   }
 }

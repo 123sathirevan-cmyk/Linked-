@@ -355,9 +355,20 @@ class MainActivity : ComponentActivity() {
             // off: the pills only keep above the keyboard, not above the chat's input box (Settings → Appearance)
             val switcherKeepAboveInput by switcherPrefs.floatingSwitcherKeepAboveInput
                 .collectAsState(initial = switcherPrefs.getFloatingSwitcherKeepAboveInputSync())
-            // locked: dragging either pill moves nothing (the open switcher's lock button or Settings → Appearance)
+            // locked: dragging either pill moves nothing (the open switcher's lock button, long-press or Settings)
             val switcherLocked by switcherPrefs.floatingSwitcherLocked
                 .collectAsState(initial = switcherPrefs.getFloatingSwitcherLockedSync())
+            val switcherStyle by switcherPrefs.floatingSwitcherStyle
+                .collectAsState(initial = switcherPrefs.getFloatingSwitcherStyleSync())
+            val switcherEdgeHandle = switcherStyle.equals("RIGHT_EDGE", ignoreCase = true)
+            val switcherEdgeHandleScale by switcherPrefs.floatingSwitcherEdgeHandleScale
+                .collectAsState(initial = switcherPrefs.getFloatingSwitcherEdgeHandleScaleSync())
+            val switcherShowLockButton by switcherPrefs.floatingSwitcherShowLockButton
+                .collectAsState(initial = switcherPrefs.getFloatingSwitcherShowLockButtonSync())
+            val switcherLongPressLock by switcherPrefs.floatingSwitcherLongPressLock
+                .collectAsState(initial = switcherPrefs.getFloatingSwitcherLongPressLockSync())
+            val switcherLongPressLockMs by switcherPrefs.floatingSwitcherLongPressLockMs
+                .collectAsState(initial = switcherPrefs.getFloatingSwitcherLongPressLockMsSync())
             val switcherTapOpensOverview = pageOverviewMode == "SWITCHER"
             val overviewPillEnabled = pageOverviewMode == "OWN_PILL"
             val floatingSwitcherScale by switcherPrefs.floatingSwitcherScale
@@ -385,11 +396,12 @@ class MainActivity : ComponentActivity() {
 
             var appUpdateCheckDone by remember { mutableStateOf(false) }
             // beta updates turned off by themselves with this stable version: told once, after the app's update dialog
-            var showBetaOffNotice by remember { mutableStateOf(ai.antigem.data.updater.BetaUpdates.offNoticeDue(this@MainActivity)) }
+            var showBetaOffNotice by remember { mutableStateOf(false) }
             // the settings file was found damaged and rebuilt (AuthPreferences.rebuildSettings): told once, after the update notices
             val settingsResetNotice by ai.antigem.data.preferences.AuthPreferences.settingsResetNotice.collectAsState()
 
             LaunchedEffect(Unit) {
+                showBetaOffNotice = ai.antigem.data.updater.BetaUpdates.offNoticeDue(this@MainActivity)
                 updateManager.checkForUpdates().onSuccess { info ->
                     pendingUpdateInfo = info
                 }
@@ -1092,6 +1104,11 @@ class MainActivity : ComponentActivity() {
                                     onPositionLockedChange = { locked ->
                                         lifecycleScope.launch { switcherPrefs.saveFloatingSwitcherLocked(locked) }
                                     },
+                                    edgeHandleStyle = switcherEdgeHandle,
+                                    edgeHandleScale = switcherEdgeHandleScale,
+                                    showLockButtonInPanel = switcherShowLockButton,
+                                    longPressLockEnabled = switcherLongPressLock,
+                                    longPressLockMs = switcherLongPressLockMs,
                                     // the chat stays composed (moved off-screen) under other screens: use it only when shown
                                     bottomAreaTopPx = {
                                         if (currentViewMode == AppViewMode.CHAT && switcherKeepAboveInput) chatBottomAreaTop.value else null
@@ -1154,6 +1171,11 @@ class MainActivity : ComponentActivity() {
                                         tapOpensOverview = true,
                                         onOpenOverview = togglePageOverview,
                                         positionLocked = switcherLocked,
+                                        onPositionLockedChange = { locked ->
+                                            lifecycleScope.launch { switcherPrefs.saveFloatingSwitcherLocked(locked) }
+                                        },
+                                        longPressLockEnabled = switcherLongPressLock,
+                                        longPressLockMs = switcherLongPressLockMs,
                                         bottomAreaTopPx = {
                                             if (currentViewMode == AppViewMode.CHAT && switcherKeepAboveInput) chatBottomAreaTop.value else null
                                         },
