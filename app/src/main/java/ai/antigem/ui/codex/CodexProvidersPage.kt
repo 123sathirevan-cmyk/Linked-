@@ -128,7 +128,7 @@ fun CodexProvidersPage(backend: CodexChatBackend) {
     var configProviders by remember { mutableStateOf<List<CodexConfigProvider>>(emptyList()) }
     var defaultIdleTimeoutSec by remember { mutableStateOf(0) }
     var savingTimeout by remember { mutableStateOf(false) }
-    var loading by remember { mutableStateOf(false) }
+    var loading by remember { mutableStateOf(true) }
     var editing by remember { mutableStateOf<Pair<CodexProvider, String?>?>(null) }
     var toDelete by remember { mutableStateOf<CodexProvider?>(null) }
     var saved by remember { mutableStateOf<CodexProvider?>(null) }
@@ -171,7 +171,7 @@ fun CodexProvidersPage(backend: CodexChatBackend) {
             zeroLabel = L.agents.timeout.default5Min,
             accent = CodexAccent,
             subtitle = L.codex.providers.responseTimeoutHint,
-            saving = savingTimeout,
+            saving = loading || savingTimeout,
             onSelect = { sec ->
                 savingTimeout = true
                 scope.launch {

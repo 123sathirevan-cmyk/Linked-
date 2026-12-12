@@ -48,7 +48,7 @@ func (c *caps) fill(o caps) bool {
 	}
 	if len(c.Efforts) == 0 && len(o.Efforts) > 0 {
 		c.Efforts = o.Efforts
-		if c.Reasoning == nil {
+		if c.Reasoning == nil && hasThinkingEffort(o.Efforts) {
 			c.Reasoning = boolPtr(true)
 		}
 		added = true
@@ -68,7 +68,10 @@ func (c *caps) fill(o caps) bool {
 func (c caps) apply(md *CustomModel) {
 	md.Images = c.Images != nil && *c.Images
 	md.Efforts = normalizeEfforts(c.Efforts)
-	md.Reasoning = len(md.Efforts) > 0 || (c.Reasoning != nil && *c.Reasoning)
+	md.Reasoning = hasThinkingEffort(md.Efforts) || (c.Reasoning != nil && *c.Reasoning)
+	if !md.Reasoning {
+		md.Efforts = nil
+	}
 	md.NoTools = c.Tools != nil && !*c.Tools
 	if md.ContextLength == 0 {
 		md.ContextLength = c.Context
@@ -259,7 +262,7 @@ func endpointCaps(d map[string]interface{}) caps {
 	}
 	if efforts := endpointEfforts(d); len(efforts) > 0 {
 		c.Efforts = efforts
-		if c.Reasoning == nil {
+		if c.Reasoning == nil && hasThinkingEffort(efforts) {
 			c.Reasoning = boolPtr(true)
 		}
 	}

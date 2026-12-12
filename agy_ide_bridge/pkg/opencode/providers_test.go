@@ -451,6 +451,8 @@ func TestFetchModelsDetectsEfforts(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(`{"data":[` +
 			`{"id":"custom-explicit","supported_reasoning_efforts":["off","low","xhigh","weird"]},` +
+			`{"id":"custom-none-only","supported_reasoning_efforts":["none"]},` +
+			`{"id":"custom-reasoning-off","supports_reasoning":true,"supported_reasoning_efforts":["off"]},` +
 			`{"id":"custom-reasoning","supports_reasoning":true},` +
 			`{"id":"custom-plain"}]}`))
 	}))
@@ -484,5 +486,11 @@ func TestFetchModelsDetectsEfforts(t *testing.T) {
 	}
 	if byID["custom-plain"]["efforts"] != nil {
 		t.Fatalf("plain model got efforts: %v", byID["custom-plain"])
+	}
+	if byID["custom-none-only"]["reasoning"] == true || byID["custom-none-only"]["efforts"] != nil {
+		t.Fatalf("none-only model should not be marked reasoning: %v", byID["custom-none-only"])
+	}
+	if byID["custom-reasoning-off"]["reasoning"] != true || join(byID["custom-reasoning-off"]["efforts"]) != "none" {
+		t.Fatalf("explicit off-only reasoning efforts: %v", byID["custom-reasoning-off"])
 	}
 }

@@ -681,16 +681,21 @@ func (h *Handler) RestoreConversationHandler(w http.ResponseWriter, r *http.Requ
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "No 'file' in multipart form: " + err.Error()})
 			return
 		}
-		defer file.Close()
 
 		tempZip := filepath.Join(tempDir, "upload.zip")
 		out, err := os.Create(tempZip)
 		if err != nil {
+			file.Close()
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Failed to create temp zip: " + err.Error()})
 			return
 		}
 		n, err := io.Copy(out, io.LimitReader(file, maxRestoreArchiveBytes+1))
 		out.Close()
+		file.Close()
+		if r.MultipartForm != nil {
+			// release multipart temp spill files before unpacking so large restores do not hold 3x disk space
+			_ = r.MultipartForm.RemoveAll()
+		}
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Failed to save temp zip: " + err.Error()})
 			return
@@ -739,6 +744,10 @@ func (h *Handler) RestoreConversationHandler(w http.ResponseWriter, r *http.Requ
 	zipReader, err := zip.NewReader(readerAt, size)
 	if err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid zip/.antigem format: " + err.Error()})
+		return
+	}
+	if len(zipReader.File) > maxRestoreEntries {
+		writeJSON(w, http.StatusRequestEntityTooLarge, map[string]string{"error": "The archive holds more entries than a conversation restore allows"})
 		return
 	}
 
@@ -861,12 +870,13 @@ func (h *Handler) RestoreConversationHandler(w http.ResponseWriter, r *http.Requ
 		if mode == 0 {
 			mode = 0644
 		}
+		stageMode := mode | 0600
 		entryCap := maxRestoreEntryBytes
 		if remaining < entryCap {
 			entryCap = remaining
 		}
 		stagePath := filepath.Join(stageDir, fmt.Sprintf("f_%d", len(stagedFiles)))
-		outFile, err := os.OpenFile(stagePath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, mode)
+		outFile, err := os.OpenFile(stagePath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, stageMode)
 		if err != nil {
 			rc.Close()
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Failed to stage restore file: " + err.Error()})
@@ -1554,30 +1564,53 @@ var (
 	maxRestoreArchiveBytes int64 = 2 << 30
 	maxRestoreEntryBytes   int64 = 2 << 30
 	maxRestoreTotalBytes   int64 = 2 << 30
+	maxRestoreEntries      int   = 10_000
 )
 
 func moveRestoredFile(src, dst string, mode os.FileMode) error {
 	if err := os.Rename(src, dst); err == nil {
+		if mode != 0 && (mode|0600) != mode {
+			_ = os.Chmod(dst, mode)
+		}
 		return nil
 	}
+	return copyRestoredFile(src, dst, mode)
+}
+
+func copyRestoredFile(src, dst string, mode os.FileMode) error {
 	in, err := os.Open(src)
 	if err != nil {
 		return err
 	}
 	defer in.Close()
-	out, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, mode)
+	tmp, err := os.CreateTemp(filepath.Dir(dst), ".restore-*")
 	if err != nil {
 		return err
 	}
-	if _, err := io.Copy(out, in); err != nil {
-		out.Close()
-		_ = os.Remove(dst)
+	tmpPath := tmp.Name()
+	cleanup := true
+	defer func() {
+		if cleanup {
+			_ = os.Remove(tmpPath)
+		}
+	}()
+	if _, err := io.Copy(tmp, in); err != nil {
+		tmp.Close()
 		return err
 	}
-	if err := out.Close(); err != nil {
-		_ = os.Remove(dst)
+	if mode != 0 {
+		if err := tmp.Chmod(mode); err != nil {
+			tmp.Close()
+			return err
+		}
+	}
+	if err := tmp.Close(); err != nil {
 		return err
 	}
+	if err := os.Rename(tmpPath, dst); err != nil {
+		return err
+	}
+	cleanup = false
 	_ = os.Remove(src)
 	return nil
 }

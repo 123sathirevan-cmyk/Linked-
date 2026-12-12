@@ -42,6 +42,22 @@ class OpenCodeTranscriptTest {
     private fun JsonObject.type() = this["type"]!!.jsonPrimitive.content
 
     @Test
+    fun currentTurnModelDoesNotReuseThePreviousRepliesModel() {
+        val prompt = OpenCodeJson.parseToJsonElement(
+            """{"id":"msg_a3","type":"user","text":"next prompt","time":{"created":1003}}"""
+        ).jsonObject
+        val transcript = OpenCodeTranscript("ses_a")
+        transcript.loadHistory(miniHistory + prompt, active = true)
+        assertNull(transcript.currentTurnModel())
+
+        val reply = OpenCodeJson.parseToJsonElement(
+            """{"id":"msg_a4","type":"assistant","model":{"id":"new","providerID":"p"},"time":{"created":1004}}"""
+        ).jsonObject
+        transcript.loadHistory(miniHistory + prompt + reply, active = true)
+        assertEquals("p/new", transcript.currentTurnModel())
+    }
+
+    @Test
     fun liveEventsBuildTheTurn() {
         needsRecording()
         val t = OpenCodeTranscript(sessionId)
@@ -193,7 +209,7 @@ class OpenCodeTranscriptTest {
             "metadata":{"answers":[["Grid"],["Search","Filters"]]}}"""))
         val done = t.toChatMessages("ses_t").last().toolCalls.single()
         assertEquals("SUCCESS", done.status)
-        assertEquals("• Which layout should the page use?: Grid\n• Which extras?: Search, Filters", done.output)
+        assertEquals("\"Which layout should the page use?\"=\"Grid\", \"Which extras?\"=\"Search, Filters\"", done.output)
         assertEquals(2, done.questionnaire!!.questions.size)
     }
 

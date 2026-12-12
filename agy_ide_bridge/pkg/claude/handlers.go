@@ -48,6 +48,7 @@ var upgrader = websocket.Upgrader{
 //	GET    /api/claude/auth/login/{id}          login state; POST …/code {"code"}; DELETE cancels
 //	GET    /api/claude/usage[?refresh=1]        plan limits & cost (`get_usage`)
 //	GET|PUT /api/claude/settings                ~/.claude/settings.json
+//	PATCH   /api/claude/settings                {"api_timeout_sec": seconds}, 0 clears the override
 //	/api/claude/providers[/{id}[/fetch-models]] custom Anthropic-compatible providers (see providers.go)
 //	GET|PUT /api/claude/memory?scope=user|project&cwd=  CLAUDE.md
 //	GET|DELETE /api/claude/memory/auto?cwd=[&name=]     notes Claude saved by itself for the project

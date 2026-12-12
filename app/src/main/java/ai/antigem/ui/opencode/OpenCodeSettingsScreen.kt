@@ -580,13 +580,25 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
     }
 
     fun save() {
+        val rawTimeout = timeoutText.trim()
+        val parsedTimeout = rawTimeout.toIntOrNull()
+        val timeoutSec = when {
+            rawTimeout.isEmpty() || parsedTimeout == 0 -> 0
+            // Keep an existing override when the timeout field has not changed.
+            parsedTimeout == initial.timeout_sec -> initial.timeout_sec
+            parsedTimeout == null || parsedTimeout < 10 -> {
+                error = L.agents.timeout.minSecondsError
+                return
+            }
+            else -> parsedTimeout.coerceAtMost(86_400)
+        }
         saving = true
         error = null
         scope.launch {
             backend.client.saveCustomProvider(
                 initial.copy(
                     name = name.trim(), kind = kind, base_url = baseUrl.trim(), api_key = apiKey.trim().ifBlank { null },
-                    timeout_sec = timeoutText.trim().toIntOrNull()?.coerceAtLeast(0) ?: 0,
+                    timeout_sec = timeoutSec,
                     models = models.values.sortedBy { it.id.lowercase() }
                 )
             ).onSuccess { toast("${it.name} saved"); onSaved() }

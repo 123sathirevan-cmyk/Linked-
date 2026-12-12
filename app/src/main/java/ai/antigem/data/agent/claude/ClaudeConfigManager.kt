@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -39,6 +40,10 @@ class ClaudeConfigManager(
     private val _settingsError = MutableStateFlow<String?>(null)
     val settingsError: StateFlow<String?> = _settingsError.asStateFlow()
 
+    private val _savingTimeout = MutableStateFlow(false)
+    val savingTimeout: StateFlow<Boolean> = _savingTimeout.asStateFlow()
+    private val settingsMutex = Mutex()
+
     /** Called after settings change so the chat picks up new defaults. */
     var onSettingsChanged: () -> Unit = {}
 
@@ -68,38 +73,42 @@ class ClaudeConfigManager(
 
     fun loadSettings() {
         scope.launch {
-            client.settings()
-                .onSuccess {
-                    _settingsPath.value = it.path
-                    if (it.success) {
-                        _settings.value = it.settings
-                        _settingsError.value = null
-                    } else _settingsError.value = it.error
-                }
-                .onFailure { _settingsError.value = it.message }
+            settingsMutex.withLock {
+                client.settings().onSuccess(::acceptSettings).onFailure { _settingsError.value = it.message }
+            }
         }
     }
 
-    fun saveSettings(newSettings: JsonObject, feedback: String = L.agent.claudeConfigManager.saved) {
+    private fun acceptSettings(response: ClaudeSettingsResponse) {
+        if (response.path.isNotBlank()) _settingsPath.value = response.path
+        if (response.success) _settings.value = response.settings
+        _settingsError.value = if (response.success) null else response.error
+    }
+
+    fun saveSettings(newSettings: JsonObject, feedback: String = L.agent.claudeConfigManager.saved) =
+        updateSettings(feedback) { newSettings }
+
+    private fun updateSettings(feedback: String = L.agent.claudeConfigManager.saved, change: (JsonObject) -> JsonObject) {
         scope.launch {
-            client.saveSettings(newSettings)
-                .onSuccess {
-                    if (it.success) {
-                        _settings.value = newSettings
-                        _settingsError.value = null
-                        _messages.tryEmit(feedback)
-                        onSettingsChanged()
-                    } else _messages.tryEmit(L.agent.claudeConfigManager.saveFailedError(it.error))
-                }
-                .onFailure { _messages.tryEmit(L.agent.claudeConfigManager.saveFailedMessage(it.message)) }
+            settingsMutex.withLock {
+                val next = change(_settings.value ?: JsonObject(emptyMap()))
+                client.saveSettings(next)
+                    .onSuccess {
+                        if (it.success) {
+                            _settings.value = next
+                            _settingsError.value = null
+                            _messages.tryEmit(feedback)
+                            onSettingsChanged()
+                        } else _messages.tryEmit(L.agent.claudeConfigManager.saveFailedError(it.error))
+                    }
+                    .onFailure { _messages.tryEmit(L.agent.claudeConfigManager.saveFailedMessage(it.message)) }
+            }
         }
     }
 
     /** Sets (or removes, when [value] is null) a top-level key. */
-    fun setValue(key: String, value: JsonElement?) {
-        val cur = _settings.value ?: JsonObject(emptyMap())
-        val next = if (value == null) JsonObject(cur - key) else JsonObject(cur + (key to value))
-        saveSettings(next)
+    fun setValue(key: String, value: JsonElement?) = updateSettings { cur ->
+        if (value == null) JsonObject(cur - key) else JsonObject(cur + (key to value))
     }
 
     fun stringValue(key: String): String? = (_settings.value?.get(key) as? JsonPrimitive)?.contentOrNull
@@ -111,13 +120,26 @@ class ClaudeConfigManager(
         return if (ms <= 0L) 0 else (ms / 1000L).coerceIn(1L, Int.MAX_VALUE.toLong()).toInt()
     }
 
-    /** Sets (or removes when [seconds] <= 0) `env.API_TIMEOUT_MS` in `~/.claude/settings.json`. */
+    /** Updates only `env.API_TIMEOUT_MS` in the bridge's current settings.json. */
     fun setApiTimeoutSec(seconds: Int) {
-        val cur = _settings.value ?: JsonObject(emptyMap())
-        val env = (cur["env"] as? JsonObject).orEmpty().toMutableMap()
-        if (seconds <= 0) env.remove("API_TIMEOUT_MS") else env["API_TIMEOUT_MS"] = JsonPrimitive((seconds.toLong() * 1000L).toString())
-        val next = if (env.isEmpty()) JsonObject(cur - "env") else JsonObject(cur + ("env" to JsonObject(env)))
-        saveSettings(next, L.agents.timeout.saved)
+        if (!_savingTimeout.compareAndSet(expect = false, update = true)) return
+        scope.launch {
+            try {
+                settingsMutex.withLock {
+                    client.saveApiTimeoutSec(seconds)
+                        .onSuccess {
+                            acceptSettings(it)
+                            if (it.success) {
+                                _messages.tryEmit(L.agents.timeout.saved)
+                                onSettingsChanged()
+                            } else _messages.tryEmit(L.agent.claudeConfigManager.saveFailedError(it.error))
+                        }
+                        .onFailure { _messages.tryEmit(L.agent.claudeConfigManager.saveFailedMessage(it.message)) }
+                }
+            } finally {
+                _savingTimeout.value = false
+            }
+        }
     }
 
     /** permissions.allow / deny / ask */
@@ -153,11 +175,9 @@ class ClaudeConfigManager(
         updated
     }
 
-    private fun updatePermissions(change: (Map<String, JsonElement>) -> Map<String, JsonElement>) {
-        val cur = _settings.value ?: JsonObject(emptyMap())
+    private fun updatePermissions(change: (Map<String, JsonElement>) -> Map<String, JsonElement>) = updateSettings { cur ->
         val perms = (cur["permissions"] as? JsonObject).orEmpty()
-        val next = JsonObject(cur + ("permissions" to JsonObject(change(perms))))
-        saveSettings(next)
+        JsonObject(cur + ("permissions" to JsonObject(change(perms))))
     }
 
     // ---------------------------------------------------------------- memory (CLAUDE.md)

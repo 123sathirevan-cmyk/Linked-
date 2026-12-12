@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/binary"
+	"fmt"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
@@ -203,5 +204,68 @@ func TestRestoreRejectsTooLargeMultipartUpload(t *testing.T) {
 		if rec.Code != http.StatusRequestEntityTooLarge {
 			t.Fatalf("payloadSize=%d: got %d, want %d: %s", payloadSize, rec.Code, http.StatusRequestEntityTooLarge, rec.Body)
 		}
+	}
+}
+
+func TestRestoreRejectsTooManyEntries(t *testing.T) {
+	h := restoreTestHandler(t)
+	old := maxRestoreEntries
+	maxRestoreEntries = 3
+	defer func() { maxRestoreEntries = old }()
+
+	var archive bytes.Buffer
+	zw := zip.NewWriter(&archive)
+	for i := 0; i < 4; i++ {
+		if _, err := zw.Create(fmt.Sprintf("brain/conv1/f%d.txt", i)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	req := httptest.NewRequest(http.MethodPost, "/api/conversations/restore", bytes.NewReader(archive.Bytes()))
+	rec := httptest.NewRecorder()
+	h.RestoreConversationHandler(rec, req)
+
+	if rec.Code != http.StatusRequestEntityTooLarge {
+		t.Fatalf("got %d, want %d: %s", rec.Code, http.StatusRequestEntityTooLarge, rec.Body)
+	}
+	if _, err := os.Stat(filepath.Join(h.Cfg.BrainDir, "conv1", "f0.txt")); err == nil {
+		t.Fatal("entries were written despite exceeding maxRestoreEntries")
+	}
+}
+
+func TestCopyRestoredFileReplacesReadOnlyDestAndPreservesMode(t *testing.T) {
+	dir := t.TempDir()
+	src := filepath.Join(dir, "stage_file")
+	dst := filepath.Join(dir, "target.txt")
+
+	if err := os.WriteFile(dst, []byte("old"), 0o444); err != nil {
+		t.Fatal(err)
+	}
+	// Staged files always get owner-read/write while staging (mode|0600) so copyRestoredFile can read them even for 0200 entries.
+	if err := os.WriteFile(src, []byte("new-content"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := copyRestoredFile(src, dst, 0o444); err != nil {
+		t.Fatalf("copyRestoredFile failed: %v", err)
+	}
+	got, err := os.ReadFile(dst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "new-content" {
+		t.Fatalf("dst content = %q, want %q", got, "new-content")
+	}
+	if _, err := os.Stat(src); !os.IsNotExist(err) {
+		t.Fatalf("staged src was not removed: err=%v", err)
+	}
+	fi, err := os.Stat(dst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fi.Mode().Perm() != 0o444 {
+		t.Fatalf("dst mode = %v, want 0444", fi.Mode().Perm())
 	}
 }

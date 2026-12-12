@@ -207,6 +207,11 @@ class ClaudeBridgeClient(
     suspend fun saveSettings(settings: kotlinx.serialization.json.JsonObject): Result<BridgeSimpleResponse> =
         call(Request.Builder().url(url("/settings")).put(ClaudeJson.encodeToString(ClaudeSettingsPut(settings)).toRequestBody(jsonType)).build())
 
+    suspend fun saveApiTimeoutSec(seconds: Int): Result<ClaudeSettingsResponse> {
+        val body = buildJsonObject { put("api_timeout_sec", seconds.coerceAtLeast(0)) }
+        return call(Request.Builder().url(url("/settings")).patch(body.toString().toRequestBody(jsonType)).build())
+    }
+
     // ---- custom providers
     suspend fun providers(): Result<ClaudeProvidersResponse> = get("/providers")
 

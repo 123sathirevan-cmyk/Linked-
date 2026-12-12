@@ -68,6 +68,16 @@ func normalizeEfforts(in []string) []string {
 	return out
 }
 
+// hasThinkingEffort reports whether efforts includes at least one active reasoning level (other than "none").
+func hasThinkingEffort(efforts []string) bool {
+	for _, lvl := range efforts {
+		if lvl != "none" {
+			return true
+		}
+	}
+	return false
+}
+
 func isAdaptiveClaudeModel(modelID string) bool {
 	return adaptiveClaudeRe.MatchString(strings.ToLower(strings.TrimSpace(modelID)))
 }
@@ -490,8 +500,9 @@ func validate(p *CustomProvider) error {
 		md.ID = strings.TrimSpace(md.ID)
 		md.Name = strings.TrimSpace(md.Name)
 		md.Efforts = normalizeEfforts(md.Efforts)
-		if len(md.Efforts) > 0 {
-			md.Reasoning = true
+		md.Reasoning = md.Reasoning || hasThinkingEffort(md.Efforts)
+		if !md.Reasoning {
+			md.Efforts = nil
 		}
 		if md.ID == "" || seen[md.ID] {
 			continue

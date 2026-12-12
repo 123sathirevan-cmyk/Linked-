@@ -157,6 +157,8 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
     val context = LocalContext.current
     val providers by backend.providers.collectAsState()
     val claudeSettings by deps.config.settings.collectAsState()
+    val settingsError by deps.config.settingsError.collectAsState()
+    val savingTimeout by deps.config.savingTimeout.collectAsState()
     val settingsEndpoint by backend.settingsEndpoint.collectAsState()
     val conflicts by backend.settingsConflicts.collectAsState()
     var editing by remember { mutableStateOf<ClaudeProvider?>(null) }
@@ -168,7 +170,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
     val results = remember { mutableStateMapOf<String, ClaudeProviderTestResult>() }
     LaunchedEffect(Unit) {
         backend.refreshProviders()
-        if (deps.config.settings.value == null) deps.config.loadSettings()
+        deps.config.loadSettings()
     }
     val muted = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
 
@@ -183,6 +185,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
         zeroLabel = L.agents.timeout.default10Min,
         accent = ClaudeAccent,
         subtitle = L.claude.providers.responseTimeoutHint,
+        saving = savingTimeout || (claudeSettings == null && settingsError == null),
         onSelect = { deps.config.setApiTimeoutSec(it) },
         modifier = Modifier.searchableSetting(
             SettingsSection.CLAUDE_PAGE,
@@ -216,6 +219,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
                     importing = true
                     backend.importSettingsProvider { err ->
                         importing = false
+                        if (err == null) deps.config.loadSettings()
                         Toast.makeText(context, err ?: L.claude.providers.movedIntoAProvider, Toast.LENGTH_SHORT).show()
                     }
                 }) { Text(if (importing) L.claude.providers.moving else L.claude.providers.moveIntoAProvider, color = ClaudeAccent) }
