@@ -44,6 +44,7 @@ data class OpenCodeCustomModel(
     val context_length: Long? = null,
     val max_output_tokens: Long? = null,
     val reasoning: Boolean = false,
+    val efforts: List<String> = emptyList(),
     val no_tools: Boolean = false,
     val images: Boolean = false,
     /** Fetched models only: where the bridge found what the model can do ("endpoint", "ollama", "models.dev"); never saved. */

@@ -504,7 +504,7 @@ class OpenCodeChatBackend(
                                     isDefault = id == defaultId,
                                     key = id,
                                     baseName = names[provider] ?: provider,
-                                    supportsThinking = m.o("capabilities").bool("reasoning") == true || m.o("compatibility").str("reasoningField") != null,
+                                    supportsThinking = m.o("capabilities").bool("reasoning") == true || m.o("compatibility").str("reasoningField") != null || m.a("variants").orEmpty().isNotEmpty(),
                                     // OpenCode does not pass images to a model whose input lacks "image" (it tells the model it cannot read them)
                                     supportsImages = m.o("capabilities").a("input")?.let { input ->
                                         input.any { (it as? JsonPrimitive)?.content?.startsWith("image") == true }
@@ -779,7 +779,7 @@ class OpenCodeChatBackend(
         sessionInfo?.let { s ->
             OpenCodeTranscript.modelRef(s.o("model"))?.let {
                 _selectedModelId.value = it
-                _variant.value = s.o("model").str("variant")
+                _variant.value = normalizeVariant(s.o("model").str("variant"))
             }
             s.str("agent")?.let { _agent.value = it }
         }
@@ -1376,7 +1376,7 @@ class OpenCodeChatBackend(
             }
             "session.model.selected" -> OpenCodeTranscript.modelRef(d.o("model"))?.let {
                 _selectedModelId.value = it
-                _variant.value = d.o("model").str("variant")
+                _variant.value = normalizeVariant(d.o("model").str("variant"))
             }
             "session.agent.selected" -> d.str("agent")?.let { _agent.value = it }
         }
@@ -1439,6 +1439,10 @@ class OpenCodeChatBackend(
     }
 
     companion object {
+        /** OpenCode reports "default" when no custom variant is active; normalize that to null for the UI. */
+        internal fun normalizeVariant(variant: String?): String? =
+            variant?.trim()?.takeIf { it.isNotEmpty() && !it.equals("default", ignoreCase = true) }
+
         /** About how many chars of messages a chat opens with, and how many more each [loadOlder] adds. */
         private const val PAGE_CHARS = 400_000
         /** Messages asked in the first call of a load (OpenCode stores one per model step); then twice as many each call. */

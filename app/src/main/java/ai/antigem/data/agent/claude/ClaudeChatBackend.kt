@@ -27,6 +27,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -745,7 +746,12 @@ class ClaudeChatBackend(
     private fun restartOn(modelId: String) {
         backendScope.launch(worker) {
             if (socket == null && !processLive) return@launch // not connected: the next connect sends the new model
-            send(ClaudeJson.encodeToString(BridgeConfigFrame(type = "bridge_restart", model = modelId, effort = _effort.value ?: "default")))
+            send(ClaudeJson.encodeToString(BridgeConfigFrame(
+                type = "bridge_restart",
+                model = modelId,
+                effort = _effort.value ?: "default",
+                thinking = if (_thinkingEnabled.value) "on" else "off"
+            )))
         }
     }
 
@@ -763,11 +769,12 @@ class ClaudeChatBackend(
         applyControl(
             live = ClaudeControlRequestBody(
                 subtype = "apply_flag_settings",
-                settings = buildJsonObject { put("effortLevel", level?.let { JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull) }
+                settings = buildJsonObject { put("effortLevel", level?.let { JsonPrimitive(it) } ?: JsonNull) }
             ),
             spawn = BridgeConfigFrame(effort = level ?: "default"),
             what = L.agent.claudeChatBackend.effort,
-            revert = { _effort.value = previous }
+            revert = { _effort.value = previous },
+            configureLive = true
         )
     }
 
@@ -775,19 +782,17 @@ class ClaudeChatBackend(
         val previous = _thinkingEnabled.value
         controlsTouched = true
         _thinkingEnabled.value = enabled
-        // a custom provider gets a thinking budget only when its page sets one (many providers reject the parameter)
+        // a custom provider gets a thinking budget only when its page sets one (many providers reject the parameter);
+        // explicit JSON null clears a prior `0` override on a live process so default/adaptive thinking resumes
         val budget = providerOf(_selectedModelId.value).let { id ->
             if (id.isEmpty()) 31999 else _providers.value.find { it.id == id }?.limitsOf(rawModel(_selectedModelId.value))?.thinkingBudget ?: 0
         }
         applyControl(
-            live = if (enabled && budget == 0) null else ClaudeControlRequestBody(
-                subtype = "set_max_thinking_tokens",
-                max_thinking_tokens = if (enabled) budget else 0,
-                thinking_display = if (enabled) "summarized" else null
-            ),
+            live = thinkingControlBody(enabled, budget),
             spawn = BridgeConfigFrame(thinking = if (enabled) "on" else "off"),
             what = L.agent.claudeChatBackend.thinking,
-            revert = { _thinkingEnabled.value = previous }
+            revert = { _thinkingEnabled.value = previous },
+            configureLive = true
         )
     }
 
@@ -818,7 +823,7 @@ class ClaudeChatBackend(
     ) {
         backendScope.launch(worker) {
             if (socket == null) return@launch
-            if (!processLive || configureLive) send(ClaudeJson.encodeToString(spawn))
+            if (!processLive) send(ClaudeJson.encodeToString(spawn))
             if (!processLive || live == null) return@launch
             val reply = request(live, timeoutMs = 15_000)
             when {
@@ -827,7 +832,10 @@ class ClaudeChatBackend(
                     revert()
                     _controlMessages.tryEmit(L.agent.claudeChatBackend.claudeCodeRefusedTheWhatChange(what, reply.error ?: L.agent.claudeChatBackend.unknownError))
                 }
-                else -> syncApplied()
+                else -> {
+                    if (configureLive) send(ClaudeJson.encodeToString(spawn))
+                    syncApplied()
+                }
             }
         }
     }
@@ -1910,6 +1918,17 @@ class ClaudeChatBackend(
             "plan" to L.agent.claudeChatBackend.plan,
             "auto" to L.agent.claudeChatBackend.auto,
             "dontAsk" to L.agent.claudeChatBackend.dontAsk
+        )
+
+        /** Control body for `set_max_thinking_tokens`: 0 disables, >0 sets a budget, explicit JsonNull restores default/adaptive thinking. */
+        internal fun thinkingControlBody(enabled: Boolean, budget: Int): ClaudeControlRequestBody = ClaudeControlRequestBody(
+            subtype = "set_max_thinking_tokens",
+            max_thinking_tokens = when {
+                !enabled -> JsonPrimitive(0)
+                budget > 0 -> JsonPrimitive(budget)
+                else -> JsonNull
+            },
+            thinking_display = if (enabled && budget > 0) "summarized" else null
         )
     }
 }

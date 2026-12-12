@@ -537,10 +537,13 @@ class DshChatBackend(
     /** The effort list of the selected model; an effort it does not support falls back to its default. */
     private fun syncEfforts() {
         val model = _selectedModelId.value
+        val knownModel = model in modelEfforts
         val list = modelEfforts[model].orEmpty()
         _efforts.value = list
-        if (list.isNotEmpty() && _effort.value.isNotBlank() && _effort.value !in list) {
-            _effort.value = prefs.effort.value.takeIf { it in list } ?: modelDefaultEffort[model]?.takeIf { it.isNotBlank() }.orEmpty()
+        when {
+            knownModel && list.isEmpty() -> _effort.value = ""
+            list.isNotEmpty() && _effort.value.isNotBlank() && _effort.value !in list ->
+                _effort.value = prefs.effort.value.takeIf { it in list } ?: modelDefaultEffort[model]?.takeIf { it.isNotBlank() }.orEmpty()
         }
     }
 
@@ -714,8 +717,10 @@ class DshChatBackend(
         if (page.has_more) olderNotLoaded.add(id) else olderNotLoaded.remove(id)
         _hasOlder.value = page.has_more
         // the picker shows what the chat last ran on
-        transcript.lastModel()?.let { _selectedModelId.value = it }
-        transcript.lastEffort()?.let { _effort.value = it }
+        transcript.lastModel()?.let {
+            _selectedModelId.value = it
+            _effort.value = transcript.lastEffort().orEmpty()
+        }
         syncEfforts()
         refreshFacts()
         emitNow()
@@ -964,12 +969,10 @@ class DshChatBackend(
     private suspend fun applyChatModel(id: String) {
         val model = _selectedModelId.value
         if (model.isBlank()) return
-        val effort = _effort.value
+        val effort = if (model in modelEfforts && modelEfforts[model].isNullOrEmpty()) "" else _effort.value
         val want = "$model|$effort"
         val current = appliedModel[id] ?: (if (attachedId == id) transcript.lastModel()?.let { "$it|${transcript.lastEffort().orEmpty()}" } else null)
-        if (current == want) return
-        // the chat ran on this model already and no effort was picked: nothing to switch
-        if (effort.isBlank() && current?.substringBefore('|') == model) return
+        if (!shouldApplyChatModel(current, want)) return
         client.setModel(id, DshPreferences.providerOf(model), DshPreferences.modelOf(model), effort.ifBlank { null })
             .onSuccess { appliedModel[id] = want }
             .onFailure { _toasts.tryEmit(L.agent.dshChatBackend.couldNotSwitchToModel(modelLabel(model), it.message)) }
@@ -1577,6 +1580,9 @@ class DshChatBackend(
 
         /** The approval card's id when dsh named no tool call. */
         fun approvalToolId(key: String) = "dsha_" + DshTranscript.safeId(key)
+
+        /** Whether `setModel` needs to be sent for [want] (`"provider/model|effort"`) given [current]. */
+        internal fun shouldApplyChatModel(current: String?, want: String): Boolean = current != want
 
         /** "1M" / "128K". */
         fun tokenLabel(n: Long): String = when {

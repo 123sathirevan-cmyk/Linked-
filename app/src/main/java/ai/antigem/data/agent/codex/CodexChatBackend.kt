@@ -1326,14 +1326,7 @@ class CodexChatBackend(
     /** `collaborationMode` of a turn (plan or default), or null when the model is not known yet. */
     private fun collaborationMode(): JsonObject? {
         val model = _selectedModelId.value.ifBlank { return null }
-        return buildJsonObject {
-            put("mode", if (_planMode.value) "plan" else "default")
-            put("settings", buildJsonObject {
-                put("model", model)
-                _effort.value.takeIf { it.isNotBlank() }?.let { put("reasoning_effort", it) } ?: put("reasoning_effort", JsonNull)
-                put("developer_instructions", JsonNull)
-            })
-        }
+        return buildCollaborationMode(model, _effort.value, _planMode.value)
     }
 
     /** Applies to the chat's next message (every turn carries the mode) and to new chats. */
@@ -1908,7 +1901,7 @@ class CodexChatBackend(
                     put("threadId", temp)
                     put("input", JsonArray(listOf(textInput(prompt))))
                     put("outputSchema", TITLE_SCHEMA)
-                    if (model == TITLE_MODEL) put("effort", "low")
+                    pickTitleEffort(model, modelEfforts[model].orEmpty())?.let { put("effort", it) }
                 })
                 if (started.isFailure) return@launch
                 val answer = kotlinx.coroutines.withTimeoutOrNull(90_000) { done.await() } ?: return@launch
@@ -2023,6 +2016,21 @@ class CodexChatBackend(
 
         /** The small model Codex's own app names chats with (when the plan offers it; else the chat's model). */
         private const val TITLE_MODEL = "gpt-5.6-luna"
+        /** Lowest effort tried first when naming a chat with a model other than [TITLE_MODEL]. */
+        private val TITLE_EFFORT_ORDER = listOf("none", "minimal", "low", "medium")
+
+        internal fun buildCollaborationMode(model: String, effort: String, planMode: Boolean): JsonObject = buildJsonObject {
+            put("mode", if (planMode) "plan" else "default")
+            put("settings", buildJsonObject {
+                put("model", model)
+                put("reasoning_effort", effort.takeIf { it.isNotBlank() }?.let { JsonPrimitive(it) } ?: JsonNull)
+                put("developer_instructions", JsonNull)
+            })
+        }
+
+        internal fun pickTitleEffort(model: String, supportedEfforts: List<String>): String? =
+            if (model == TITLE_MODEL) "low"
+            else TITLE_EFFORT_ORDER.firstOrNull { it in supportedEfforts } ?: supportedEfforts.firstOrNull()
         /** One title of at most 36 characters, as Codex's own app asks for it. */
         private val TITLE_SCHEMA = buildJsonObject {
             put("type", "object")

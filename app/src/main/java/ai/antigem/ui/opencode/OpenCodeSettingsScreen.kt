@@ -565,6 +565,7 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
                                 models[f.id] = o.copy(
                                     images = o.images || f.images,
                                     reasoning = o.reasoning || f.reasoning,
+                                    efforts = o.efforts.ifEmpty { f.efforts },
                                     context_length = o.context_length?.takeIf { it > 0 } ?: f.context_length,
                                     max_output_tokens = o.max_output_tokens?.takeIf { it > 0 } ?: f.max_output_tokens,
                                     detected = f.detected ?: o.detected
@@ -745,7 +746,7 @@ private fun ProviderModelRow(model: OpenCodeCustomModel, added: OpenCodeCustomMo
                     model.id.takeIf { title != null },
                     cur.context_length?.takeIf { it > 0 }?.let { "${it / 1000}K" },
                     if (added == null) "images".takeIf { cur.images } else null,
-                    if (added == null) "reasoning".takeIf { cur.reasoning } else null,
+                    if (added == null) cur.efforts.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: "reasoning".takeIf { cur.reasoning } else null,
                     if (added == null) L.opencode.settings.noTools.takeIf { cur.no_tools } else null
                 )
                 if (facts.isNotEmpty()) Text(facts.joinToString(" · "), fontSize = 10.5.sp, color = dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -759,18 +760,60 @@ private fun ProviderModelRow(model: OpenCodeCustomModel, added: OpenCodeCustomMo
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModelCapabilityChips(model: OpenCodeCustomModel, onChange: (OpenCodeCustomModel) -> Unit, modifier: Modifier = Modifier) {
-    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        CapabilityChip(L.opencode.settings.images, Icons.Outlined.Image, model.images) { onChange(model.copy(images = it)) }
-        CapabilityChip(L.common.reasoning, Icons.Outlined.Psychology, model.reasoning) { onChange(model.copy(reasoning = it)) }
-        CapabilityChip(L.opencode.settings.tools, Icons.Outlined.Build, !model.no_tools) { onChange(model.copy(no_tools = !it)) }
-        model.detected?.takeIf { it.isNotBlank() }?.let {
+    Column(modifier) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            CapabilityChip(L.opencode.settings.images, Icons.Outlined.Image, model.images) { onChange(model.copy(images = it)) }
+            CapabilityChip(L.common.reasoning, Icons.Outlined.Psychology, model.reasoning) { on ->
+                onChange(
+                    model.copy(
+                        reasoning = on,
+                        efforts = when {
+                            !on -> emptyList()
+                            model.efforts.isNotEmpty() -> model.efforts
+                            else -> DEFAULT_CUSTOM_EFFORTS
+                        }
+                    )
+                )
+            }
+            CapabilityChip(L.opencode.settings.tools, Icons.Outlined.Build, !model.no_tools) { onChange(model.copy(no_tools = !it)) }
+            model.detected?.takeIf { it.isNotBlank() }?.let {
+                Text(
+                    L.opencode.settings.autoValue(it), fontSize = 10.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                    modifier = Modifier.align(Alignment.CenterVertically)
+                )
+            }
+        }
+        if (model.reasoning || model.efforts.isNotEmpty()) {
+            val active = model.efforts.toSet()
             Text(
-                L.opencode.settings.autoValue(it), fontSize = 10.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
-                modifier = Modifier.align(Alignment.CenterVertically)
+                L.dsh.providers.reasoningEfforts, fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                modifier = Modifier.padding(top = 4.dp)
             )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                CUSTOM_EFFORT_LEVELS.forEach { level ->
+                    val on = level in active
+                    val label = if (level == "none") L.common.off else ai.antigem.ui.claude.effortLabel(level).replace("Extra high", "X-high")
+                    FilterChip(
+                        selected = on,
+                        onClick = {
+                            val next = if (on) active - level else active + level
+                            onChange(model.copy(efforts = CUSTOM_EFFORT_LEVELS.filter { it in next }))
+                        },
+                        label = { Text(label, fontSize = 11.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = OpenCodeAccent.copy(alpha = 0.16f),
+                            selectedLabelColor = OpenCodeAccent
+                        )
+                    )
+                }
+            }
         }
     }
 }
+
+private val CUSTOM_EFFORT_LEVELS = listOf("none", "minimal", "low", "medium", "high", "xhigh", "max")
+private val DEFAULT_CUSTOM_EFFORTS = listOf("low", "medium", "high")
 
 @Composable
 private fun CapabilityChip(label: String, icon: ImageVector, on: Boolean, onToggle: (Boolean) -> Unit) {
