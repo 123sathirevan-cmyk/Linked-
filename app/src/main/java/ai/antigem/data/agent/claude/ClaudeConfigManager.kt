@@ -104,6 +104,22 @@ class ClaudeConfigManager(
 
     fun stringValue(key: String): String? = (_settings.value?.get(key) as? JsonPrimitive)?.contentOrNull
 
+    /** `env.API_TIMEOUT_MS` in seconds; 0 = unset (Claude CLI's 10-minute default). */
+    fun apiTimeoutSec(settings: JsonObject? = _settings.value): Int {
+        val raw = ((settings?.get("env") as? JsonObject)?.get("API_TIMEOUT_MS") as? JsonPrimitive)?.contentOrNull
+        val ms = raw?.trim()?.toLongOrNull() ?: return 0
+        return if (ms <= 0L) 0 else (ms / 1000L).coerceIn(1L, Int.MAX_VALUE.toLong()).toInt()
+    }
+
+    /** Sets (or removes when [seconds] <= 0) `env.API_TIMEOUT_MS` in `~/.claude/settings.json`. */
+    fun setApiTimeoutSec(seconds: Int) {
+        val cur = _settings.value ?: JsonObject(emptyMap())
+        val env = (cur["env"] as? JsonObject).orEmpty().toMutableMap()
+        if (seconds <= 0) env.remove("API_TIMEOUT_MS") else env["API_TIMEOUT_MS"] = JsonPrimitive((seconds.toLong() * 1000L).toString())
+        val next = if (env.isEmpty()) JsonObject(cur - "env") else JsonObject(cur + ("env" to JsonObject(env)))
+        saveSettings(next, L.agents.timeout.saved)
+    }
+
     /** permissions.allow / deny / ask */
     fun rules(behavior: String): List<String> =
         ((_settings.value?.get("permissions") as? JsonObject)?.get(behavior) as? JsonArray).orEmpty()

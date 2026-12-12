@@ -239,6 +239,8 @@ class OpenCodeChatBackend(
     private var turnStartedAt = 0L
     private var lastActivityAt = 0L
     private var watchdogJob: Job? = null
+    /** Custom provider id → per-provider timeout_sec (> 0), kept in sync when models/providers refresh. */
+    @Volatile private var customProviderTimeouts: Map<String, Int> = emptyMap()
     // retries counted for chats that are not open (the open one counts in its transcript)
     private val retriesBySession = HashMap<String, Int>()
 
@@ -473,6 +475,9 @@ class OpenCodeChatBackend(
                     _connectedProviders.value = list.mapNotNull { it.obj() }
                         .filter { it.a("connections").orEmpty().isNotEmpty() }
                         .map { it.str("name") ?: it.str("id").orEmpty() }
+                }
+                client.customProviders().getOrNull()?.let { list ->
+                    customProviderTimeouts = list.filter { it.timeout_sec > 0 }.associate { it.id to it.timeout_sec }
                 }
                 val providerNames = client.get("/provider").getOrNull().obj().a("data").orEmpty()
                     .mapNotNull { p -> p.obj()?.let { OpenCodeProviderInfo(it.str("id") ?: return@mapNotNull null, it.str("name") ?: it.str("id")!!) } }
@@ -1211,10 +1216,18 @@ class OpenCodeChatBackend(
 
     // ------------------------------------------------------------------ stuck turns
 
+    /** Silence limit in ms for the open chat's current provider; 0 = watchdog off. */
+    private fun stallLimitMs(): Long {
+        val provider = _selectedModelId.value.substringBefore('/', "")
+        val perProvider = if (provider.isNotBlank()) customProviderTimeouts[provider] else null
+        val sec = perProvider?.takeIf { it > 0 } ?: prefs.responseTimeoutSec.value
+        return if (sec <= 0) 0L else sec * 1000L
+    }
+
     /**
      * Watches the open chat's turn while it waits for the model: some providers (e.g. a busy NVIDIA NIM model) never
-     * answer and OpenCode waits forever. After [STALL_NOTICE_MS] of silence the notice says so; after [STALL_MS] the
-     * turn is stopped with an error card. Running commands and requests waiting for the user do not count.
+     * answer and OpenCode waits forever. After [STALL_NOTICE_MS] of silence the notice says so; after [stallLimitMs] the
+     * turn is stopped with an error card (0 = disabled). Running commands and requests waiting for the user do not count.
      */
     private fun startWatchdog() {
         if (watchdogJob?.isActive == true) return
@@ -1224,26 +1237,33 @@ class OpenCodeChatBackend(
                 delay(5_000)
                 val id = attachedId ?: break
                 if (!transcript.isTurnActive) break
-                val quiet = System.currentTimeMillis() - lastActivityAt
-                if (!transcript.isWaitingOnModel) {
+                val stallMs = stallLimitMs()
+                if (stallMs <= 0L || !transcript.isWaitingOnModel) {
                     if (noticeShown) { transcript.setNotice(null); noticeShown = false; emitNow() }
                     continue
                 }
+                val quiet = System.currentTimeMillis() - lastActivityAt
+                val noticeAt = STALL_NOTICE_MS.coerceAtMost(stallMs / 2)
                 when {
-                    quiet >= STALL_MS -> {
+                    quiet >= stallMs -> {
                         val model = _selectedModelId.value.substringAfter('/').ifBlank { L.agent.openCodeChatBackend.theModel }
                         transcript.addError(
                             L.agent.openCodeChatBackend.noAnswerFromTheModel,
-                            L.agent.openCodeChatBackend.modelDidNotAnswerForSeconds(model, STALL_MS / 1000)
+                            L.agent.openCodeChatBackend.modelDidNotAnswerForSeconds(model, stallMs / 1000)
                         )
                         transcript.setNotice(null)
                         emitNow()
                         interrupt(id)
                         break
                     }
-                    quiet >= STALL_NOTICE_MS -> {
+                    quiet >= noticeAt -> {
                         transcript.setNotice(L.agent.openCodeChatBackend.waitingForTheModelToAnswer(quiet / 1000))
                         noticeShown = true
+                        emitNow()
+                    }
+                    noticeShown -> {
+                        transcript.setNotice(null)
+                        noticeShown = false
                         emitNow()
                     }
                 }
@@ -1321,7 +1341,8 @@ class OpenCodeChatBackend(
             }
         }
         if (sid == null || sid != attachedId) return
-        lastActivityAt = System.currentTimeMillis()
+        // session config changes (switching model/thinking/agent/title) only apply to the next turn and must not reset the stall timer
+        if (type !in NON_ACTIVITY_EVENTS) lastActivityAt = System.currentTimeMillis()
         if (type == "session.execution.started") {
             turnStartedAt = System.nanoTime()
             startWatchdog()
@@ -1427,9 +1448,9 @@ class OpenCodeChatBackend(
         /** Messages of the open chat (as shown) above which [trimToNewest] goes back to its newest ones. */
         private const val TRIM_MESSAGES = 80
         private const val TAG = "OpenCodeBackend"
-        /** Silence while waiting for the model before the notice shows, and before the turn is stopped. */
+        /** Silence while waiting for the model before the notice shows (the stall timeout itself is user-configurable). */
         private const val STALL_NOTICE_MS = 20_000L
-        private const val STALL_MS = 90_000L
+        private val NON_ACTIVITY_EVENTS = setOf("session.model.selected", "session.agent.selected", "session.renamed")
         private val random = SecureRandom()
         private const val BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
         private var lastMs = 0L

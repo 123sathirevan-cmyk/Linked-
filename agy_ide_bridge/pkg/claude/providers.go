@@ -333,7 +333,7 @@ func (m *Manager) settingsConflicts() []string {
 	}
 	env, _ := settings["env"].(map[string]interface{})
 	for k := range env {
-		if strings.HasPrefix(k, "ANTHROPIC_") || strings.HasPrefix(k, "CLAUDE_CODE_") || k == "API_TIMEOUT_MS" {
+		if strings.HasPrefix(k, "ANTHROPIC_") || strings.HasPrefix(k, "CLAUDE_CODE_") {
 			keys = append(keys, k)
 		}
 	}

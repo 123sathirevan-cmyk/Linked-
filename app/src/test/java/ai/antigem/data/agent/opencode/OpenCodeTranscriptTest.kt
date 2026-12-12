@@ -300,6 +300,20 @@ class OpenCodeTranscriptTest {
     }
 
     @Test
+    fun streamingDeltaClearsWaitingNotice() {
+        val t = OpenCodeTranscript("ses_n")
+        t.apply("session.execution.started", obj("""{"sessionID":"ses_n"}"""))
+        t.apply("session.step.started", obj("""{"sessionID":"ses_n","assistantMessageID":"msg_a","model":{"id":"m","providerID":"p"}}"""))
+        t.setNotice("Waiting for the model to answer… 25 s")
+        assertNotNull(t.retryNotice)
+        t.apply("session.reasoning.delta", obj("""{"sessionID":"ses_n","assistantMessageID":"msg_a","ordinal":0,"delta":"thinking"}"""))
+        assertNull(t.retryNotice)
+        t.setNotice("Waiting for the model to answer… 25 s")
+        t.apply("session.text.delta", obj("""{"sessionID":"ses_n","assistantMessageID":"msg_a","ordinal":0,"delta":"hi"}"""))
+        assertNull(t.retryNotice)
+    }
+
+    @Test
     fun promptBeforeFindsTheQuestionOfAReply() {
         val t = OpenCodeTranscript("ses_m")
         t.loadHistory(miniHistory, active = false)

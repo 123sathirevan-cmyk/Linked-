@@ -42,13 +42,15 @@ type CustomModel struct {
 }
 
 type CustomProvider struct {
-	ID      string            `json:"id"`
-	Name    string            `json:"name"`
-	Kind    string            `json:"kind"`
-	BaseURL string            `json:"base_url"`
-	APIKey  string            `json:"api_key,omitempty"`
-	Headers map[string]string `json:"headers,omitempty"`
-	Models  []CustomModel     `json:"models"`
+	ID         string            `json:"id"`
+	Name       string            `json:"name"`
+	Kind       string            `json:"kind"`
+	BaseURL    string            `json:"base_url"`
+	APIKey     string            `json:"api_key,omitempty"`
+	Headers    map[string]string `json:"headers,omitempty"`
+	// TimeoutSec is the response header / stream chunk timeout in seconds; 0 = OpenCode's default.
+	TimeoutSec int           `json:"timeout_sec,omitempty"`
+	Models     []CustomModel `json:"models"`
 }
 
 // publicProvider is what the app gets back: never the key, only whether one is set and its last characters.
@@ -128,6 +130,11 @@ func (m *Manager) writeConfig() error {
 		} else {
 			// local servers (Ollama, LM Studio) take no key, but the SDK wants one
 			settings["apiKey"] = "none"
+		}
+		if p.TimeoutSec > 0 {
+			ms := p.TimeoutSec * 1000
+			settings["headerTimeout"] = ms
+			settings["chunkTimeout"] = ms
 		}
 		models := map[string]interface{}{}
 		for _, md := range p.Models {
@@ -382,6 +389,9 @@ func validate(p *CustomProvider) error {
 	}
 	if !strings.HasPrefix(p.BaseURL, "http://") && !strings.HasPrefix(p.BaseURL, "https://") {
 		return errors.New("the base URL must start with http:// or https://")
+	}
+	if p.TimeoutSec < 0 {
+		p.TimeoutSec = 0
 	}
 	seen := map[string]bool{}
 	models := p.Models[:0]

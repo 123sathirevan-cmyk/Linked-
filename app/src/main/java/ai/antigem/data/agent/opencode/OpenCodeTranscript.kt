@@ -447,8 +447,8 @@ class OpenCodeTranscript(var sessionId: String = "") {
                 val part = msg.parts.find { it.key == key }
                     ?: Part(key, if (reasoning) Part.Kind.REASONING else Part.Kind.TEXT).also { msg.parts.add(it) }
                 when {
-                    type.endsWith(".started") -> part.streaming = true
-                    type.endsWith(".delta") -> { part.text.append(d.str("delta").orEmpty()); part.streaming = true }
+                    type.endsWith(".started") -> { part.streaming = true; retryNotice = null }
+                    type.endsWith(".delta") -> { part.text.append(d.str("delta").orEmpty()); part.streaming = true; retryNotice = null }
                     else -> {
                         d.str("text")?.let { part.text.setLength(0); part.text.append(it); part.textRev++ }
                         part.streaming = false

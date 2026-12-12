@@ -38,12 +38,12 @@ func TestCustomProvidersRoundTrip(t *testing.T) {
 
 	// add: id from the name, key never returned
 	res = doJSON(t, m, http.MethodPost, "/api/opencode/custom-providers",
-		`{"name":"My Local Ollama","base_url":"http://localhost:11434/v1/","api_key":"sk-secret-1234","models":[{"id":"llama3.1","name":"Llama"},{"id":"llama3.1"},{"id":" "}]}`)
+		`{"name":"My Local Ollama","base_url":"http://localhost:11434/v1/","api_key":"sk-secret-1234","timeout_sec":600,"models":[{"id":"llama3.1","name":"Llama"},{"id":"llama3.1"},{"id":" "}]}`)
 	if res["success"] != true {
 		t.Fatalf("add failed: %v", res)
 	}
 	p := res["provider"].(map[string]interface{})
-	if p["id"] != "my-local-ollama" || p["api_key"] != nil || p["has_api_key"] != true || p["api_key_hint"] != "…1234" {
+	if p["id"] != "my-local-ollama" || p["api_key"] != nil || p["has_api_key"] != true || p["api_key_hint"] != "…1234" || p["timeout_sec"] != float64(600) {
 		t.Fatalf("unexpected provider: %v", p)
 	}
 	if n := len(p["models"].([]interface{})); n != 1 {
@@ -64,7 +64,7 @@ func TestCustomProvidersRoundTrip(t *testing.T) {
 	var cfg struct {
 		Providers map[string]struct {
 			Package  string                            `json:"package"`
-			Settings map[string]string                 `json:"settings"`
+			Settings map[string]interface{}            `json:"settings"`
 			Models   map[string]map[string]interface{} `json:"models"`
 		} `json:"providers"`
 	}
@@ -72,7 +72,8 @@ func TestCustomProvidersRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	o := cfg.Providers["my-local-ollama"]
-	if o.Package != "@opencode/ai/providers/openai-compatible" || o.Settings["baseURL"] != "http://localhost:11434/v1" || o.Settings["apiKey"] != "sk-secret-1234" {
+	if o.Package != "@opencode/ai/providers/openai-compatible" || o.Settings["baseURL"] != "http://localhost:11434/v1" || o.Settings["apiKey"] != "sk-secret-1234" ||
+		o.Settings["headerTimeout"] != float64(600000) || o.Settings["chunkTimeout"] != float64(600000) {
 		t.Fatalf("openai provider config: %+v", o)
 	}
 	if _, ok := o.Models["llama3.1"]; !ok {

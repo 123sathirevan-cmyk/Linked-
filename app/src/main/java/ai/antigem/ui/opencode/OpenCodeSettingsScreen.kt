@@ -181,6 +181,7 @@ fun OpenCodeSettingsScreen(
     val status by backend.status.collectAsState()
     val mode by backend.prefs.permissionMode.collectAsState()
     val defaultAgent by backend.prefs.agent.collectAsState()
+    val responseTimeoutSec by backend.prefs.responseTimeoutSec.collectAsState()
     val agents by backend.agents.collectAsState()
     val models by backend.availableModels.collectAsState()
     var integrations by remember { mutableStateOf<List<Integration>>(emptyList()) }
@@ -404,8 +405,28 @@ fun OpenCodeSettingsScreen(
 
         }
 
-        // ---- built-in providers: accounts and signing in
-        if (page == OpenCodeSettingsPage.PROVIDERS) OpenCodeProvidersPage(backend)
+        // ---- response timeout (top of Providers page, where API providers live)
+        if (page == OpenCodeSettingsPage.PROVIDERS) {
+            ai.antigem.ui.agents.AgentTimeoutCard(
+                seconds = responseTimeoutSec,
+                presets = listOf(90, 180, 300, 600, 900, 1800, 0),
+                zeroLabel = L.common.off,
+                accent = OpenCodeAccent,
+                subtitle = L.opencode.settings.responseTimeoutHint,
+                onSelect = { sec ->
+                    backend.prefs.setResponseTimeoutSec(sec)
+                    toast(L.agents.timeout.saved)
+                },
+                modifier = Modifier.searchableSetting(
+                    SettingsSection.OPENCODE_PAGE,
+                    L.agents.timeout.responseTimeout,
+                    hint = L.opencode.settings.responseTimeoutHint,
+                    keywords = "timeout stall watchdog wait seconds slow model",
+                    page = "PROVIDERS"
+                )
+            )
+            OpenCodeProvidersPage(backend)
+        }
 
         // ---- custom endpoints
         // ---- manual: any OpenAI- / Anthropic-compatible API by its address (on the same page as the providers)
@@ -428,7 +449,8 @@ fun OpenCodeSettingsScreen(
                         Text(
                             L.opencode.settings.kindCompatibleCountModels(p.models.size, when (p.kind) { "anthropic" -> "Anthropic"; "openai-responses" -> "OpenAI Responses"; else -> "OpenAI" }) +  // i18n: keep (brand)
                                 p.models.count { it.images }.let { if (it > 0) L.opencode.settings.valueWithImages(it) else "" } +
-                                (p.api_key_hint?.let { L.opencode.settings.keyHint(it) } ?: if (p.has_api_key) L.opencode.settings.keySet else ""),
+                                (p.api_key_hint?.let { L.opencode.settings.keyHint(it) } ?: if (p.has_api_key) L.opencode.settings.keySet else "") +
+                                if (p.timeout_sec > 0) L.opencode.settings.timeoutSecondsTag(p.timeout_sec) else "",
                             fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
                         )
                         Text(p.base_url, fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -493,6 +515,7 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
     var kind by remember { mutableStateOf(initial.kind.ifBlank { "openai" }) }
     var baseUrl by remember { mutableStateOf(initial.base_url) }
     var apiKey by remember { mutableStateOf("") }
+    var timeoutText by remember { mutableStateOf(if (initial.timeout_sec > 0) initial.timeout_sec.toString() else "") }
     // the models that will be saved, by id
     val models = remember { mutableStateMapOf<String, OpenCodeCustomModel>().apply { initial.models.forEach { put(it.id, it) } } }
     var fetched by remember { mutableStateOf<List<OpenCodeCustomModel>>(emptyList()) }
@@ -562,6 +585,7 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
             backend.client.saveCustomProvider(
                 initial.copy(
                     name = name.trim(), kind = kind, base_url = baseUrl.trim(), api_key = apiKey.trim().ifBlank { null },
+                    timeout_sec = timeoutText.trim().toIntOrNull()?.coerceAtLeast(0) ?: 0,
                     models = models.values.sortedBy { it.id.lowercase() }
                 )
             ).onSuccess { toast("${it.name} saved"); onSaved() }
@@ -614,6 +638,13 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
                                 label = { Text(if (!isNew && initial.has_api_key) L.opencode.settings.apiKeyBlankKeepsValue(initial.api_key_hint ?: L.opencode.settings.theSavedOne) else L.opencode.settings.apiKeyOptionalForLocalServers) },
                                 visualTransformation = PasswordVisualTransformation(),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedTextField(
+                                timeoutText, { timeoutText = it.filter(Char::isDigit).take(5) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                                label = { Text(L.opencode.settings.requestTimeoutSecondsOptional) },
+                                placeholder = { Text(L.common.default) },
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                             )
                         }
                     }

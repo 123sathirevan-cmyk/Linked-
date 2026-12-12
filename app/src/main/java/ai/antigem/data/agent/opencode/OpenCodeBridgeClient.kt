@@ -62,6 +62,8 @@ data class OpenCodeCustomProvider(
     val has_api_key: Boolean = false,
     val api_key_hint: String? = null,
     val headers: Map<String, String>? = null,
+    /** Response header / stream chunk timeout in seconds; 0 = default. */
+    val timeout_sec: Int = 0,
     val models: List<OpenCodeCustomModel> = emptyList()
 )
 
