@@ -44,6 +44,18 @@ jobs:
           set -o pipefail
           ./scripts/build_all_apks.sh 2>&1 | tee build.log
 
+      # Puts the APK in the Releases tab as a pre-release (not "Latest"), so it can be downloaded without an Actions login.
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ui-modern-debug-${{ github.run_number }}"
+          gh release create "$TAG" output/*.apk \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "AntiGem UI modern (debug) #${{ github.run_number }}" \
+            --notes "Debug build of the ui-modern branch: Inter font and Rounded icons. Installs as ai.antidev (next to the normal app)."
+
       # Keeps the error lines and the end of the build log on the ci-logs branch so a failure can be read quickly.
       - name: Publish build log summary
         if: always()
