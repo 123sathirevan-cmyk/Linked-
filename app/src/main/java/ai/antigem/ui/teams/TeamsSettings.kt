@@ -52,6 +52,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import ai.antigem.ui.components.mergedIntoRow
 import ai.antigem.ui.components.toggleRowSemantics
+import ai.antigem.ui.icons.LucideIcons
 
 /** Settings → Teams (docs/teams/08-ui.md): fresh chats per agent and per model (02-runtime.md § Fresh chats), the chat list. */
 @Composable
@@ -80,7 +81,7 @@ fun TeamsSettingsContent(vm: ChatViewModel, modifier: Modifier = Modifier, onOpe
             onOpenTeams?.let { open ->
                 Card(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).clickable(onClick = open)) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        androidx.compose.material3.Icon(androidx.compose.material.icons.ai.antigem.ui.icons.LucideIcons.Users, contentDescription = null,
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.LucideIcons.Users, contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
@@ -88,7 +89,7 @@ fun TeamsSettingsContent(vm: ChatViewModel, modifier: Modifier = Modifier, onOpe
                             Text(L.teams.settings.addMembersAndTeamsSeeTheir, style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        androidx.compose.material3.Icon(androidx.compose.material.icons.ai.antigem.ui.icons.LucideIcons.ChevronRight,
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.LucideIcons.ChevronRight,
                             contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

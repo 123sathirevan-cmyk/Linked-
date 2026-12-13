@@ -161,6 +161,7 @@ import ai.antigem.ui.components.hiddenWhileOffscreen
 import ai.antigem.i18n.L
 import ai.antigem.ui.components.LocalTalkBackOn
 import ai.antigem.ui.components.a11yMinTouchTarget
+import ai.antigem.ui.icons.LucideIcons
 
 enum class ScrollDirection { UP, DOWN }
 
@@ -356,7 +357,7 @@ private fun BoxScope.ChatJumpButton(
                 modifier = Modifier.fillMaxSize()
             ) {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.ArrowDown,
+                    imageVector = LucideIcons.ArrowDown,
                     contentDescription = L.chat.screen.jumpToBottom,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
                     modifier = Modifier.size(20.dp)
@@ -2283,7 +2284,7 @@ fun ChatScreen(
                             DropdownMenu(expanded = titleMenuOpen, onDismissRequest = { titleMenuOpen = false }) {
                                 DropdownMenuItem(
                                     text = { Text(L.common.addToHomeScreen) },
-                                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, null, modifier = Modifier.size(18.dp)) },
+                                    leadingIcon = { Icon(LucideIcons.AppWindow, null, modifier = Modifier.size(18.dp)) },
                                     onClick = {
                                         titleMenuOpen = false
                                         currentConv?.let { ai.antigem.data.homescreen.HomeShortcuts.pinChat(context, it.id, it.agent, displayedChatTitle) }
@@ -2349,7 +2350,7 @@ fun ChatScreen(
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Icon(
-                                                imageVector = ai.antigem.ui.icons.LucideIcons.Sun,
+                                                imageVector = LucideIcons.Sun,
                                                 contentDescription = L.chat.screen.screenStaysOn,
                                                 tint = ai.antigem.theme.AppColors.warning,
                                                 modifier = Modifier.size(13.dp)
@@ -2365,7 +2366,7 @@ fun ChatScreen(
                                                 ) {
                                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                                         Icon(
-                                                            imageVector = ai.antigem.ui.icons.LucideIcons.Sun,
+                                                            imageVector = LucideIcons.Sun,
                                                             contentDescription = null,
                                                             tint = ai.antigem.theme.AppColors.warning,
                                                             modifier = Modifier.size(16.dp)
@@ -2414,7 +2415,7 @@ fun ChatScreen(
                                     )
                                     if (!isChatStarted) {
                                         Icon(
-                                            imageVector = ai.antigem.ui.icons.LucideIcons.ChevronDown,
+                                            imageVector = LucideIcons.ChevronDown,
                                             contentDescription = null,
                                             modifier = Modifier.size(16.dp),
                                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -2495,14 +2496,14 @@ fun ChatScreen(
                                     }
                                     Icon(
                                         imageVector = when (id) {
-                                            "more" -> ai.antigem.ui.icons.LucideIcons.EllipsisVertical
-                                            "run" -> ai.antigem.ui.icons.LucideIcons.CirclePlay
-                                            "ide" -> ai.antigem.ui.icons.LucideIcons.CodeXml
-                                            "terminal" -> ai.antigem.ui.icons.LucideIcons.Terminal
-                                            "browser" -> ai.antigem.ui.icons.LucideIcons.Globe
-                                            "notes" -> ai.antigem.ui.icons.LucideIcons.SquarePen
-                                            "files" -> ai.antigem.ui.icons.LucideIcons.FolderOpen
-                                            else -> ai.antigem.ui.icons.LucideIcons.MessageSquarePlus
+                                            "more" -> LucideIcons.EllipsisVertical
+                                            "run" -> LucideIcons.CirclePlay
+                                            "ide" -> LucideIcons.CodeXml
+                                            "terminal" -> LucideIcons.Terminal
+                                            "browser" -> LucideIcons.Globe
+                                            "notes" -> LucideIcons.SquarePen
+                                            "files" -> LucideIcons.FolderOpen
+                                            else -> LucideIcons.MessageSquarePlus
                                         },
                                         contentDescription = when (id) {
                                             "ide" -> L.chat.screen.openIde
@@ -2541,7 +2542,7 @@ fun ChatScreen(
                         if (conversationBackStack.isNotEmpty()) {
                             IconButton(onClick = navigateBackConversation) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.ArrowLeft,
+                                    imageVector = LucideIcons.ArrowLeft,
                                     contentDescription = L.common.back,
                                     tint = MaterialTheme.colorScheme.onSurface
                                 )
@@ -2554,7 +2555,7 @@ fun ChatScreen(
                                     scope.launch { drawerState.open() }
                                 }) {
                                     Icon(
-                                        imageVector = ai.antigem.ui.icons.LucideIcons.Menu,
+                                        imageVector = LucideIcons.Menu,
                                         contentDescription = L.chat.screen.openDrawer,
                                         tint = MaterialTheme.colorScheme.onSurface
                                     )
@@ -2567,14 +2568,14 @@ fun ChatScreen(
                         if (isInFloatingWindow) {
                             IconButton(onClick = onMinimizeWindow) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.Minus,
+                                    imageVector = LucideIcons.Minus,
                                     contentDescription = L.chat.screen.minimizeToBubble,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
                                 )
                             }
                             IconButton(onClick = onOpenFullScreen) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.ExternalLink,
+                                    imageVector = LucideIcons.ExternalLink,
                                     contentDescription = L.chat.screen.openFullScreen,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
                                 )
@@ -2583,7 +2584,7 @@ fun ChatScreen(
                         if (isDevModeEnabled) {
                             IconButton(onClick = { showChatTelemetryDialog = true }) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.ChartLine,
+                                    imageVector = LucideIcons.ChartLine,
                                     contentDescription = L.chat.screen.chatTelemetryTokens,
                                     tint = ClaudeTerracotta
                                 )
@@ -2722,7 +2723,7 @@ fun ChatScreen(
                             verticalArrangement = Arrangement.Center
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.CloudOff,
+                                imageVector = LucideIcons.CloudOff,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(48.dp)
@@ -2758,7 +2759,7 @@ fun ChatScreen(
                                 shape = RoundedCornerShape(13.dp)
                             ) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
+                                    imageVector = LucideIcons.RefreshCw,
                                     contentDescription = null,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -3371,7 +3372,7 @@ fun ChatScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Icon(
-                                            imageVector = if (file.isDir) ai.antigem.ui.icons.LucideIcons.Folder else ai.antigem.ui.icons.LucideIcons.FileText,
+                                            imageVector = if (file.isDir) LucideIcons.Folder else LucideIcons.FileText,
                                             contentDescription = if (file.isDir) L.files.fileKinds.folder else null,
                                             tint = ClaudeTerracotta,
                                             modifier = Modifier.size(16.dp)
@@ -3492,7 +3493,7 @@ fun ChatScreen(
                                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                                 ) {
                                     Icon(
-                                        imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
+                                        imageVector = LucideIcons.RefreshCw,
                                         contentDescription = null,
                                         modifier = Modifier.size(13.dp),
                                         tint = MaterialTheme.colorScheme.error
@@ -4277,7 +4278,7 @@ fun ChatScreen(
                                 }
                                 .padding(horizontal = 6.dp, vertical = 6.dp)
                         ) {
-                            Icon(androidx.compose.material.icons.ai.antigem.ui.icons.LucideIcons.History, null, tint = ai.antigem.theme.AppColors.info, modifier = Modifier.size(18.dp))
+                            Icon(androidx.compose.material.icons.LucideIcons.History, null, tint = ai.antigem.theme.AppColors.info, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(L.chat.screen.putFilesBackTooUseThis, fontSize = 13.5.sp, color = ai.antigem.theme.AppColors.info)
                         }
@@ -4331,7 +4332,7 @@ fun ChatScreen(
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.CircleX,
+                        imageVector = LucideIcons.CircleX,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(22.dp)
@@ -4387,7 +4388,7 @@ fun ChatScreen(
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.CircleX,
+                        imageVector = LucideIcons.CircleX,
                         contentDescription = null,
                         tint = ai.antigem.theme.AppColors.danger,
                         modifier = Modifier.size(22.dp)
@@ -4901,9 +4902,9 @@ fun ChatToastBanner(
         ChatToastType.INFO -> ClaudeTerracotta
     }
     val icon = when (toast.type) {
-        ChatToastType.SUCCESS -> ai.antigem.ui.icons.LucideIcons.CircleCheck
-        ChatToastType.ERROR -> ai.antigem.ui.icons.LucideIcons.CircleAlert
-        ChatToastType.INFO -> ai.antigem.ui.icons.LucideIcons.Info
+        ChatToastType.SUCCESS -> LucideIcons.CircleCheck
+        ChatToastType.ERROR -> LucideIcons.CircleAlert
+        ChatToastType.INFO -> LucideIcons.Info
     }
     val textColor = ai.antigem.theme.AppColors.onBackground
 
@@ -4944,7 +4945,7 @@ fun ChatToastBanner(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
             ) {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
+                    imageVector = LucideIcons.X,
                     contentDescription = L.common.dismiss,
                     tint = textColor.copy(alpha = 0.6f),
                     modifier = Modifier.size(16.dp)

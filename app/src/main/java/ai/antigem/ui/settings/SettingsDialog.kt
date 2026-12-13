@@ -111,6 +111,7 @@ import ai.antigem.ui.settings.search.searchableSetting
 import ai.antigem.ui.components.LocalTalkBackOn
 import ai.antigem.ui.components.a11yMinTouchTarget
 import ai.antigem.ui.components.talkBackFocusMark
+import ai.antigem.ui.icons.LucideIcons
 
 /**
  * The Settings pages. A new entry is found by Settings search on its own (title and subtitle). A new ROW on any page is
@@ -518,7 +519,7 @@ fun SettingsDialog(
     pendingLeave?.let { go ->
         AlertDialog(
             onDismissRequest = { pendingLeave = null },
-            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = ClaudeTerracotta, modifier = Modifier.size(28.dp)) },
+            icon = { Icon(LucideIcons.Info, null, tint = ClaudeTerracotta, modifier = Modifier.size(28.dp)) },
             title = { Text(L.settings.serversSettings.unsavedServerSettings, fontWeight = FontWeight.Bold, fontSize = 17.sp) },
             text = {
                 Text(
@@ -699,7 +700,7 @@ fun SettingsDialog(
                 navigationIcon = {
                     IconButton(onClick = { goBack() }) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.ArrowLeft,
+                            imageVector = LucideIcons.ArrowLeft,
                             contentDescription = L.common.back,
                             tint = MaterialTheme.colorScheme.onSurface
                         )
@@ -709,7 +710,7 @@ fun SettingsDialog(
                     // the main page has the search field itself
                     if (currentSection != SettingsSection.MAIN) {
                         IconButton(onClick = { searchOpen = true }) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.Search, L.settings.search.searchSettings, tint = MaterialTheme.colorScheme.onSurface)
+                            Icon(LucideIcons.Search, L.settings.search.searchSettings, tint = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                     TextButton(onClick = { leave(onDismiss) }) {
@@ -1297,7 +1298,7 @@ private fun MainSettingsMenu(
     // Project checkpoints: off / chosen projects / all git projects
     val checkpointSettings by ai.antigem.data.checkpoint.ProjectCheckpoints.settings.collectAsState()
     LaunchedEffect(Unit) { ai.antigem.data.checkpoint.ProjectCheckpoints.refreshSettings() }
-    val checkpointsRow = row(SettingsSection.PROJECT_CHECKPOINTS, ai.antigem.ui.icons.LucideIcons.History, c.info,
+    val checkpointsRow = row(SettingsSection.PROJECT_CHECKPOINTS, LucideIcons.History, c.info,
         when (checkpointSettings?.mode) {
             ai.antigem.data.checkpoint.CheckpointSettings.MODE_SELECTED -> L.settings.dialog.chosenProjects
             ai.antigem.data.checkpoint.CheckpointSettings.MODE_ALL -> L.common.allProjects
@@ -1317,7 +1318,7 @@ private fun MainSettingsMenu(
     val pcList by ai.antigem.data.pc.PcConnect.pcs.collectAsState()
     val pcActiveId by ai.antigem.data.pc.PcConnect.activeId.collectAsState()
     val pcInUse = pcList.firstOrNull { it.id == pcActiveId }?.takeIf { pcEnabled }
-    val pcRow = row(SettingsSection.CONNECT_PC, ai.antigem.ui.icons.LucideIcons.Monitor, c.accentTeal,
+    val pcRow = row(SettingsSection.CONNECT_PC, LucideIcons.Monitor, c.accentTeal,
         when { !pcEnabled -> L.common.off; pcInUse != null -> pcInUse.name; else -> L.common.on },
         if (pcInUse != null) QuotaGreen else null)
 
@@ -1325,7 +1326,7 @@ private fun MainSettingsMenu(
     val stemContext = LocalContext.current
     remember { ai.antigem.data.render.RenderBundle.init(stemContext) }
     val stemInstalled by ai.antigem.data.render.RenderBundle.installed.collectAsState()
-    val stemRow = row(SettingsSection.STEM_RENDERING, ai.antigem.ui.icons.LucideIcons.FlaskConical, c.accentTeal,
+    val stemRow = row(SettingsSection.STEM_RENDERING, LucideIcons.FlaskConical, c.accentTeal,
         if (stemInstalled) L.common.installed else null, if (stemInstalled) QuotaGreen else null)
 
     // Claude Code's row shows the account state (signed in / plan / signed out)
@@ -1357,16 +1358,16 @@ private fun MainSettingsMenu(
         header = onSearch?.let { open -> { ai.antigem.ui.settings.search.SettingsSearchPill(open) } },
         groups = listOf(
             listOf(
-                row(SettingsSection.THEMES, ai.antigem.ui.icons.LucideIcons.Palette, c.accentPink, ai.antigem.theme.ThemeManager.current.name),
-                row(SettingsSection.LANGUAGE, ai.antigem.ui.icons.LucideIcons.Languages, c.accentTeal,
+                row(SettingsSection.THEMES, LucideIcons.Palette, c.accentPink, ai.antigem.theme.ThemeManager.current.name),
+                row(SettingsSection.LANGUAGE, LucideIcons.Languages, c.accentTeal,
                     ai.antigem.i18n.LanguageManager.currentId.let { id -> ai.antigem.i18n.LanguageManager.languages.firstOrNull { it.id == id }?.name ?: if (id == ai.antigem.i18n.LanguageManager.ENGLISH) L.settings.dialog.english else id }),
-                row(SettingsSection.APPEARANCE, ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, c.accentAlt),
-                row(SettingsSection.PETS, ai.antigem.ui.icons.LucideIcons.PawPrint, c.accentPink, petValue),
-                row(SettingsSection.HOME_SCREEN, ai.antigem.ui.icons.LucideIcons.Blocks, c.accentTeal),
-                row(SettingsSection.FILE_PICKER, ai.antigem.ui.icons.LucideIcons.FolderSymlink, c.warning, if (filePickerOn) L.common.on else L.common.off),
+                row(SettingsSection.APPEARANCE, LucideIcons.SlidersHorizontal, c.accentAlt),
+                row(SettingsSection.PETS, LucideIcons.PawPrint, c.accentPink, petValue),
+                row(SettingsSection.HOME_SCREEN, LucideIcons.Blocks, c.accentTeal),
+                row(SettingsSection.FILE_PICKER, LucideIcons.FolderSymlink, c.warning, if (filePickerOn) L.common.on else L.common.off),
                 stemRow,
                 // where agents run (Termux, Ubuntu chroot or a server), and whether the app reaches it
-                row(SettingsSection.SERVERS, ai.antigem.ui.icons.LucideIcons.Server, c.info,
+                row(SettingsSection.SERVERS, LucideIcons.Server, c.info,
                     when {
                         ai.antigem.data.preferences.AuthPreferences.currentRemoteMode -> L.common.server
                         ai.antigem.data.local.chroot.ChrootManager.isActiveNow() -> L.common.ubuntuChroot
@@ -1375,7 +1376,7 @@ private fun MainSettingsMenu(
                 pcRow
             ),
             listOfNotNull(
-                row(SettingsSection.AGENTS, ai.antigem.ui.icons.LucideIcons.Bot, MaterialTheme.colorScheme.primary, when {
+                row(SettingsSection.AGENTS, LucideIcons.Bot, MaterialTheme.colorScheme.primary, when {
                     enabledAgents.size == ai.antigem.domain.model.AgentKind.entries.size -> L.settings.dialog.allAgents
                     enabledAgents.size >= 3 -> "${enabledAgents.size} agents"
                     enabledAgents.size == 2 -> ai.antigem.domain.model.AgentKind.entries.filter { it in enabledAgents }
@@ -1404,49 +1405,49 @@ private fun MainSettingsMenu(
                     if (codexState == ai.antigem.data.agent.codex.CodexState.READY) QuotaGreen else c.warning) else null,
                 if (dsh != null && dshOn) agentRow(SettingsSection.DSH, AgentKind.DSH, dshState?.label,
                     if (dshState == ai.antigem.data.agent.dsh.DshState.READY) QuotaGreen else c.warning) else null,
-                if (localOn) row(SettingsSection.LOCAL, ai.antigem.ui.icons.LucideIcons.Cpu, ai.antigem.ui.components.LocalAccent) else null,
-                row(SettingsSection.TEAMS, ai.antigem.ui.icons.LucideIcons.Users, c.accentIndigo),
-                row(SettingsSection.JARVIS, ai.antigem.ui.icons.LucideIcons.MicVocal, c.accentTeal, if (jarvisOn) L.common.on else L.common.off,
+                if (localOn) row(SettingsSection.LOCAL, LucideIcons.Cpu, ai.antigem.ui.components.LocalAccent) else null,
+                row(SettingsSection.TEAMS, LucideIcons.Users, c.accentIndigo),
+                row(SettingsSection.JARVIS, LucideIcons.MicVocal, c.accentTeal, if (jarvisOn) L.common.on else L.common.off,
                     if (jarvisOn) QuotaGreen else null)
             ),
             listOf(
-                row(SettingsSection.WEBVIEW_EXTENSIONS, ai.antigem.ui.icons.LucideIcons.Puzzle, c.accentAlt),
-                row(SettingsSection.SLASH_COMMANDS, ai.antigem.ui.icons.LucideIcons.Zap, c.warning),
+                row(SettingsSection.WEBVIEW_EXTENSIONS, LucideIcons.Puzzle, c.accentAlt),
+                row(SettingsSection.SLASH_COMMANDS, LucideIcons.Zap, c.warning),
                 checkpointsRow
             ),
             listOfNotNull(
-                row(SettingsSection.TERMINAL, ai.antigem.ui.icons.LucideIcons.Terminal, c.accentIndigo,
+                row(SettingsSection.TERMINAL, LucideIcons.Terminal, c.accentIndigo,
                     if (useSshTerminal || ai.antigem.data.preferences.AuthPreferences.currentRemoteMode) "SSH" else L.settings.dialog.local),
                 githubRow,
                 deviceTools.adb,
                 deviceTools.automation,
-                row(SettingsSection.NETWORK_INTERCEPTOR, ai.antigem.ui.icons.LucideIcons.Activity, c.accentTeal),
+                row(SettingsSection.NETWORK_INTERCEPTOR, LucideIcons.Activity, c.accentTeal),
                 reaRow,
                 androidDevRow,
                 // Termux:API and X11, used by the Termux packages in the terminal; with the Ubuntu chroot only X11
                 // works (Termux Support is Termux-only there), so its row takes the place of the menu
                 if (chrootRunsPhone()) rememberX11Row(onNavigate)
-                else row(SettingsSection.TERMUX_SUPPORT, ai.antigem.ui.icons.LucideIcons.Cable, c.accentIndigo),
+                else row(SettingsSection.TERMUX_SUPPORT, LucideIcons.Cable, c.accentIndigo),
                 // Utilities only shows once it has something in it (its old items are rows of their own now)
-                if (utilityRows(onNavigate).isNotEmpty()) row(SettingsSection.UTILITIES, ai.antigem.ui.icons.LucideIcons.Hammer, c.accentTeal) else null
+                if (utilityRows(onNavigate).isNotEmpty()) row(SettingsSection.UTILITIES, LucideIcons.Hammer, c.accentTeal) else null
             ),
             listOfNotNull(
                 // backups are of the phone's own Linux environment, so only with it installed and not in server mode
                 if (isLocalToolsInstalled && !ai.antigem.data.preferences.AuthPreferences.currentRemoteMode)
-                    row(SettingsSection.BACKUPS, ai.antigem.ui.icons.LucideIcons.CloudUpload, c.info) else null,
-                row(SettingsSection.DATA_PROTECTION, ai.antigem.ui.icons.LucideIcons.ShieldCheck, c.success)
+                    row(SettingsSection.BACKUPS, LucideIcons.CloudUpload, c.info) else null,
+                row(SettingsSection.DATA_PROTECTION, LucideIcons.ShieldCheck, c.success)
             ),
             listOfNotNull(
-                row(SettingsSection.UPDATES, ai.antigem.ui.icons.LucideIcons.Download, c.info),
-                row(SettingsSection.TROUBLESHOOT, ai.antigem.ui.icons.LucideIcons.ShieldPlus, c.warning),
-                row(SettingsSection.ABOUT, ai.antigem.ui.icons.LucideIcons.Info, c.accentAlt, "v${BuildConfig.VERSION_NAME}"),
+                row(SettingsSection.UPDATES, LucideIcons.Download, c.info),
+                row(SettingsSection.TROUBLESHOOT, LucideIcons.ShieldPlus, c.warning),
+                row(SettingsSection.ABOUT, LucideIcons.Info, c.accentAlt, "v${BuildConfig.VERSION_NAME}"),
                 // unlocked in About (the version, 7 taps); Diagnostics & Performance is in it
-                if (ai.antigem.data.debug.DeveloperOptions.enabled) row(SettingsSection.DEVELOPER, ai.antigem.ui.icons.LucideIcons.SquareTerminal, c.accentIndigo,
+                if (ai.antigem.data.debug.DeveloperOptions.enabled) row(SettingsSection.DEVELOPER, LucideIcons.SquareTerminal, c.accentIndigo,
                     if (isFloatingDiagnosticsEnabled) L.settings.dialog.hudOn else null, if (isFloatingDiagnosticsEnabled) QuotaGreen else null) else null
             ),
             // only once the donate link is public (always in debug builds)
             listOfNotNull(
-                if (ai.antigem.ui.donate.Donate.enabled) row(SettingsSection.DONATE, ai.antigem.ui.icons.LucideIcons.Heart, c.accentPink) else null
+                if (ai.antigem.ui.donate.Donate.enabled) row(SettingsSection.DONATE, LucideIcons.Heart, c.accentPink) else null
             )
         )
     )
@@ -1488,17 +1489,17 @@ private fun AntigravitySettingsMenu(
         cardBg = cardBg,
         groups = listOf(
             listOf(
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Terminal, GeminiBlue, SettingsSection.AGY_CLI.title, cliValue, cliColor) { onNavigate(SettingsSection.AGY_CLI) },
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Cloud, GeminiBlue, SettingsSection.AGY_CLOUD.title,
+                SettingsRowItem(LucideIcons.Terminal, GeminiBlue, SettingsSection.AGY_CLI.title, cliValue, cliColor) { onNavigate(SettingsSection.AGY_CLI) },
+                SettingsRowItem(LucideIcons.Cloud, GeminiBlue, SettingsSection.AGY_CLOUD.title,
                     if (cloudOn) L.common.on else L.common.off, if (cloudOn) QuotaGreen else null) { onNavigate(SettingsSection.AGY_CLOUD) },
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Headset, GeminiBlue, SettingsSection.AGY_VOICE.title,
+                SettingsRowItem(LucideIcons.Headset, GeminiBlue, SettingsSection.AGY_VOICE.title,
                     if (voiceBubbleOn) L.settings.dialog.floatingOn else null, if (voiceBubbleOn) QuotaGreen else null) { onNavigate(SettingsSection.AGY_VOICE) }
             ),
             listOf(
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Network, GeminiBlue, SettingsSection.MCP.title, mcpValue, mcpColor) { onNavigate(SettingsSection.MCP) },
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Sparkles, c.accentAlt, SettingsSection.SKILLS_PLUGINS.title,
+                SettingsRowItem(LucideIcons.Network, GeminiBlue, SettingsSection.MCP.title, mcpValue, mcpColor) { onNavigate(SettingsSection.MCP) },
+                SettingsRowItem(LucideIcons.Sparkles, c.accentAlt, SettingsSection.SKILLS_PLUGINS.title,
                     L.settings.dialog.allskillscountSkills(allSkills.size, installedPlugins.size)) { onNavigate(SettingsSection.SKILLS_PLUGINS) },
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.ShieldCheck, c.warning, SettingsSection.COMMANDS.title, policyValue, policyColor) { onNavigate(SettingsSection.COMMANDS) }
+                SettingsRowItem(LucideIcons.ShieldCheck, c.warning, SettingsSection.COMMANDS.title, policyValue, policyColor) { onNavigate(SettingsSection.COMMANDS) }
             )
         )
     )
@@ -1527,9 +1528,9 @@ private fun TermuxSupportMenu(
         cardBg = cardBg,
         groups = listOf(
             listOf(
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Webhook, c.accentTeal, SettingsSection.TERMUX_API.title,
+                SettingsRowItem(LucideIcons.Webhook, c.accentTeal, SettingsSection.TERMUX_API.title,
                     apiMode) { onNavigate(SettingsSection.TERMUX_API) },
-                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Monitor, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
+                SettingsRowItem(LucideIcons.Monitor, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
                     x11Value, x11Color) { onNavigate(SettingsSection.X11_DESKTOP) }
             )
         )
@@ -1546,7 +1547,7 @@ private fun rememberX11Row(onNavigate: (SettingsSection) -> Unit): SettingsRowIt
     }
     val x11 by ai.antigem.data.x11.X11DesktopManager.state.collectAsState()
     val c = ai.antigem.theme.AppColors
-    return SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Monitor, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
+    return SettingsRowItem(LucideIcons.Monitor, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
         if (x11.running) L.common.running else null, if (x11.running) QuotaGreen else null) {
         onNavigate(SettingsSection.X11_DESKTOP)
     }
@@ -1579,7 +1580,7 @@ private fun rememberGitHubRow(onNavigate: (SettingsSection) -> Unit): SettingsRo
         gh.ghInstalled == true -> L.settings.dialog.signedOut to null
         else -> null to null
     }
-    return SettingsRowItem(ai.antigem.ui.icons.LucideIcons.FolderTree, c.accentAlt, SettingsSection.GITHUB.title, value, color) {
+    return SettingsRowItem(LucideIcons.FolderTree, c.accentAlt, SettingsSection.GITHUB.title, value, color) {
         onNavigate(SettingsSection.GITHUB)
     }
 }
@@ -1600,7 +1601,7 @@ private fun rememberReaRow(onNavigate: (SettingsSection) -> Unit): SettingsRowIt
         rea.installed.isNotEmpty() -> L.common.partlySetUp to c.warning
         else -> null to null
     }
-    return SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Bug, c.accentPink, SettingsSection.REA.title, value, color) {
+    return SettingsRowItem(LucideIcons.Bug, c.accentPink, SettingsSection.REA.title, value, color) {
         onNavigate(SettingsSection.REA)
     }
 }
@@ -1628,7 +1629,7 @@ private fun rememberAndroidDevRow(onNavigate: (SettingsSection) -> Unit): Settin
         dev.installed.any { it == ai.antigem.data.androiddev.AndroidDevManager.Component.SDK || it == ai.antigem.data.androiddev.AndroidDevManager.Component.LAUNCHER } -> L.common.partlySetUp to c.warning
         else -> null to null
     }
-    return SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Bot, c.success, SettingsSection.ANDROID_DEV.title, value, color) {
+    return SettingsRowItem(LucideIcons.Bot, c.success, SettingsSection.ANDROID_DEV.title, value, color) {
         onNavigate(SettingsSection.ANDROID_DEV)
     }
 }
@@ -1660,7 +1661,7 @@ private fun rememberDeviceToolRows(onNavigate: (SettingsSection) -> Unit): Devic
     val c = ai.antigem.theme.AppColors
     return DeviceToolRows(
         adb = SettingsRowItem(
-            ai.antigem.ui.icons.LucideIcons.Smartphone, c.accentTeal, SettingsSection.ADB_CONNECT.title,
+            LucideIcons.Smartphone, c.accentTeal, SettingsSection.ADB_CONNECT.title,
             when (accessMode) {
                 ai.antigem.data.adb.DeviceAccess.Mode.ADB -> when {
                     connected != null -> L.settings.dialog.connected
@@ -1680,7 +1681,7 @@ private fun rememberDeviceToolRows(onNavigate: (SettingsSection) -> Unit): Devic
             }
         ) { onNavigate(SettingsSection.ADB_CONNECT) },
         automation = SettingsRowItem(
-            ai.antigem.ui.icons.LucideIcons.Pointer, c.accentAlt, SettingsSection.ANDROID_AUTOMATION.title,
+            LucideIcons.Pointer, c.accentAlt, SettingsSection.ANDROID_AUTOMATION.title,
             if (automationAllowed) L.common.allowed else L.common.off, if (automationAllowed) QuotaGreen else null
         ) { onNavigate(SettingsSection.ANDROID_AUTOMATION) }
     )
@@ -1927,9 +1928,9 @@ private fun ThemesSubScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             val themes = listOf(
-                Triple("SYSTEM", L.settings.dialog.autoSystem, ai.antigem.ui.icons.LucideIcons.SunMoon),
-                Triple("LIGHT", L.settings.dialog.light, ai.antigem.ui.icons.LucideIcons.Sun),
-                Triple("DARK", L.settings.dialog.dark, ai.antigem.ui.icons.LucideIcons.Moon)
+                Triple("SYSTEM", L.settings.dialog.autoSystem, LucideIcons.SunMoon),
+                Triple("LIGHT", L.settings.dialog.light, LucideIcons.Sun),
+                Triple("DARK", L.settings.dialog.dark, LucideIcons.Moon)
             )
 
             themes.forEach { (mode, label, icon) ->
@@ -2451,7 +2452,7 @@ private fun AppearanceSubScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.Blocks,
+                        imageVector = LucideIcons.Blocks,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(18.dp)
@@ -2475,7 +2476,7 @@ private fun AppearanceSubScreen(
                     )
                 }
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
+                    imageVector = LucideIcons.ChevronRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
                 )
@@ -2864,7 +2865,7 @@ internal fun McpPresetTile(
                     )
                     if (added) {
                         Spacer(Modifier.width(4.dp))
-                        Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, contentDescription = L.common.added, tint = QuotaGreen, modifier = Modifier.size(13.dp))
+                        Icon(LucideIcons.CircleCheck, contentDescription = L.common.added, tint = QuotaGreen, modifier = Modifier.size(13.dp))
                     }
                 }
                 Text(
@@ -3040,7 +3041,7 @@ private fun FloatingPillsSubScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.ChevronUp, contentDescription = null, tint = if (isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.ChevronUp, contentDescription = null, tint = if (isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.vertical, fontSize = 12.sp, fontWeight = if (isVert) FontWeight.Bold else FontWeight.Normal, color = if (isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface)
                         }
@@ -3060,7 +3061,7 @@ private fun FloatingPillsSubScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, contentDescription = null, tint = if (!isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.ChevronRight, contentDescription = null, tint = if (!isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.horizontal, fontSize = 12.sp, fontWeight = if (!isVert) FontWeight.Bold else FontWeight.Normal, color = if (!isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface)
                         }
@@ -3158,17 +3159,17 @@ private fun FloatingPillsSubScreen(
                     else -> itemId
                 }
                 val itemIcon = when (itemId) {
-                    "chat" -> ai.antigem.ui.icons.LucideIcons.MessageSquare
-                    "ide" -> ai.antigem.ui.icons.LucideIcons.CodeXml
-                    "terminal" -> ai.antigem.ui.icons.LucideIcons.Terminal
-                    "browser" -> ai.antigem.ui.icons.LucideIcons.Globe
-                    "notes" -> ai.antigem.ui.icons.LucideIcons.SquarePen
-                    "files" -> ai.antigem.ui.icons.LucideIcons.FolderOpen
-                    "run" -> ai.antigem.ui.icons.LucideIcons.CirclePlay
-                    "private" -> ai.antigem.ui.icons.LucideIcons.Shield
-                    "network" -> ai.antigem.ui.icons.LucideIcons.ArrowUpDown
-                    "teams" -> ai.antigem.ui.icons.LucideIcons.Users
-                    else -> ai.antigem.ui.icons.LucideIcons.MessageSquare
+                    "chat" -> LucideIcons.MessageSquare
+                    "ide" -> LucideIcons.CodeXml
+                    "terminal" -> LucideIcons.Terminal
+                    "browser" -> LucideIcons.Globe
+                    "notes" -> LucideIcons.SquarePen
+                    "files" -> LucideIcons.FolderOpen
+                    "run" -> LucideIcons.CirclePlay
+                    "private" -> LucideIcons.Shield
+                    "network" -> LucideIcons.ArrowUpDown
+                    "teams" -> LucideIcons.Users
+                    else -> LucideIcons.MessageSquare
                 }
 
                 Surface(
@@ -3227,7 +3228,7 @@ private fun FloatingPillsSubScreen(
                                     enabled = itemOrderIndex > 0,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronUp, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronUp, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
                                 }
                                 IconButton(
                                     onClick = {
@@ -3242,7 +3243,7 @@ private fun FloatingPillsSubScreen(
                                     enabled = itemOrderIndex < currentItems.size - 1,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronDown, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -3261,7 +3262,7 @@ private fun FloatingPillsSubScreen(
                 shape = RoundedCornerShape(10.dp),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = ClaudeTerracotta)
             ) {
-                Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(L.settings.dialog.resetScreenPositionToRightCenter, fontSize = 12.sp)
             }
@@ -3321,7 +3322,7 @@ private fun JumpButtonSettingRow(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.ArrowDown,
+                    imageVector = LucideIcons.ArrowDown,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(18.dp)
@@ -3345,7 +3346,7 @@ private fun JumpButtonSettingRow(
                 )
             }
             Icon(
-                imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
+                imageVector = LucideIcons.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                 modifier = Modifier.size(20.dp)
@@ -3527,7 +3528,7 @@ private fun JumpButtonSettingsDialog(
                                 ) {
                                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                                         Icon(
-                                            imageVector = ai.antigem.ui.icons.LucideIcons.ArrowDown,
+                                            imageVector = LucideIcons.ArrowDown,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
                                             modifier = Modifier.size(20.dp)
@@ -3810,15 +3811,15 @@ private fun ChatHeaderIconsCard(
                     else -> itemId
                 }
                 val itemIcon = when (itemId) {
-                    "newchat" -> ai.antigem.ui.icons.LucideIcons.MessageSquarePlus
-                    "ide" -> ai.antigem.ui.icons.LucideIcons.CodeXml
-                    "terminal" -> ai.antigem.ui.icons.LucideIcons.Terminal
-                    "browser" -> ai.antigem.ui.icons.LucideIcons.Globe
-                    "notes" -> ai.antigem.ui.icons.LucideIcons.SquarePen
-                    "files" -> ai.antigem.ui.icons.LucideIcons.FolderOpen
-                    "run" -> ai.antigem.ui.icons.LucideIcons.CirclePlay
-                    "more" -> ai.antigem.ui.icons.LucideIcons.EllipsisVertical
-                    else -> ai.antigem.ui.icons.LucideIcons.MessageSquarePlus
+                    "newchat" -> LucideIcons.MessageSquarePlus
+                    "ide" -> LucideIcons.CodeXml
+                    "terminal" -> LucideIcons.Terminal
+                    "browser" -> LucideIcons.Globe
+                    "notes" -> LucideIcons.SquarePen
+                    "files" -> LucideIcons.FolderOpen
+                    "run" -> LucideIcons.CirclePlay
+                    "more" -> LucideIcons.EllipsisVertical
+                    else -> LucideIcons.MessageSquarePlus
                 }
 
                 Surface(
@@ -3870,7 +3871,7 @@ private fun ChatHeaderIconsCard(
                                     enabled = index > 0,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronUp, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronUp, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
                                 }
                                 IconButton(
                                     onClick = {
@@ -3883,7 +3884,7 @@ private fun ChatHeaderIconsCard(
                                     enabled = index < currentItems.size - 1,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronDown, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -3967,7 +3968,7 @@ private fun McpSubScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.TriangleAlert,
+                            imageVector = LucideIcons.TriangleAlert,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(18.dp)
@@ -3983,7 +3984,7 @@ private fun McpSubScreen(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
+                                imageVector = LucideIcons.X,
                                 contentDescription = L.common.dismiss,
                                 tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f),
                                 modifier = Modifier.size(16.dp)
@@ -4018,7 +4019,7 @@ private fun McpSubScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.Puzzle,
+                            imageVector = LucideIcons.Puzzle,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)
@@ -4072,7 +4073,7 @@ private fun McpSubScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
+                                imageVector = LucideIcons.RefreshCw,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -4094,7 +4095,7 @@ private fun McpSubScreen(
                         contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp)
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.Plus,
+                            imageVector = LucideIcons.Plus,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -4115,7 +4116,7 @@ private fun McpSubScreen(
                     contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp)
                 ) {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.Store,
+                        imageVector = LucideIcons.Store,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                         tint = ClaudeTerracotta
@@ -4161,26 +4162,26 @@ private fun McpSubScreen(
             val netcapOn by ai.antigem.data.netcap.NetcapFeature.active.collectAsState()
             val presets = listOfNotNull(
                 // No spec: opens the picker for an installed plugin's own MCP
-                McpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, ai.antigem.ui.icons.LucideIcons.Puzzle, ClaudeTerracotta, null),
-                McpPreset(L.common.pluginDeveloper, L.settings.dialog.buildTestAntigemPlugins, ai.antigem.ui.icons.LucideIcons.SquareTerminal, GeminiPurple,
+                McpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, LucideIcons.Puzzle, ClaudeTerracotta, null),
+                McpPreset(L.common.pluginDeveloper, L.settings.dialog.buildTestAntigemPlugins, LucideIcons.SquareTerminal, GeminiPurple,
                     localSpec(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
-                McpPreset(L.common.miniAppDeveloper, L.settings.dialog.buildTestSignMiniApps, androidx.compose.material.icons.ai.antigem.ui.icons.LucideIcons.LayoutGrid, GeminiBlue,
+                McpPreset(L.common.miniAppDeveloper, L.settings.dialog.buildTestSignMiniApps, androidx.compose.material.icons.LucideIcons.LayoutGrid, GeminiBlue,
                     localSpec(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
-                McpPreset(L.common.browser, L.common.controlTheInAppBrowser, ai.antigem.ui.icons.LucideIcons.Globe, GeminiBlue, localSpec("browser_mcp", "/browser")),
-                McpPreset(L.common.terminal, L.settings.dialog.runCommandsInTheTerminal, ai.antigem.ui.icons.LucideIcons.Terminal, QuotaGreen, localSpec("terminal_mcp", "/terminal")),
-                McpPreset(L.settings.dialog.android, L.settings.dialog.tapTypeReadThisPhone, ai.antigem.ui.icons.LucideIcons.Smartphone, ai.antigem.theme.AppColors.accentTeal,
+                McpPreset(L.common.browser, L.common.controlTheInAppBrowser, LucideIcons.Globe, GeminiBlue, localSpec("browser_mcp", "/browser")),
+                McpPreset(L.common.terminal, L.settings.dialog.runCommandsInTheTerminal, LucideIcons.Terminal, QuotaGreen, localSpec("terminal_mcp", "/terminal")),
+                McpPreset(L.settings.dialog.android, L.settings.dialog.tapTypeReadThisPhone, LucideIcons.Smartphone, ai.antigem.theme.AppColors.accentTeal,
                     localSpec(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
-                McpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, ai.antigem.ui.icons.LucideIcons.Activity, ai.antigem.theme.AppColors.accentIndigo,
+                McpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, LucideIcons.Activity, ai.antigem.theme.AppColors.accentIndigo,
                     localSpec(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
-                McpPreset(L.common.notesToDos, L.settings.dialog.readEditYourNotes, ai.antigem.ui.icons.LucideIcons.SquarePen, ai.antigem.theme.AppColors.warning, localSpec(bridge.NOTES_MCP_NAME, "/notes")),
-                McpPreset(L.common.jarvis, L.settings.dialog.voiceControlOfThisApp, ai.antigem.ui.icons.LucideIcons.MicVocal, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.JARVIS_MCP_NAME, "/jarvis")),
-                McpPreset(L.common.theme, L.settings.dialog.createSwitchAppThemes, ai.antigem.ui.icons.LucideIcons.Palette, ai.antigem.theme.AppColors.accentAlt, localSpec(bridge.THEME_MCP_NAME, "/theme")),
-                McpPreset(L.common.language, L.settings.dialog.translateTheAppAddLanguages, ai.antigem.ui.icons.LucideIcons.Languages, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.LANGUAGE_MCP_NAME, "/language")),
-                McpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, ai.antigem.ui.icons.LucideIcons.PawPrint, ai.antigem.theme.AppColors.accentPink, localSpec(bridge.PET_MCP_NAME, "/pet")),
-                McpPreset(L.common.stitch, L.settings.dialog.googleStitchUiDesignApiKey, ai.antigem.ui.icons.LucideIcons.Palette, ai.antigem.theme.AppColors.accentPink,
+                McpPreset(L.common.notesToDos, L.settings.dialog.readEditYourNotes, LucideIcons.SquarePen, ai.antigem.theme.AppColors.warning, localSpec(bridge.NOTES_MCP_NAME, "/notes")),
+                McpPreset(L.common.jarvis, L.settings.dialog.voiceControlOfThisApp, LucideIcons.MicVocal, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.JARVIS_MCP_NAME, "/jarvis")),
+                McpPreset(L.common.theme, L.settings.dialog.createSwitchAppThemes, LucideIcons.Palette, ai.antigem.theme.AppColors.accentAlt, localSpec(bridge.THEME_MCP_NAME, "/theme")),
+                McpPreset(L.common.language, L.settings.dialog.translateTheAppAddLanguages, LucideIcons.Languages, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.LANGUAGE_MCP_NAME, "/language")),
+                McpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, LucideIcons.PawPrint, ai.antigem.theme.AppColors.accentPink, localSpec(bridge.PET_MCP_NAME, "/pet")),
+                McpPreset(L.common.stitch, L.settings.dialog.googleStitchUiDesignApiKey, LucideIcons.Palette, ai.antigem.theme.AppColors.accentPink,
                     ai.antigem.domain.model.McpServerSpec(serverName = "stitch", serverUrl = "https://stitch.googleapis.com/mcp", headers = mapOf("X-Goog-Api-Key" to ""))),
                 // REA runs in the terminal's proot-distro Ubuntu; the tile picks its tool groups
-                McpPreset("REA", L.settings.dialog.reverseEngineeringApkNative, ai.antigem.ui.icons.LucideIcons.Bug, ai.antigem.theme.AppColors.accentPink, null,
+                McpPreset("REA", L.settings.dialog.reverseEngineeringApkNative, LucideIcons.Bug, ai.antigem.theme.AppColors.accentPink, null,
                     onClick = { showReaDialog = true },
                     added = mcpServers.any { it.spec?.serverUrl.isNullOrBlank() && ai.antigem.data.rea.ReaManager.isReaCommand(it.spec?.command) })
             ).filterNotNull()
@@ -4273,7 +4274,7 @@ private fun McpSubScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.CloudOff,
+                            imageVector = LucideIcons.CloudOff,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(42.dp)
@@ -4305,7 +4306,7 @@ private fun McpSubScreen(
                             border = BorderStroke(1.dp, ClaudeTerracotta)
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
+                                imageVector = LucideIcons.RefreshCw,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -4329,7 +4330,7 @@ private fun McpSubScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.Puzzle,
+                            imageVector = LucideIcons.Puzzle,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                             modifier = Modifier.size(44.dp)
@@ -4401,7 +4402,7 @@ private fun McpSubScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.Puzzle,
+                                imageVector = LucideIcons.Puzzle,
                                 contentDescription = null,
                                 tint = if (isSse) ai.antigem.theme.AppColors.info else ai.antigem.theme.AppColors.accentAlt,
                                 modifier = Modifier.size(18.dp)
@@ -4497,7 +4498,7 @@ private fun McpSubScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.KeyRound,
+                                    imageVector = LucideIcons.KeyRound,
                                     contentDescription = null,
                                     modifier = Modifier.size(12.dp),
                                     tint = ai.antigem.theme.AppColors.info
@@ -4522,7 +4523,7 @@ private fun McpSubScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.Folder,
+                                    imageVector = LucideIcons.Folder,
                                     contentDescription = null,
                                     modifier = Modifier.size(12.dp),
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -4559,11 +4560,11 @@ private fun McpSubScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Icon(imageVector = ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(14.dp))
+                                        Icon(imageVector = LucideIcons.TriangleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(14.dp))
                                         Text(L.settings.dialog.connectionIssue, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Red)
                                     }
                                     Icon(
-                                        imageVector = if (isErrorExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
+                                        imageVector = if (isErrorExpanded) LucideIcons.ChevronUp else LucideIcons.ChevronDown,
                                         contentDescription = null,
                                         tint = Color.Red,
                                         modifier = Modifier.size(16.dp)
@@ -4602,7 +4603,7 @@ private fun McpSubScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Wrench, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(14.dp))
+                                        Icon(imageVector = LucideIcons.Wrench, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(14.dp))
                                         Text(
                                             text = L.settings.dialog.discoveredTools(server.tools.size),
                                             fontSize = 12.sp,
@@ -4611,7 +4612,7 @@ private fun McpSubScreen(
                                         )
                                     }
                                     Icon(
-                                        imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
+                                        imageVector = if (isExpanded) LucideIcons.ChevronUp else LucideIcons.ChevronDown,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                                         modifier = Modifier.size(16.dp)
@@ -4664,7 +4665,7 @@ private fun McpSubScreen(
                                     color = ClaudeTerracotta
                                 )
                             } else {
-                                Icon(imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Icon(imageVector = LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(14.dp))
                             }
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(if (isThisRefreshing) L.settings.dialog.testing else L.common.refresh, fontSize = 12.sp)
@@ -4679,7 +4680,7 @@ private fun McpSubScreen(
                             },
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Pencil, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Icon(imageVector = LucideIcons.Pencil, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(L.common.edit, fontSize = 12.sp)
                         }
@@ -4691,7 +4692,7 @@ private fun McpSubScreen(
                             colors = ButtonDefaults.textButtonColors(contentColor = Color.Red),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Trash2, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Icon(imageVector = LucideIcons.Trash2, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(L.common.remove, fontSize = 12.sp)
                         }
@@ -4723,7 +4724,7 @@ private fun McpSubScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.CircleCheck,
+                    imageVector = LucideIcons.CircleCheck,
                     contentDescription = null,
                     tint = QuotaGreen,
                     modifier = Modifier.size(18.dp)
@@ -4742,7 +4743,7 @@ private fun McpSubScreen(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(22.dp)
                 ) {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
+                        imageVector = LucideIcons.X,
                         contentDescription = L.common.dismiss,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                         modifier = Modifier.size(14.dp)
@@ -5417,7 +5418,7 @@ private fun TerminalSubScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
+                        imageVector = LucideIcons.Terminal,
                         contentDescription = null,
                         tint = if (useSshTerminal) QuotaGreen else ClaudeTerracotta,
                         modifier = Modifier.size(22.dp)
@@ -5579,7 +5580,7 @@ private fun TerminalSubScreen(
                         shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                     ) {
-                        Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(imageVector = LucideIcons.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(L.settings.dialog.saveSshSettings, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
@@ -5875,7 +5876,7 @@ private fun TerminalSubScreen(
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                         )
                     }
-                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                    Icon(LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                 }
                 if (showExtraKeysEditor) ExtraKeysEditorDialog(onDismiss = { showExtraKeysEditor = false })
 
@@ -5917,7 +5918,7 @@ private fun TerminalSubScreen(
             shape = RoundedCornerShape(13.dp),
             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
         ) {
-            Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Terminal, contentDescription = null, modifier = Modifier.size(16.dp))
+            Icon(imageVector = LucideIcons.Terminal, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text(L.settings.dialog.launchTerminalNow, fontWeight = FontWeight.Bold)
         }
@@ -5948,7 +5949,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
             onDismissRequest = { showResetWarningDialog = false },
             icon = {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.TriangleAlert,
+                    imageVector = LucideIcons.TriangleAlert,
                     contentDescription = null,
                     tint = Color.Red,
                     modifier = Modifier.size(28.dp)
@@ -6001,7 +6002,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
             onDismissRequest = { showResetPasswordDialog = false },
             icon = {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
+                    imageVector = LucideIcons.Lock,
                     contentDescription = null,
                     tint = Color.Red,
                     modifier = Modifier.size(28.dp)
@@ -6257,7 +6258,7 @@ private fun BackupsSubScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.Info,
+                        imageVector = LucideIcons.Info,
                         contentDescription = null,
                         tint = ai.antigem.theme.AppColors.warning,
                         modifier = Modifier.size(20.dp)
@@ -6285,7 +6286,7 @@ private fun BackupsSubScreen(
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(36.dp)
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.stopServer, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         }
@@ -6301,7 +6302,7 @@ private fun BackupsSubScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Icon(
-                imageVector = ai.antigem.ui.icons.LucideIcons.Info,
+                imageVector = LucideIcons.Info,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 modifier = Modifier.size(16.dp).padding(top = 1.dp)
@@ -6321,7 +6322,7 @@ private fun BackupsSubScreen(
             keywords = "linux rootfs packages zip save"
         ) {
             BackupActionCard(
-                icon = ai.antigem.ui.icons.LucideIcons.Package,
+                icon = LucideIcons.Package,
                 title = L.settings.dialog.linuxEnvironment,
                 subtitle = L.settings.dialog.installedPackagesBinariesAndYourHome,
                 description = L.settings.dialog.aFullPortableCopyOfThe,
@@ -6331,7 +6332,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupPrimaryButton(
                     text = L.settings.dialog.backUpEnvironment,
-                    icon = ai.antigem.ui.icons.LucideIcons.Archive,
+                    icon = LucideIcons.Archive,
                     onClick = {
                         if (isAnyServerRunning) {
                             showServerRunningAlert = L.settings.dialog.backupRootfs
@@ -6349,7 +6350,7 @@ private fun BackupsSubScreen(
             keywords = "agent history export save zip"
         ) {
             BackupActionCard(
-                icon = ai.antigem.ui.icons.LucideIcons.MessageCircle,
+                icon = LucideIcons.MessageCircle,
                 title = L.settings.dialog.agentChats,
                 subtitle = L.settings.dialog.antigravityClaudeCodeCodexAndOpencode,
                 description = L.settings.dialog.chatsSettingsSkillsPluginsAndSign,
@@ -6360,7 +6361,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupPrimaryButton(
                     text = L.settings.dialog.backUpChats,
-                    icon = ai.antigem.ui.icons.LucideIcons.CloudUpload,
+                    icon = LucideIcons.CloudUpload,
                     onClick = {
                         if (isAnyServerRunning) {
                             showServerRunningAlert = L.settings.dialog.backupChats
@@ -6380,7 +6381,7 @@ private fun BackupsSubScreen(
             keywords = "agent history import zip"
         ) {
             BackupActionCard(
-                icon = ai.antigem.ui.icons.LucideIcons.ArchiveRestore,
+                icon = LucideIcons.ArchiveRestore,
                 title = L.settings.dialog.agentChats,
                 subtitle = L.settings.dialog.fromAChatsBackupZip,
                 description = L.settings.dialog.restoresTheAgentsYouPickFrom,
@@ -6389,7 +6390,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupSecondaryButton(
                     text = L.settings.dialog.restoreChats,
-                    icon = ai.antigem.ui.icons.LucideIcons.ArchiveRestore,
+                    icon = LucideIcons.ArchiveRestore,
                     onClick = {
                         if (isAnyServerRunning) {
                             showServerRunningAlert = L.settings.dialog.restoreChats2
@@ -6409,7 +6410,7 @@ private fun BackupsSubScreen(
             keywords = "ide agy workspace backup restore"
         ) {
             BackupActionCard(
-                icon = ai.antigem.ui.icons.LucideIcons.Blocks,
+                icon = LucideIcons.Blocks,
                 title = "IDE & AGY projects",
                 subtitle = L.settings.dialog.backUpOrRestoreSelectedProjects,
                 description = L.settings.dialog.pickProjectsFromTheIdeAnd,
@@ -6418,7 +6419,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupSecondaryButton(
                     text = L.settings.dialog.manageProjects,
-                    icon = ai.antigem.ui.icons.LucideIcons.FolderArchive,
+                    icon = LucideIcons.FolderArchive,
                     onClick = { showProjectsBackupRestoreDialog = true }
                 )
             }
@@ -6429,7 +6430,7 @@ private fun BackupsSubScreen(
     showServerRunningAlert?.let { actionName ->
         AlertDialog(
             onDismissRequest = { showServerRunningAlert = null },
-            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+            icon = { Icon(LucideIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
             title = { Text(L.settings.dialog.stopTheServerFirst, fontWeight = FontWeight.SemiBold) },
             text = {
                 Text(
@@ -6472,7 +6473,7 @@ private fun BackupsSubScreen(
     if (showEnvBackupDialog) {
         AlertDialog(
             onDismissRequest = { showEnvBackupDialog = false },
-            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Archive, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+            icon = { Icon(LucideIcons.Archive, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
             title = { Text(L.settings.dialog.backUpEnvironment, fontWeight = FontWeight.SemiBold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -6482,7 +6483,7 @@ private fun BackupsSubScreen(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
                     )
                     // what it holds and what it doesn't: people expect "backup" to mean the whole app
-                    BackupNote(L.settings.dialog.thisSavesOnlyTheLinuxSide, icon = ai.antigem.ui.icons.LucideIcons.Info)
+                    BackupNote(L.settings.dialog.thisSavesOnlyTheLinuxSide, icon = LucideIcons.Info)
                     // the folder it is saved in: any folder of the phone's storage or SD card
                     Row(
                         modifier = Modifier
@@ -6492,7 +6493,7 @@ private fun BackupsSubScreen(
                             .padding(start = 12.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(ai.antigem.ui.icons.LucideIcons.Folder, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
+                        Icon(LucideIcons.Folder, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                         Spacer(modifier = Modifier.width(8.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(L.settings.dialog.saveTo, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
@@ -6608,7 +6609,7 @@ private fun BackupSectionLabel(text: String) {
 
 /** Small neutral note row (icon + text): the "keep this file private" hint (lock) or what a backup leaves out (info). */
 @Composable
-internal fun BackupNote(text: String, icon: ImageVector = ai.antigem.ui.icons.LucideIcons.Lock) {
+internal fun BackupNote(text: String, icon: ImageVector = LucideIcons.Lock) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -6698,7 +6699,7 @@ private fun BackupActionCard(
                 Spacer(modifier = Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        ai.antigem.ui.icons.LucideIcons.Folder,
+                        LucideIcons.Folder,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
@@ -7009,7 +7010,7 @@ private fun ProjectsBackupRestoreDialog(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.Blocks,
+                                    imageVector = LucideIcons.Blocks,
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
                                     modifier = Modifier.size(20.dp)
@@ -7031,7 +7032,7 @@ private fun ProjectsBackupRestoreDialog(
                         }
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(LucideIcons.X, contentDescription = L.common.close, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
 
@@ -7050,13 +7051,13 @@ private fun ProjectsBackupRestoreDialog(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
                         text = { Text(L.settings.dialog.backupProjects, fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal) },
-                        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Archive, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                        icon = { Icon(LucideIcons.Archive, contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                     Tab(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
                         text = { Text(L.settings.dialog.restoreProjects, fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal) },
-                        icon = { Icon(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                        icon = { Icon(LucideIcons.ArchiveRestore, contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                 }
 
@@ -7105,7 +7106,7 @@ private fun ProjectsBackupRestoreDialog(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
                                             Icon(
-                                                imageVector = if (backupMode == "git") ai.antigem.ui.icons.LucideIcons.CircleDot else ai.antigem.ui.icons.LucideIcons.Circle,
+                                                imageVector = if (backupMode == "git") LucideIcons.CircleDot else LucideIcons.Circle,
                                                 contentDescription = null,
                                                 tint = if (backupMode == "git") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
@@ -7132,7 +7133,7 @@ private fun ProjectsBackupRestoreDialog(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
                                             Icon(
-                                                imageVector = if (backupMode == "full") ai.antigem.ui.icons.LucideIcons.CircleDot else ai.antigem.ui.icons.LucideIcons.Circle,
+                                                imageVector = if (backupMode == "full") LucideIcons.CircleDot else LucideIcons.Circle,
                                                 contentDescription = null,
                                                 tint = if (backupMode == "full") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
@@ -7374,7 +7375,7 @@ private fun ProjectsBackupRestoreDialog(
                             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.Archive, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.Archive, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = if (effectiveBackupPaths.size == selectedCount) L.settings.dialog.backupSelectedcountSelectedProjects(selectedCount)
@@ -7413,7 +7414,7 @@ private fun ProjectsBackupRestoreDialog(
                             singleLine = true,
                             trailingIcon = {
                                 IconButton(onClick = { filePickerLauncher.launch("*/*") }) {
-                                    Icon(ai.antigem.ui.icons.LucideIcons.FolderOpen, contentDescription = L.settings.dialog.chooseFile, tint = ClaudeTerracotta)
+                                    Icon(LucideIcons.FolderOpen, contentDescription = L.settings.dialog.chooseFile, tint = ClaudeTerracotta)
                                 }
                             },
                             modifier = Modifier.fillMaxWidth()
@@ -7465,7 +7466,7 @@ private fun ProjectsBackupRestoreDialog(
                                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                                             modifier = Modifier.padding(vertical = 2.dp)
                                         ) {
-                                            Icon(ai.antigem.ui.icons.LucideIcons.Folder, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(16.dp))
+                                            Icon(LucideIcons.Folder, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(16.dp))
                                             Column {
                                                 Text(item.name, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                                 if (item.originalPath.isNotBlank()) {
@@ -7509,7 +7510,7 @@ private fun ProjectsBackupRestoreDialog(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Icon(
-                                        imageVector = if (conflictStrategy == "bak") ai.antigem.ui.icons.LucideIcons.CircleDot else ai.antigem.ui.icons.LucideIcons.Circle,
+                                        imageVector = if (conflictStrategy == "bak") LucideIcons.CircleDot else LucideIcons.Circle,
                                         contentDescription = null,
                                         tint = if (conflictStrategy == "bak") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp)
@@ -7531,7 +7532,7 @@ private fun ProjectsBackupRestoreDialog(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Icon(
-                                        imageVector = if (conflictStrategy == "overwrite") ai.antigem.ui.icons.LucideIcons.CircleDot else ai.antigem.ui.icons.LucideIcons.Circle,
+                                        imageVector = if (conflictStrategy == "overwrite") LucideIcons.CircleDot else LucideIcons.Circle,
                                         contentDescription = null,
                                         tint = if (conflictStrategy == "overwrite") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp)
@@ -7598,7 +7599,7 @@ private fun ProjectsBackupRestoreDialog(
                             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.ArchiveRestore, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(L.settings.dialog.startRestoreRestoreProjects, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
@@ -7704,15 +7705,15 @@ private fun ScriptExecutionDialog(
                     ) {
                         if (isRunning) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
+                                imageVector = LucideIcons.Terminal,
                                 contentDescription = null,
                                 tint = GeminiBlue,
                                 modifier = Modifier.size(22.dp)
                             )
                         } else if (exitCode == 0) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
                         } else {
-                            Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
                         }
 
                         Column {
@@ -7732,7 +7733,7 @@ private fun ScriptExecutionDialog(
 
                     if (!isRunning) {
                         IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -7792,7 +7793,7 @@ private fun ScriptExecutionDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.danger)
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.stopExecution, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
@@ -7907,15 +7908,15 @@ private fun CommandExecutionDialog(
                     ) {
                         if (isRunning) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
+                                imageVector = LucideIcons.Terminal,
                                 contentDescription = null,
                                 tint = GeminiBlue,
                                 modifier = Modifier.size(22.dp)
                             )
                         } else if (exitCode == 0) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
                         } else {
-                            Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
                         }
 
                         Column {
@@ -7935,7 +7936,7 @@ private fun CommandExecutionDialog(
 
                     if (!isRunning) {
                         IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -7994,7 +7995,7 @@ private fun CommandExecutionDialog(
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.danger)
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.stopExecution, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
@@ -8069,7 +8070,7 @@ private fun DataProtectionSubScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.ShieldCheck,
+                    imageVector = LucideIcons.ShieldCheck,
                     contentDescription = null,
                     tint = ai.antigem.theme.AppColors.success,
                     modifier = Modifier.size(26.dp)
@@ -8112,7 +8113,7 @@ private fun DataProtectionSubScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = if (isAdminActive) ai.antigem.ui.icons.LucideIcons.Lock else ai.antigem.ui.icons.LucideIcons.LockOpen,
+                                imageVector = if (isAdminActive) LucideIcons.Lock else LucideIcons.LockOpen,
                                 contentDescription = null,
                                 tint = if (isAdminActive) QuotaGreen else Color.Gray,
                                 modifier = Modifier.size(20.dp)
@@ -8151,7 +8152,7 @@ private fun DataProtectionSubScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
                     ) {
-                        Icon(ai.antigem.ui.icons.LucideIcons.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(LucideIcons.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.settings.dialog.deactivateUninstallProtection, fontSize = 13.sp)
                     }
@@ -8174,7 +8175,7 @@ private fun DataProtectionSubScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = QuotaGreen)
                     ) {
-                        Icon(ai.antigem.ui.icons.LucideIcons.ShieldCheck, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(LucideIcons.ShieldCheck, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.settings.dialog.activateUninstallProtection, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     }
@@ -8191,7 +8192,7 @@ private fun DataProtectionSubScreen(
                         shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Icon(ai.antigem.ui.icons.LucideIcons.Settings, contentDescription = null, modifier = Modifier.size(15.dp))
+                        Icon(LucideIcons.Settings, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.settings.dialog.openSystemDeviceAdminAppsList, fontSize = 12.5.sp)
                     }
@@ -8259,7 +8260,7 @@ private fun DataProtectionSubScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.Brush,
+                                imageVector = LucideIcons.Brush,
                                 contentDescription = null,
                                 tint = if (isShieldEnabled) GeminiBlue else Color.Gray,
                                 modifier = Modifier.size(20.dp)
@@ -8306,7 +8307,7 @@ private fun DataProtectionSubScreen(
                     shape = RoundedCornerShape(13.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(ai.antigem.ui.icons.LucideIcons.Database, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(LucideIcons.Database, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(L.settings.dialog.openSpaceManagerPreview, fontSize = 13.sp)
                 }
@@ -8317,7 +8318,7 @@ private fun DataProtectionSubScreen(
     if (showDeactivateAdminDialog) {
         AlertDialog(
             onDismissRequest = { showDeactivateAdminDialog = false },
-            icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(LucideIcons.TriangleAlert, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
             title = { Text(L.settings.dialog.disableUninstallProtection) },
             text = {
                 Text(
@@ -8420,7 +8421,7 @@ private fun CommandsSubScreen(
                         )
                     } else {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
+                            imageVector = LucideIcons.RefreshCw,
                             contentDescription = L.common.refresh,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)
@@ -8465,7 +8466,7 @@ private fun CommandsSubScreen(
                         verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.CloudOff,
+                            imageVector = LucideIcons.CloudOff,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(48.dp)
@@ -8490,7 +8491,7 @@ private fun CommandsSubScreen(
                             shape = RoundedCornerShape(13.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                         ) {
-                            Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(L.settings.dialog.retryConnection, fontWeight = FontWeight.Bold)
                         }
@@ -8550,7 +8551,7 @@ private fun CommandsSubScreen(
                     )
                 } else {
                     Icon(
-                        imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
+                        imageVector = LucideIcons.RefreshCw,
                         contentDescription = L.common.refresh,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(20.dp)
@@ -9047,7 +9048,7 @@ private fun CommandsSubScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                 ) {
-                    Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(LucideIcons.Plus, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(L.settings.dialog.addRule, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
@@ -9157,7 +9158,7 @@ private fun CommandsSubScreen(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                                 ) {
                                     Icon(
-                                        imageVector = ai.antigem.ui.icons.LucideIcons.Trash,
+                                        imageVector = LucideIcons.Trash,
                                         contentDescription = L.settings.dialog.deleteRule,
                                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                                         modifier = Modifier.size(18.dp)
@@ -9492,7 +9493,7 @@ private fun CommandsSubScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = ai.antigem.ui.icons.LucideIcons.CircleCheck,
+                    imageVector = LucideIcons.CircleCheck,
                     contentDescription = null,
                     tint = QuotaGreen,
                     modifier = Modifier.size(18.dp)
@@ -9856,7 +9857,7 @@ private fun DiagnosticsSubScreen(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.Globe,
+                                    imageVector = LucideIcons.Globe,
                                     contentDescription = null,
                                     tint = if (isNetworkInspectorEnabled) ai.antigem.theme.AppColors.info else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(20.dp)
@@ -9946,7 +9947,7 @@ private fun DiagnosticsSubScreen(
                         )
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.Search,
+                            imageVector = LucideIcons.Search,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                             tint = Color.White
@@ -9990,7 +9991,7 @@ private fun DiagnosticsSubScreen(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = ai.antigem.ui.icons.LucideIcons.Gauge,
+                                    imageVector = LucideIcons.Gauge,
                                     contentDescription = null,
                                     tint = if (isFloatingDiagnosticsEnabled) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(20.dp)
@@ -10523,7 +10524,7 @@ private fun AboutSubScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.Download,
+                            imageVector = LucideIcons.Download,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)
@@ -10557,7 +10558,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = if (isUpdateCheckError) ai.antigem.ui.icons.LucideIcons.TriangleAlert else ai.antigem.ui.icons.LucideIcons.CircleCheck,
+                                imageVector = if (isUpdateCheckError) LucideIcons.TriangleAlert else LucideIcons.CircleCheck,
                                 contentDescription = null,
                                 tint = if (isUpdateCheckError) ai.antigem.theme.AppColors.danger else QuotaGreen,
                                 modifier = Modifier.size(18.dp)
@@ -10614,7 +10615,7 @@ private fun AboutSubScreen(
                         Text(L.settings.dialog.checkingGithub)
                     } else {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
+                            imageVector = LucideIcons.RefreshCw,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -10647,7 +10648,7 @@ private fun AboutSubScreen(
                         modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp)
                     ) {
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.FolderArchive,
+                            imageVector = LucideIcons.FolderArchive,
                             contentDescription = null,
                             tint = ai.antigem.theme.AppColors.accentTeal,
                             modifier = Modifier.size(20.dp)
@@ -10738,7 +10739,7 @@ private fun AboutSubScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.FileDown,
+                                imageVector = LucideIcons.FileDown,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -10764,7 +10765,7 @@ private fun AboutSubScreen(
                             border = BorderStroke(1.dp, ai.antigem.theme.AppColors.accentTeal.copy(alpha = 0.5f))
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.ExternalLink,
+                                imageVector = LucideIcons.ExternalLink,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.accentTeal,
                                 modifier = Modifier.size(16.dp)
@@ -10814,7 +10815,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.MessagesSquare,
+                                imageVector = LucideIcons.MessagesSquare,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
@@ -10834,7 +10835,7 @@ private fun AboutSubScreen(
                             }
                         }
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
+                            imageVector = LucideIcons.ChevronRight,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
@@ -10862,7 +10863,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.CodeXml,
+                                imageVector = LucideIcons.CodeXml,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
@@ -10882,7 +10883,7 @@ private fun AboutSubScreen(
                             }
                         }
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
+                            imageVector = LucideIcons.ChevronRight,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
@@ -10910,7 +10911,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = ai.antigem.ui.icons.LucideIcons.History,
+                                imageVector = LucideIcons.History,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
@@ -10930,7 +10931,7 @@ private fun AboutSubScreen(
                             }
                         }
                         Icon(
-                            imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
+                            imageVector = LucideIcons.ChevronRight,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
