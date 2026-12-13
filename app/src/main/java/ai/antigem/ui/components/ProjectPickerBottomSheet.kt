@@ -18,11 +18,11 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.FolderSpecial
-import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.CloudDownload
+import androidx.compose.material.icons.outlined.FolderSpecial
+import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -82,7 +82,7 @@ fun ProjectPickerDialog(
             contentAlignment = Alignment.Center
         ) {
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(26.dp),
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 6.dp,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)),
@@ -109,12 +109,12 @@ fun ProjectPickerDialog(
                         Box(
                             modifier = Modifier
                                 .size(40.dp)
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(RoundedCornerShape(16.dp))
                                 .background(ClaudeTerracotta.copy(alpha = 0.14f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.FolderSpecial,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.FolderHeart,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(22.dp)
@@ -144,7 +144,7 @@ fun ProjectPickerDialog(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Refresh,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                     contentDescription = L.common.refresh,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                                     modifier = Modifier.size(18.dp)
@@ -157,7 +157,7 @@ fun ProjectPickerDialog(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Close,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                 contentDescription = L.common.close,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                                 modifier = Modifier.size(18.dp)
@@ -181,7 +181,7 @@ fun ProjectPickerDialog(
                     item {
                         val isSelected = !cloudSelected && (activeProject == null || activeProject.path.isBlank())
                         Surface(
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.32f),
                             border = BorderStroke(
                                 1.5.dp,
@@ -189,7 +189,7 @@ fun ProjectPickerDialog(
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(RoundedCornerShape(18.dp))
                                 // TalkBack: "Selected" / "Not selected"
                                 .semantics { this.selected = isSelected }
                                 .clickable {
@@ -209,7 +209,7 @@ fun ProjectPickerDialog(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.Public,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Globe,
                                         contentDescription = null,
                                         tint = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
@@ -227,7 +227,7 @@ fun ProjectPickerDialog(
                                         if (isSelected) {
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Surface(
-                                                shape = RoundedCornerShape(6.dp),
+                                                shape = RoundedCornerShape(8.dp),
                                                 color = ClaudeTerracotta.copy(alpha = 0.2f)
                                             ) {
                                                 Text(
@@ -255,7 +255,7 @@ fun ProjectPickerDialog(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Rounded.Check,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                                             // the row already says "Selected"
                                             contentDescription = null,
                                             tint = Color.White,
@@ -273,7 +273,7 @@ fun ProjectPickerDialog(
                         val folderName = proj.name.ifBlank { File(proj.path).name.ifBlank { L.common.workspace } }
 
                         Surface(
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.32f),
                             border = BorderStroke(
                                 1.5.dp,
@@ -281,7 +281,7 @@ fun ProjectPickerDialog(
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
+                                .clip(RoundedCornerShape(18.dp))
                                 .semantics { this.selected = isSelected }
                                 .clickable {
                                     onSelectProject(proj)
@@ -295,12 +295,12 @@ fun ProjectPickerDialog(
                                 Box(
                                     modifier = Modifier
                                         .size(34.dp)
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(RoundedCornerShape(13.dp))
                                         .background(if (isSelected) ClaudeTerracotta.copy(alpha = 0.22f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Folder,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Folder,
                                         contentDescription = null,
                                         tint = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(18.dp)
@@ -320,7 +320,7 @@ fun ProjectPickerDialog(
                                         if (isSelected) {
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Surface(
-                                                shape = RoundedCornerShape(6.dp),
+                                                shape = RoundedCornerShape(8.dp),
                                                 color = ClaudeTerracotta.copy(alpha = 0.2f)
                                             ) {
                                                 Text(
@@ -350,7 +350,7 @@ fun ProjectPickerDialog(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Rounded.Check,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                                             // the row already says "Selected"
                                             contentDescription = null,
                                             tint = Color.White,
@@ -375,11 +375,11 @@ fun ProjectPickerDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(46.dp),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(18.dp),
                         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.6f))
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.CloudDownload,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.CloudDownload,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(18.dp)
@@ -404,11 +404,11 @@ fun ProjectPickerDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(46.dp),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.FolderOpen,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.FolderOpen,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(18.dp)

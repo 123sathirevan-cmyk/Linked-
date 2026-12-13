@@ -53,9 +53,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -568,10 +569,10 @@ fun BrowserScreen(
                             ) {
                                 Icon(
                                     imageVector = when {
-                                        isAddressFocused || !hasActivePage -> Icons.Rounded.Search
-                                        isHttps -> Icons.Rounded.Lock
-                                        isLocal -> Icons.Rounded.Computer
-                                        else -> Icons.Rounded.Language
+                                        isAddressFocused || !hasActivePage -> ai.antigem.ui.icons.LucideIcons.Search
+                                        isHttps -> ai.antigem.ui.icons.LucideIcons.Lock
+                                        isLocal -> ai.antigem.ui.icons.LucideIcons.Monitor
+                                        else -> ai.antigem.ui.icons.LucideIcons.Globe
                                     },
                                     contentDescription = when {
                                         !hasActivePage -> null
@@ -666,7 +667,7 @@ fun BrowserScreen(
                             if (isAddressFocused) {
                                 if (textFieldValue.text.isNotEmpty()) {
                                     BrowserBarIconButton(
-                                        icon = Icons.Rounded.Cancel,
+                                        icon = ai.antigem.ui.icons.LucideIcons.CircleX,
                                         contentDescription = L.common.clear,
                                         onClick = {
                                             textFieldValue = TextFieldValue("")
@@ -680,7 +681,7 @@ fun BrowserScreen(
                             } else if (hasActivePage) {
                                 val loading = activeTab?.isLoading == true
                                 BrowserBarIconButton(
-                                    icon = if (loading) Icons.Rounded.Close else Icons.Rounded.Refresh,
+                                    icon = if (loading) ai.antigem.ui.icons.LucideIcons.X else ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                     contentDescription = if (loading) L.common.stop else L.common.reload,
                                     onClick = {
                                         if (activeTab?.isLoading == true) {
@@ -727,7 +728,7 @@ fun BrowserScreen(
                         val canGoForward = activeTab?.canGoForward == true || activeTab?.webView?.canGoForward() == true
 
                         BrowserBarIconButton(
-                            icon = Icons.Rounded.ChevronLeft,
+                            icon = ai.antigem.ui.icons.LucideIcons.ChevronLeft,
                             contentDescription = L.common.back,
                             enabled = canGoBack,
                             iconSize = 30.dp,
@@ -739,7 +740,7 @@ fun BrowserScreen(
                         )
 
                         BrowserBarIconButton(
-                            icon = Icons.Rounded.ChevronRight,
+                            icon = ai.antigem.ui.icons.LucideIcons.ChevronRight,
                             contentDescription = L.browser.screen.forward,
                             enabled = canGoForward,
                             iconSize = 30.dp,
@@ -751,7 +752,7 @@ fun BrowserScreen(
                         )
 
                         BrowserBarIconButton(
-                            icon = if (isHomePage) Icons.Rounded.Home else Icons.Rounded.Home,
+                            icon = if (isHomePage) ai.antigem.ui.icons.LucideIcons.House else ai.antigem.ui.icons.LucideIcons.House,
                             contentDescription = L.common.home,
                             tint = if (isHomePage) ClaudeTerracotta else null,
                             onClick = {
@@ -797,7 +798,7 @@ fun BrowserScreen(
                         }
 
                         BrowserBarIconButton(
-                            icon = Icons.Rounded.Menu,
+                            icon = ai.antigem.ui.icons.LucideIcons.Menu,
                             contentDescription = L.browser.screen.moreOptions,
                             tint = if (showMoreMenu) ClaudeTerracotta else null,
                             onClick = { showMoreMenu = true }
@@ -1045,7 +1046,7 @@ fun BrowserScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.DeleteForever,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Trash2,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(24.dp)
@@ -1071,7 +1072,7 @@ fun BrowserScreen(
                             android.widget.Toast.makeText(context, L.browser.screen.browsingDataCleared, android.widget.Toast.LENGTH_SHORT).show()
                         }
                     },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
                     Text(L.browser.screen.clearAll)
@@ -1192,9 +1193,9 @@ private fun BrowserMenuSheet(
                 ) {
                     Icon(
                         imageVector = when {
-                            !hasActivePage -> Icons.Rounded.Home
-                            isHttps -> Icons.Rounded.Lock
-                            else -> Icons.Rounded.Language
+                            !hasActivePage -> ai.antigem.ui.icons.LucideIcons.House
+                            isHttps -> ai.antigem.ui.icons.LucideIcons.Lock
+                            else -> ai.antigem.ui.icons.LucideIcons.Globe
                         },
                         contentDescription = null,
                         tint = ClaudeTerracotta,
@@ -1229,20 +1230,20 @@ private fun BrowserMenuSheet(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 BrowserMenuTile(
-                    icon = Icons.Rounded.Add,
+                    icon = ai.antigem.ui.icons.LucideIcons.Plus,
                     label = L.common.newTab,
                     modifier = Modifier.weight(1f),
                     onClick = { closeThen(onNewTab) }
                 )
                 BrowserMenuTile(
-                    icon = Icons.Rounded.Refresh,
+                    icon = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                     label = L.common.reload,
                     enabled = hasActivePage,
                     modifier = Modifier.weight(1f),
                     onClick = { closeThen(onReload) }
                 )
                 BrowserMenuTile(
-                    icon = Icons.Rounded.DesktopWindows,
+                    icon = ai.antigem.ui.icons.LucideIcons.Monitor,
                     label = L.browser.screen.desktop,
                     active = activeTab?.isDesktopMode == true,
                     isSwitch = true,
@@ -1250,7 +1251,7 @@ private fun BrowserMenuSheet(
                     onClick = { closeThen(onToggleDesktop) }
                 )
                 BrowserMenuTile(
-                    icon = Icons.Rounded.Code,
+                    icon = ai.antigem.ui.icons.LucideIcons.CodeXml,
                     label = "DevTools",
                     active = activeTab?.isDevToolsEnabled == true,
                     isSwitch = true,
@@ -1262,7 +1263,7 @@ private fun BrowserMenuSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(23.dp),
                 color = groupColor,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -1271,7 +1272,7 @@ private fun BrowserMenuSheet(
                         // an icon on the home screen that opens this page in AntiGem's browser
                         val homeContext = androidx.compose.ui.platform.LocalContext.current
                         BrowserMenuRow(
-                            icon = Icons.AutoMirrored.Rounded.AddToHomeScreen,
+                            icon = ai.antigem.ui.icons.LucideIcons.Smartphone,
                             title = L.common.addToHomeScreen,
                             subtitle = L.browser.screen.anIconThatOpensThisPage,
                             onClick = {
@@ -1287,7 +1288,7 @@ private fun BrowserMenuSheet(
                     }
                     val endpoint by ai.antigem.ui.browser.mcp.CdpEndpoint.state.collectAsState()
                     BrowserMenuRow(
-                        icon = Icons.Rounded.Hub,
+                        icon = ai.antigem.ui.icons.LucideIcons.Network,
                         title = L.browser.cdp.menuTitle,
                         subtitle = if (endpoint.enabled) L.browser.cdp.menuOn else L.browser.cdp.menuOff,
                         onClick = { closeThen(onAutomationEndpoint) }
@@ -1298,7 +1299,7 @@ private fun BrowserMenuSheet(
                         color = dividerColor
                     )
                     BrowserMenuToggleRow(
-                        icon = Icons.Rounded.UploadFile,
+                        icon = ai.antigem.ui.icons.LucideIcons.FileUp,
                         title = L.browser.screen.fileUploads,
                         subtitle = if (fileUploadEnabled) L.browser.screen.allowSitesToOpenTheFilePicker else L.browser.screen.fileUploadsDisabled,
                         checked = fileUploadEnabled,
@@ -1310,7 +1311,7 @@ private fun BrowserMenuSheet(
                         color = dividerColor
                     )
                     BrowserMenuRow(
-                        icon = Icons.Rounded.CleaningServices,
+                        icon = ai.antigem.ui.icons.LucideIcons.Brush,
                         title = L.browser.screen.clearTabCache,
                         subtitle = L.browser.screen.reloadThisSitesFilesFresh,
                         onClick = { closeThen(onClearTabCache) }
@@ -1321,7 +1322,7 @@ private fun BrowserMenuSheet(
                         color = dividerColor
                     )
                     BrowserMenuRow(
-                        icon = Icons.Rounded.DeleteForever,
+                        icon = ai.antigem.ui.icons.LucideIcons.Trash2,
                         title = L.browser.screen.clearBrowsingData2,
                         subtitle = L.browser.screen.cookiesLoginsHistoryAndAllTabs,
                         tint = MaterialTheme.colorScheme.error,
@@ -1333,12 +1334,12 @@ private fun BrowserMenuSheet(
             Spacer(modifier = Modifier.height(10.dp))
 
             Surface(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(23.dp),
                 color = groupColor,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 BrowserMenuRow(
-                    icon = Icons.Rounded.PowerSettingsNew,
+                    icon = ai.antigem.ui.icons.LucideIcons.Power,
                     title = L.browser.screen.closeBrowser,
                     tint = MaterialTheme.colorScheme.error,
                     onClick = { closeThen(onCloseBrowser) }
@@ -1370,11 +1371,11 @@ private fun BrowserMenuTile(
     }
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(23.dp))
             .background(container)
             .border(
                 BorderStroke(1.dp, if (active) ClaudeTerracotta.copy(alpha = 0.35f) else Color.Transparent),
-                RoundedCornerShape(18.dp)
+                RoundedCornerShape(23.dp)
             )
             .then(
                 if (isSwitch) Modifier.toggleable(value = active, enabled = enabled, role = Role.Switch, onValueChange = { onClick() })
@@ -1670,7 +1671,7 @@ private fun SearchHistoryOverlay(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 10.dp, vertical = 6.dp),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = ai.antigem.theme.AppColors.card,
             shadowElevation = 8.dp,
             border = BorderStroke(1.dp, ai.antigem.theme.AppColors.border)
@@ -1690,7 +1691,7 @@ private fun SearchHistoryOverlay(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Search,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)
@@ -1707,7 +1708,7 @@ private fun SearchHistoryOverlay(
                             )
                         }
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ArrowLeft,
                             contentDescription = L.browser.screen.go,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                             modifier = Modifier
@@ -1776,7 +1777,7 @@ private fun SearchHistoryOverlay(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.History,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.History,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                                     modifier = Modifier.size(18.dp)
@@ -1810,7 +1811,7 @@ private fun SearchHistoryOverlay(
                                     modifier = Modifier.size(26.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.ArrowLeft,
                                         contentDescription = L.browser.screen.insert,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                         modifier = Modifier
@@ -1827,7 +1828,7 @@ private fun SearchHistoryOverlay(
                                     modifier = Modifier.size(26.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Close,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                         contentDescription = L.common.delete,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                         modifier = Modifier.size(14.dp)
@@ -2086,7 +2087,7 @@ private fun AddShortcutItemView(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Add,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Plus,
                 contentDescription = L.browser.screen.addShortcut2,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                 modifier = Modifier.size(22.dp)
@@ -2164,7 +2165,7 @@ private fun TabOverviewScreen(
                 ) {
                     IconButton(onClick = onCloseOverview) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ArrowLeft,
                             contentDescription = L.common.back,
                             tint = MaterialTheme.colorScheme.onSurface
                         )
@@ -2176,7 +2177,7 @@ private fun TabOverviewScreen(
                     ) {
                         Surface(
                             modifier = Modifier.size(26.dp).clearAndSetSemantics { },
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(8.dp),
                             color = Color.Transparent,
                             border = BorderStroke(1.8.dp, MaterialTheme.colorScheme.onSurface)
                         ) {
@@ -2228,7 +2229,7 @@ private fun TabOverviewScreen(
                             contentColor = MaterialTheme.colorScheme.error
                         )
                     ) {
-                        Icon(Icons.Default.DeleteOutline, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Trash, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(L.browser.screen.deleteAll, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                     }
@@ -2240,10 +2241,10 @@ private fun TabOverviewScreen(
                             containerColor = ClaudeTerracotta,
                             contentColor = Color.White
                         ),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(26.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.common.newTab, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
                     }
@@ -2286,7 +2287,7 @@ private fun TabOverviewScreen(
                     .padding(bottom = 12.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = ai.antigem.theme.AppColors.inverseSurface,
                     shadowElevation = 8.dp,
                     border = BorderStroke(1.dp, ai.antigem.theme.AppColors.border)
@@ -2401,7 +2402,7 @@ private fun TabCardView(
                 )
             }
             .clickable(role = Role.Button) { onClick() },
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = ai.antigem.theme.AppColors.card,
         border = BorderStroke(
             if (isSelected) 2.dp else 1.dp,
@@ -2425,7 +2426,7 @@ private fun TabCardView(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = if (tab.url.startsWith("https://")) Icons.Default.Lock else Icons.Rounded.Language,
+                        imageVector = if (tab.url.startsWith("https://")) ai.antigem.ui.icons.LucideIcons.Lock else ai.antigem.ui.icons.LucideIcons.Globe,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
                         tint = if (tab.url.startsWith("https://")) ai.antigem.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant
@@ -2452,7 +2453,7 @@ private fun TabCardView(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.SmartToy,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Bot,
                             contentDescription = L.browser.screen.lockedByAi,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(12.dp)
@@ -2473,7 +2474,7 @@ private fun TabCardView(
                     modifier = Modifier.size(24.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                         contentDescription = L.browser.screen.closeTab,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(15.dp)
@@ -2504,7 +2505,7 @@ private fun TabCardView(
                         modifier = Modifier.padding(8.dp)
                     ) {
                         Icon(
-                            imageVector = if (tab.url.isBlank() || tab.url == "about:blank") Icons.Rounded.Home else Icons.Rounded.Language,
+                            imageVector = if (tab.url.isBlank() || tab.url == "about:blank") ai.antigem.ui.icons.LucideIcons.House else ai.antigem.ui.icons.LucideIcons.Globe,
                             contentDescription = null,
                             tint = ClaudeTerracotta.copy(alpha = 0.5f),
                             modifier = Modifier.size(36.dp)
@@ -2564,7 +2565,7 @@ fun BrowserDiagnosticOverlay(
         contentAlignment = Alignment.Center
     ) {
         Card(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             colors = CardDefaults.cardColors(
                 containerColor = ai.antigem.theme.AppColors.card
             ),
@@ -2588,7 +2589,7 @@ fun BrowserDiagnosticOverlay(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (isStalled) Icons.Rounded.HourglassEmpty else Icons.Rounded.WarningAmber,
+                        imageVector = if (isStalled) ai.antigem.ui.icons.LucideIcons.Hourglass else ai.antigem.ui.icons.LucideIcons.TriangleAlert,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(28.dp)
@@ -2614,7 +2615,7 @@ fun BrowserDiagnosticOverlay(
                 // Failing URL Pill
                 if (targetUrl.isNotBlank() && targetUrl != "about:blank") {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = ai.antigem.theme.AppColors.fill,
                         border = BorderStroke(0.8.dp, ai.antigem.theme.AppColors.border),
                         modifier = Modifier.fillMaxWidth()
@@ -2655,7 +2656,7 @@ fun BrowserDiagnosticOverlay(
                 if (recentLogs.isNotEmpty()) {
                     Surface(
                         onClick = { showDetails = !showDetails },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = Color.Transparent,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -2675,7 +2676,7 @@ fun BrowserDiagnosticOverlay(
                                 color = ClaudeTerracotta
                             )
                             Icon(
-                                imageVector = if (showDetails) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                imageVector = if (showDetails) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(16.dp)
@@ -2685,7 +2686,7 @@ fun BrowserDiagnosticOverlay(
 
                     AnimatedVisibility(visible = showDetails) {
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = ai.antigem.theme.AppColors.fill,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -2724,21 +2725,21 @@ fun BrowserDiagnosticOverlay(
                             containerColor = ClaudeTerracotta,
                             contentColor = Color.White
                         ),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.weight(1f).height(42.dp)
                     ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.common.reload, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
 
                     OutlinedButton(
                         onClick = onSearchGoogle,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.weight(1f).height(42.dp),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                     ) {
-                        Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Search, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.common.search, fontSize = 13.sp)
                     }
@@ -2797,7 +2798,7 @@ private fun BrowserAiLockOverlay(busy: Boolean, onScreen: Boolean, onUnlock: () 
             ) {
                 if (!busy) {
                     Icon(
-                        imageVector = Icons.Rounded.Lock,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(15.dp)

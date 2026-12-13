@@ -69,12 +69,12 @@ fun FloatingDiagnosticsOverlay(
                 }
         ) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(21.dp),
                 color = ai.antigem.theme.AppColors.editorPanel.copy(alpha = 0.93f),
                 border = BorderStroke(1.dp, if (snapshot.isLagging || snapshot.agyQueued > 0) ai.antigem.theme.AppColors.danger else ai.antigem.theme.AppColors.success.copy(alpha = 0.27f)),
                 shadowElevation = 8.dp,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(21.dp))
                     .clickable { isExpanded = !isExpanded }
             ) {
                 Column(

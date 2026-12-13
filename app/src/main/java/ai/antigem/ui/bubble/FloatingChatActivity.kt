@@ -183,13 +183,13 @@ fun FloatingChatWindow(
                 Surface(
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(26.dp))
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = {} // Consume clicks inside card
                         ),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(26.dp),
                     color = MaterialTheme.colorScheme.background,
                     tonalElevation = 0.dp,
                     shadowElevation = 18.dp,

@@ -32,7 +32,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -168,7 +168,7 @@ fun ShortcutIconDialog(request: ShortcutIconPicker.Request, onDone: () -> Unit) 
                             Toast.makeText(context, L.homescreen.shortcutIcon.noAppToPickAPicture, Toast.LENGTH_SHORT).show()
                         }
                     }) {
-                        Icon(Icons.Rounded.Image, null, Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Image, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.homescreen.shortcutIcon.yourPicture)
                     }

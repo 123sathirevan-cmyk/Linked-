@@ -11,10 +11,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -157,7 +157,7 @@ fun MemoryChipView(body: String, complete: Boolean, modifier: Modifier = Modifie
 
     Surface(
         onClick = { expanded = !expanded },
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
         // TalkBack: "Expanded" / "Collapsed"
         modifier = modifier.fillMaxWidth().padding(vertical = 4.dp)
@@ -169,7 +169,7 @@ fun MemoryChipView(body: String, complete: Boolean, modifier: Modifier = Modifie
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Rounded.Psychology, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Brain, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(title, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if (summary.isNotBlank()) {
@@ -180,12 +180,12 @@ fun MemoryChipView(body: String, complete: Boolean, modifier: Modifier = Modifie
                     CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.padding(horizontal = 12.dp).size(16.dp))
                 } else if (canUndo) {
                     TextButton(onClick = { confirmUndo = true }) {
-                        Icon(Icons.AutoMirrored.Rounded.Undo, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Undo2, contentDescription = null, modifier = Modifier.size(16.dp))
                         Text(L.common.undo, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp))
                     }
                 }
                 Icon(
-                    if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                    if (expanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                     contentDescription = if (expanded) L.components.memoryChip.hideWhatWasWritten else L.components.memoryChip.showWhatWasWritten,
                     tint = muted,
                     modifier = Modifier.padding(end = 6.dp).size(20.dp)
@@ -219,7 +219,7 @@ fun MemoryChipView(body: String, complete: Boolean, modifier: Modifier = Modifie
                     if (info.text.isNotBlank()) {
                         Spacer(Modifier.height(4.dp))
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
                             modifier = Modifier.fillMaxWidth()
                         ) {

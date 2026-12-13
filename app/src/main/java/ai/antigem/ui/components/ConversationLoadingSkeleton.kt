@@ -7,12 +7,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Login
+import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.rounded.PowerSettingsNew
-import androidx.compose.material.icons.rounded.SmartToy
+import androidx.compose.material.icons.outlined.PowerSettingsNew
+import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -86,7 +86,7 @@ fun DrawerEngineWarmingUpView(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Rounded.SmartToy,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Bot,
                 contentDescription = null,
                 tint = ClaudeTerracotta,
                 modifier = Modifier.size(22.dp)
@@ -204,7 +204,7 @@ private fun ConversationLoadingSkeletonBody(
                     modifier = Modifier
                         .width(110.dp)
                         .height(20.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                         .background(brush)
                 )
 
@@ -305,7 +305,7 @@ fun SidebarChatListSkeleton(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .padding(horizontal = 10.dp, vertical = 11.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -382,7 +382,7 @@ fun NewChatSignInPromptCard(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.Person,
+                imageVector = ai.antigem.ui.icons.LucideIcons.User,
                 contentDescription = null,
                 tint = ClaudeTerracotta,
                 modifier = Modifier.size(30.dp)
@@ -413,7 +413,7 @@ fun NewChatSignInPromptCard(
 
         Button(
             onClick = onSignInClick,
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = ClaudeTerracotta,
                 contentColor = Color.White
@@ -421,7 +421,7 @@ fun NewChatSignInPromptCard(
             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.Login,
+                imageVector = ai.antigem.ui.icons.LucideIcons.LogIn,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp)
             )
@@ -446,7 +446,7 @@ fun NewChatOfflinePromptCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
     ) {
@@ -462,7 +462,7 @@ fun NewChatOfflinePromptCard(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.CloudOff,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.CloudOff,
                     contentDescription = null,
                     tint = ai.antigem.theme.AppColors.danger,
                     modifier = Modifier.size(18.dp)
@@ -550,7 +550,7 @@ fun ServerStoppedPromptCard(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Rounded.PowerSettingsNew,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Power,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                 modifier = Modifier.size(28.dp)

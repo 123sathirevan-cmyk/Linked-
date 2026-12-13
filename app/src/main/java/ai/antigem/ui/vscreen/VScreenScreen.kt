@@ -23,10 +23,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.PhoneAndroid
-import androidx.compose.material.icons.rounded.Stop
-import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -108,7 +108,7 @@ fun VScreenScreen(onClose: () -> Unit, onLeave: () -> Unit) {
     Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
         // top bar: back, title, AI-active dot, app in front
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.common.back) }
+            IconButton(onClick = onClose) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.common.back) }
             Column(Modifier.weight(1f)) {
                 Text(L.vscreen.screen.title, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 if (state.running) Text(front?.let { appLabel(context, it) } ?: L.vscreen.screen.nothingOpen, fontSize = 11.5.sp,
@@ -163,9 +163,9 @@ fun VScreenScreen(onClose: () -> Unit, onLeave: () -> Unit) {
             }
             HorizontalDivider()
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                BarButton(Icons.AutoMirrored.Rounded.Undo, L.common.back) { scope.launch { runCatching { VScreen.key(KeyEvent.KEYCODE_BACK) } } }
-                BarButton(Icons.Rounded.Apps, L.vscreen.screen.apps) { showApps = true }
-                BarButton(Icons.Rounded.PhoneAndroid, L.vscreen.screen.toMyScreen) {
+                BarButton(ai.antigem.ui.icons.LucideIcons.Undo2, L.common.back) { scope.launch { runCatching { VScreen.key(KeyEvent.KEYCODE_BACK) } } }
+                BarButton(ai.antigem.ui.icons.LucideIcons.LayoutGrid, L.vscreen.screen.apps) { showApps = true }
+                BarButton(ai.antigem.ui.icons.LucideIcons.Smartphone, L.vscreen.screen.toMyScreen) {
                     val task = here.firstOrNull()
                     if (task == null) AppToastHelper.showToast(L.vscreen.screen.nothingOpen)
                     else scope.launch {
@@ -173,7 +173,7 @@ fun VScreenScreen(onClose: () -> Unit, onLeave: () -> Unit) {
                         else AppToastHelper.showToast(L.vscreen.screen.moveFailed)
                     }
                 }
-                BarButton(Icons.Rounded.Stop, L.common.stop) {
+                BarButton(ai.antigem.ui.icons.LucideIcons.Square, L.common.stop) {
                     if (here.isNotEmpty()) confirmStop = true else scope.launch { VScreen.stop(); onClose() }
                 }
             }

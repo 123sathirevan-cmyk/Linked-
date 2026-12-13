@@ -9,7 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -84,7 +84,7 @@ internal fun PausedTab() {
                 }
             }
             if (paused.isEmpty()) {
-                item { EmptyState(Icons.Rounded.PauseCircle, L.netcap.ui.nothingPaused, L.netcap.ui.nothingPausedHint) }
+                item { EmptyState(ai.antigem.ui.icons.LucideIcons.CirclePause, L.netcap.ui.nothingPaused, L.netcap.ui.nothingPausedHint) }
             } else {
                 item { Text(L.netcap.ui.pausedNow(paused.size), color = AppColors.onBackground, fontWeight = FontWeight.SemiBold) }
                 items(paused, key = { it.id }) { p -> PausedItemCard(p) }
@@ -110,7 +110,7 @@ private fun PausedItemCard(p: NetPaused) {
     val scope = rememberCoroutineScope()
     val left = rememberSecondsLeft(p)
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(AppColors.warningContainer.copy(alpha = 0.5f))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(AppColors.warningContainer.copy(alpha = 0.5f))
             .clickable { host.navigate(NetDest.PausedEdit(p.id)) }.padding(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -182,7 +182,7 @@ internal fun PausedEditScreen(id: String) {
             if (p != null) TextButton(onClick = { scope.launch { netTry { NetcapApi.post("/v1/ui/paused/extend", JSONObject().put("id", p.id).put("seconds", 60)); NetStore.loadPaused() } } }) { Text("+60 s") }
         }
         if (p == null) {
-            EmptyState(Icons.Rounded.PlayCircle, L.netcap.ui.pausedGone, L.netcap.ui.pausedGoneHint)
+            EmptyState(ai.antigem.ui.icons.LucideIcons.CirclePlay, L.netcap.ui.pausedGone, L.netcap.ui.pausedGoneHint)
             return@Column
         }
         RequestLine(d, response = p.isResponse)

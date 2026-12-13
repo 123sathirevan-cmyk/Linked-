@@ -30,10 +30,10 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.OpenInFull
-import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.OpenInFull
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -277,9 +277,9 @@ fun CodeBlock(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(CodeBlockBgDark)
-            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
+            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
     ) {
         // Header Bar
         Row(
@@ -326,7 +326,7 @@ fun CodeBlock(
                 ) {
                     // one button that shows where a tap goes: the eye opens the preview, </> goes back to the code
                     Icon(
-                        imageVector = if (selectedTab == 1) Icons.Rounded.Code else Icons.Rounded.Visibility,
+                        imageVector = if (selectedTab == 1) ai.antigem.ui.icons.LucideIcons.CodeXml else ai.antigem.ui.icons.LucideIcons.Eye,
                         contentDescription = if (selectedTab == 1) L.components.codeBlock.showCode else L.components.codeBlock.showPreview,
                         tint = if (selectedTab == 1) ClaudeTerracotta else AppColors.codeText.copy(alpha = 0.7f),
                         modifier = Modifier.size(15.dp)
@@ -342,7 +342,7 @@ fun CodeBlock(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                             contentDescription = L.components.codeBlock.reloadPreview,
                             tint = AppColors.codeText.copy(alpha = 0.7f),
                             modifier = Modifier.size(15.dp)
@@ -357,7 +357,7 @@ fun CodeBlock(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.OpenInFull,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Maximize2,
                     contentDescription = L.components.codeBlock.fullscreen,
                     tint = AppColors.codeText.copy(alpha = 0.7f),
                     modifier = Modifier.size(14.dp)
@@ -371,7 +371,7 @@ fun CodeBlock(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                         contentDescription = if (isExpanded) L.components.codeBlock.collapseCodeBlock else L.components.codeBlock.expandFullHeight,
                         tint = if (isExpanded) ClaudeTerracotta else AppColors.codeText.copy(alpha = 0.7f),
                         modifier = Modifier.size(17.dp)
@@ -391,14 +391,14 @@ fun CodeBlock(
             ) {
                 if (isCopied) {
                     Icon(
-                        imageVector = Icons.Default.Check,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                         contentDescription = L.common.copied,
                         tint = QuotaGreen,
                         modifier = Modifier.size(16.dp)
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Rounded.ContentCopy,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                         contentDescription = L.components.codeBlock.copyCode,
                         tint = AppColors.codeText.copy(alpha = 0.7f),
                         modifier = Modifier.size(15.dp)
@@ -413,7 +413,7 @@ fun CodeBlock(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.PlayArrow,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Play,
                         contentDescription = L.components.codeBlock.runInTerminal,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(18.dp)
@@ -525,7 +525,7 @@ fun CodeBlock(
                         )
                         Spacer(modifier = Modifier.width(4.dp))
                         Icon(
-                            imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                            imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(14.dp)
@@ -578,7 +578,7 @@ fun CodeBlock(
                         },
                         navigationIcon = {
                             IconButton(onClick = { isFullscreen = false }) {
-                                Icon(Icons.Default.Close, contentDescription = L.common.close)
+                                Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close)
                             }
                         },
                         actions = {
@@ -588,7 +588,7 @@ fun CodeBlock(
                                 ) {
                                     // one button that shows where a tap goes: the eye opens the preview, </> goes back to the code
                                     Icon(
-                                        imageVector = if (selectedTab == 1) Icons.Rounded.Code else Icons.Rounded.Visibility,
+                                        imageVector = if (selectedTab == 1) ai.antigem.ui.icons.LucideIcons.CodeXml else ai.antigem.ui.icons.LucideIcons.Eye,
                                         contentDescription = if (selectedTab == 1) L.components.codeBlock.showCode else L.components.codeBlock.showPreview,
                                         tint = if (selectedTab == 1) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -596,7 +596,7 @@ fun CodeBlock(
 
                                 if (selectedTab == 1) {
                                     IconButton(onClick = { reloadKey++ }) {
-                                        Icon(Icons.Default.Refresh, contentDescription = L.common.reload)
+                                        Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = L.common.reload)
                                     }
                                 }
                             }
@@ -618,7 +618,7 @@ fun CodeBlock(
                                 }
                             ) {
                                 Icon(
-                                    imageVector = if (modalCopied) Icons.Default.Check else Icons.Rounded.ContentCopy,
+                                    imageVector = if (modalCopied) ai.antigem.ui.icons.LucideIcons.Check else ai.antigem.ui.icons.LucideIcons.Copy,
                                     contentDescription = L.components.codeBlock.copyCode,
                                     tint = if (modalCopied) QuotaGreen else MaterialTheme.colorScheme.onSurface
                                 )

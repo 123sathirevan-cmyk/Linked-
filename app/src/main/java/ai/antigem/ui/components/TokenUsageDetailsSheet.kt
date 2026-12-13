@@ -21,20 +21,20 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.DataObject
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Functions
-import androidx.compose.material.icons.rounded.Memory
-import androidx.compose.material.icons.rounded.Paid
-import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Flag
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Tag
-import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Upload
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DataObject
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Functions
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Paid
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Tag
+import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.outlined.Upload
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -97,14 +97,14 @@ fun TokenUsageDetailsSheet(usage: TokenUsage, onViewPayload: (() -> Unit)?, onDi
             // model: full id, selectable, with a copy button
             usage.model?.takeIf { it.isNotBlank() }?.let { model ->
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(c.accentAlt.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Rounded.Memory, null, tint = c.accentAlt, modifier = Modifier.size(19.dp))
+                        Box(Modifier.size(34.dp).clip(RoundedCornerShape(13.dp)).background(c.accentAlt.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+                            Icon(ai.antigem.ui.icons.LucideIcons.Cpu, null, tint = c.accentAlt, modifier = Modifier.size(19.dp))
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
@@ -116,40 +116,40 @@ fun TokenUsageDetailsSheet(usage: TokenUsage, onViewPayload: (() -> Unit)?, onDi
                         }
                         IconButton(onClick = {
                             if (SafeClipboard.copy(context, "Model", model)) Toast.makeText(context, L.components.tokenUsageDetails.modelNameCopied, Toast.LENGTH_SHORT).show()
-                        }) { Icon(Icons.Rounded.ContentCopy, L.components.tokenUsageDetails.copyModelName, tint = muted, modifier = Modifier.size(18.dp)) }
+                        }) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.components.tokenUsageDetails.copyModelName, tint = muted, modifier = Modifier.size(18.dp)) }
                     }
                 }
                 Spacer(Modifier.height(10.dp))
             }
 
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
                     val rows = buildList<Triple<ImageVector, Pair<String, String>, Color>> {
-                        add(Triple(Icons.Rounded.Download, L.components.tokenUsageDetails.inputTokens to grouped(usage.promptTokens), c.info))
-                        add(Triple(Icons.Rounded.Upload, L.components.tokenUsageDetails.outputTokens to grouped(usage.outputTokens), c.success))
+                        add(Triple(ai.antigem.ui.icons.LucideIcons.Download, L.components.tokenUsageDetails.inputTokens to grouped(usage.promptTokens), c.info))
+                        add(Triple(ai.antigem.ui.icons.LucideIcons.Upload, L.components.tokenUsageDetails.outputTokens to grouped(usage.outputTokens), c.success))
                         // the thinking part of the output, when the agent counts it apart
-                        if (usage.reasoningTokens > 0) add(Triple(Icons.Rounded.Psychology, L.components.tokenUsageDetails.reasoningTokens to grouped(usage.reasoningTokens), c.success))
+                        if (usage.reasoningTokens > 0) add(Triple(ai.antigem.ui.icons.LucideIcons.Brain, L.components.tokenUsageDetails.reasoningTokens to grouped(usage.reasoningTokens), c.success))
                         if (usage.cachedTokens > 0) {
                             val pct = if (usage.promptTokens + usage.cachedTokens > 0)
                                 (usage.cachedTokens * 100.0 / (usage.promptTokens + usage.cachedTokens)).toInt() else 0
-                            add(Triple(Icons.Rounded.Bolt, L.components.tokenUsageDetails.cacheRead to L.components.tokenUsageDetails.groupedPctOfTheInput(grouped(usage.cachedTokens), pct), c.warning))
+                            add(Triple(ai.antigem.ui.icons.LucideIcons.Zap, L.components.tokenUsageDetails.cacheRead to L.components.tokenUsageDetails.groupedPctOfTheInput(grouped(usage.cachedTokens), pct), c.warning))
                         }
-                        if (usage.cacheCreationTokens > 0) add(Triple(Icons.Rounded.Save, L.components.tokenUsageDetails.cacheWrite to grouped(usage.cacheCreationTokens), c.warning))
+                        if (usage.cacheCreationTokens > 0) add(Triple(ai.antigem.ui.icons.LucideIcons.Save, L.components.tokenUsageDetails.cacheWrite to grouped(usage.cacheCreationTokens), c.warning))
                         val total = usage.totalTokens.takeIf { it > 0 }
                             ?: (usage.promptTokens + usage.outputTokens + usage.cachedTokens + usage.cacheCreationTokens)
-                        add(Triple(Icons.Rounded.Functions, L.components.tokenUsageDetails.total to grouped(total), MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)))
-                        if (usage.durationMs > 0) add(Triple(Icons.Rounded.Timer, L.components.tokenUsageDetails.time to durationText(usage.durationMs), MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)))
-                        usage.costUsd?.takeIf { it > 0 }?.let { add(Triple(Icons.Rounded.Paid, L.components.tokenUsageDetails.cost to formatCostFull(it), c.accentTeal)) }
+                        add(Triple(ai.antigem.ui.icons.LucideIcons.Sigma, L.components.tokenUsageDetails.total to grouped(total), MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)))
+                        if (usage.durationMs > 0) add(Triple(ai.antigem.ui.icons.LucideIcons.Timer, L.components.tokenUsageDetails.time to durationText(usage.durationMs), MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)))
+                        usage.costUsd?.takeIf { it > 0 }?.let { add(Triple(ai.antigem.ui.icons.LucideIcons.CircleDollarSign, L.components.tokenUsageDetails.cost to formatCostFull(it), c.accentTeal)) }
                         // how the reply ended and was made (Claude history): plain rows, like Total and Time
                         val plain = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-                        usage.stopReason?.takeIf { it.isNotBlank() }?.let { add(Triple(Icons.Rounded.Flag, L.components.tokenUsageDetails.stopReason to it, plain)) }
-                        usage.permissionMode?.takeIf { it.isNotBlank() }?.let { add(Triple(Icons.Rounded.Shield, L.components.tokenUsageDetails.permissionMode to it, plain)) }
-                        if (usage.requestIds.isNotEmpty()) add(Triple(Icons.Rounded.Tag, L.components.tokenUsageDetails.apiRequests to
+                        usage.stopReason?.takeIf { it.isNotBlank() }?.let { add(Triple(ai.antigem.ui.icons.LucideIcons.Flag, L.components.tokenUsageDetails.stopReason to it, plain)) }
+                        usage.permissionMode?.takeIf { it.isNotBlank() }?.let { add(Triple(ai.antigem.ui.icons.LucideIcons.Shield, L.components.tokenUsageDetails.permissionMode to it, plain)) }
+                        if (usage.requestIds.isNotEmpty()) add(Triple(ai.antigem.ui.icons.LucideIcons.Hash, L.components.tokenUsageDetails.apiRequests to
                             (usage.requestIds.size.toString() + " · " + usage.requestIds.last()), plain))
                     }
                     rows.forEachIndexed { i, (icon, kv, color) ->
@@ -168,7 +168,7 @@ fun TokenUsageDetailsSheet(usage: TokenUsage, onViewPayload: (() -> Unit)?, onDi
             if (usage.apiCalls.size > 1) {
                 Spacer(Modifier.height(10.dp))
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                     modifier = Modifier.fillMaxWidth()
@@ -206,8 +206,8 @@ fun TokenUsageDetailsSheet(usage: TokenUsage, onViewPayload: (() -> Unit)?, onDi
 
             if (onViewPayload != null) {
                 Spacer(Modifier.height(12.dp))
-                OutlinedButton(onClick = { onDismiss(); onViewPayload() }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Rounded.DataObject, null, Modifier.size(16.dp))
+                OutlinedButton(onClick = { onDismiss(); onViewPayload() }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                    Icon(ai.antigem.ui.icons.LucideIcons.Braces, null, Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(L.components.tokenUsageDetails.viewRawPayload)
                 }

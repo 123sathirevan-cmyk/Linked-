@@ -31,36 +31,36 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import kotlinx.coroutines.delay
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.AddComment
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.AddComment
 import androidx.compose.material.icons.automirrored.filled.CallSplit
-import androidx.compose.material.icons.automirrored.rounded.Login
+import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.rounded.AppShortcut
-import androidx.compose.material.icons.rounded.Archive
-import androidx.compose.material.icons.rounded.Unarchive
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.outlined.AppShortcut
+import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.Unarchive
+import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.rounded.ChatBubbleOutline
-import androidx.compose.material.icons.rounded.Cloud
-import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Cloud
+import androidx.compose.material.icons.outlined.Public
 import ai.antigem.ui.components.AppToastHelper
 import ai.antigem.ui.components.ChatToastType
 import android.widget.Toast
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -81,11 +81,11 @@ import coil.request.ImageRequest
 import ai.antigem.data.remote.AgyHubClient
 import ai.antigem.domain.model.Conversation
 import androidx.compose.foundation.border
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Description
 import ai.antigem.theme.ClaudeTerracotta
 import ai.antigem.theme.GeminiBlue
-import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.outlined.Share
 import ai.antigem.ui.components.ConversationExportHelper
 import ai.antigem.ui.components.ConversationShareHelper
 import ai.antigem.ui.components.DrawerEngineWarmingUpView
@@ -395,7 +395,7 @@ fun ChatHistoryDrawer(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -507,7 +507,7 @@ fun ChatHistoryDrawer(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.PowerSettingsNew,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Power,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(24.dp)
@@ -587,10 +587,10 @@ fun ChatHistoryDrawer(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError
                     ),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(13.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.PowerSettingsNew,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Power,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
@@ -601,13 +601,13 @@ fun ChatHistoryDrawer(
             dismissButton = {
                 TextButton(
                     onClick = { showExitConfirmDialog = false },
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(13.dp)
                 ) {
                     Text(L.common.cancel, fontSize = 13.5.sp)
                 }
             },
             containerColor = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(18.dp)
+            shape = RoundedCornerShape(23.dp)
         )
     }
 
@@ -679,7 +679,7 @@ fun ChatHistoryDrawer(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.PowerSettingsNew,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Power,
                         contentDescription = L.drawer.chatHistoryDrawer.exitApp,
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.75f),
                         modifier = Modifier.size(19.dp)
@@ -687,16 +687,16 @@ fun ChatHistoryDrawer(
                 }
 
                 // New chat (the same as the chat's own new-chat button; closes the sidebar)
-                HeaderIcon(Icons.Rounded.AddComment, L.chat.screen.newChat, active = false, onClick = onNewChat)
+                HeaderIcon(ai.antigem.ui.icons.LucideIcons.MessageSquarePlus, L.chat.screen.newChat, active = false, onClick = onNewChat)
 
                 // ⋮: search, workspace grouping, archive. Tinted while grouping or the archive is on (both hidden in it)
                 Box {
                     var headerMenu by remember { mutableStateOf(false) }
-                    HeaderIcon(Icons.Default.MoreVert, L.common.options, active = groupByWorkspace || showArchived) { headerMenu = true }
+                    HeaderIcon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.options, active = groupByWorkspace || showArchived) { headerMenu = true }
                     DropdownMenu(
                         expanded = headerMenu,
                         onDismissRequest = { headerMenu = false },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
                         modifier = Modifier.widthIn(min = 210.dp)
@@ -714,16 +714,16 @@ fun ChatHistoryDrawer(
                                 }
                             )
                         }
-                        MenuItem(Icons.Default.Search, L.common.search, active = isSearchActive || searchQuery.isNotBlank()) {
+                        MenuItem(ai.antigem.ui.icons.LucideIcons.Search, L.common.search, active = isSearchActive || searchQuery.isNotBlank()) {
                             isSearchActive = true
                         }
                         MenuItem(
-                            if (groupByWorkspace) Icons.Default.Folder else Icons.Rounded.FolderOpen,
+                            if (groupByWorkspace) ai.antigem.ui.icons.LucideIcons.Folder else ai.antigem.ui.icons.LucideIcons.FolderOpen,
                             if (groupByWorkspace) L.drawer.chatHistoryDrawer.disableWorkspaceGrouping else L.drawer.chatHistoryDrawer.groupByWorkspace,
                             active = groupByWorkspace
                         ) { onToggleGroupByWorkspace(!groupByWorkspace) }
                         MenuItem(
-                            Icons.Rounded.Archive,
+                            ai.antigem.ui.icons.LucideIcons.Archive,
                             if (showArchived) L.drawer.chatHistoryDrawer.showChats else L.drawer.chatHistoryDrawer.showArchivedChats,
                             active = showArchived
                         ) { onToggleShowArchived(!showArchived) }
@@ -742,7 +742,7 @@ fun ChatHistoryDrawer(
                 exit = shrinkVertically() + fadeOut()
             ) {
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(
                         1.dp,
@@ -761,7 +761,7 @@ fun ChatHistoryDrawer(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Search,
                             contentDescription = null,
                             tint = if (searchQuery.isNotBlank()) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                             modifier = Modifier.size(18.dp)
@@ -802,7 +802,7 @@ fun ChatHistoryDrawer(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Tune,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.SlidersHorizontal,
                                 contentDescription = L.drawer.chatHistoryDrawer.advancedSearch,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                                 modifier = Modifier.size(17.dp)
@@ -818,7 +818,7 @@ fun ChatHistoryDrawer(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                 contentDescription = L.common.close,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                 modifier = Modifier.size(16.dp)
@@ -888,7 +888,7 @@ fun ChatHistoryDrawer(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Archive,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Archive,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(15.dp)
@@ -906,7 +906,7 @@ fun ChatHistoryDrawer(
                         fontSize = 11.5.sp,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
                             .clickable { onToggleShowArchived(false) }
                             .padding(horizontal = 8.dp, vertical = 3.dp)
                     )
@@ -971,7 +971,7 @@ fun ChatHistoryDrawer(
                             Spacer(modifier = Modifier.height(12.dp))
                             Button(
                                 onClick = onRetry,
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                             ) {
                                 Text(L.common.retry, fontSize = 12.5.sp)
@@ -1073,7 +1073,7 @@ fun ChatHistoryDrawer(
                                                 .then(
                                                     if (chats.size > 5) {
                                                         Modifier
-                                                            .clip(RoundedCornerShape(6.dp))
+                                                            .clip(RoundedCornerShape(8.dp))
                                                             .clickable {
                                                                 expandedGroups =
                                                                     if (isExpanded) expandedGroups - groupName else expandedGroups + groupName
@@ -1085,9 +1085,9 @@ fun ChatHistoryDrawer(
                                         ) {
                                             Icon(
                                                 imageVector = when (groupName) {
-                                                    PINNED_GROUP -> Icons.Rounded.PushPin
-                                                    "General" -> Icons.Rounded.Public
-                                                    else -> Icons.Default.Folder
+                                                    PINNED_GROUP -> ai.antigem.ui.icons.LucideIcons.Pin
+                                                    "General" -> ai.antigem.ui.icons.LucideIcons.Globe
+                                                    else -> ai.antigem.ui.icons.LucideIcons.Folder
                                                 },
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
@@ -1110,7 +1110,7 @@ fun ChatHistoryDrawer(
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Surface(
-                                                shape = RoundedCornerShape(10.dp),
+                                                shape = RoundedCornerShape(13.dp),
                                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
                                             ) {
                                                 Text(
@@ -1124,7 +1124,7 @@ fun ChatHistoryDrawer(
                                             if (chats.size > 5) {
                                                 Spacer(modifier = Modifier.weight(1f))
                                                 Icon(
-                                                    imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                                    imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                                     contentDescription = null,
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                                     modifier = Modifier.size(16.dp)
@@ -1202,7 +1202,7 @@ fun ChatHistoryDrawer(
                                                 )
                                                 Spacer(modifier = Modifier.width(2.dp))
                                                 Icon(
-                                                    imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                                    imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                                     contentDescription = null,
                                                     tint = ClaudeTerracotta,
                                                     modifier = Modifier.size(14.dp)
@@ -1233,12 +1233,12 @@ fun ChatHistoryDrawer(
                 // Settings on left: icon only, same style as the Themes button next to it
                 Surface(
                     onClick = onOpenSettings,
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = Color.Transparent,
                     modifier = Modifier.padding(end = 4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Settings,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Settings,
                         contentDescription = L.common.settings,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                         modifier = Modifier.padding(8.dp).size(20.dp)
@@ -1249,12 +1249,12 @@ fun ChatHistoryDrawer(
                 if (onOpenThemes != null) {
                     Surface(
                         onClick = onOpenThemes,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = Color.Transparent,
                         modifier = Modifier.padding(end = 4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Palette,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Palette,
                             contentDescription = L.common.themes,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                             modifier = Modifier.padding(8.dp).size(20.dp)
@@ -1266,12 +1266,12 @@ fun ChatHistoryDrawer(
                 val miniAppsContext = androidx.compose.ui.platform.LocalContext.current
                 Surface(
                     onClick = { miniAppsContext.startActivity(android.content.Intent(miniAppsContext, ai.antigem.ui.miniapps.MiniAppsActivity::class.java)) },
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = Color.Transparent,
                     modifier = Modifier.padding(end = 4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Apps,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.LayoutGrid,
                         contentDescription = L.drawer.chatHistoryDrawer.miniApps,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                         modifier = Modifier.padding(8.dp).size(20.dp)
@@ -1290,7 +1290,7 @@ fun ChatHistoryDrawer(
                 } else if (isAuthBusy) {
                     Surface(
                         onClick = { showSigningInProgressDialog = true },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(18.dp),
                         color = ClaudeTerracotta.copy(alpha = 0.12f),
                         modifier = Modifier.height(30.dp)
                     ) {
@@ -1318,7 +1318,7 @@ fun ChatHistoryDrawer(
                             // Profile avatar button with real display name
                             Surface(
                                 onClick = { showProfileDialog = true },
-                                shape = RoundedCornerShape(20.dp),
+                                shape = RoundedCornerShape(26.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                                 border = androidx.compose.foundation.BorderStroke(
                                     1.dp,
@@ -1396,7 +1396,7 @@ fun ChatHistoryDrawer(
                             FilledTonalButton(
                                 onClick = onLogin,
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(18.dp),
                                 colors = ButtonDefaults.filledTonalButtonColors(
                                     containerColor = ClaudeTerracotta.copy(alpha = 0.15f),
                                     contentColor = ClaudeTerracotta
@@ -1404,7 +1404,7 @@ fun ChatHistoryDrawer(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(32.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.Login,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.LogIn,
                                     contentDescription = L.drawer.chatHistoryDrawer.signIn,
                                     modifier = Modifier.size(15.dp)
                                 )
@@ -1422,7 +1422,7 @@ fun ChatHistoryDrawer(
                             val statusObj = systemConnectionState.status
                             Surface(
                                 onClick = if (statusObj == ai.antigem.data.remote.SystemStatus.OFFLINE || statusObj == ai.antigem.data.remote.SystemStatus.ERROR) onRetry else onCheckAuth,
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(18.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                                 modifier = Modifier.height(30.dp)
                             ) {
@@ -1545,7 +1545,7 @@ private fun DateSectionHeader(section: DateSection, first: Boolean) {
     ) {
         if (section == DateSection.PINNED) {
             Icon(
-                imageVector = Icons.Rounded.PushPin,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Pin,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.size(13.dp)
@@ -1649,7 +1649,7 @@ private fun ChatHistoryItemRow(
                 top = if (isSubagent) 1.dp else 2.dp,
                 bottom = if (isSubagent) 1.dp else 2.dp
             )
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(
                 if (isSelected) MaterialTheme.colorScheme.surfaceVariant
                 else Color.Transparent
@@ -1676,7 +1676,7 @@ private fun ChatHistoryItemRow(
         if (isSubagent) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.CallSplit,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.GitBranch,
                     contentDescription = L.drawer.chatHistoryDrawer.subagent,
                     // a selected subagent keeps its agent's colour (white for Antigravity)
                     tint = if (!isSelected) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f) else when (conv.agent) {
@@ -1706,7 +1706,7 @@ private fun ChatHistoryItemRow(
                     member != null -> ai.antigem.ui.teams.MemberFace(member, 19.dp)
                     isJarvis -> ai.antigem.ui.jarvis.JarvisBotIcon(19.dp, ai.antigem.ui.jarvis.Cyan.copy(alpha = if (isSelected) 1f else 0.85f))
                     conv.isCloud -> Icon(
-                        imageVector = Icons.Rounded.Cloud,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Cloud,
                         contentDescription = L.drawer.chatHistoryDrawer.cloudChat,
                         tint = GeminiBlue.copy(alpha = if (isSelected) 1f else 0.85f),
                         modifier = Modifier.size(17.dp)
@@ -1752,7 +1752,7 @@ private fun ChatHistoryItemRow(
             ) {
                 if (subagents.isNotEmpty()) {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         color = if (isSubagentsExpanded) ClaudeTerracotta.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant.copy(
                             alpha = 0.7f
                         ),
@@ -1761,7 +1761,7 @@ private fun ChatHistoryItemRow(
                             if (isSubagentsExpanded) ClaudeTerracotta.copy(alpha = 0.4f) else Color.Transparent
                         ),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(16.dp))
                             .clickable { onToggleSubagents?.invoke() }
                     ) {
                         Row(
@@ -1776,7 +1776,7 @@ private fun ChatHistoryItemRow(
                             )
                             Spacer(modifier = Modifier.width(2.dp))
                             Icon(
-                                imageVector = if (isSubagentsExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                imageVector = if (isSubagentsExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                 contentDescription = if (isSubagentsExpanded) L.drawer.chatHistoryDrawer.collapseSubagents else L.drawer.chatHistoryDrawer.expandSubagents,
                                 tint = if (isSubagentsExpanded) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(13.dp)
@@ -1787,7 +1787,7 @@ private fun ChatHistoryItemRow(
 
                 if (isPinned) {
                     Icon(
-                        imageVector = Icons.Rounded.PushPin,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Pin,
                         contentDescription = L.drawer.chatHistoryDrawer.pinned,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                         modifier = Modifier.size(12.dp)
@@ -1927,14 +1927,14 @@ internal fun chatActionGroups(
         }
     // organize · share and export · more · delete
     val organize = buildList {
-        if (onTogglePin != null) add(action(Icons.Rounded.PushPin, if (isPinned) L.drawer.chatHistoryDrawer.unpin else L.drawer.chatHistoryDrawer.pinToTop) {
+        if (onTogglePin != null) add(action(ai.antigem.ui.icons.LucideIcons.Pin, if (isPinned) L.drawer.chatHistoryDrawer.unpin else L.drawer.chatHistoryDrawer.pinToTop) {
             onTogglePin()
             AppToastHelper.showToast(if (isPinned) L.drawer.chatHistoryDrawer.chatUnpinned else L.drawer.chatHistoryDrawer.chatPinned, ChatToastType.SUCCESS)
         })
         // every agent: AGY renames go to the daemon annotations
-        if (claudeActions != null) add(action(Icons.Rounded.Edit, L.common.rename, run = onRename))
+        if (claudeActions != null) add(action(ai.antigem.ui.icons.LucideIcons.Pencil, L.common.rename, run = onRename))
         if (claudeActions != null && !conv.readOnly) add(action(
-            if (conv.archived) Icons.Rounded.Unarchive else Icons.Rounded.Archive,
+            if (conv.archived) ai.antigem.ui.icons.LucideIcons.ArchiveRestore else ai.antigem.ui.icons.LucideIcons.Archive,
             if (conv.archived) L.drawer.chatHistoryDrawer.unarchive else L.drawer.chatHistoryDrawer.archive
         ) {
             claudeActions.archive(conv.id, !conv.archived)
@@ -1942,7 +1942,7 @@ internal fun chatActionGroups(
         })
     }
     val share = buildList {
-        add(action(Icons.Rounded.Share, L.common.share, ClaudeTerracotta) {
+        add(action(ai.antigem.ui.icons.LucideIcons.Share2, L.common.share, ClaudeTerracotta) {
             AppToastHelper.showToast(L.drawer.chatHistoryDrawer.preparingAntigemShare, ChatToastType.INFO)
             scope.launch(Dispatchers.IO) {
                 ConversationShareHelper.shareConversation(
@@ -1954,7 +1954,7 @@ internal fun chatActionGroups(
                 )
             }
         })
-        add(action(Icons.Rounded.Description, L.drawer.chatHistoryDrawer.exportMarkdownMd, GeminiBlue) {
+        add(action(ai.antigem.ui.icons.LucideIcons.FileText, L.drawer.chatHistoryDrawer.exportMarkdownMd, GeminiBlue) {
             AppToastHelper.showToast(L.drawer.chatHistoryDrawer.exportingMarkdown, ChatToastType.INFO)
             scope.launch(Dispatchers.IO) {
                 ConversationExportHelper.exportConversation(
@@ -1967,7 +1967,7 @@ internal fun chatActionGroups(
                 )
             }
         })
-        add(action(Icons.Rounded.Code, L.drawer.chatHistoryDrawer.exportStandaloneHtml, ai.antigem.theme.AppColors.success) {
+        add(action(ai.antigem.ui.icons.LucideIcons.CodeXml, L.drawer.chatHistoryDrawer.exportStandaloneHtml, ai.antigem.theme.AppColors.success) {
             AppToastHelper.showToast(L.drawer.chatHistoryDrawer.exportingHtml, ChatToastType.INFO)
             scope.launch(Dispatchers.IO) {
                 ConversationExportHelper.exportConversation(
@@ -1981,26 +1981,26 @@ internal fun chatActionGroups(
             }
         })
         // an icon on the home screen that opens this chat (Settings → Home screen has widgets too)
-        if (!conv.readOnly && conv.parentConversationId == null) add(action(Icons.Rounded.AppShortcut, L.common.addToHomeScreen) {
+        if (!conv.readOnly && conv.parentConversationId == null) add(action(ai.antigem.ui.icons.LucideIcons.AppWindow, L.common.addToHomeScreen) {
             ai.antigem.data.homescreen.HomeShortcuts.pinChat(context, conv.id, conv.agent, conv.title)
         })
     }
     val more = buildList {
-        if (!conv.readOnly) add(action(Icons.AutoMirrored.Filled.CallSplit, L.drawer.chatHistoryDrawer.forkConversation, ClaudeTerracotta) {
+        if (!conv.readOnly) add(action(ai.antigem.ui.icons.LucideIcons.GitBranch, L.drawer.chatHistoryDrawer.forkConversation, ClaudeTerracotta) {
             onForkConversation(conv.id)
         })
-        if (isClaudeConv && claudeActions != null && !conv.readOnly) add(action(Icons.Rounded.Refresh, L.drawer.chatHistoryDrawer.restartChat) {
+        if (isClaudeConv && claudeActions != null && !conv.readOnly) add(action(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.drawer.chatHistoryDrawer.restartChat) {
             claudeActions.restart(conv.id) { msg ->
                 scope.launch { android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show() }
             }
         })
-        add(action(Icons.Rounded.ContentCopy, L.drawer.chatHistoryDrawer.copyConversationId) {
+        add(action(ai.antigem.ui.icons.LucideIcons.Copy, L.drawer.chatHistoryDrawer.copyConversationId) {
             if (SafeClipboard.copy(context, "Conversation ID", conv.id)) AppToastHelper.showToast(L.drawer.chatHistoryDrawer.conversationIdCopied, ChatToastType.SUCCESS)
         })
     }
     // a running subagent is still being written: the bridge refuses to delete it
     val delete = buildList {
-        if (!conv.readOnly || !conv.isRunning) add(action(Icons.Default.Delete, L.drawer.chatHistoryDrawer.deleteConversation2, MaterialTheme.colorScheme.error, danger = true) {
+        if (!conv.readOnly || !conv.isRunning) add(action(ai.antigem.ui.icons.LucideIcons.Trash2, L.drawer.chatHistoryDrawer.deleteConversation2, MaterialTheme.colorScheme.error, danger = true) {
             onRequestDelete(conv)
         })
     }
@@ -2021,7 +2021,7 @@ internal fun DeleteChatDialog(targetConv: Conversation, onDismiss: () -> Unit, o
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Trash2,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(24.dp)
@@ -2056,10 +2056,10 @@ internal fun DeleteChatDialog(targetConv: Conversation, onDismiss: () -> Unit, o
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError
                 ),
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(13.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Trash2,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp)
                 )
@@ -2070,13 +2070,13 @@ internal fun DeleteChatDialog(targetConv: Conversation, onDismiss: () -> Unit, o
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(13.dp)
             ) {
                 Text(L.common.cancel, fontSize = 13.5.sp)
             }
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shape = RoundedCornerShape(18.dp)
+        shape = RoundedCornerShape(23.dp)
     )
 }
 
@@ -2121,7 +2121,7 @@ private fun ChatActionsSheet(title: String, groups: List<List<ChatAction>>, onDi
             groups.forEachIndexed { groupIndex, group ->
                 if (groupIndex > 0) Spacer(modifier = Modifier.height(10.dp))
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                     modifier = Modifier.fillMaxWidth()
@@ -2187,7 +2187,7 @@ fun ChatHeaderActionsMenu(
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
         modifier = Modifier.widthIn(min = 220.dp, max = 300.dp)
@@ -2302,7 +2302,7 @@ fun SearchChatsDialog(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .fillMaxHeight(0.82f),
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
             shadowElevation = 12.dp,
@@ -2326,12 +2326,12 @@ fun SearchChatsDialog(
                         Box(
                             modifier = Modifier
                                 .size(34.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(ClaudeTerracotta.copy(alpha = 0.15f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Search,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Search,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(18.dp)
@@ -2357,7 +2357,7 @@ fun SearchChatsDialog(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Close,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.X,
                             contentDescription = L.common.close,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp)
@@ -2369,7 +2369,7 @@ fun SearchChatsDialog(
 
                 // Search input bar
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(
                         1.5.dp,
@@ -2386,7 +2386,7 @@ fun SearchChatsDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Search,
                             contentDescription = null,
                             tint = if (query.isNotBlank()) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant.copy(
                                 alpha = 0.6f
@@ -2422,7 +2422,7 @@ fun SearchChatsDialog(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                     contentDescription = L.common.clear,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(15.dp)
@@ -2446,7 +2446,7 @@ fun SearchChatsDialog(
                     listOf("All", "Today", "Past 7d", "Past 30d").forEach { timeLabel ->
                         val isSelected = selectedTimeFilter == timeLabel
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant.copy(
                                 alpha = 0.35f
                             ),
@@ -2457,7 +2457,7 @@ fun SearchChatsDialog(
                                 )
                             ),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .selectable(selected = isSelected, role = Role.RadioButton) { selectedTimeFilter = timeLabel }
                         ) {
                             Text(
@@ -2489,7 +2489,7 @@ fun SearchChatsDialog(
                         workspaces.forEach { wsName ->
                             val isSelected = selectedWorkspaceFilter == wsName
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant.copy(
                                     alpha = 0.35f
                                 ),
@@ -2500,7 +2500,7 @@ fun SearchChatsDialog(
                                     )
                                 ),
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .selectable(selected = isSelected, role = Role.RadioButton) { selectedWorkspaceFilter = wsName }
                             ) {
                                 Row(
@@ -2510,7 +2510,7 @@ fun SearchChatsDialog(
                                 ) {
                                     if (wsName != "All") {
                                         Icon(
-                                            imageVector = Icons.Default.Folder,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Folder,
                                             contentDescription = null,
                                             tint = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(
                                                 alpha = 0.6f
@@ -2557,7 +2557,7 @@ fun SearchChatsDialog(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.ChatBubbleOutline,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.MessageSquare,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                 modifier = Modifier.size(40.dp)
@@ -2584,7 +2584,7 @@ fun SearchChatsDialog(
                         items(results, key = { it.id }) { conv ->
                             val isSelected = conv.id == currentConversationId
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(13.dp),
                                 color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceVariant.copy(
                                     alpha = 0.35f
                                 ),
@@ -2596,7 +2596,7 @@ fun SearchChatsDialog(
                                 ),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(13.dp))
                                     .clickable {
                                         Log.d(
                                             "CHAT_OPEN_DEBUG",
@@ -2662,7 +2662,7 @@ fun SearchChatsDialog(
                                                     horizontalArrangement = Arrangement.spacedBy(3.dp)
                                                 ) {
                                                     Icon(
-                                                        imageVector = Icons.Default.Folder,
+                                                        imageVector = ai.antigem.ui.icons.LucideIcons.Folder,
                                                         contentDescription = null,
                                                         modifier = Modifier.size(11.dp),
                                                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -2734,9 +2734,9 @@ private fun JarvisNewChatRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(accent.copy(alpha = 0.09f))
-            .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+            .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
             .clickable { onNew(null) }
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -2750,6 +2750,6 @@ private fun JarvisNewChatRow(
                 fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), maxLines = 2
             )
         }
-        Icon(Icons.Filled.Add, contentDescription = L.drawer.chatHistoryDrawer.newJarvisChat, tint = accent)
+        Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = L.drawer.chatHistoryDrawer.newJarvisChat, tint = accent)
     }
 }

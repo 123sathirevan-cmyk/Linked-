@@ -22,19 +22,19 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Cloud
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.OpenInBrowser
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.outlined.Cloud
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.OpenInBrowser
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -169,7 +169,7 @@ fun AgyCloudSettingsCard(modifier: Modifier = Modifier) {
     dialogTab?.let { CloudProjectsDialog(initialTab = it, onStartChatIn = null, onDismiss = { dialogTab = null }) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -180,7 +180,7 @@ fun AgyCloudSettingsCard(modifier: Modifier = Modifier) {
                         SettingsSection.AGY_CLOUD, L.cloud.agyCloudUi.cloudAgents, hint = L.cloud.agyCloudUi.antigravityChatsCanRunOnA, keywords = "remote vm google machine"
                     ).toggleRowSemantics(enabled, { AgyCloud.setEnabled(it) })
                 ) {
-                    Icon(Icons.Rounded.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(L.cloud.agyCloudUi.cloudAgents, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
                     Switch(checked = enabled, onCheckedChange = { AgyCloud.setEnabled(it) }, modifier = Modifier.mergedIntoRow())
@@ -200,14 +200,14 @@ fun AgyCloudSettingsCard(modifier: Modifier = Modifier) {
         }
         if (enabled) {
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column {
                     SearchableSetting(SettingsSection.AGY_CLOUD, L.cloud.agyCloudUi.cloudProjectsRepos, keywords = "repositories github vm") {
                         CloudSettingsRow(
-                            icon = Icons.Rounded.Cloud,
+                            icon = ai.antigem.ui.icons.LucideIcons.Cloud,
                             title = L.cloud.agyCloudUi.cloudProjectsRepos,
                             value = when {
                                 loading && projects.isEmpty() -> L.common.loading
@@ -221,7 +221,7 @@ fun AgyCloudSettingsCard(modifier: Modifier = Modifier) {
                     HorizontalDivider(Modifier.padding(start = 48.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
                     SearchableSetting(SettingsSection.AGY_CLOUD, L.cloud.agyCloudUi.connectionsGithubDrive, keywords = "link accounts google plugins") {
                         CloudSettingsRow(
-                            icon = Icons.Rounded.Link,
+                            icon = ai.antigem.ui.icons.LucideIcons.Link,
                             title = L.cloud.agyCloudUi.connectionsGithubDrive,
                             value = when {
                                 !githubChecked -> "…"
@@ -254,7 +254,7 @@ private fun CloudSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVect
             Text(value, fontSize = 12.5.sp, color = subtle(), maxLines = 1)
         }
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
+            ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
             modifier = Modifier.padding(start = 2.dp).size(20.dp)
         )
     }
@@ -282,7 +282,7 @@ fun LazyListScope.cloudProjectsSection(
 ) {
     item(key = "cloud_header") {
         Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(16.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
             Column(Modifier.weight(1f)) {
                 Text(L.cloud.agyCloudUi.cloud, fontWeight = FontWeight.Bold, fontSize = 13.5.sp)
@@ -297,16 +297,16 @@ fun LazyListScope.cloudProjectsSection(
     items(projects, key = { "cloud_" + it.id }) { p ->
         val on = p.id == selectedId
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = if (on) GeminiBlue.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.32f),
             border = BorderStroke(1.5.dp, if (on) GeminiBlue.copy(alpha = 0.7f) else Color.Transparent),
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onSelect(p.id) }
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { onSelect(p.id) }
         ) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier.size(34.dp).clip(CircleShape).background(GeminiBlue.copy(alpha = if (on) 0.25f else 0.12f)),
                     contentAlignment = Alignment.Center
-                ) { Icon(if (on) Icons.Rounded.Check else Icons.Rounded.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(17.dp)) }
+                ) { Icon(if (on) ai.antigem.ui.icons.LucideIcons.Check else ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(17.dp)) }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(p.name, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -317,13 +317,13 @@ fun LazyListScope.cloudProjectsSection(
     }
     item(key = "cloud_new") {
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = Color.Transparent,
             border = BorderStroke(1.dp, GeminiBlue.copy(alpha = 0.45f)),
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = onCreate)
+            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(onClick = onCreate)
         ) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Add, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(L.cloud.agyCloudUi.newCloudProject, color = GeminiBlue, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
             }
@@ -372,13 +372,13 @@ fun CloudProjectsDialog(
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.systemBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(22.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(L.cloud.agyCloudUi.cloudAgents, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                         Text(L.cloud.agyCloudUi.antigravityRemoteAgentsGoogleAiPro, fontSize = 11.5.sp, color = subtle())
                     }
-                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
                 }
                 TabRow(selectedTabIndex = tab, containerColor = Color.Transparent) {
                     Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(L.common.projects) })
@@ -393,13 +393,13 @@ fun CloudProjectsDialog(
                         Button(
                             onClick = { editor = EditorTarget.New },
                             colors = ButtonDefaults.buttonColors(containerColor = GeminiBlue),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(16.dp)
                         ) {
-                            Icon(Icons.Rounded.Add, null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.cloud.agyCloudUi.newCloudProject)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.cloud.agyCloudUi.newCloudProject)
                         }
                         Spacer(Modifier.weight(1f))
                         if (loading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                        else IconButton(onClick = { scope.launch { AgyCloud.refreshProjects() } }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+                        else IconButton(onClick = { scope.launch { AgyCloud.refreshProjects() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
                     }
                     if (error != null) Text(error!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(vertical = 6.dp))
                     LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 8.dp)) {
@@ -502,14 +502,14 @@ private fun ProjectCard(
     onDelete: () -> Unit
 ) {
     var menu by remember { mutableStateOf(false) }
-    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(p.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Box {
-                    IconButton(onClick = { menu = true }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(Icons.Rounded.MoreVert, L.common.more, modifier = Modifier.size(18.dp)) }
+                    IconButton(onClick = { menu = true }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, modifier = Modifier.size(18.dp)) }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text(L.common.rename) }, onClick = { menu = false; onRename() })
                         DropdownMenuItem(text = { Text(L.common.delete, color = MaterialTheme.colorScheme.error) }, onClick = { menu = false; onDelete() })
@@ -520,17 +520,17 @@ private fun ProjectCard(
             if (p.repos.isEmpty()) Text(L.cloud.agyCloudUi.noReposTheAgentStartsIn, fontSize = 12.sp, color = subtle())
             p.repos.forEach { r ->
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 1.dp)) {
-                    if (r.is_private) Icon(Icons.Rounded.Lock, L.common.private, tint = subtle(), modifier = Modifier.size(12.dp))
+                    if (r.is_private) Icon(ai.antigem.ui.icons.LucideIcons.Lock, L.common.private, tint = subtle(), modifier = Modifier.size(12.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(r.display_name.ifBlank { r.resource_id }, fontSize = 12.5.sp, fontFamily = FontFamily.Monospace)
                 }
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (onNewChat != null) Button(onClick = onNewChat, colors = ButtonDefaults.buttonColors(containerColor = GeminiBlue), shape = RoundedCornerShape(12.dp)) {
+                if (onNewChat != null) Button(onClick = onNewChat, colors = ButtonDefaults.buttonColors(containerColor = GeminiBlue), shape = RoundedCornerShape(16.dp)) {
                     Text(L.cloud.agyCloudUi.newChatHere, fontSize = 13.sp)
                 }
-                OutlinedButton(onClick = onRepos, shape = RoundedCornerShape(12.dp)) { Text(L.cloud.agyCloudUi.repos, fontSize = 13.sp) }
+                OutlinedButton(onClick = onRepos, shape = RoundedCornerShape(16.dp)) { Text(L.cloud.agyCloudUi.repos, fontSize = 13.sp) }
             }
         }
     }
@@ -586,7 +586,7 @@ private fun CloudProjectEditor(
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(L.cloud.agyCloudUi.githubRepos, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { reload++ }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)) { Icon(Icons.Rounded.Refresh, L.common.reload, modifier = Modifier.size(18.dp)) }
+                    IconButton(onClick = { reload++ }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.reload, modifier = Modifier.size(18.dp)) }
                 }
                 when {
                     notConnected -> {
@@ -608,7 +608,7 @@ private fun CloudProjectEditor(
                         items(all, key = { it.resource_id }) { r ->
                             val on = r.resource_id in picked
                             Row(
-                                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
                                     .clickable { picked = if (on) picked - r.resource_id else picked + r.resource_id }
                                     .semantics { role = Role.Checkbox; toggleableState = ToggleableState(on) },
                                 verticalAlignment = Alignment.CenterVertically
@@ -671,14 +671,14 @@ private fun ConnectionsTab(modifier: Modifier) {
                 L.cloud.agyCloudUi.connectOpensAntigravitysPageForIt,
                 fontSize = 12.sp, color = subtle(), lineHeight = 16.sp, modifier = Modifier.weight(1f)
             )
-            IconButton(enabled = !loading, onClick = { reload++ }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+            IconButton(enabled = !loading, onClick = { reload++ }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
         }
         if (error != null) Text(error!!, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 6.dp))
         if (loading && plugins == null) CircularProgressIndicator(Modifier.padding(16.dp).size(22.dp), strokeWidth = 2.dp)
         if (!loading && plugins == null && error != null) {
             Spacer(Modifier.height(10.dp))
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -691,7 +691,7 @@ private fun ConnectionsTab(modifier: Modifier) {
                                 .onSuccess { connecting = true }
                                 .onFailure { error = L.chat.screen.couldntOpenTheBrowserMessage(it.message.orEmpty()) }
                         }) {
-                            Icon(Icons.Rounded.OpenInBrowser, null, modifier = Modifier.size(16.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(L.cloud.agyCloudUi.openWebPage)
                         }
@@ -701,7 +701,7 @@ private fun ConnectionsTab(modifier: Modifier) {
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 8.dp)) {
             items(plugins.orEmpty(), key = { it.id }) { p ->
-                Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f), modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f), modifier = Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(p.name, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -755,12 +755,12 @@ fun CloudChatStrip(projectName: String?, onProject: () -> Unit, onPreview: () ->
             Modifier.weight(1f).clip(RoundedCornerShape(50)).clickable(onClick = onProject).padding(horizontal = 6.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Rounded.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(15.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(15.dp))
             Spacer(Modifier.width(5.dp))
             Text(projectName ?: L.cloud.agyCloudUi.cloud, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = GeminiBlue, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        StripChip(Icons.Rounded.Visibility, L.common.preview, onPreview)
-        StripChip(Icons.Rounded.Terminal, L.common.run, onRunCommand)
+        StripChip(ai.antigem.ui.icons.LucideIcons.Eye, L.common.preview, onPreview)
+        StripChip(ai.antigem.ui.icons.LucideIcons.Terminal, L.common.run, onRunCommand)
     }
 }
 
@@ -785,7 +785,7 @@ fun CloudRunCommandDialog(onRun: (String) -> Unit, onDismiss: () -> Unit) {
     val examples = listOf("git status", "npm run build", "npm test", "ls -la")
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.Terminal, null) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Terminal, null) },
         title = { Text(L.cloud.agyCloudUi.runACommandInTheCloud) },
         text = {
             Column {
@@ -808,7 +808,7 @@ fun CloudRunCommandDialog(onRun: (String) -> Unit, onDismiss: () -> Unit) {
         },
         confirmButton = {
             TextButton(enabled = cmd.isNotBlank(), onClick = { onRun(cmd.trim()); onDismiss() }) {
-                Icon(Icons.Rounded.PlayArrow, null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.common.run)
+                Icon(ai.antigem.ui.icons.LucideIcons.Play, null, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.common.run)
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(L.common.cancel) } }

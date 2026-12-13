@@ -480,7 +480,7 @@ fun IdeScreen(
                             }
                         }) {
                             Icon(
-                                imageVector = Icons.Default.Menu,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Menu,
                                 contentDescription = L.ide.screen.toggleSidebar
                             )
                         }
@@ -512,7 +512,7 @@ fun IdeScreen(
                                 modifier = Modifier.size(36.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (showMarkdownPreview) Icons.Default.Code else Icons.Default.Visibility,
+                                    imageVector = if (showMarkdownPreview) ai.antigem.ui.icons.LucideIcons.CodeXml else ai.antigem.ui.icons.LucideIcons.Eye,
                                     contentDescription = if (showMarkdownPreview) L.ide.screen.editMarkdownSource else L.ide.screen.previewMarkdown,
                                     tint = if (showMarkdownPreview) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.size(20.dp)
@@ -530,7 +530,7 @@ fun IdeScreen(
                                 modifier = Modifier.size(36.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (showHtmlPreview) Icons.Default.Code else Icons.Default.Visibility,
+                                    imageVector = if (showHtmlPreview) ai.antigem.ui.icons.LucideIcons.CodeXml else ai.antigem.ui.icons.LucideIcons.Eye,
                                     contentDescription = if (showHtmlPreview) L.ide.screen.editHtmlSource else L.ide.screen.previewHtml,
                                     tint = if (showHtmlPreview) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.size(20.dp)
@@ -547,7 +547,7 @@ fun IdeScreen(
                                     modifier = Modifier.size(36.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.MoreVert,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.EllipsisVertical,
                                         contentDescription = L.ide.screen.moreEditorOptions,
                                         modifier = Modifier.size(20.dp)
                                     )
@@ -562,7 +562,7 @@ fun IdeScreen(
                                         text = { Text(L.ide.screen.wordWrap, fontSize = 13.sp) },
                                         leadingIcon = {
                                             Icon(
-                                                imageVector = Icons.AutoMirrored.Filled.WrapText,
+                                                imageVector = ai.antigem.ui.icons.LucideIcons.WrapText,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(18.dp)
                                             )
@@ -586,7 +586,7 @@ fun IdeScreen(
                                         text = { Text(L.ide.screen.findInFile, fontSize = 13.sp) },
                                         leadingIcon = {
                                             Icon(
-                                                imageVector = Icons.Default.Search,
+                                                imageVector = ai.antigem.ui.icons.LucideIcons.Search,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(18.dp)
                                             )
@@ -603,7 +603,7 @@ fun IdeScreen(
                                             text = { Text(L.ide.screen.goToLine, fontSize = 13.sp) },
                                             leadingIcon = {
                                                 Icon(
-                                                    imageVector = Icons.Default.FormatListNumbered,
+                                                    imageVector = ai.antigem.ui.icons.LucideIcons.ListOrdered,
                                                     contentDescription = null,
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -626,7 +626,7 @@ fun IdeScreen(
                                             },
                                             leadingIcon = {
                                                 Icon(
-                                                    imageVector = if (showSvgSource) Icons.Default.Image else Icons.Default.Code,
+                                                    imageVector = if (showSvgSource) ai.antigem.ui.icons.LucideIcons.Image else ai.antigem.ui.icons.LucideIcons.CodeXml,
                                                     contentDescription = null,
                                                     modifier = Modifier.size(18.dp)
                                                 )
@@ -649,7 +649,7 @@ fun IdeScreen(
                                 modifier = Modifier.size(36.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.Undo,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Undo2,
                                     contentDescription = L.common.undo,
                                     tint = if (canUndo && isTextEditable) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                     modifier = Modifier.size(20.dp)
@@ -662,7 +662,7 @@ fun IdeScreen(
                                 modifier = Modifier.size(36.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.Redo,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Redo2,
                                     contentDescription = L.ide.screen.redo,
                                     tint = if (canRedo && isTextEditable) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                     modifier = Modifier.size(20.dp)
@@ -710,7 +710,7 @@ fun IdeScreen(
                                 modifier = Modifier.size(36.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Save,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Save,
                                     contentDescription = if (isExternal) L.ide.screen.saveAs else L.ide.screen.saveFile,
                                     tint = if (activeTab.isModified || isExternal) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
                                     modifier = Modifier.size(20.dp)
@@ -726,7 +726,7 @@ fun IdeScreen(
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .background(if (isCustomMode) GeminiBlue.copy(alpha = 0.18f) else ai.antigem.theme.AppColors.success.copy(alpha = 0.14f))
                             ) {
                                 IconButton(
@@ -761,7 +761,7 @@ fun IdeScreen(
                                         modifier = Modifier.size(24.dp)
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Default.PlayArrow,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Play,
                                             contentDescription = if (isCustomMode) L.ide.screen.runProfileSelectedprofilename(selectedProfileName) else L.ide.screen.runActiveFile,
                                             tint = if (isCustomMode) GeminiBlue else ai.antigem.theme.AppColors.success,
                                             modifier = Modifier.size(20.dp)
@@ -791,7 +791,7 @@ fun IdeScreen(
                                         .padding(end = 4.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.ArrowDropDown,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                         contentDescription = L.ide.screen.runConfigurations,
                                         tint = if (isCustomMode) GeminiBlue else ai.antigem.theme.AppColors.success,
                                         modifier = Modifier.size(18.dp)
@@ -826,7 +826,7 @@ fun IdeScreen(
                                     },
                                     leadingIcon = {
                                         Icon(
-                                            imageVector = Icons.Default.PlayArrow,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Play,
                                             contentDescription = null,
                                             tint = if (isAutoMode) ai.antigem.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(18.dp)
@@ -835,7 +835,7 @@ fun IdeScreen(
                                     trailingIcon = {
                                         if (isAutoMode) {
                                             Icon(
-                                                Icons.Default.Check,
+                                                ai.antigem.ui.icons.LucideIcons.Check,
                                                 contentDescription = L.common.selected,
                                                 tint = ai.antigem.theme.AppColors.success,
                                                 modifier = Modifier.size(16.dp)
@@ -902,7 +902,7 @@ fun IdeScreen(
                                             },
                                             leadingIcon = {
                                                 Icon(
-                                                    imageVector = Icons.Default.Tune,
+                                                    imageVector = ai.antigem.ui.icons.LucideIcons.SlidersHorizontal,
                                                     contentDescription = null,
                                                     tint = if (isSelected) GeminiBlue else MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(18.dp)
@@ -911,7 +911,7 @@ fun IdeScreen(
                                             trailingIcon = {
                                                 if (isSelected) {
                                                     Icon(
-                                                        Icons.Default.Check,
+                                                        ai.antigem.ui.icons.LucideIcons.Check,
                                                         contentDescription = L.common.selected,
                                                         tint = GeminiBlue,
                                                         modifier = Modifier.size(16.dp)
@@ -963,7 +963,7 @@ fun IdeScreen(
                                                 }
                                             },
                                             leadingIcon = {
-                                                Icon(Icons.Default.AutoFixHigh, contentDescription = null, modifier = Modifier.size(18.dp))
+                                                Icon(ai.antigem.ui.icons.LucideIcons.WandSparkles, contentDescription = null, modifier = Modifier.size(18.dp))
                                             },
                                             onClick = {
                                                 showRunMenu = false
@@ -979,7 +979,7 @@ fun IdeScreen(
                                 DropdownMenuItem(
                                     text = { Text(L.ide.screen.openRunScreen, fontSize = 13.sp) },
                                     leadingIcon = {
-                                        Icon(Icons.Default.PlayCircle, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Icon(ai.antigem.ui.icons.LucideIcons.CirclePlay, contentDescription = null, modifier = Modifier.size(18.dp))
                                     },
                                     onClick = {
                                         showRunMenu = false
@@ -990,7 +990,7 @@ fun IdeScreen(
                                 DropdownMenuItem(
                                     text = { Text(L.ide.screen.addRunConfiguration, fontSize = 13.sp) },
                                     leadingIcon = {
-                                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null, modifier = Modifier.size(18.dp))
                                     },
                                     onClick = {
                                         showRunMenu = false
@@ -1006,7 +1006,7 @@ fun IdeScreen(
                                 DropdownMenuItem(
                                     text = { Text(L.ide.screen.editRunJsonInEditor, fontSize = 13.sp) },
                                     leadingIcon = {
-                                        Icon(Icons.Default.Code, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, contentDescription = null, modifier = Modifier.size(18.dp))
                                     },
                                     onClick = {
                                         showRunMenu = false
@@ -1029,7 +1029,7 @@ fun IdeScreen(
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.AutoAwesome,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Sparkles,
                                 contentDescription = L.ide.screen.aiChat,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
@@ -1089,7 +1089,7 @@ fun IdeScreen(
                             ) {
                                 if (tab.isDiff) {
                                     Icon(
-                                        imageVector = Icons.Default.Difference,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Diff,
                                         contentDescription = null,
                                         tint = ClaudeTerracotta,
                                         modifier = Modifier.size(13.dp)
@@ -1097,7 +1097,7 @@ fun IdeScreen(
                                     Spacer(modifier = Modifier.width(5.dp))
                                 } else if (tab.isReadOnly) {
                                     Icon(
-                                        imageVector = Icons.Default.Lock,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                                         contentDescription = L.ide.screen.readOnly,
                                         tint = ai.antigem.theme.AppColors.warning.copy(alpha = 0.85f),
                                         modifier = Modifier.size(12.dp)
@@ -1125,7 +1125,7 @@ fun IdeScreen(
                                         }
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Close,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                         contentDescription = L.common.closeTab,
                                         tint = Color.Gray,
                                         modifier = Modifier.size(14.dp)
@@ -1189,7 +1189,7 @@ fun IdeScreen(
                                     modifier = Modifier.fillMaxSize()
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Search,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Search,
                                         contentDescription = null,
                                         tint = Color.Gray,
                                         modifier = Modifier.size(16.dp)
@@ -1234,7 +1234,7 @@ fun IdeScreen(
                                             modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(24.dp)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.Close,
+                                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                                 contentDescription = L.common.clear,
                                                 tint = Color.LightGray,
                                                 modifier = Modifier.size(14.dp)
@@ -1267,7 +1267,7 @@ fun IdeScreen(
                                 modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(32.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.KeyboardArrowUp,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.ChevronUp,
                                     contentDescription = L.ide.screen.previousMatch,
                                     tint = if (searchMatchCount > 0) Color.White else Color.DarkGray,
                                     modifier = Modifier.size(18.dp)
@@ -1281,7 +1281,7 @@ fun IdeScreen(
                                 modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(32.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.KeyboardArrowDown,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                     contentDescription = L.ide.screen.nextMatch,
                                     tint = if (searchMatchCount > 0) Color.White else Color.DarkGray,
                                     modifier = Modifier.size(18.dp)
@@ -1318,7 +1318,7 @@ fun IdeScreen(
                                 modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(32.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                     contentDescription = L.ide.screen.closeFind,
                                     tint = Color.Gray,
                                     modifier = Modifier.size(16.dp)
@@ -1341,7 +1341,7 @@ fun IdeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Sync,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.info,
                                 modifier = Modifier.size(16.dp)
@@ -1370,7 +1370,7 @@ fun IdeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Lock,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.warning,
                                 modifier = Modifier.size(13.dp)
@@ -1400,7 +1400,7 @@ fun IdeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Warning,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.TriangleAlert,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.warning,
                                 modifier = Modifier.size(16.dp)
@@ -1605,7 +1605,7 @@ fun IdeScreen(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
-                                imageVector = Icons.Default.Code,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.CodeXml,
                                 contentDescription = null,
                                 tint = Color.DarkGray,
                                 modifier = Modifier.size(64.dp)
@@ -1677,7 +1677,7 @@ fun IdeScreen(
                 val closingTarget = tabToClose!!
                 AlertDialog(
                     onDismissRequest = { tabToClose = null },
-                    icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = ClaudeTerracotta) },
+                    icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = ClaudeTerracotta) },
                     title = { Text(L.ide.screen.unsavedChanges, fontWeight = FontWeight.Bold) },
                     text = { Text(L.ide.screen.doYouWantToSaveThe(closingTarget.name)) },
                     confirmButton = {
@@ -1726,7 +1726,7 @@ fun IdeScreen(
                 val conflictingTarget = conflictDialogTab!!
                 AlertDialog(
                     onDismissRequest = { conflictDialogTab = null },
-                    icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = ai.antigem.theme.AppColors.warning) },
+                    icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = ai.antigem.theme.AppColors.warning) },
                     title = { Text(L.ide.screen.fileConflictDetected, fontWeight = FontWeight.Bold) },
                     text = {
                         Column {
@@ -1784,7 +1784,7 @@ fun IdeScreen(
                 val folderName = File(folder).name.ifBlank { folder }
                 AlertDialog(
                     onDismissRequest = { folderToOpen = null },
-                    icon = { Icon(Icons.Default.FolderOpen, contentDescription = null, tint = ClaudeTerracotta) },
+                    icon = { Icon(ai.antigem.ui.icons.LucideIcons.FolderOpen, contentDescription = null, tint = ClaudeTerracotta) },
                     title = { Text(L.ide.screen.openNameAsTheProject(folderName), fontWeight = FontWeight.Bold) },
                     text = {
                         Column {
@@ -1915,7 +1915,7 @@ fun IdeScreen(
                     onDismissRequest = { binaryWarningDialog = null },
                     icon = {
                         Icon(
-                            imageVector = Icons.Default.WarningAmber,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.TriangleAlert,
                             contentDescription = null,
                             tint = ai.antigem.theme.AppColors.warning,
                             modifier = Modifier.size(32.dp)
@@ -1962,7 +1962,7 @@ fun IdeScreen(
                     onDismissRequest = { tooLargeDialog = null },
                     icon = {
                         Icon(
-                            imageVector = Icons.Default.WarningAmber,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.TriangleAlert,
                             contentDescription = null,
                             tint = ai.antigem.theme.AppColors.warning,
                             modifier = Modifier.size(32.dp)
@@ -2099,7 +2099,7 @@ private fun AddRunProfileDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = {
-            Icon(Icons.Default.Tune, contentDescription = null, tint = ai.antigem.theme.AppColors.success, modifier = Modifier.size(28.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, contentDescription = null, tint = ai.antigem.theme.AppColors.success, modifier = Modifier.size(28.dp))
         },
         title = {
             Text(L.ide.screen.addRunConfiguration2, fontWeight = FontWeight.Bold, fontSize = 17.sp)
@@ -2174,7 +2174,7 @@ private fun AddRunProfileDialog(
 
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {

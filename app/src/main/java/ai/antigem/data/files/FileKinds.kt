@@ -2,8 +2,8 @@ package ai.antigem.data.files
 
 import android.webkit.MimeTypeMap
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import java.util.Locale
@@ -109,25 +109,25 @@ object FileKinds {
     }
 
     fun icon(kind: FileKind, name: String = ""): ImageVector = when (kind) {
-        FileKind.FOLDER -> Icons.Rounded.Folder
+        FileKind.FOLDER -> ai.antigem.ui.icons.LucideIcons.Folder
         FileKind.CODE -> when (extOf(name)) {
-            "sh", "bash", "zsh", "fish", "bat", "ps1" -> Icons.Rounded.Terminal
-            "html", "htm", "css", "scss", "vue", "svelte" -> Icons.Rounded.Html
-            "js", "mjs", "cjs", "jsx", "ts", "tsx" -> Icons.Rounded.Javascript
-            else -> Icons.Rounded.Code
+            "sh", "bash", "zsh", "fish", "bat", "ps1" -> ai.antigem.ui.icons.LucideIcons.Terminal
+            "html", "htm", "css", "scss", "vue", "svelte" -> Icons.Outlined.Html
+            "js", "mjs", "cjs", "jsx", "ts", "tsx" -> Icons.Outlined.Javascript
+            else -> ai.antigem.ui.icons.LucideIcons.CodeXml
         }
-        FileKind.TEXT -> Icons.Rounded.Article
-        FileKind.MARKDOWN -> Icons.Rounded.Description
-        FileKind.DATA -> Icons.Rounded.DataObject
-        FileKind.IMAGE -> Icons.Rounded.Image
-        FileKind.VIDEO -> Icons.Rounded.Movie
-        FileKind.AUDIO -> Icons.Rounded.MusicNote
-        FileKind.ARCHIVE -> Icons.Rounded.FolderZip
-        FileKind.PDF -> Icons.Rounded.PictureAsPdf
-        FileKind.DOCUMENT -> Icons.Rounded.TextSnippet
-        FileKind.APK -> Icons.Rounded.Android
-        FileKind.FONT -> Icons.Rounded.FontDownload
-        FileKind.BINARY -> Icons.AutoMirrored.Rounded.InsertDriveFile
+        FileKind.TEXT -> ai.antigem.ui.icons.LucideIcons.Newspaper
+        FileKind.MARKDOWN -> ai.antigem.ui.icons.LucideIcons.FileText
+        FileKind.DATA -> ai.antigem.ui.icons.LucideIcons.Braces
+        FileKind.IMAGE -> ai.antigem.ui.icons.LucideIcons.Image
+        FileKind.VIDEO -> ai.antigem.ui.icons.LucideIcons.Film
+        FileKind.AUDIO -> ai.antigem.ui.icons.LucideIcons.Music
+        FileKind.ARCHIVE -> ai.antigem.ui.icons.LucideIcons.FolderArchive
+        FileKind.PDF -> ai.antigem.ui.icons.LucideIcons.FileText
+        FileKind.DOCUMENT -> ai.antigem.ui.icons.LucideIcons.FileText
+        FileKind.APK -> ai.antigem.ui.icons.LucideIcons.Bot
+        FileKind.FONT -> ai.antigem.ui.icons.LucideIcons.Type
+        FileKind.BINARY -> ai.antigem.ui.icons.LucideIcons.File
     }
 
     /** Accent per kind; folders follow the theme's primary color (passed in). */

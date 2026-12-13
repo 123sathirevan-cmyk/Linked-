@@ -9,8 +9,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.WrapText
-import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.automirrored.outlined.WrapText
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -58,7 +58,7 @@ fun ToolOutputDialog(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = ai.antigem.theme.AppColors.editorBg,
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
             modifier = Modifier
@@ -98,7 +98,7 @@ fun ToolOutputDialog(
                         label = { Text(if (wrapLines) L.components.rawPayload.wrapOn else L.components.rawPayload.wrapOff, fontSize = 11.5.sp) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.WrapText,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.WrapText,
                                 contentDescription = L.components.rawPayload.toggleWrap,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -117,7 +117,7 @@ fun ToolOutputDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = ai.antigem.theme.AppColors.terminalBg,
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
                     modifier = Modifier
@@ -162,10 +162,10 @@ fun ToolOutputDialog(
                             if (SafeClipboard.copy(context, "Tool Output", output)) Toast.makeText(context, L.components.agentToolCallCard.outputCopied, Toast.LENGTH_SHORT).show()
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.editorPanel),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.ContentCopy,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                             contentDescription = L.common.copy,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)
@@ -177,7 +177,7 @@ fun ToolOutputDialog(
                     Button(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Text(L.common.close, fontSize = 13.sp, color = Color.White)
                     }

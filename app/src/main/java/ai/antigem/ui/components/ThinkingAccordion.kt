@@ -11,7 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.outlined.Psychology
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -69,7 +69,7 @@ fun ThinkingAccordion(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(8.dp))
                 // TalkBack: "Expanded" / "Collapsed", and "double-tap to expand / collapse"
                 .semantics { stateDescription = if (isExpanded) L.components.a11y.expanded else L.components.a11y.collapsed }
                 .clickable(onClickLabel = if (isExpanded) L.common.collapse else L.common.expand) {
@@ -80,7 +80,7 @@ fun ThinkingAccordion(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
                 // the row says Expanded / Collapsed
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
@@ -92,7 +92,7 @@ fun ThinkingAccordion(
             Spacer(modifier = Modifier.width(4.dp))
 
             Icon(
-                imageVector = Icons.Rounded.Psychology,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Brain,
                 // the title next to it says it
                 contentDescription = null,
                 tint = ClaudeTerracotta.copy(alpha = 0.85f),

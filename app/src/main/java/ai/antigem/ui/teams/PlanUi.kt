@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
@@ -181,7 +181,7 @@ fun TeamPlanPage(vm: ChatViewModel, imported: TeamPlan?, onBack: () -> Unit, onC
                     { ids -> onCreated(ids.firstOrNull()) },
                     { AppToastHelper.showToast(it.message ?: "", ChatToastType.ERROR) })
             },
-            icon = { Icon(Icons.Rounded.Check, contentDescription = null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null) },
             text = { Text(L.teams.planUi.create) },
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)
         )

@@ -548,7 +548,7 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
         val icon = remember { MiniApps.iconBitmap(app, 256).asImageBitmap() }
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                Image(icon, null, Modifier.size(72.dp).clip(RoundedCornerShape(18.dp)))
+                Image(icon, null, Modifier.size(72.dp).clip(RoundedCornerShape(23.dp)))
                 Text(L.miniapps.miniAppActivity.nameCantOpen(app.name), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 20.dp, bottom = 12.dp))
                 Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 if (app.tampered) androidx.compose.material3.Button(onClick = {
@@ -567,7 +567,7 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
         val icon = remember { MiniApps.iconBitmap(app, 256).asImageBitmap() }
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                Image(icon, null, Modifier.size(72.dp).clip(RoundedCornerShape(18.dp)))
+                Image(icon, null, Modifier.size(72.dp).clip(RoundedCornerShape(23.dp)))
                 Text(L.miniapps.miniAppActivity.nameCantRunWithout(app.name), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 20.dp, bottom = 12.dp))
                 missing.forEach { name ->
                     val info = MiniAppPermissions.describe(app, name)
@@ -605,7 +605,7 @@ open class MiniAppActivity : SafeComponentActivity(), MiniAppHost {
             modifier = Modifier.offset { offset }.size(40.dp).shadow(4.dp, CircleShape)
                 .pointerInput(Unit) { detectDragGestures { change, drag -> change.consume(); offset = IntOffset(offset.x + drag.x.roundToInt(), offset.y + drag.y.roundToInt()) } },
         ) {
-            Box(contentAlignment = Alignment.Center) { Icon(Icons.Filled.MoreHoriz, L.miniapps.miniAppActivity.developerMenu, tint = MaterialTheme.colorScheme.inverseOnSurface) }
+            Box(contentAlignment = Alignment.Center) { Icon(ai.antigem.ui.icons.LucideIcons.Ellipsis, L.miniapps.miniAppActivity.developerMenu, tint = MaterialTheme.colorScheme.inverseOnSurface) }
         }
     }
 

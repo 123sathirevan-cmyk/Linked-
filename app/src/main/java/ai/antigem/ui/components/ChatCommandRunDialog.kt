@@ -58,14 +58,14 @@ fun ChatCommandRunDialog(command: String, onDismiss: () -> Unit) {
     ) {
         if (running != null) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(21.dp),
                 color = ai.antigem.theme.AppColors.editorBg,
                 border = BorderStroke(1.dp, ai.antigem.theme.AppColors.editorBorder),
                 modifier = Modifier
                     .fillMaxWidth(0.97f)
                     .fillMaxHeight(0.92f)
                     .imePadding()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(21.dp))
             ) {
                 IdeExecutionRunnerSheet(request = running, onClose = onDismiss)
             }
@@ -91,7 +91,7 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
     LaunchedEffect(Unit) { runCatching { focusRequester.requestFocus() } }
 
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = ai.antigem.theme.AppColors.editorBg,
         border = BorderStroke(1.dp, ai.antigem.theme.AppColors.editorBorder),
         shadowElevation = 16.dp,
@@ -100,10 +100,10 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(ClaudeTerracotta.copy(alpha = 0.15f)),
+                    Modifier.size(34.dp).clip(RoundedCornerShape(13.dp)).background(ClaudeTerracotta.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(19.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(19.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column {
@@ -113,7 +113,7 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
             }
 
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(13.dp),
                 color = ai.antigem.theme.AppColors.terminalBg,
                 border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.35f)),
                 modifier = Modifier.fillMaxWidth()
@@ -160,7 +160,7 @@ private fun CommandConfirmCard(initial: String, onCancel: () -> Unit, onRun: (St
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White),
                     contentPadding = PaddingValues(horizontal = 16.dp)
                 ) {
-                    Icon(Icons.Filled.PlayArrow, null, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Play, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(L.common.run)
                 }

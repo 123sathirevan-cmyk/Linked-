@@ -154,7 +154,7 @@ internal fun DeveloperLogScreen(cardBg: Color, cardBorder: BorderStroke) {
         )
         Card(
             modifier = Modifier.fillMaxWidth().weight(1f),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {

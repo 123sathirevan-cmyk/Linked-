@@ -466,7 +466,7 @@ object JarvisFloating : LifecycleOwner, SavedStateRegistryOwner, OnBackPressedDi
                     .background(if (over) Danger.copy(alpha = 0.9f) else Color(0xE6101827))
                     .border(1.5.dp, if (over) Color.White.copy(alpha = 0.8f) else Color.White.copy(alpha = 0.35f), CircleShape),
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Filled.Close, L.jarvis.floating.hideJarvis, tint = Color.White, modifier = Modifier.size(28.dp)) }
+            ) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.jarvis.floating.hideJarvis, tint = Color.White, modifier = Modifier.size(28.dp)) }
             Spacer(Modifier.height(8.dp))
             Text(
                 L.jarvis.floating.hideUntilYouTalkToJarvis,

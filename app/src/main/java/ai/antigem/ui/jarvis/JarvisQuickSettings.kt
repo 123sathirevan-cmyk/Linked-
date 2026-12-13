@@ -144,9 +144,9 @@ fun JarvisQuickChip(title: String, value: String, on: Boolean, onClick: () -> Un
     val c = if (on) Cyan else Color.White.copy(alpha = 0.5f)
     Column(
         Modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(21.dp))
             .background(if (on) Cyan.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.04f))
-            .border(1.dp, c.copy(alpha = if (on) 0.5f else 0.2f), RoundedCornerShape(16.dp))
+            .border(1.dp, c.copy(alpha = if (on) 0.5f else 0.2f), RoundedCornerShape(21.dp))
             .clickable(role = Role.Button) { onClick() }
             .padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
@@ -213,7 +213,7 @@ fun JarvisQuickSettings(onClose: () -> Unit, floating: Boolean = false) {
                     Text(L.jarvis.quickSettings.appliesFromTheNextTimeThe, color = Color.White.copy(alpha = 0.5f), fontSize = 11.5.sp)
                 }
                 Box(Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(40.dp).clip(CircleShape).clickable(role = Role.Button) { onClose() }, contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.Close, L.common.close, tint = Color.White.copy(alpha = 0.7f))
+                    Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close, tint = Color.White.copy(alpha = 0.7f))
                 }
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 6.dp)) {

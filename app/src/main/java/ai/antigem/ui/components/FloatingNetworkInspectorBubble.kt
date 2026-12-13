@@ -71,13 +71,13 @@ fun FloatingNetworkInspectorBubble(
                 }
         ) {
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(26.dp),
                 color = MaterialTheme.colorScheme.surfaceColorAtElevation(6.dp),
                 tonalElevation = 8.dp,
                 border = BorderStroke(1.2.dp, ai.antigem.theme.AppColors.info.copy(alpha = 0.6f)),
                 shadowElevation = 8.dp,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(26.dp))
                     .clickable(onClick = onClick)
             ) {
                 Row(
@@ -94,7 +94,7 @@ fun FloatingNetworkInspectorBubble(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Language,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Globe,
                             contentDescription = L.components.floatingNetworkInspectorBubble.networkInspector,
                             tint = ai.antigem.theme.AppColors.info,
                             modifier = Modifier.size(14.dp)
@@ -113,7 +113,7 @@ fun FloatingNetworkInspectorBubble(
                     // Active Streams indicator
                     if (activeStreams > 0) {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             color = ai.antigem.theme.AppColors.success.copy(alpha = 0.18f)
                         ) {
                             Row(
@@ -140,7 +140,7 @@ fun FloatingNetworkInspectorBubble(
                     // Error badge
                     if (errorCount > 0) {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             color = ai.antigem.theme.AppColors.danger.copy(alpha = 0.18f)
                         ) {
                             Text(

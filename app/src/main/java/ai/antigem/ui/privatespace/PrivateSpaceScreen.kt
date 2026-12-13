@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -142,8 +142,8 @@ fun PrivateSpaceScreen(onClose: () -> Unit, modifier: Modifier = Modifier) {
 internal fun SecurityNotice(quick: QuickUnlockState) {
     val red = Color(0xFFEF4444)
     when (quick.notice) {
-        QuickNotice.KEYS_TAMPERED -> InfoCard(Icons.Rounded.GppMaybe, L.privateSpace.lock.noticeTampered, color = red, onDismiss = { PrivateSpace.dismissNotice() })
-        QuickNotice.PIN_OUTSIDE_TRIES -> InfoCard(Icons.Rounded.GppMaybe, L.privateSpace.lock.noticePinOutside(quick.noticeCount), color = red, onDismiss = { PrivateSpace.dismissNotice() })
+        QuickNotice.KEYS_TAMPERED -> InfoCard(ai.antigem.ui.icons.LucideIcons.ShieldAlert, L.privateSpace.lock.noticeTampered, color = red, onDismiss = { PrivateSpace.dismissNotice() })
+        QuickNotice.PIN_OUTSIDE_TRIES -> InfoCard(ai.antigem.ui.icons.LucideIcons.ShieldAlert, L.privateSpace.lock.noticePinOutside(quick.noticeCount), color = red, onDismiss = { PrivateSpace.dismissNotice() })
         else -> Unit
     }
 }
@@ -211,7 +211,7 @@ private fun SetupIntro(onClose: () -> Unit, onCreate: () -> Unit, onRestore: () 
         ) {
             Spacer(Modifier.height(12.dp))
             Box(Modifier.size(88.dp).clip(CircleShape).background(ClaudeTerracotta.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Shield, null, tint = ClaudeTerracotta, modifier = Modifier.size(48.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Shield, null, tint = ClaudeTerracotta, modifier = Modifier.size(48.dp))
             }
             Spacer(Modifier.height(18.dp))
             Text(L.privateSpace.setup.headline, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
@@ -223,17 +223,17 @@ private fun SetupIntro(onClose: () -> Unit, onCreate: () -> Unit, onRestore: () 
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
             )
             Spacer(Modifier.height(20.dp))
-            BulletRow(Icons.Rounded.Lock, L.privateSpace.setup.pointEncrypted)
-            BulletRow(Icons.Rounded.SmartToy, L.privateSpace.setup.pointNoAi)
-            BulletRow(Icons.Rounded.Fingerprint, L.privateSpace.setup.pointQuick)
-            BulletRow(Icons.Rounded.Backup, L.privateSpace.setup.pointBackups)
-            BulletRow(Icons.Rounded.Key, L.privateSpace.setup.pointTypes)
-            BulletRow(Icons.Rounded.WarningAmber, L.privateSpace.setup.pointNoRecovery)
+            BulletRow(ai.antigem.ui.icons.LucideIcons.Lock, L.privateSpace.setup.pointEncrypted)
+            BulletRow(ai.antigem.ui.icons.LucideIcons.Bot, L.privateSpace.setup.pointNoAi)
+            BulletRow(ai.antigem.ui.icons.LucideIcons.Fingerprint, L.privateSpace.setup.pointQuick)
+            BulletRow(ai.antigem.ui.icons.LucideIcons.CloudUpload, L.privateSpace.setup.pointBackups)
+            BulletRow(ai.antigem.ui.icons.LucideIcons.KeyRound, L.privateSpace.setup.pointTypes)
+            BulletRow(ai.antigem.ui.icons.LucideIcons.TriangleAlert, L.privateSpace.setup.pointNoRecovery)
             Spacer(Modifier.height(24.dp))
             BusyButton(L.privateSpace.setup.create, busy = false, enabled = true, onClick = onCreate)
             Spacer(Modifier.height(10.dp))
             OutlinedButton(onClick = onRestore, modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                Icon(Icons.Rounded.SettingsBackupRestore, null, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(L.privateSpace.setup.restore)
             }
@@ -266,7 +266,7 @@ internal fun MasterPasswordFields(
         RuleRow(strong, L.privateSpace.setup.ruleStrong)
         RuleRow(matches, L.privateSpace.setup.ruleMatch)
     }
-    InfoCard(Icons.Rounded.Lightbulb, L.privateSpace.setup.passwordTip, color = ClaudeTerracotta)
+    InfoCard(ai.antigem.ui.icons.LucideIcons.Lightbulb, L.privateSpace.setup.passwordTip, color = ClaudeTerracotta)
 }
 
 internal fun masterPasswordReady(password: String, confirm: String): Boolean =
@@ -276,7 +276,7 @@ internal fun masterPasswordReady(password: String, confirm: String): Boolean =
 private fun RuleRow(ok: Boolean, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+            if (ok) ai.antigem.ui.icons.LucideIcons.CircleCheck else ai.antigem.ui.icons.LucideIcons.Circle,
             contentDescription = if (ok) L.privateSpace.setup.ruleMet else L.privateSpace.setup.ruleNotMet,
             tint = if (ok) Color(0xFF22C55E) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
             modifier = Modifier.size(18.dp)
@@ -371,7 +371,7 @@ internal fun RecoveryKeyScreen(recoveryKey: String, title: String, onBack: (() -
         ) {
             Text(L.privateSpace.recovery.intro, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f))
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.5f)),
                 modifier = Modifier.fillMaxWidth()
@@ -391,7 +391,7 @@ internal fun RecoveryKeyScreen(recoveryKey: String, title: String, onBack: (() -
                 OutlinedButton(onClick = {
                     if (PrivateSpace.copySecret(context, recoveryKey)) copied = true
                 }, modifier = Modifier.weight(1f)) {
-                    Icon(if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy, null, modifier = Modifier.size(18.dp))
+                    Icon(if (copied) ai.antigem.ui.icons.LucideIcons.Check else ai.antigem.ui.icons.LucideIcons.Copy, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(if (copied) L.common.copied else L.common.copy)
                 }
@@ -399,16 +399,16 @@ internal fun RecoveryKeyScreen(recoveryKey: String, title: String, onBack: (() -
                     PrivateSpace.beginExternalPick()
                     saveFile.launch(L.privateSpace.recovery.fileName + ".txt")
                 }, modifier = Modifier.weight(1f)) {
-                    Icon(if (fileSaved) Icons.Rounded.Check else Icons.Rounded.SaveAlt, null, modifier = Modifier.size(18.dp))
+                    Icon(if (fileSaved) ai.antigem.ui.icons.LucideIcons.Check else ai.antigem.ui.icons.LucideIcons.Download, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(if (fileSaved) L.privateSpace.recovery.fileSaved else L.privateSpace.recovery.saveFile)
                 }
             }
-            fileError?.let { InfoCard(Icons.Rounded.ErrorOutline, it, color = Color(0xFFEF4444), onDismiss = { fileError = null }) }
-            InfoCard(Icons.Rounded.WarningAmber, L.privateSpace.recovery.warning, color = Color(0xFFF59E0B))
+            fileError?.let { InfoCard(ai.antigem.ui.icons.LucideIcons.CircleAlert, it, color = Color(0xFFEF4444), onDismiss = { fileError = null }) }
+            InfoCard(ai.antigem.ui.icons.LucideIcons.TriangleAlert, L.privateSpace.recovery.warning, color = Color(0xFFF59E0B))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.Checkbox) { saved = !saved }.padding(vertical = 4.dp)
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(role = Role.Checkbox) { saved = !saved }.padding(vertical = 4.dp)
             ) {
                 Checkbox(checked = saved, onCheckedChange = null)
                 Spacer(Modifier.width(8.dp))
@@ -451,7 +451,7 @@ internal fun QuickUnlockCards() {
     }
 
     QuickCard(
-        icon = Icons.Rounded.Fingerprint,
+        icon = ai.antigem.ui.icons.LucideIcons.Fingerprint,
         title = L.privateSpace.quick.fingerprint,
         subtitle = when {
             quick.bioEnabled -> L.privateSpace.quick.fingerprintOnHint
@@ -466,7 +466,7 @@ internal fun QuickUnlockCards() {
         onToggle = { on -> if (on) turnOnFingerprint() else PrivateSpace.disableBio() }
     )
     QuickCard(
-        icon = Icons.Rounded.Pin,
+        icon = ai.antigem.ui.icons.LucideIcons.Pin,
         title = L.privateSpace.quick.pin,
         subtitle = when {
             !SpaceHardwareKeys.pinSupported -> L.privateSpace.quick.pinOldAndroid
@@ -480,7 +480,7 @@ internal fun QuickUnlockCards() {
             TextButton(onClick = { settingPin = true }) { Text(L.privateSpace.quick.changePin) }
         }) else null
     )
-    message?.let { InfoCard(Icons.Rounded.Info, it, onDismiss = { message = null }) }
+    message?.let { InfoCard(ai.antigem.ui.icons.LucideIcons.Info, it, onDismiss = { message = null }) }
 
     if (settingPin) {
         PinSetupDialog(
@@ -509,7 +509,7 @@ private fun QuickCard(
     extra: (@Composable () -> Unit)? = null
 ) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
         modifier = Modifier.fillMaxWidth()
@@ -687,7 +687,7 @@ private fun LockScreen(onClose: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(Modifier.size(72.dp).clip(CircleShape).background(ClaudeTerracotta.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Lock, null, tint = ClaudeTerracotta, modifier = Modifier.size(36.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Lock, null, tint = ClaudeTerracotta, modifier = Modifier.size(36.dp))
             }
             Spacer(Modifier.height(12.dp))
             Text(L.privateSpace.lock.locked, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
@@ -705,19 +705,19 @@ private fun LockScreen(onClose: () -> Unit) {
             Spacer(Modifier.height(14.dp))
 
             when (quick.notice) {
-                QuickNotice.FINGERPRINT_CHANGED -> InfoCard(Icons.Rounded.Fingerprint, L.privateSpace.lock.noticeFingerprintChanged, color = Color(0xFFF59E0B), onDismiss = { PrivateSpace.dismissNotice() })
-                QuickNotice.PIN_LOCKED_OUT -> InfoCard(Icons.Rounded.Pin, L.privateSpace.lock.noticePinLockedOut(SpaceHardwareKeys.PIN_TRIES), color = Color(0xFFEF4444), onDismiss = { PrivateSpace.dismissNotice() })
+                QuickNotice.FINGERPRINT_CHANGED -> InfoCard(ai.antigem.ui.icons.LucideIcons.Fingerprint, L.privateSpace.lock.noticeFingerprintChanged, color = Color(0xFFF59E0B), onDismiss = { PrivateSpace.dismissNotice() })
+                QuickNotice.PIN_LOCKED_OUT -> InfoCard(ai.antigem.ui.icons.LucideIcons.Pin, L.privateSpace.lock.noticePinLockedOut(SpaceHardwareKeys.PIN_TRIES), color = Color(0xFFEF4444), onDismiss = { PrivateSpace.dismissNotice() })
                 QuickNotice.KEYS_TAMPERED, QuickNotice.PIN_OUTSIDE_TRIES -> SecurityNotice(quick)
                 null -> Unit
             }
             // the chip counted PIN tries that weren't typed here (since the last PIN unlock): shown before unlocking
             if (quick.pinEnabled && quick.pinOutsideTries > 0 && quick.notice != QuickNotice.PIN_OUTSIDE_TRIES) {
                 Spacer(Modifier.height(8.dp))
-                InfoCard(Icons.Rounded.GppMaybe, L.privateSpace.lock.noticePinOutside(quick.pinOutsideTries), color = Color(0xFFEF4444))
+                InfoCard(ai.antigem.ui.icons.LucideIcons.ShieldAlert, L.privateSpace.lock.noticePinOutside(quick.pinOutsideTries), color = Color(0xFFEF4444))
             }
             if (quick.masterDue && (quick.pinEnabled || quick.bioEnabled)) {
                 Spacer(Modifier.height(8.dp))
-                InfoCard(Icons.Rounded.Schedule, L.privateSpace.lock.masterDue(quick.masterEveryDays))
+                InfoCard(ai.antigem.ui.icons.LucideIcons.Clock, L.privateSpace.lock.masterDue(quick.masterEveryDays))
             }
             error?.let {
                 Spacer(Modifier.height(8.dp))
@@ -751,7 +751,7 @@ private fun LockScreen(onClose: () -> Unit) {
                     if (bioUsable) {
                         Spacer(Modifier.height(8.dp))
                         TextButton(onClick = { startFingerprint() }) {
-                            Icon(Icons.Rounded.Fingerprint, null, modifier = Modifier.size(18.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Fingerprint, null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(L.privateSpace.lock.useFingerprint)
                         }
@@ -811,7 +811,7 @@ internal fun TypedConfirmDialog(title: String, text: String, word: String, confi
     var typed by remember { mutableStateOf("") }
     SpaceAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -870,7 +870,7 @@ private fun NewPasswordAfterRecovery(onClose: () -> Unit) {
             Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            InfoCard(Icons.Rounded.Key, L.privateSpace.recovery.newPasswordIntro, color = ClaudeTerracotta)
+            InfoCard(ai.antigem.ui.icons.LucideIcons.KeyRound, L.privateSpace.recovery.newPasswordIntro, color = ClaudeTerracotta)
             MasterPasswordFields(password, { password = it }, confirm, { confirm = it }, passwordLabel = L.privateSpace.settings.newPassword, onSubmit = { save() })
             BusyButton(L.common.save, busy = busy, enabled = ready, onClick = { save() })
         }

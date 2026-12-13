@@ -130,7 +130,7 @@ private fun TipBubble(onGotIt: () -> Unit) {
             },
             modifier = Modifier.padding(start = 14.dp).size(width = 14.dp, height = 8.dp)
         ) {}
-        Surface(color = color, shape = RoundedCornerShape(14.dp), shadowElevation = 6.dp) {
+        Surface(color = color, shape = RoundedCornerShape(18.dp), shadowElevation = 6.dp) {
             Column(Modifier.padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 2.dp)) {
                 Text(
                     L.onboarding.menuTip.text,

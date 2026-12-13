@@ -6,8 +6,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -99,7 +99,7 @@ fun AgentHistoryScreen() {
 
         if (!saveHistory) {
             Spacer(Modifier.height(12.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     L.settings.agentHistory.chatHistoryIsOffNewMessages,
                     fontSize = 12.5.sp, lineHeight = 17.sp,
@@ -112,8 +112,8 @@ fun AgentHistoryScreen() {
         OutlinedTextField(
             value = filter, onValueChange = { filter = it }, singleLine = true,
             placeholder = { Text(L.settings.agentHistory.filterByTitleProjectOrAgent) },
-            leadingIcon = { Icon(Icons.Rounded.Search, null) },
-            trailingIcon = if (filter.isNotEmpty()) ({ IconButton(onClick = { filter = "" }) { Icon(Icons.Rounded.Close, L.common.clear) } }) else null,
+            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) },
+            trailingIcon = if (filter.isNotEmpty()) ({ IconButton(onClick = { filter = "" }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.clear) } }) else null,
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -220,7 +220,7 @@ private fun HistoryRow(c: MemoryBridgeClient.HistoryChat, onClick: () -> Unit) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
     ) {
@@ -254,7 +254,7 @@ private fun HistoryEditedChip() {
     val c = MaterialTheme.colorScheme.tertiary
     Text(
         L.settings.agentHistory.edited, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = c, maxLines = 1,
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(c.copy(alpha = 0.13f)).padding(horizontal = 6.dp, vertical = 2.dp)
+        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(c.copy(alpha = 0.13f)).padding(horizontal = 6.dp, vertical = 2.dp)
     )
 }
 
@@ -320,7 +320,7 @@ private fun HistoryViewer(chat: MemoryBridgeClient.HistoryChat, onClose: () -> U
                         Text(L.settings.agentHistory.tooLargeToEditHere, fontSize = 12.sp, lineHeight = 16.sp, color = muted)
                         Spacer(Modifier.height(6.dp))
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                             modifier = Modifier.fillMaxWidth()
                         ) {

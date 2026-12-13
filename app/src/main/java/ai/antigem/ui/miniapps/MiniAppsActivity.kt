@@ -21,12 +21,12 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Storefront
-import androidx.compose.material.icons.rounded.InstallMobile
-import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Storefront
+import androidx.compose.material.icons.outlined.InstallMobile
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.ui.draw.alpha
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -150,19 +150,19 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
         topBar = { Column {
             TopAppBar(
                 title = { Text(L.miniapps.activity.miniApps, modifier = Modifier.semantics { heading() }) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.back) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back) } },
                 actions = {
                     IconButton(onClick = { context.startActivity(android.content.Intent(context, MiniAppStoreActivity::class.java)) }) {
-                        Icon(Icons.Rounded.Storefront, L.miniapps.activity.getApps)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Store, L.miniapps.activity.getApps)
                     }
                     // on / off is only its colour: TalkBack says it
                     IconButton(modifier = Modifier.semantics { stateDescription = if (devMode) L.common.on else L.common.off }, onClick = {
                         devMode = !devMode
                         prefs.edit().putBoolean("dev_mode", devMode).apply()
                         android.widget.Toast.makeText(context, if (devMode) L.miniapps.activity.developerModeOnDevelopmentAppsRun else L.miniapps.activity.developerModeOffOnlyInstalledSigned, android.widget.Toast.LENGTH_LONG).show()
-                    }) { Icon(Icons.Rounded.Code, L.miniapps.activity.developerMode, tint = if (devMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, L.miniapps.activity.developerMode, tint = if (devMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
                     Box {
-                        IconButton(onClick = { installMenu = true }) { Icon(Icons.Rounded.InstallMobile, L.miniapps.activity.installOrUpdateAnAppAgapp) }
+                        IconButton(onClick = { installMenu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.Download, L.miniapps.activity.installOrUpdateAnAppAgapp) }
                         androidx.compose.material3.DropdownMenu(expanded = installMenu, onDismissRequest = { installMenu = false }) {
                             androidx.compose.material3.DropdownMenuItem(text = { Text(L.miniapps.activity.installFromAFile) }, onClick = {
                                 installMenu = false
@@ -171,8 +171,8 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
                             androidx.compose.material3.DropdownMenuItem(text = { Text(L.miniapps.activity.installFromALink) }, onClick = { installMenu = false; askLink = true })
                         }
                     }
-                    IconButton(onClick = { keyDialog = true }) { Icon(Icons.Rounded.Key, L.miniapps.activity.developerKey) }
-                    IconButton(onClick = { refresh() }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+                    IconButton(onClick = { keyDialog = true }) { Icon(ai.antigem.ui.icons.LucideIcons.KeyRound, L.miniapps.activity.developerKey) }
+                    IconButton(onClick = { refresh() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
@@ -200,7 +200,7 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
                 Modifier.fillMaxSize().padding(pad).padding(32.dp),
                 verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Icon(Icons.Rounded.Apps, null, Modifier.padding(bottom = 16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(ai.antigem.ui.icons.LucideIcons.LayoutGrid, null, Modifier.padding(bottom = 16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(L.miniapps.activity.noMiniAppsYet, style = MaterialTheme.typography.titleMedium)
                 FolderProblems()
                 androidx.compose.material3.Button(onClick = { context.startActivity(android.content.Intent(context, MiniAppStoreActivity::class.java)) }, modifier = Modifier.padding(top = 16.dp)) {
@@ -223,7 +223,7 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
                 }
                 items(list, key = { it.id }) { app ->
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(21.dp))
                             .combinedClickable(role = Role.Button, onLongClickLabel = L.miniapps.activity.appInfo, onClick = { MiniAppActivity.launch(context, app.id) }, onLongClick = { info = app })
                             .padding(vertical = 12.dp, horizontal = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,

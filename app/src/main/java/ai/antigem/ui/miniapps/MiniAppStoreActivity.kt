@@ -22,9 +22,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -148,12 +148,12 @@ private fun StoreScreen(catalogUrl: String, onBack: () -> Unit) {
                         Text(catalog?.name ?: MiniAppStore.REPO, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.back) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back) } },
                 actions = {
                     IconButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(MiniAppStore.PAGE))) } }) {
-                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, L.miniapps.miniAppStoreActivity.openTheRepository)
+                        Icon(ai.antigem.ui.icons.LucideIcons.ExternalLink, L.miniapps.miniAppStoreActivity.openTheRepository)
                     }
-                    IconButton(enabled = !loading, onClick = { load() }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+                    IconButton(enabled = !loading, onClick = { load() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
@@ -167,7 +167,7 @@ private fun StoreScreen(catalogUrl: String, onBack: () -> Unit) {
                 Modifier.fillMaxSize().padding(pad).padding(32.dp),
                 verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Icon(Icons.Rounded.CloudOff, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(ai.antigem.ui.icons.LucideIcons.CloudOff, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(L.miniapps.miniAppStoreActivity.couldntLoadTheApps, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp).semantics { liveRegion = LiveRegionMode.Polite })
                 Text(error.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
@@ -224,7 +224,7 @@ private fun StoreCard(e: MiniAppStore.Entry, state: MiniAppStore.State, detail: 
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // the icon (or its letter) is decoration: the name is read next to it
-                Box(Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primaryContainer).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.primaryContainer).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
                     Text(e.name.take(1).uppercase(), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     if (e.iconUrl != null) AsyncImage(model = e.iconUrl, contentDescription = null, modifier = Modifier.size(56.dp))
                 }

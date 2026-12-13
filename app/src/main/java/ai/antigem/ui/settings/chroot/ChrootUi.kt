@@ -56,7 +56,7 @@ internal fun ChrootSection(
     border: BorderStroke = BorderStroke(1.dp, AppColors.border.copy(alpha = 0.6f)),
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Surface(shape = RoundedCornerShape(16.dp), color = cardBg, border = border, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(21.dp), color = cardBg, border = border, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) {
@@ -88,7 +88,7 @@ internal fun ChrootRadioRow(
     onClick: () -> Unit
 ) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled, onClick = onClick)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable(enabled = enabled, onClick = onClick)
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.Top
     ) {
@@ -125,7 +125,7 @@ internal fun ChrootSwitchRow(
     onChange: (Boolean) -> Unit
 ) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(enabled = enabled) { onChange(!checked) }
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable(enabled = enabled) { onChange(!checked) }
             .semantics { role = Role.Switch; toggleableState = ToggleableState(checked) }
             .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -160,7 +160,7 @@ internal fun ChrootNote(text: String, color: Color = AppColors.textSecondary) {
 internal fun ChrootLog(lines: List<String>, maxHeight: Int = 260) {
     val scroll = rememberScrollState()
     LaunchedEffect(lines.size) { scroll.scrollTo(scroll.maxValue) }
-    Surface(shape = RoundedCornerShape(10.dp), color = AppColors.codeBg, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(13.dp), color = AppColors.codeBg, modifier = Modifier.fillMaxWidth()) {
         Box(Modifier.heightIn(max = maxHeight.dp).verticalScroll(scroll).horizontalScroll(rememberScrollState()).padding(10.dp)) {
             Text(
                 lines.takeLast(400).joinToString("\n").ifEmpty { "…" },

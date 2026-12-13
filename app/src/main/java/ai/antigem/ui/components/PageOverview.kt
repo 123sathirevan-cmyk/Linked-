@@ -52,21 +52,21 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ViewList
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesomeMosaic
-import androidx.compose.material.icons.rounded.ChatBubbleOutline
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.SwapVert
-import androidx.compose.material.icons.rounded.Groups
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.automirrored.outlined.ViewList
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.AutoAwesomeMosaic
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -142,7 +142,7 @@ import kotlinx.coroutines.withContext
 import ai.antigem.i18n.L
 
 /** Icon of the overview pill (the second floating pill that only opens the page overview). */
-val PageOverviewPillIcon: ImageVector get() = Icons.Rounded.AutoAwesomeMosaic
+val PageOverviewPillIcon: ImageVector get() = ai.antigem.ui.icons.LucideIcons.LayoutGrid
 
 /**
  * Pictures of the pages for the page overview. Hidden pages aren't drawn at all (they sit off screen), so a page is
@@ -271,16 +271,16 @@ class PageChangeState(initial: AppViewMode, private val onLeave: (AppViewMode) -
 private data class OverviewPage(val id: String, val mode: AppViewMode, val label: String, val icon: ImageVector)
 
 private fun overviewPage(id: String): OverviewPage? = when (id.lowercase()) {
-    "chat" -> OverviewPage("chat", AppViewMode.CHAT, L.common.chat, Icons.Rounded.ChatBubbleOutline)
-    "ide" -> OverviewPage("ide", AppViewMode.IDE, "IDE", Icons.Rounded.Code)
-    "terminal" -> OverviewPage("terminal", AppViewMode.TERMINAL, L.common.terminal, Icons.Rounded.Terminal)
-    "browser" -> OverviewPage("browser", AppViewMode.BROWSER, L.common.browser, Icons.Rounded.Language)
-    "notes" -> OverviewPage("notes", AppViewMode.NOTES, L.common.notes, Icons.Rounded.EditNote)
-    "files" -> OverviewPage("files", AppViewMode.FILES, L.common.files, Icons.Rounded.FolderOpen)
-    "run" -> OverviewPage("run", AppViewMode.RUN, L.common.run, Icons.Rounded.PlayCircle)
-    "private" -> OverviewPage("private", AppViewMode.PRIVATE_SPACE, L.privateSpace.title, Icons.Rounded.Shield)
-    "network" -> OverviewPage("network", AppViewMode.NETWORK, L.netcap.ui.title, Icons.Rounded.SwapVert)
-    "teams" -> OverviewPage("teams", AppViewMode.TEAMS, L.common.teams, Icons.Rounded.Groups)
+    "chat" -> OverviewPage("chat", AppViewMode.CHAT, L.common.chat, ai.antigem.ui.icons.LucideIcons.MessageSquare)
+    "ide" -> OverviewPage("ide", AppViewMode.IDE, "IDE", ai.antigem.ui.icons.LucideIcons.CodeXml)
+    "terminal" -> OverviewPage("terminal", AppViewMode.TERMINAL, L.common.terminal, ai.antigem.ui.icons.LucideIcons.Terminal)
+    "browser" -> OverviewPage("browser", AppViewMode.BROWSER, L.common.browser, ai.antigem.ui.icons.LucideIcons.Globe)
+    "notes" -> OverviewPage("notes", AppViewMode.NOTES, L.common.notes, ai.antigem.ui.icons.LucideIcons.SquarePen)
+    "files" -> OverviewPage("files", AppViewMode.FILES, L.common.files, ai.antigem.ui.icons.LucideIcons.FolderOpen)
+    "run" -> OverviewPage("run", AppViewMode.RUN, L.common.run, ai.antigem.ui.icons.LucideIcons.CirclePlay)
+    "private" -> OverviewPage("private", AppViewMode.PRIVATE_SPACE, L.privateSpace.title, ai.antigem.ui.icons.LucideIcons.Shield)
+    "network" -> OverviewPage("network", AppViewMode.NETWORK, L.netcap.ui.title, ai.antigem.ui.icons.LucideIcons.ArrowUpDown)
+    "teams" -> OverviewPage("teams", AppViewMode.TEAMS, L.common.teams, ai.antigem.ui.icons.LucideIcons.Users)
     else -> null
 }
 
@@ -288,9 +288,9 @@ private data class PageStatus(val text: String, val live: Boolean = false)
 
 /** The overview's layouts (the header's switch and Settings → Appearance): id, name, icon. The first is the default. */
 private val OverviewLayouts: List<Triple<String, String, ImageVector>> get() = listOf(
-    Triple("LARGE", L.components.pageOverview.largeCards, Icons.Rounded.GridView),
-    Triple("FIT", L.components.pageOverview.fitScreen, Icons.Rounded.Apps),
-    Triple("LIST", L.common.list, Icons.AutoMirrored.Rounded.ViewList)
+    Triple("LARGE", L.components.pageOverview.largeCards, ai.antigem.ui.icons.LucideIcons.LayoutGrid),
+    Triple("FIT", L.components.pageOverview.fitScreen, ai.antigem.ui.icons.LucideIcons.LayoutGrid),
+    Triple("LIST", L.common.list, ai.antigem.ui.icons.LucideIcons.List)
 )
 
 private fun knownOverviewLayout(layout: String): String =
@@ -384,7 +384,7 @@ fun PageOverview(
                     )
                     IconButton(onClick = onDismiss) {
                         Icon(
-                            imageVector = Icons.Rounded.Close,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.X,
                             contentDescription = L.components.pageOverview.closePageOverview,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
                         )
@@ -442,7 +442,7 @@ private fun LayoutSwitch(selected: String, onSelect: (String) -> Unit) {
     val talkBackOn = rememberTalkBackOn()
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .padding(2.dp)
             .selectableGroup(),
@@ -454,7 +454,7 @@ private fun LayoutSwitch(selected: String, onSelect: (String) -> Unit) {
                 modifier = Modifier
                     .a11yMinTouchTarget(talkBackOn)
                     .size(34.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(if (isSelected) ClaudeTerracotta.copy(alpha = 0.16f) else Color.Transparent)
                     // selectable: TalkBack says which layout is on (same tap and ripple as clickable)
                     .selectable(selected = isSelected, role = Role.RadioButton) { if (!isSelected) onSelect(id) },
@@ -601,7 +601,7 @@ private fun Modifier.reorderTile(id: String, reorder: OverviewReorder): Modifier
             scaleX = 1.05f
             scaleY = 1.05f
             shadowElevation = 12.dp.toPx()
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(16.dp)
         }
     }
 
@@ -706,7 +706,7 @@ private fun PageCard(
     modifier: Modifier = Modifier
 ) {
     val shot = PageSnapshots.shots[page.mode]
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(18.dp)
     Surface(
         shape = shape,
         color = AppColors.card,
@@ -829,7 +829,7 @@ private fun FitPageCard(
     modifier: Modifier
 ) {
     val shot = PageSnapshots.shots[page.mode]
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Surface(
         shape = shape,
         color = AppColors.card,
@@ -904,7 +904,7 @@ private fun PageRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Surface(
         shape = shape,
         color = AppColors.card,

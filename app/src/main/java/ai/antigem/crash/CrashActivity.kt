@@ -203,7 +203,7 @@ private fun CrashScreen(
         if (errorLine.isNotBlank()) {
             Spacer(Modifier.height(16.dp))
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.errorContainer,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -219,24 +219,24 @@ private fun CrashScreen(
         }
         Spacer(Modifier.height(20.dp))
         Button(onClick = onReport, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-            ButtonIcon(Icons.Default.BugReport)
+            ButtonIcon(ai.antigem.ui.icons.LucideIcons.Bug)
             Text(L.crash.activity.reportOnGithub)
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onCopy, modifier = Modifier.weight(1f)) {
-                ButtonIcon(Icons.Default.ContentCopy)
+                ButtonIcon(ai.antigem.ui.icons.LucideIcons.Copy)
                 Text(L.common.copy)
             }
             OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f)) {
-                ButtonIcon(Icons.Default.Share)
+                ButtonIcon(ai.antigem.ui.icons.LucideIcons.Share2)
                 Text(L.common.share)
             }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onRestart, modifier = Modifier.weight(1f)) {
-                ButtonIcon(Icons.Default.Refresh)
+                ButtonIcon(ai.antigem.ui.icons.LucideIcons.RefreshCw)
                 Text(L.crash.activity.restartApp)
             }
             TextButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(L.common.close) }
@@ -250,12 +250,12 @@ private fun CrashScreen(
         )
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = { showDetails = !showDetails }) {
-            ButtonIcon(if (showDetails) Icons.Default.ExpandLess else Icons.Default.ExpandMore)
+            ButtonIcon(if (showDetails) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown)
             Text(if (showDetails) L.crash.activity.hideDetails else L.crash.activity.showDetails)
         }
         AnimatedVisibility(visible = showDetails) {
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.fillMaxWidth()
             ) {

@@ -187,7 +187,7 @@ fun ImageAssetViewer(
                         verticalArrangement = Arrangement.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.BrokenImage,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ImageOff,
                             contentDescription = L.ide.imageAssetViewer.failedToLoadImage,
                             tint = Color.Gray,
                             modifier = Modifier.size(48.dp)
@@ -210,7 +210,7 @@ fun ImageAssetViewer(
                 .align(Alignment.BottomCenter)
                 .padding(12.dp)
                 .fillMaxWidth(0.92f),
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(13.dp),
             color = ai.antigem.theme.AppColors.editorPanel.copy(alpha = 0.93f),
             tonalElevation = 6.dp
         ) {
@@ -224,7 +224,7 @@ fun ImageAssetViewer(
                 // Info Section
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.Image,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Image,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
@@ -257,7 +257,7 @@ fun ImageAssetViewer(
                         modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Contrast,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Contrast,
                             contentDescription = L.ide.imageAssetViewer.toggleBackground,
                             tint = when (bgMode) {
                                 1 -> Color.White
@@ -272,7 +272,7 @@ fun ImageAssetViewer(
                         modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.ZoomOut,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ZoomOut,
                             contentDescription = L.ide.imageAssetViewer.zoomOut,
                             tint = Color.LightGray,
                             modifier = Modifier.size(18.dp)
@@ -298,7 +298,7 @@ fun ImageAssetViewer(
                         modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.ZoomIn,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ZoomIn,
                             contentDescription = L.ide.imageAssetViewer.zoomIn,
                             tint = Color.LightGray,
                             modifier = Modifier.size(18.dp)
@@ -311,7 +311,7 @@ fun ImageAssetViewer(
                             modifier = Modifier.size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Code,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.CodeXml,
                                 contentDescription = L.ide.imageAssetViewer.viewSvgXmlSource,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)

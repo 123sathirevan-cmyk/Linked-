@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.rounded.ChatBubbleOutline
-import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -55,14 +55,14 @@ fun ChoiceQuestionnaireCard(
             modifier = modifier
                 .fillMaxWidth()
                 .padding(vertical = 4.dp),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = ai.antigem.theme.AppColors.card,
             border = BorderStroke(1.dp, ai.antigem.theme.AppColors.border)
         ) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.HelpOutline,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.CircleHelp,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(16.dp)
@@ -105,7 +105,7 @@ fun ChoiceQuestionnaireCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = ai.antigem.theme.AppColors.card,
         border = BorderStroke(
             1.2.dp,
@@ -124,7 +124,7 @@ fun ChoiceQuestionnaireCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Default.CheckCircle,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.CircleCheck,
                         contentDescription = null,
                         tint = QuotaGreen,
                         modifier = Modifier.size(17.dp)
@@ -147,9 +147,9 @@ fun ChoiceQuestionnaireCard(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(ai.antigem.theme.AppColors.fill)
-                        .border(BorderStroke(1.dp, ai.antigem.theme.AppColors.border), RoundedCornerShape(8.dp))
+                        .border(BorderStroke(1.dp, ai.antigem.theme.AppColors.border), RoundedCornerShape(10.dp))
                         .padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -344,12 +344,12 @@ fun ChoiceQuestionnaireCard(
                                 contentColor = Color.White,
                                 disabledContentColor = Color.White.copy(alpha = 0.5f)
                             ),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.Send,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Send,
                                 contentDescription = null,
                                 modifier = Modifier.size(12.dp)
                             )
@@ -388,7 +388,7 @@ private fun QuestionBlockView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Rounded.ChatBubbleOutline,
+                imageVector = ai.antigem.ui.icons.LucideIcons.MessageSquare,
                 contentDescription = null,
                 tint = ai.antigem.theme.AppColors.textSecondary,
                 modifier = Modifier.size(16.dp)
@@ -505,7 +505,7 @@ private fun QuestionBlockView(
                         ),
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 3,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = ClaudeTerracotta,
                             unfocusedBorderColor = ai.antigem.theme.AppColors.border,
@@ -534,13 +534,13 @@ private fun OptionRow(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(10.dp))
             // checkbox / radio for TalkBack ("Checked" / "Selected"); same tap and ripple as clickable
             .then(
                 if (isMultiSelect) Modifier.toggleable(value = isSelected, role = Role.Checkbox, onValueChange = { onClick() })
                 else Modifier.selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
             ),
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(10.dp),
         color = bgColor,
         border = BorderStroke(1.dp, borderColor)
     ) {
@@ -603,7 +603,7 @@ private fun OptionRow(
             ) {
                 if (isSelected) {
                     Icon(
-                        imageVector = Icons.Default.Check,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(11.dp)
@@ -742,13 +742,13 @@ private fun QuestionPanelStatusRow(toolCall: ToolCall, questionnaire: ChoiceQues
     }
     Surface(
         modifier = modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = tint.copy(alpha = 0.06f),
         border = BorderStroke(1.dp, tint.copy(alpha = 0.3f))
     ) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.Top) {
             Icon(
-                if (waiting) Icons.AutoMirrored.Rounded.HelpOutline else Icons.Default.CheckCircle,
+                if (waiting) ai.antigem.ui.icons.LucideIcons.CircleHelp else ai.antigem.ui.icons.LucideIcons.CircleCheck,
                 contentDescription = null,
                 tint = tint,
                 modifier = Modifier.size(17.dp)

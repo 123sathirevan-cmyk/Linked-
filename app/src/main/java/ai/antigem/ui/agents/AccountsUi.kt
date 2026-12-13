@@ -23,11 +23,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Login
-import androidx.compose.material.icons.automirrored.rounded.Logout
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.SwitchAccount
+import androidx.compose.material.icons.automirrored.outlined.Login
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SwitchAccount
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -108,7 +108,7 @@ private fun AccountAvatar(
         when {
             !entry.isReady -> Box(ring.background(accent.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
                 if (entry.isSignedOut) {
-                    Icon(Icons.AutoMirrored.Rounded.Login, null, tint = accent, modifier = Modifier.size(size * 0.5f))
+                    Icon(ai.antigem.ui.icons.LucideIcons.LogIn, null, tint = accent, modifier = Modifier.size(size * 0.5f))
                 } else {
                     AgentMark(agent, size = size)
                 }
@@ -166,7 +166,7 @@ fun AccountsButton(
     val single = entries.singleOrNull()
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(26.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.18f)),
         modifier = modifier
@@ -253,7 +253,7 @@ fun AccountsDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(L.agents.accountsUi.accounts, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)) {
-                        Icon(Icons.Rounded.Close, L.common.close, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                     }
                 }
                 Spacer(Modifier.height(14.dp))
@@ -271,7 +271,7 @@ fun AccountsDialog(
                     ) {
                         when {
                             entry.isReady -> {
-                                SectionButton(L.common.signOut, Icons.AutoMirrored.Rounded.Logout, danger = true) {
+                                SectionButton(L.common.signOut, ai.antigem.ui.icons.LucideIcons.LogOut, danger = true) {
                                     confirmSignOut = AgentKind.AGY
                                 }
                             }
@@ -286,11 +286,11 @@ fun AccountsDialog(
                                 }
                             }
                         }
-                        SectionButton(L.common.settings, Icons.Rounded.Settings) {
+                        SectionButton(L.common.settings, ai.antigem.ui.icons.LucideIcons.Settings) {
                             onAgySettings()
                             onDismiss()
                         }
-                        SectionButton(L.agents.agyAccountsUi.switch, Icons.Rounded.SwitchAccount) {
+                        SectionButton(L.agents.agyAccountsUi.switch, ai.antigem.ui.icons.LucideIcons.UsersRound) {
                             showAgyAccounts = true
                         }
                     }
@@ -311,7 +311,7 @@ fun AccountsDialog(
                         ) else listOfNotNull(claudeStatus?.version?.substringBefore(" ")?.let { "CLI $it" })
                     ) {
                         if (entry.isReady) {
-                            SectionButton(L.common.signOut, Icons.AutoMirrored.Rounded.Logout, danger = true) { confirmSignOut = AgentKind.CLAUDE }
+                            SectionButton(L.common.signOut, ai.antigem.ui.icons.LucideIcons.LogOut, danger = true) { confirmSignOut = AgentKind.CLAUDE }
                         } else {
                             entry.action?.let {
                                 SectionButton(it.label, primary = AgentKind.CLAUDE.accent()) {
@@ -320,7 +320,7 @@ fun AccountsDialog(
                                 }
                             }
                         }
-                        SectionButton(L.common.settings, Icons.Rounded.Settings) {
+                        SectionButton(L.common.settings, ai.antigem.ui.icons.LucideIcons.Settings) {
                             onClaudeSettings()
                             onDismiss()
                         }
@@ -399,7 +399,7 @@ private fun CodexAccountSection(
         facts = facts
     ) {
         if (entry.isReady) {
-            SectionButton(L.common.signOut, Icons.AutoMirrored.Rounded.Logout, danger = true) { onSignOut() }
+            SectionButton(L.common.signOut, ai.antigem.ui.icons.LucideIcons.LogOut, danger = true) { onSignOut() }
         } else {
             entry.action?.let {
                 SectionButton(it.label, primary = AgentKind.CODEX.accent()) {
@@ -408,7 +408,7 @@ private fun CodexAccountSection(
                 }
             }
         }
-        SectionButton(L.common.settings, Icons.Rounded.Settings) {
+        SectionButton(L.common.settings, ai.antigem.ui.icons.LucideIcons.Settings) {
             onSettings()
             onDismiss()
         }
@@ -430,7 +430,7 @@ private fun DshAccountSection(entry: AgentStatusEntry, facts: List<String>, onSe
                 onDismiss()
             }
         }
-        SectionButton(L.common.settings, Icons.Rounded.Settings) {
+        SectionButton(L.common.settings, ai.antigem.ui.icons.LucideIcons.Settings) {
             onSettings()
             onDismiss()
         }
@@ -452,7 +452,7 @@ private fun OpenCodeAccountSection(entry: AgentStatusEntry, facts: List<String>,
                 onDismiss()
             }
         }
-        SectionButton(L.common.settings, Icons.Rounded.Settings) {
+        SectionButton(L.common.settings, ai.antigem.ui.icons.LucideIcons.Settings) {
             onSettings()
             onDismiss()
         }
@@ -471,7 +471,7 @@ private fun AccountSection(
 ) {
     val accent = entry.agent.accent()
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = accent.copy(alpha = 0.05f),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.22f)),
         modifier = Modifier.fillMaxWidth()
@@ -499,7 +499,7 @@ private fun AccountSection(
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                                 .padding(horizontal = 8.dp, vertical = 3.dp)
                         )
@@ -516,7 +516,7 @@ private fun AccountSection(
 private fun StatusChip(entry: AgentStatusEntry) {
     Row(
         Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .background(entry.color.copy(alpha = 0.12f))
             .padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -541,7 +541,7 @@ private fun SectionButton(
         else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
     }
     if (primary != null) {
-        Surface(onClick = onClick, shape = RoundedCornerShape(12.dp), color = primary) {
+        Surface(onClick = onClick, shape = RoundedCornerShape(16.dp), color = primary) {
             Text(text, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp))
         }
         return

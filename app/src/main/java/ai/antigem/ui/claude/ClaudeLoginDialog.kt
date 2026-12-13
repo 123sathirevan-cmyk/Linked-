@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.OpenInBrowser
-import androidx.compose.material.icons.rounded.WorkspacePremium
+import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material.icons.outlined.OpenInBrowser
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -83,7 +83,7 @@ fun ClaudeLoginDialog(account: ClaudeAccountManager, onDismiss: () -> Unit) {
             if (login != null) account.cancelLogin()
             onDismiss()
         },
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         title = { Text(L.claude.login.signInToClaudeCode, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() }) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -100,12 +100,12 @@ fun ClaudeLoginDialog(account: ClaudeAccountManager, onDismiss: () -> Unit) {
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeAccent)
                     ) {
-                        androidx.compose.material3.Icon(Icons.Rounded.WorkspacePremium, null, modifier = Modifier.size(18.dp))
+                        androidx.compose.material3.Icon(ai.antigem.ui.icons.LucideIcons.Award, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(L.claude.login.claudeSubscriptionProMax)
                     }
                     OutlinedButton(onClick = { account.startLogin("console") }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
-                        androidx.compose.material3.Icon(Icons.Rounded.Key, null, modifier = Modifier.size(18.dp))
+                        androidx.compose.material3.Icon(ai.antigem.ui.icons.LucideIcons.KeyRound, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(L.claude.login.anthropicConsoleApiBilling)
                     }
@@ -121,7 +121,7 @@ fun ClaudeLoginDialog(account: ClaudeAccountManager, onDismiss: () -> Unit) {
                         Text(L.claude.login.waitingForYouToApproveIn, fontSize = 13.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                     OutlinedButton(onClick = { open(l.automatic_url) }, modifier = Modifier.fillMaxWidth()) {
-                        androidx.compose.material3.Icon(Icons.Rounded.OpenInBrowser, null, modifier = Modifier.size(18.dp))
+                        androidx.compose.material3.Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(L.claude.login.openTheSignInPageAgain)
                     }

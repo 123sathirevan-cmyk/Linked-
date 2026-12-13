@@ -14,8 +14,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.NewReleases
-import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.outlined.NewReleases
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -137,7 +137,7 @@ internal fun UpdateSettingsScreen(cardBg: Color, cardBorder: BorderStroke) {
     ) {
         // Beta updates
         UpdatesCard(cardBg, cardBorder) {
-            CardTitle(Icons.Rounded.NewReleases, L.settings.updateSettings.betaUpdates)
+            CardTitle(ai.antigem.ui.icons.LucideIcons.BadgeAlert, L.settings.updateSettings.betaUpdates)
             SearchableSetting(
                 SettingsSection.UPDATES, L.settings.updateSettings.getBetaUpdates2, hint = L.settings.updateSettings.earlyVersionsWithNewFeaturesBefore,
                 keywords = "preview testing early version"
@@ -175,7 +175,7 @@ internal fun UpdateSettingsScreen(cardBg: Color, cardBorder: BorderStroke) {
 
         // Background checks
         UpdatesCard(cardBg, cardBorder) {
-            CardTitle(Icons.Rounded.Schedule, L.settings.updateSettings.backgroundChecks)
+            CardTitle(ai.antigem.ui.icons.LucideIcons.Clock, L.settings.updateSettings.backgroundChecks)
             SearchableSetting(
                 SettingsSection.UPDATES, L.settings.updateSettings.checkInTheBackground, hint = L.settings.updateSettings.notifiesYouWhenANewVersion,
                 keywords = "automatic schedule interval notify"
@@ -250,7 +250,7 @@ private fun describe(every: Int, unit: BackgroundUpdateCheck.IntervalUnit): Stri
 private fun UpdatesCard(cardBg: Color, cardBorder: BorderStroke, content: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = cardBg),
         border = cardBorder
     ) {

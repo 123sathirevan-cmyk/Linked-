@@ -127,7 +127,7 @@ fun AgentUninstallCard(
             OutlinedButton(
                 onClick = { showDialog = true },
                 enabled = !jobRunning,
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
             ) {
                 Text(
                     if (uninstalling) L.agents.agentUninstallUi.uninstalling else L.agents.agentUninstallUi.uninstallAgent(agentName),
@@ -143,7 +143,7 @@ fun AgentUninstallCard(
 
     if (useSurfaceStyle) {
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
             modifier = modifier.fillMaxWidth()
         ) {
@@ -332,7 +332,7 @@ private fun AgentUninstallConfirmPhraseDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Default.Lock,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier.size(28.dp)
@@ -363,7 +363,7 @@ private fun AgentUninstallConfirmPhraseDialog(
                 )
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                    shape = RoundedCornerShape(6.dp)
+                    shape = RoundedCornerShape(8.dp)
                 ) {
                     Text(
                         text = "iknowwhatiamdoing", // typed back and compared: never translated  // i18n: keep (compared with what the user types)
@@ -379,7 +379,7 @@ private fun AgentUninstallConfirmPhraseDialog(
                     onValueChange = { phraseInput = it },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     isError = phraseInput.isNotEmpty() && !isMatch
                 )
             }
@@ -392,7 +392,7 @@ private fun AgentUninstallConfirmPhraseDialog(
                     containerColor = MaterialTheme.colorScheme.error,
                     disabledContainerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.3f)
                 ),
-                shape = RoundedCornerShape(8.dp)
+                shape = RoundedCornerShape(10.dp)
             ) {
                 Text(L.common.uninstall, fontWeight = FontWeight.Bold, color = Color.White)
             }
@@ -400,12 +400,12 @@ private fun AgentUninstallConfirmPhraseDialog(
         dismissButton = {
             OutlinedButton(
                 onClick = onDismiss,
-                shape = RoundedCornerShape(8.dp)
+                shape = RoundedCornerShape(10.dp)
             ) {
                 Text(L.common.cancel)
             }
         },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         containerColor = MaterialTheme.colorScheme.surface
     )
 }

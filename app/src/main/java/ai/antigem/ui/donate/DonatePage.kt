@@ -30,7 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -115,7 +115,7 @@ private fun HeroCard(cardBg: Color, onDonate: () -> Unit) {
                 )
             }
             .padding(2.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(26.dp))
             .background(cardBg)
     ) {
         if (motion) FloatingHearts({ float.value }, Modifier.matchParentSize())
@@ -159,7 +159,7 @@ private fun FloatingHearts(time: () -> Float, modifier: Modifier) {
         val height = constraints.maxHeight.toFloat()
         hearts.forEach { h ->
             Icon(
-                Icons.Filled.Favorite, null, tint = colors[h[4].toInt()],
+                ai.antigem.ui.icons.LucideIcons.Heart, null, tint = colors[h[4].toInt()],
                 modifier = Modifier.size(h[3].dp).graphicsLayer {
                     val p = (time() * h[1] + h[2]) % 1f
                     translationX = h[0] * width + kotlin.math.sin(p * 6.28f) * 8f
@@ -191,7 +191,7 @@ private fun OptionRow(
     onClick: (() -> Unit)?
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(21.dp)
     val dashColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
     Row(
         Modifier
@@ -214,7 +214,7 @@ private fun OptionRow(
         Box(
             Modifier
                 .size(42.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(Brush.linearGradient(listOf(DonatePink.copy(alpha = 0.18f), DonateViolet.copy(alpha = 0.18f)))),
             contentAlignment = Alignment.Center
         ) {
@@ -226,7 +226,7 @@ private fun OptionRow(
             Text(note, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (onClick != null) {
-            Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

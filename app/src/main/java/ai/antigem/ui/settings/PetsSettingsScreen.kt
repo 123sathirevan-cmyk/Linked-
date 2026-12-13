@@ -41,8 +41,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -140,7 +140,7 @@ fun PetsSettingsScreen(
     LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(16.dp)) {
         item(key = "top") { Column {
             // ----- on / off, with the current pet -----
-            Surface(shape = RoundedCornerShape(18.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(23.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
                 val onTogglePet: (Boolean) -> Unit = { on ->
                     scope.launch {
                         state.prefs.setGemmyEnabled(on)
@@ -179,7 +179,7 @@ fun PetsSettingsScreen(
             if (hidden && state.enabled) {
                 Spacer(Modifier.height(8.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(accent.copy(alpha = 0.1f)).padding(start = 12.dp, end = 4.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(accent.copy(alpha = 0.1f)).padding(start = 12.dp, end = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(L.pets.settings.hiddenNow, fontSize = 12.5.sp, modifier = Modifier.weight(1f))
@@ -219,7 +219,7 @@ fun PetsSettingsScreen(
         item(key = "settings") { Column {
             // ----- size & look -----
             SectionTitle(L.pets.settings.sizeLook)
-            Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
                     SearchableSetting(SettingsSection.PETS, L.pets.settings.size, keywords = "pet bigger smaller scale") {
                         SliderRow(
@@ -246,7 +246,7 @@ fun PetsSettingsScreen(
 
             // ----- behaviour -----
             SectionTitle(L.pets.settings.behaviour)
-            Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(vertical = 4.dp)) {
                     SearchableSetting(SettingsSection.PETS, L.pets.settings.activity, keywords = "pet activity idle animations") {
                         ChoiceRow(
@@ -311,7 +311,7 @@ fun PetsSettingsScreen(
             // ----- battery & smoothness -----
             SectionTitle(L.pets.settings.power, L.pets.settings.powerSub)
             Surface(
-                shape = RoundedCornerShape(16.dp), color = cardColor,
+                shape = RoundedCornerShape(21.dp), color = cardColor,
                 modifier = Modifier.searchableSetting(SettingsSection.PETS, L.pets.settings.power, hint = L.pets.settings.powerSub, keywords = "fps frame rate cpu saver").fillMaxWidth()
             ) {
                 Column(Modifier.padding(14.dp)) {
@@ -337,10 +337,10 @@ fun PetsSettingsScreen(
                         Spacer(Modifier.height(8.dp))
                         val warn = ai.antigem.theme.AppColors.warning
                         Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(warn.copy(alpha = 0.12f)).padding(10.dp),
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(warn.copy(alpha = 0.12f)).padding(10.dp),
                             verticalAlignment = Alignment.Top
                         ) {
-                            Icon(Icons.Rounded.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = warn, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(L.pets.settings.alwaysWarning(s.idleFps), fontSize = 12.5.sp, lineHeight = 17.sp)
                         }
@@ -401,7 +401,7 @@ private fun OutsideCard(s: PetSettings, cardColor: Color, update: ((PetSettings)
         }
         Unit
     }
-    Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = 4.dp)) {
             SearchableSetting(SettingsSection.PETS, L.pets.settings.showOutside, hint = L.pets.settings.showOutsideSub, keywords = "pet overlay home screen") {
                 SwitchRow(L.pets.settings.showOutside, L.pets.settings.showOutsideSub, s.outside) { v ->
@@ -415,12 +415,12 @@ private fun OutsideCard(s: PetSettings, cardColor: Color, update: ((PetSettings)
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp, vertical = 4.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                         .background(warn.copy(alpha = 0.12f))
                         .padding(start = 10.dp, end = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Rounded.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = warn, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.pets.settings.needsOverlay, fontSize = 12.5.sp, lineHeight = 17.sp, modifier = Modifier.weight(1f))
                     TextButton(onClick = openOverlaySettings) { Text(L.common.allow) }
@@ -471,7 +471,7 @@ private fun PetCard(
     modifier: Modifier
 ) {
     val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(21.dp)
     // only the cards on screen move: one scrolled out of view holds its pose and costs nothing
     var visible by remember { mutableStateOf(false) }
     Column(
@@ -490,11 +490,11 @@ private fun PetCard(
         Box(Modifier.fillMaxWidth().height(110.dp)) {
             PetPreview(kind, look, zoom = 1.05f, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 0.dp), live = visible, startDelayMs = startDelayMs)
             IconButton(onClick = onEdit, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).align(Alignment.TopEnd).size(36.dp)) {
-                Icon(Icons.Rounded.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
             }
             if (selected) {
                 Icon(
-                    Icons.Filled.CheckCircle, contentDescription = L.pets.settings.inUse, tint = accent,
+                    ai.antigem.ui.icons.LucideIcons.CircleCheck, contentDescription = L.pets.settings.inUse, tint = accent,
                     modifier = Modifier.align(Alignment.TopStart).padding(9.dp).size(18.dp)
                 )
             }
@@ -566,7 +566,7 @@ fun PetEditScreen(kind: PetKind) {
         Spacer(Modifier.height(12.dp))
         if (s.kind == kind) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.CheckCircle, null, tint = accent, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, null, tint = accent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.pets.settings.isYourPet(name), fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, color = accent)
             }
@@ -599,9 +599,9 @@ fun PetEditScreen(kind: PetKind) {
                 Column(
                     Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         .background(if (sel) accent.copy(alpha = 0.12f) else cardColor)
-                        .border(if (sel) BorderStroke(1.5.dp, accent) else BorderStroke(1.dp, Color.Transparent), RoundedCornerShape(14.dp))
+                        .border(if (sel) BorderStroke(1.5.dp, accent) else BorderStroke(1.dp, Color.Transparent), RoundedCornerShape(18.dp))
                         .clickable { update { it.withLook(kind, it.look(kind).copy(palette = i)) } }
                         .padding(vertical = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -867,7 +867,7 @@ private fun PackCard(
     modifier: Modifier
 ) {
     val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(21.dp)
     Column(
         modifier
             .clip(shape)
@@ -880,11 +880,11 @@ private fun PackCard(
         Box(Modifier.fillMaxWidth().height(110.dp)) {
             PackThumb(info.thumb, info.pixelArt, Modifier.align(Alignment.Center).size(84.dp))
             IconButton(onClick = onEdit, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).align(Alignment.TopEnd).size(36.dp)) {
-                Icon(Icons.Rounded.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
             }
             if (selected) {
                 Icon(
-                    Icons.Filled.CheckCircle, contentDescription = L.pets.settings.inUse, tint = accent,
+                    ai.antigem.ui.icons.LucideIcons.CircleCheck, contentDescription = L.pets.settings.inUse, tint = accent,
                     modifier = Modifier.align(Alignment.TopStart).padding(9.dp).size(18.dp)
                 )
             }
@@ -911,7 +911,7 @@ private fun PackCard(
 
 @Composable
 private fun PackAction(emoji: String, title: String, sub: String, cardColor: Color, busy: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(21.dp)
     Column(
         modifier
             .clip(shape)
@@ -1109,7 +1109,7 @@ fun PackEditScreen(packId: String, onGone: () -> Unit = {}) {
 
         // ----- what it is -----
         Spacer(Modifier.height(16.dp))
-        Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
                 Text(info.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 val who = listOfNotNull(info.author.takeIf { it.isNotBlank() }?.let { L.pets.packs.by(it) }, info.license.takeIf { it.isNotBlank() }).joinToString(" · ")
@@ -1138,7 +1138,7 @@ fun PackEditScreen(packId: String, onGone: () -> Unit = {}) {
         Spacer(Modifier.height(12.dp))
         if (s.kind == PetKind.PACK && s.packId == packId) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.CheckCircle, null, tint = accent, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, null, tint = accent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.pets.settings.isYourPet(name), fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, color = accent)
             }
@@ -1169,7 +1169,7 @@ fun PackEditScreen(packId: String, onGone: () -> Unit = {}) {
             FilterChip(selected = look.look == 0, onClick = { setLook(look.copy(look = 0)) }, label = { Text(L.pets.packs.original) })
             info.looks.forEachIndexed { i, n -> FilterChip(selected = look.look == i + 1, onClick = { setLook(look.copy(look = i + 1)) }, label = { Text(n) }) }
         }
-        Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
             Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
                 SliderRow(L.pets.packs.hue, look.hue, -180f..180f, 23, { "${it.roundToInt()}°" }) { v -> setLook(look.copy(hue = (v / 15f).roundToInt() * 15f)) }
                 SliderRow(L.pets.packs.saturation, look.sat, 0f..2f, 19, { "${(it * 100).roundToInt()}%" }) { v -> setLook(look.copy(sat = (v * 10f).roundToInt() / 10f)) }
@@ -1182,7 +1182,7 @@ fun PackEditScreen(packId: String, onGone: () -> Unit = {}) {
 
         // ----- motion -----
         SectionTitle(L.pets.packs.motion)
-        Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(vertical = 4.dp)) {
                 Box(Modifier.padding(horizontal = 14.dp)) {
                     SliderRow(L.pets.packs.speed, look.speed, 0.25f..3f, 10, { "%.2f×".format(it) }) { v -> setLook(look.copy(speed = (v * 4f).roundToInt() / 4f)) }
@@ -1197,7 +1197,7 @@ fun PackEditScreen(packId: String, onGone: () -> Unit = {}) {
 
         // ----- what each state shows -----
         SectionTitle(L.pets.packs.statesTitle, L.pets.packs.statesSub)
-        Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
                 ai.antigem.ui.components.pet.pack.PackStates.ALL.forEach { st ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1265,7 +1265,7 @@ private fun StoreBanner(cardColor: Color, onOpen: () -> Unit) {
     val updates = ai.antigem.ui.components.pet.pack.PetStore.all(catalogs, sources)
         .count { ai.antigem.ui.components.pet.pack.PetStore.stateOf(it, packs) == ai.antigem.ui.components.pet.pack.PetStore.State.UPDATE }
     val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(21.dp)
     Row(
         Modifier
             .fillMaxWidth()

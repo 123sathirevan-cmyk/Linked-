@@ -6,6 +6,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Html
+import androidx.compose.material.icons.outlined.Javascript
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -24,11 +26,11 @@ data class ProjectTemplate(
 )
 
 val PROJECT_TEMPLATES get() = listOf(
-    ProjectTemplate("python", L.ide.newProject.pythonProject, L.ide.newProject.mainPyWithStarterCode, Icons.Default.Code),
-    ProjectTemplate("node", L.ide.newProject.nodeJsProject, "Index.js & package.json", Icons.Default.Javascript),
-    ProjectTemplate("web", L.ide.newProject.webAppHtmlCssJs, "Index.html, style.css, app.js", Icons.Default.Html),
-    ProjectTemplate("cpp", L.ide.newProject.cProject, L.ide.newProject.mainCppWithIostream, Icons.Default.Terminal),
-    ProjectTemplate("blank", L.ide.newProject.blankProject, L.ide.newProject.emptyDirectoryWithReadmeMd, Icons.Default.FolderOpen)
+    ProjectTemplate("python", L.ide.newProject.pythonProject, L.ide.newProject.mainPyWithStarterCode, ai.antigem.ui.icons.LucideIcons.CodeXml),
+    ProjectTemplate("node", L.ide.newProject.nodeJsProject, "Index.js & package.json", Icons.Outlined.Javascript),
+    ProjectTemplate("web", L.ide.newProject.webAppHtmlCssJs, "Index.html, style.css, app.js", Icons.Outlined.Html),
+    ProjectTemplate("cpp", L.ide.newProject.cProject, L.ide.newProject.mainCppWithIostream, ai.antigem.ui.icons.LucideIcons.Terminal),
+    ProjectTemplate("blank", L.ide.newProject.blankProject, L.ide.newProject.emptyDirectoryWithReadmeMd, ai.antigem.ui.icons.LucideIcons.FolderOpen)
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,7 +55,7 @@ fun NewProjectDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
@@ -102,7 +104,7 @@ fun NewProjectDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .selectable(selected = selectedTemplate == template.id, role = Role.RadioButton) { selectedTemplate = template.id },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = if (selectedTemplate == template.id) {
                             MaterialTheme.colorScheme.primaryContainer
                         } else {
@@ -145,7 +147,7 @@ fun NewProjectDialog(
                             }
                             if (selectedTemplate == template.id) {
                                 Icon(
-                                    imageVector = Icons.Default.Check,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary
                                 )

@@ -10,9 +10,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -66,7 +66,7 @@ fun ThinkingSelectorBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Psychology,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Brain,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(24.dp)
@@ -102,7 +102,7 @@ fun ThinkingSelectorBottomSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 5.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(18.dp))
                         // TalkBack: "Selected" / "Not selected"
                         .semantics { selected = isSelected }
                         .clickable {
@@ -112,7 +112,7 @@ fun ThinkingSelectorBottomSheet(
                                 onDismiss()
                             }
                         },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(if (isSelected) 1.5.dp else 1.dp, borderColor),
                     colors = CardDefaults.cardColors(containerColor = bgColor)
                 ) {
@@ -136,7 +136,7 @@ fun ThinkingSelectorBottomSheet(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Box(
                                     modifier = Modifier
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .clip(RoundedCornerShape(10.dp))
                                         .background(ClaudeTerracotta.copy(alpha = 0.15f))
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 ) {
@@ -153,7 +153,7 @@ fun ThinkingSelectorBottomSheet(
 
                             if (isSelected) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Check,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                                     // the card already says "Selected"
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
@@ -198,7 +198,7 @@ fun ThinkingSelectorBottomSheet(
                                 },
                                 modifier = Modifier.fillMaxWidth(),
                                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                                shape = RoundedCornerShape(10.dp)
+                                shape = RoundedCornerShape(13.dp)
                             ) {
                                 Text(L.models.thinkingSelectorBottom.applyCustomBudget, fontWeight = FontWeight.Bold)
                             }

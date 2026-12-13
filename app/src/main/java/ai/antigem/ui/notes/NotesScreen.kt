@@ -23,7 +23,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import ai.antigem.ui.components.bouncyVerticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -242,7 +242,7 @@ private fun NotesList(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = { if (searching) { searching = false; query = "" } else onClose() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.common.back)
+                        Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.common.back)
                     }
                     if (searching) {
                         LaunchedEffect(Unit) { searchFocus.requestFocus() }
@@ -254,22 +254,22 @@ private fun NotesList(
                             singleLine = true,
                             modifier = Modifier.weight(1f).focusRequester(searchFocus)
                         )
-                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, contentDescription = L.notes.screen.clearSearch) }
+                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.notes.screen.clearSearch) }
                     } else {
                         Text(L.common.notes, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(start = 4.dp).semantics { heading() })
-                        IconButton(onClick = { searching = true }) { Icon(Icons.Rounded.Search, contentDescription = L.common.search) }
+                        IconButton(onClick = { searching = true }) { Icon(ai.antigem.ui.icons.LucideIcons.Search, contentDescription = L.common.search) }
                         Box {
-                            IconButton(onClick = { showMoreMenu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.common.more) }
+                            IconButton(onClick = { showMoreMenu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.common.more) }
                             DropdownMenu(expanded = showMoreMenu, onDismissRequest = { showMoreMenu = false }) {
                                 DropdownMenuItem(
                                     text = { Text(L.notes.screen.exportNotes) },
-                                    leadingIcon = { Icon(Icons.Rounded.FileUpload, null) },
+                                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FileUp, null) },
                                     enabled = notes.isNotEmpty(),
                                     onClick = { showMoreMenu = false; onExport() }
                                 )
                                 DropdownMenuItem(
                                     text = { Text(L.notes.screen.importNotes) },
-                                    leadingIcon = { Icon(Icons.Rounded.FileDownload, null) },
+                                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FileDown, null) },
                                     onClick = { showMoreMenu = false; onImport() }
                                 )
                             }
@@ -329,17 +329,17 @@ private fun NotesList(
 
             Box(Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp)) {
                 FloatingActionButton(onClick = { showNewMenu = true }, containerColor = ClaudeTerracotta, contentColor = MaterialTheme.colorScheme.onPrimary) {
-                    Icon(Icons.Rounded.Add, contentDescription = L.notes.screen.new)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = L.notes.screen.new)
                 }
                 DropdownMenu(expanded = showNewMenu, onDismissRequest = { showNewMenu = false }) {
                     DropdownMenuItem(
                         text = { Text(L.notes.screen.note) },
-                        leadingIcon = { Icon(Icons.Rounded.EditNote, null) },
+                        leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.SquarePen, null) },
                         onClick = { showNewMenu = false; onNew(NoteKind.NOTE) }
                     )
                     DropdownMenuItem(
                         text = { Text(L.notes.screen.toDoList) },
-                        leadingIcon = { Icon(Icons.Rounded.Checklist, null) },
+                        leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.ListChecks, null) },
                         onClick = { showNewMenu = false; onNew(NoteKind.TODO) }
                     )
                 }
@@ -385,7 +385,7 @@ private fun EmptyState(message: String) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(Icons.Rounded.EditNote, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f), modifier = Modifier.size(56.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.SquarePen, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f), modifier = Modifier.size(56.dp))
         Spacer(Modifier.height(12.dp))
         Text(message, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
         Spacer(Modifier.height(4.dp))
@@ -401,7 +401,7 @@ private fun EmptyState(message: String) {
 private fun NoteCard(note: Note, onClick: () -> Unit) {
     val muted = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
         modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
@@ -409,7 +409,7 @@ private fun NoteCard(note: Note, onClick: () -> Unit) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (note.kind == NoteKind.TODO) {
-                    Icon(Icons.Rounded.Checklist, null, tint = muted, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.ListChecks, null, tint = muted, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                 }
                 Text(
@@ -421,13 +421,13 @@ private fun NoteCard(note: Note, onClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
-                if (note.pinned) Icon(Icons.Rounded.PushPin, L.notes.screen.pinned, tint = ClaudeTerracotta, modifier = Modifier.size(16.dp))
+                if (note.pinned) Icon(ai.antigem.ui.icons.LucideIcons.Pin, L.notes.screen.pinned, tint = ClaudeTerracotta, modifier = Modifier.size(16.dp))
             }
             if (note.kind == NoteKind.TODO) {
                 note.items.filter { it.text.isNotBlank() }.take(4).forEach { item ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            if (item.done) Icons.Rounded.CheckBox else Icons.Rounded.CheckBoxOutlineBlank,
+                            if (item.done) ai.antigem.ui.icons.LucideIcons.SquareCheck else ai.antigem.ui.icons.LucideIcons.Square,
                             if (item.done) L.common.done else null,
                             tint = if (item.done) ClaudeTerracotta else muted,
                             modifier = Modifier.size(16.dp)
@@ -484,32 +484,32 @@ private fun NoteEditor(note: Note, onBack: () -> Unit, onDelete: () -> Unit) {
                 Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.common.back) }
+                IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.common.back) }
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = { NotesRepository.update(id) { it.copy(pinned = !it.pinned) } }) {
                     Icon(
-                        Icons.Rounded.PushPin,
+                        ai.antigem.ui.icons.LucideIcons.Pin,
                         contentDescription = if (note.pinned) L.notes.screen.unpin else L.notes.screen.pin,
                         tint = if (note.pinned) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )
                 }
                 Box {
-                    IconButton(onClick = { showMenu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.common.more) }
+                    IconButton(onClick = { showMenu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.common.more) }
                     DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                         if (note.kind == NoteKind.TODO) {
                             DropdownMenuItem(
                                 text = { Text(L.notes.screen.checkAll) },
-                                leadingIcon = { Icon(Icons.Rounded.DoneAll, null) },
+                                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.CheckCheck, null) },
                                 onClick = { showMenu = false; NotesRepository.update(id) { n -> n.copy(items = n.items.map { it.copy(done = true) }) } }
                             )
                             DropdownMenuItem(
                                 text = { Text(L.notes.screen.uncheckAll) },
-                                leadingIcon = { Icon(Icons.Rounded.CheckBoxOutlineBlank, null) },
+                                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Square, null) },
                                 onClick = { showMenu = false; NotesRepository.update(id) { n -> n.copy(items = n.items.map { it.copy(done = false) }) } }
                             )
                             DropdownMenuItem(
                                 text = { Text(L.notes.screen.clearCompleted) },
-                                leadingIcon = { Icon(Icons.Rounded.ClearAll, null) },
+                                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.ListX, null) },
                                 enabled = note.doneCount > 0,
                                 onClick = { showMenu = false; NotesRepository.update(id) { n -> n.copy(items = n.items.filterNot { it.done }) } }
                             )
@@ -517,7 +517,7 @@ private fun NoteEditor(note: Note, onBack: () -> Unit, onDelete: () -> Unit) {
                         }
                         DropdownMenuItem(
                             text = { Text(if (note.kind == NoteKind.TODO) L.notes.screen.turnIntoNote else L.notes.screen.turnIntoToDoList) },
-                            leadingIcon = { Icon(if (note.kind == NoteKind.TODO) Icons.Rounded.EditNote else Icons.Rounded.Checklist, null) },
+                            leadingIcon = { Icon(if (note.kind == NoteKind.TODO) ai.antigem.ui.icons.LucideIcons.SquarePen else ai.antigem.ui.icons.LucideIcons.ListChecks, null) },
                             onClick = {
                                 showMenu = false
                                 NotesRepository.update(id) { n ->
@@ -537,7 +537,7 @@ private fun NoteEditor(note: Note, onBack: () -> Unit, onDelete: () -> Unit) {
                         )
                         DropdownMenuItem(
                             text = { Text(L.common.delete, color = MaterialTheme.colorScheme.error) },
-                            leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, null, tint = MaterialTheme.colorScheme.error) },
                             onClick = { showMenu = false; onDelete() }
                         )
                     }
@@ -600,7 +600,7 @@ private fun NoteEditor(note: Note, onBack: () -> Unit, onDelete: () -> Unit) {
                         .padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Rounded.Add, null, tint = muted, modifier = Modifier.padding(horizontal = 12.dp).size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, tint = muted, modifier = Modifier.padding(horizontal = 12.dp).size(20.dp))
                     Text(L.notes.screen.addItem, fontSize = 15.sp, color = muted)
                 }
                 if (note.items.isNotEmpty()) {
@@ -660,7 +660,7 @@ private fun TodoRow(
             modifier = Modifier.weight(1f).focusRequester(focusRequester)
         )
         IconButton(onClick = onRemove, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.Close, contentDescription = L.notes.screen.removeItem, tint = muted, modifier = Modifier.size(18.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.notes.screen.removeItem, tint = muted, modifier = Modifier.size(18.dp))
         }
     }
 }

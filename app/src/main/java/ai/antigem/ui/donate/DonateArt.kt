@@ -80,7 +80,7 @@ internal fun GradientButton(text: String, modifier: Modifier = Modifier, onClick
         modifier
             .fillMaxWidth()
             .pressBounce(interaction)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(21.dp))
             .background(DonateGradient)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(vertical = 14.dp),
@@ -97,7 +97,7 @@ internal fun SoftButton(text: String, modifier: Modifier = Modifier, onClick: ()
     Box(
         modifier
             .pressBounce(interaction)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(21.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(vertical = 13.dp, horizontal = 10.dp),

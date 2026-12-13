@@ -20,7 +20,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -88,7 +88,7 @@ fun NetworkInspectorDialog(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 12.dp, vertical = 24.dp),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
@@ -114,7 +114,7 @@ fun NetworkInspectorDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Language,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Globe,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.info,
                                 modifier = Modifier.size(18.dp)
@@ -142,7 +142,7 @@ fun NetworkInspectorDialog(
                             modifier = Modifier.size(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.DeleteOutline,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Trash,
                                 contentDescription = L.components.networkInspector.clearLogs,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(19.dp)
@@ -154,7 +154,7 @@ fun NetworkInspectorDialog(
                             modifier = Modifier.size(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                 contentDescription = L.common.close,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp)
@@ -177,18 +177,18 @@ fun NetworkInspectorDialog(
                             .height(48.dp),
                         placeholder = { Text(L.components.networkInspector.filterByEndpointRouteOrStatus, fontSize = 12.5.sp) },
                         leadingIcon = {
-                            Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                         },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(20.dp)) {
-                                    Icon(Icons.Default.Clear, contentDescription = L.common.clear, modifier = Modifier.size(14.dp))
+                                    Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.clear, modifier = Modifier.size(14.dp))
                                 }
                             }
                         },
                         singleLine = true,
                         textStyle = LocalTextStyle.current.copy(fontSize = 12.5.sp),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(13.dp)
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -206,7 +206,7 @@ fun NetworkInspectorDialog(
                                 selected = isSelected,
                                 onClick = { selectedFilter = filter },
                                 label = { Text(filter.label, fontSize = 11.5.sp) },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -228,7 +228,7 @@ fun NetworkInspectorDialog(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
-                                imageVector = Icons.Rounded.NetworkCheck,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Activity,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                                 modifier = Modifier.size(44.dp)
@@ -448,7 +448,7 @@ private fun NetworkLogDetailDialog(
             modifier = Modifier
                 .fillMaxWidth(0.94f)
                 .fillMaxHeight(0.85f),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 8.dp,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
@@ -481,7 +481,7 @@ private fun NetworkLogDetailDialog(
                         )
                     }
                     IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.Default.Close, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
                     }
                 }
 
@@ -597,7 +597,7 @@ private fun HeadersTab(
 @Composable
 private fun HeaderItem(key: String, value: String, onCopy: (String, String) -> Unit) {
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(8.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
         modifier = Modifier
             .fillMaxWidth()
@@ -638,7 +638,7 @@ private fun DetailRow(
     onCopy: ((String, String) -> Unit)? = null
 ) {
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(8.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
         modifier = Modifier
             .fillMaxWidth()

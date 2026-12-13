@@ -14,7 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -68,20 +68,20 @@ internal fun ApisTab() {
             WorkspaceChip(tree?.workspaceName.orEmpty(), Modifier.weight(1f, fill = false))
             EnvChip(envs, Modifier.weight(1f, fill = false))
             Spacer(Modifier.weight(0.01f))
-            IconButton(onClick = { host.navigate(NetDest.ApiHistory) }) { Icon(Icons.Rounded.History, L.netcap.api.history, tint = AppColors.onBackground) }
+            IconButton(onClick = { host.navigate(NetDest.ApiHistory) }) { Icon(ai.antigem.ui.icons.LucideIcons.History, L.netcap.api.history, tint = AppColors.onBackground) }
             var more by remember { mutableStateOf(false) }
             Box {
-                IconButton(onClick = { more = true }) { Icon(Icons.Rounded.MoreVert, L.common.more, tint = AppColors.onBackground) }
+                IconButton(onClick = { more = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, tint = AppColors.onBackground) }
                 DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
-                    DropdownMenuItem(text = { Text(L.netcap.api.importAction) }, leadingIcon = { Icon(Icons.Rounded.FileDownload, null) },
+                    DropdownMenuItem(text = { Text(L.netcap.api.importAction) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FileDown, null) },
                         onClick = { more = false; host.navigate(NetDest.ApiImport(null)) })
-                    DropdownMenuItem(text = { Text(L.netcap.api.runner) }, leadingIcon = { Icon(Icons.Rounded.PlaylistPlay, null) },
+                    DropdownMenuItem(text = { Text(L.netcap.api.runner) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.ListVideo, null) },
                         onClick = { more = false; host.navigate(NetDest.ApiRunner(null)) })
-                    DropdownMenuItem(text = { Text(L.netcap.api.environments) }, leadingIcon = { Icon(Icons.Rounded.Tune, null) },
+                    DropdownMenuItem(text = { Text(L.netcap.api.environments) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, null) },
                         onClick = { more = false; host.navigate(NetDest.ApiEnvs) })
-                    DropdownMenuItem(text = { Text(L.netcap.api.workspaces) }, leadingIcon = { Icon(Icons.Rounded.Workspaces, null) },
+                    DropdownMenuItem(text = { Text(L.netcap.api.workspaces) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Blocks, null) },
                         onClick = { more = false; host.navigate(NetDest.ApiWorkspaces) })
-                    DropdownMenuItem(text = { Text(L.netcap.api.newCollection) }, leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) },
+                    DropdownMenuItem(text = { Text(L.netcap.api.newCollection) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FolderPlus, null) },
                         onClick = { more = false; ask(L.netcap.api.newCollection) { ApiClient.saveItem("collection", JSONObject().put("name", it), parent = "") } })
                 }
             }
@@ -159,10 +159,10 @@ private fun TreeRow(line: ApiLine, onLong: () -> Unit) {
                 if (i.url.isNotEmpty()) Text(i.url, color = AppColors.textSecondary, fontFamily = Mono, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         } else {
-            Icon(if (ApiUi.expanded[i.id] == true) Icons.Filled.KeyboardArrowDown else Icons.Filled.KeyboardArrowRight, null,
+            Icon(if (ApiUi.expanded[i.id] == true) ai.antigem.ui.icons.LucideIcons.ChevronDown else ai.antigem.ui.icons.LucideIcons.ChevronRight, null,
                 tint = AppColors.textSecondary, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(4.dp))
-            Icon(if (i.kind == "collection") Icons.Rounded.Inventory2 else Icons.Rounded.Folder, null,
+            Icon(if (i.kind == "collection") ai.antigem.ui.icons.LucideIcons.Package else ai.antigem.ui.icons.LucideIcons.Folder, null,
                 tint = if (i.kind == "collection") AppColors.primary else AppColors.warning, modifier = Modifier.size(19.dp))
             Spacer(Modifier.width(8.dp))
             Text(i.name, color = AppColors.onBackground, fontSize = 14.5.sp, fontWeight = if (i.kind == "collection") FontWeight.SemiBold else FontWeight.Normal,
@@ -177,7 +177,7 @@ private fun countRequests(i: ApiClient.Item): Int = if (i.isRequest) 1 else i.ch
 @Composable
 private fun ApisEmpty(onNew: () -> Unit, onImport: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Icon(Icons.Rounded.Api, null, tint = AppColors.primary, modifier = Modifier.size(44.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.Webhook, null, tint = AppColors.primary, modifier = Modifier.size(44.dp))
         Spacer(Modifier.height(10.dp))
         Text(L.netcap.api.emptyTitle, color = AppColors.onBackground, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(6.dp))
@@ -197,14 +197,14 @@ private fun WorkspaceChip(name: String, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     var list by remember { mutableStateOf<List<ApiClient.Workspace>>(emptyList()) }
     Box(modifier) {
-        Chip(Icons.Rounded.Workspaces, name.ifEmpty { "…" }) { open = true; scope.launch { list = netTry { ApiClient.workspaces() } ?: emptyList() } }
+        Chip(ai.antigem.ui.icons.LucideIcons.Blocks, name.ifEmpty { "…" }) { open = true; scope.launch { list = netTry { ApiClient.workspaces() } ?: emptyList() } }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             list.forEach { w ->
-                DropdownMenuItem(text = { Text(w.name) }, trailingIcon = { if (w.selected) Icon(Icons.Rounded.Check, null) },
+                DropdownMenuItem(text = { Text(w.name) }, trailingIcon = { if (w.selected) Icon(ai.antigem.ui.icons.LucideIcons.Check, null) },
                     onClick = { open = false; scope.launch { netTry { ApiClient.workspaceAction("select", w.id) }; ApiUi.reload() } })
             }
             HorizontalDivider()
-            DropdownMenuItem(text = { Text(L.netcap.api.manageWorkspaces) }, leadingIcon = { Icon(Icons.Rounded.Settings, null) },
+            DropdownMenuItem(text = { Text(L.netcap.api.manageWorkspaces) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Settings, null) },
                 onClick = { open = false; host.navigate(NetDest.ApiWorkspaces) })
         }
     }
@@ -217,16 +217,16 @@ private fun EnvChip(envs: ApiClient.Envs?, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     val active = envs?.list?.firstOrNull { it.id == envs.active }
     Box(modifier) {
-        Chip(Icons.Rounded.Tune, active?.name ?: L.netcap.api.noEnvironment, highlight = active != null) { open = true }
+        Chip(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, active?.name ?: L.netcap.api.noEnvironment, highlight = active != null) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(text = { Text(L.netcap.api.noEnvironment) }, trailingIcon = { if (active == null) Icon(Icons.Rounded.Check, null) },
+            DropdownMenuItem(text = { Text(L.netcap.api.noEnvironment) }, trailingIcon = { if (active == null) Icon(ai.antigem.ui.icons.LucideIcons.Check, null) },
                 onClick = { open = false; scope.launch { netTry { ApiClient.envAction("select", "") }; ApiUi.reload() } })
             envs?.list?.forEach { e ->
-                DropdownMenuItem(text = { Text(e.name) }, trailingIcon = { if (e.id == envs.active) Icon(Icons.Rounded.Check, null) },
+                DropdownMenuItem(text = { Text(e.name) }, trailingIcon = { if (e.id == envs.active) Icon(ai.antigem.ui.icons.LucideIcons.Check, null) },
                     onClick = { open = false; scope.launch { netTry { ApiClient.envAction("select", e.id) }; ApiUi.reload() } })
             }
             HorizontalDivider()
-            DropdownMenuItem(text = { Text(L.netcap.api.editEnvironments) }, leadingIcon = { Icon(Icons.Rounded.Edit, null) },
+            DropdownMenuItem(text = { Text(L.netcap.api.editEnvironments) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, null) },
                 onClick = { open = false; host.navigate(NetDest.ApiEnvs) })
         }
     }
@@ -243,7 +243,7 @@ private fun Chip(icon: ImageVector, text: String, highlight: Boolean = false, on
         Icon(icon, null, tint = AppColors.primary, modifier = Modifier.size(15.dp))
         Spacer(Modifier.width(5.dp))
         Text(text, color = AppColors.onBackground, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Icon(Icons.Filled.KeyboardArrowDown, null, tint = AppColors.textSecondary, modifier = Modifier.size(16.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, null, tint = AppColors.textSecondary, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -286,8 +286,8 @@ private fun ItemActions(item: ApiClient.Item, onDismiss: () -> Unit, ask: (Strin
             }
         }
         if (item.isRequest) {
-            row(Icons.Rounded.OpenInNew, L.common.open) { host.navigate(NetDest.ApiRequest(item.id, null)) }
-            row(Icons.Rounded.Send, L.netcap.api.sendNow) {
+            row(ai.antigem.ui.icons.LucideIcons.ExternalLink, L.common.open) { host.navigate(NetDest.ApiRequest(item.id, null)) }
+            row(ai.antigem.ui.icons.LucideIcons.Send, L.netcap.api.sendNow) {
                 val r = ApiClient.send(item.id, null)
                 ApiUi.lastResult[item.id] = r
                 val failed = r.tests.count { !it.ok }
@@ -296,38 +296,38 @@ private fun ItemActions(item: ApiClient.Item, onDismiss: () -> Unit, ask: (Strin
                         (if (r.tests.isNotEmpty()) " · " + L.netcap.api.testsCount(r.tests.size - failed, r.tests.size) else "")
                 )
             }
-            row(Icons.Rounded.Terminal, L.netcap.ui.copyCurl) {
+            row(ai.antigem.ui.icons.LucideIcons.Terminal, L.netcap.ui.copyCurl) {
                 val text = withContext(Dispatchers.IO) { File(ApiClient.export(item.id, "curl").getString("path")).readText() }
                 copyText(context, "cURL", text)
             }
-            row(Icons.Rounded.Code, L.netcap.ui.copyPython) {
+            row(ai.antigem.ui.icons.LucideIcons.CodeXml, L.netcap.ui.copyPython) {
                 val text = withContext(Dispatchers.IO) { File(ApiClient.export(item.id, "python").getString("path")).readText() }
                 copyText(context, "Python", text)
             }
         } else {
-            row(Icons.Rounded.Add, L.netcap.api.newRequestHere) { host.navigate(NetDest.ApiRequest(null, item.id)) }
-            row(Icons.Rounded.CreateNewFolder, L.netcap.api.newFolderHere) {
+            row(ai.antigem.ui.icons.LucideIcons.Plus, L.netcap.api.newRequestHere) { host.navigate(NetDest.ApiRequest(null, item.id)) }
+            row(ai.antigem.ui.icons.LucideIcons.FolderPlus, L.netcap.api.newFolderHere) {
                 ask(L.netcap.api.newFolder, "") { ApiClient.saveItem("folder", JSONObject().put("name", it), parent = item.id) }
             }
-            row(Icons.Rounded.Settings, L.netcap.api.folderSettingsShort) { host.navigate(NetDest.ApiFolder(item.id)) }
-            row(Icons.Rounded.PlaylistPlay, L.netcap.api.runAll) { host.navigate(NetDest.ApiRunner(item.id)) }
-            if (item.kind == "collection") row(Icons.Rounded.IosShare, L.netcap.api.exportPostman) {
+            row(ai.antigem.ui.icons.LucideIcons.Settings, L.netcap.api.folderSettingsShort) { host.navigate(NetDest.ApiFolder(item.id)) }
+            row(ai.antigem.ui.icons.LucideIcons.ListVideo, L.netcap.api.runAll) { host.navigate(NetDest.ApiRunner(item.id)) }
+            if (item.kind == "collection") row(ai.antigem.ui.icons.LucideIcons.Share2, L.netcap.api.exportPostman) {
                 val r = ApiClient.export(item.id, "postman")
                 val name = NetDownloads.copy(context, File(r.getString("path")), r.optString("name").ifEmpty { "${item.name}.postman_collection.json" }, "application/json")
                 AppToastHelper.showToast(L.netcap.ui.savedToDownloads("Download/AntiGem/Network/$name"))
             }
-            row(Icons.Rounded.FileDownload, L.netcap.api.importHere) { host.navigate(NetDest.ApiImport(item.id)) }
+            row(ai.antigem.ui.icons.LucideIcons.FileDown, L.netcap.api.importHere) { host.navigate(NetDest.ApiImport(item.id)) }
         }
-        row(Icons.Rounded.DriveFileRenameOutline, L.netcap.api.rename) {
+        row(ai.antigem.ui.icons.LucideIcons.PencilLine, L.netcap.api.rename) {
             ask(L.netcap.api.rename, item.name) { name ->
                 val kind = item.kind
                 val data = ApiClient.item(item.id).put("name", name)
                 ApiClient.saveItem(kind, data, id = item.id)
             }
         }
-        row(Icons.Rounded.ContentCopy, L.netcap.api.duplicate) { ApiClient.duplicate(item.id); ApiUi.reload() }
-        if (item.kind != "collection") row(Icons.Rounded.DriveFileMove, L.netcap.api.moveTo, close = false) { moving = true }
-        row(Icons.Rounded.Delete, L.common.delete, color = AppColors.danger, close = false) { confirmDelete = true }
+        row(ai.antigem.ui.icons.LucideIcons.Copy, L.netcap.api.duplicate) { ApiClient.duplicate(item.id); ApiUi.reload() }
+        if (item.kind != "collection") row(ai.antigem.ui.icons.LucideIcons.FolderInput, L.netcap.api.moveTo, close = false) { moving = true }
+        row(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, color = AppColors.danger, close = false) { confirmDelete = true }
         Spacer(Modifier.height(24.dp))
     }
 }
@@ -356,12 +356,12 @@ private fun MoveDialog(item: ApiClient.Item, onDone: () -> Unit) {
             LazyColumn(Modifier.heightIn(max = 380.dp)) {
                 items(targets, key = { it.item.id }) { l ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable {
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
                             scope.launch { netTry { ApiClient.move(item.id, l.item.id) }; ApiUi.reload(); onDone() }
                         }.padding(start = (8 + l.depth * 16).dp, top = 10.dp, bottom = 10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(if (l.item.kind == "collection") Icons.Rounded.Inventory2 else Icons.Rounded.Folder, null,
+                        Icon(if (l.item.kind == "collection") ai.antigem.ui.icons.LucideIcons.Package else ai.antigem.ui.icons.LucideIcons.Folder, null,
                             tint = if (l.item.kind == "collection") AppColors.primary else AppColors.warning, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(l.item.name, color = AppColors.onBackground, fontSize = 14.sp)
@@ -380,12 +380,12 @@ internal fun ApisFab(modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
         FloatingActionButton(onClick = { open = true }, shape = CircleShape, containerColor = AppColors.primary, contentColor = Color.White) {
-            Icon(Icons.Filled.Add, L.netcap.api.new, Modifier.size(28.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Plus, L.netcap.api.new, Modifier.size(28.dp))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(text = { Text(L.netcap.api.newRequest) }, leadingIcon = { Icon(Icons.Rounded.Send, null) },
+            DropdownMenuItem(text = { Text(L.netcap.api.newRequest) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Send, null) },
                 onClick = { open = false; host.navigate(NetDest.ApiRequest(null, null)) })
-            DropdownMenuItem(text = { Text(L.netcap.api.importAction) }, leadingIcon = { Icon(Icons.Rounded.FileDownload, null) },
+            DropdownMenuItem(text = { Text(L.netcap.api.importAction) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FileDown, null) },
                 onClick = { open = false; host.navigate(NetDest.ApiImport(null)) })
         }
     }

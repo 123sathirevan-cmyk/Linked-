@@ -15,24 +15,24 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.DeveloperMode
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.NetworkCheck
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Pets
-import androidx.compose.material.icons.rounded.PhoneAndroid
-import androidx.compose.material.icons.rounded.RecordVoiceOver
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DeveloperMode
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.NetworkCheck
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Pets
+import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -271,23 +271,23 @@ fun DshMcpPage(backend: ai.antigem.data.agent.dsh.DshChatBackend, onOpenRea: () 
     // the Network Interceptor preset only while it is on (Settings → Network Interceptor)
     val netcapOn by ai.antigem.data.netcap.NetcapFeature.active.collectAsState()
     val presets = listOfNotNull(
-        DshMcpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, Icons.Rounded.Extension, ClaudeTerracotta, null),
-        DshMcpPreset(L.common.pluginDeveloper, L.codex.mcp.buildTestAntigemPlugins, Icons.Rounded.DeveloperMode, GeminiPurple, local(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
-        DshMcpPreset(L.common.miniAppDeveloper, L.codex.mcp.buildTestSignMiniApps, Icons.Rounded.Apps, GeminiBlue, local(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
-        DshMcpPreset(L.common.browser, L.common.controlTheInAppBrowser, Icons.Rounded.Language, GeminiBlue, local("browser_mcp", "/browser")),
-        DshMcpPreset(L.common.terminal, L.codex.mcp.runCommandsInTheTerminal, Icons.Rounded.Terminal, QuotaGreen, local("terminal_mcp", "/terminal")),
-        DshMcpPreset(L.codex.mcp.android, L.codex.mcp.tapTypeReadThisPhone, Icons.Rounded.PhoneAndroid, AppColors.accentTeal, local(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
-        DshMcpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, Icons.Rounded.NetworkCheck, AppColors.accentIndigo, local(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
-        DshMcpPreset(L.common.notesToDos, L.codex.mcp.readEditYourNotes, Icons.Rounded.EditNote, AppColors.warning, local(bridge.NOTES_MCP_NAME, "/notes")),
-        DshMcpPreset(L.common.jarvis, L.codex.mcp.voiceControlOfThisApp, Icons.Rounded.RecordVoiceOver, AppColors.accentTeal, local(bridge.JARVIS_MCP_NAME, "/jarvis")),
-        DshMcpPreset(L.common.theme, L.codex.mcp.createSwitchAppThemes, Icons.Rounded.Palette, AppColors.accentAlt, local(bridge.THEME_MCP_NAME, "/theme")),
-        DshMcpPreset(L.common.language, L.codex.mcp.translateTheAppAddLanguages, Icons.Rounded.Translate, AppColors.accentTeal, local(bridge.LANGUAGE_MCP_NAME, "/language")),
-        DshMcpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, Icons.Rounded.Pets, AppColors.accentPink, local(bridge.PET_MCP_NAME, "/pet")),
-        DshMcpPreset(L.common.stitch, L.codex.mcp.googleStitchUiDesignApiKey, Icons.Rounded.Palette, AppColors.accentPink,
+        DshMcpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, ai.antigem.ui.icons.LucideIcons.Puzzle, ClaudeTerracotta, null),
+        DshMcpPreset(L.common.pluginDeveloper, L.codex.mcp.buildTestAntigemPlugins, ai.antigem.ui.icons.LucideIcons.SquareTerminal, GeminiPurple, local(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
+        DshMcpPreset(L.common.miniAppDeveloper, L.codex.mcp.buildTestSignMiniApps, ai.antigem.ui.icons.LucideIcons.LayoutGrid, GeminiBlue, local(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
+        DshMcpPreset(L.common.browser, L.common.controlTheInAppBrowser, ai.antigem.ui.icons.LucideIcons.Globe, GeminiBlue, local("browser_mcp", "/browser")),
+        DshMcpPreset(L.common.terminal, L.codex.mcp.runCommandsInTheTerminal, ai.antigem.ui.icons.LucideIcons.Terminal, QuotaGreen, local("terminal_mcp", "/terminal")),
+        DshMcpPreset(L.codex.mcp.android, L.codex.mcp.tapTypeReadThisPhone, ai.antigem.ui.icons.LucideIcons.Smartphone, AppColors.accentTeal, local(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
+        DshMcpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, ai.antigem.ui.icons.LucideIcons.Activity, AppColors.accentIndigo, local(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
+        DshMcpPreset(L.common.notesToDos, L.codex.mcp.readEditYourNotes, ai.antigem.ui.icons.LucideIcons.SquarePen, AppColors.warning, local(bridge.NOTES_MCP_NAME, "/notes")),
+        DshMcpPreset(L.common.jarvis, L.codex.mcp.voiceControlOfThisApp, ai.antigem.ui.icons.LucideIcons.MicVocal, AppColors.accentTeal, local(bridge.JARVIS_MCP_NAME, "/jarvis")),
+        DshMcpPreset(L.common.theme, L.codex.mcp.createSwitchAppThemes, ai.antigem.ui.icons.LucideIcons.Palette, AppColors.accentAlt, local(bridge.THEME_MCP_NAME, "/theme")),
+        DshMcpPreset(L.common.language, L.codex.mcp.translateTheAppAddLanguages, ai.antigem.ui.icons.LucideIcons.Languages, AppColors.accentTeal, local(bridge.LANGUAGE_MCP_NAME, "/language")),
+        DshMcpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, ai.antigem.ui.icons.LucideIcons.PawPrint, AppColors.accentPink, local(bridge.PET_MCP_NAME, "/pet")),
+        DshMcpPreset(L.common.stitch, L.codex.mcp.googleStitchUiDesignApiKey, ai.antigem.ui.icons.LucideIcons.Palette, AppColors.accentPink,
             DshMcpDraft(name = "stitch", url = "https://stitch.googleapis.com/mcp", headers = "X-Goog-Api-Key: ")),
         // REA runs in the terminal's proot-distro Ubuntu; its tile picks the tool groups
-        DshMcpPreset("REA", L.codex.mcp.reverseEngineeringApkNative, Icons.Rounded.BugReport, AppColors.accentPink, null, rea = true),
-        DshMcpPreset(L.codex.mcp.customServer, L.codex.mcp.anyRemoteHttpOrLocalCommand, Icons.Rounded.Add, DshAccent, DshMcpDraft())
+        DshMcpPreset("REA", L.codex.mcp.reverseEngineeringApkNative, ai.antigem.ui.icons.LucideIcons.Bug, AppColors.accentPink, null, rea = true),
+        DshMcpPreset(L.codex.mcp.customServer, L.codex.mcp.anyRemoteHttpOrLocalCommand, ai.antigem.ui.icons.LucideIcons.Plus, DshAccent, DshMcpDraft())
     )
     // REA servers: local servers running the rea-mcp launcher (name → env)
     val reaServers = remember(servers) {
@@ -333,7 +333,7 @@ fun DshMcpPage(backend: ai.antigem.data.agent.dsh.DshChatBackend, onOpenRea: () 
                     )
                 }
                 if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = DshAccent)
-                else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+                else IconButton(onClick = { scope.launch { reload() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
             }
             Spacer(Modifier.height(10.dp))
             Text(
@@ -375,7 +375,7 @@ fun DshMcpPage(backend: ai.antigem.data.agent.dsh.DshChatBackend, onOpenRea: () 
             Text(L.codex.mcp.serversCount(servers.size), fontWeight = FontWeight.Bold, fontSize = 14.sp)
             if (restartPending) {
                 Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Info, null, tint = AppColors.warning, modifier = Modifier.size(15.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = AppColors.warning, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         L.dsh.mcp.appliesWhenDeepseekHarnessRestartsIt,
@@ -394,7 +394,7 @@ fun DshMcpPage(backend: ai.antigem.data.agent.dsh.DshChatBackend, onOpenRea: () 
                 val deviceIdOutdated = !isLocal && McpDeviceId.needsUpdate(srv.url, srv.headers, deviceId)
                 val offColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
                 Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Hub, null, tint = if (srv.disabled) offColor else DshAccent, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Network, null, tint = if (srv.disabled) offColor else DshAccent, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(srv.name, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -425,7 +425,7 @@ fun DshMcpPage(backend: ai.antigem.data.agent.dsh.DshChatBackend, onOpenRea: () 
                         ) else existing
                     }, enabled = busy == null) { Text(L.common.edit) }
                     IconButton(onClick = { toRemove = srv }, enabled = busy == null) {
-                        Icon(Icons.Rounded.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = MaterialTheme.colorScheme.error)
                     }
                 }
                 if (deviceIdOutdated) McpDeviceIdWarning(Modifier.padding(top = 4.dp))

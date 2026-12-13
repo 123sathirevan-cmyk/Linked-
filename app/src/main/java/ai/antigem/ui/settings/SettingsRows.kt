@@ -82,7 +82,7 @@ fun SettingsRowList(
 /** Rows in one rounded card, split by thin dividers that start after the icon. */
 @Composable
 fun SettingsRowGroup(items: List<SettingsRowItem>, cardBg: Color) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(23.dp)
     Column(
         Modifier
             .fillMaxWidth()
@@ -137,7 +137,7 @@ private fun SettingsRow(item: SettingsRowItem) {
             )
         }
         Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+            ai.antigem.ui.icons.LucideIcons.ChevronRight, null,
             tint = onSurface.copy(alpha = 0.35f), modifier = Modifier.padding(start = 2.dp).size(20.dp)
         )
     }

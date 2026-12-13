@@ -1,15 +1,15 @@
 package ai.antigem.ui.claude
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.NoteAdd
-import androidx.compose.material.icons.rounded.Checklist
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material.icons.rounded.TravelExplore
+import androidx.compose.material.icons.automirrored.outlined.NoteAdd
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.TravelExplore
 import androidx.compose.ui.graphics.vector.ImageVector
 import ai.antigem.data.agent.claude.ClaudeChatBackend
 import ai.antigem.data.agent.claude.ClaudeTranscript
@@ -34,7 +34,7 @@ fun claudeApprovalItems(pending: List<ClaudeTranscript.PendingPermission>, backe
             ApprovalItem(
                 key = p.toolUseId,
                 agent = AgentKind.CLAUDE,
-                icon = Icons.Rounded.Checklist,
+                icon = ai.antigem.ui.icons.LucideIcons.ListChecks,
                 title = L.claude.permission.reviewThePlan,
                 subtitle = L.claude.permission.planMode,
                 markdown = (p.input["plan"] as? JsonPrimitive)?.contentOrNull.orEmpty().ifBlank { L.claude.permission.emptyPlan },
@@ -66,15 +66,15 @@ fun claudeApprovalItems(pending: List<ClaudeTranscript.PendingPermission>, backe
     }
 
 private fun toolTitle(name: String): Pair<ImageVector, String> = when {
-    name == "Bash" -> Icons.Rounded.Terminal to L.common.runACommand
-    name == "Write" -> Icons.AutoMirrored.Rounded.NoteAdd to L.claude.permission.createAFile
-    name == "Edit" || name == "MultiEdit" -> Icons.Rounded.EditNote to L.claude.permission.editAFile
-    name == "NotebookEdit" -> Icons.Rounded.EditNote to L.claude.permission.editANotebook
-    name == "WebFetch" -> Icons.Rounded.Language to L.claude.permission.fetchAWebPage
-    name == "WebSearch" -> Icons.Rounded.TravelExplore to L.common.searchTheWeb
-    name == "Read" || name == "Glob" || name == "Grep" || name == "LS" -> Icons.Rounded.FolderOpen to L.claude.permission.readOutsideTheProject
-    name.startsWith("mcp__") -> Icons.Rounded.Extension to L.claude.permission.useName(name.substringAfterLast("__"))
-    else -> Icons.Rounded.Shield to L.claude.permission.allowName(name)
+    name == "Bash" -> ai.antigem.ui.icons.LucideIcons.Terminal to L.common.runACommand
+    name == "Write" -> ai.antigem.ui.icons.LucideIcons.FilePlus to L.claude.permission.createAFile
+    name == "Edit" || name == "MultiEdit" -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.claude.permission.editAFile
+    name == "NotebookEdit" -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.claude.permission.editANotebook
+    name == "WebFetch" -> ai.antigem.ui.icons.LucideIcons.Globe to L.claude.permission.fetchAWebPage
+    name == "WebSearch" -> ai.antigem.ui.icons.LucideIcons.Globe to L.common.searchTheWeb
+    name == "Read" || name == "Glob" || name == "Grep" || name == "LS" -> ai.antigem.ui.icons.LucideIcons.FolderOpen to L.claude.permission.readOutsideTheProject
+    name.startsWith("mcp__") -> ai.antigem.ui.icons.LucideIcons.Puzzle to L.claude.permission.useName(name.substringAfterLast("__"))
+    else -> ai.antigem.ui.icons.LucideIcons.Shield to L.claude.permission.allowName(name)
 }
 
 private fun toolTarget(name: String, input: JsonObject, blockedPath: String?): String? = when (name) {

@@ -25,12 +25,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ScreenRotation
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -209,7 +210,7 @@ fun ChatVideoPlayer(source: String, caption: String, modifier: Modifier = Modifi
             Modifier
                 .heightIn(max = 420.dp)
                 .aspectRatio(ratio)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(Color.Black)
         ) {
             // stays in place while full screen is open: the player switches views without a gap (no pause)
@@ -218,7 +219,7 @@ fun ChatVideoPlayer(source: String, caption: String, modifier: Modifier = Modifi
             if (inFullscreen) {
                 Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.Fullscreen, null, tint = Color.White, modifier = Modifier.size(20.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Maximize, null, tint = Color.White, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(L.components.videoPlayerUi.playingFullScreen, color = Color.White, fontSize = 13.sp)
                     }
@@ -366,7 +367,7 @@ private fun VideoOverlay(
     ) {
         // ----- before playing: big play button and the length -----
         if (idle) {
-            PlayDisc(Icons.Filled.PlayArrow, big, Modifier.align(Alignment.Center)) { c.play() }
+            PlayDisc(ai.antigem.ui.icons.LucideIcons.Play, big, Modifier.align(Alignment.Center)) { c.play() }
             val d = previewDurationMs ?: 0
             if (d > 0) {
                 Text(
@@ -377,7 +378,7 @@ private fun VideoOverlay(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(8.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .background(Color.Black.copy(alpha = 0.65f))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
@@ -391,7 +392,7 @@ private fun VideoOverlay(
                 Modifier.align(Alignment.Center).fillMaxWidth().background(Color.Black.copy(alpha = 0.55f)).padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Icon(Icons.Rounded.ErrorOutline, null, tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(30.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, null, tint = Color.White.copy(alpha = 0.8f), modifier = Modifier.size(30.dp))
                 Spacer(Modifier.height(6.dp))
                 Text(c.error ?: L.components.videoPlayerUi.videoCouldNotBeLoaded, color = Color.White, fontSize = 12.5.sp, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(8.dp))
@@ -417,7 +418,7 @@ private fun VideoOverlay(
                     Text(
                         label + (c.taskProgress?.let { "  ${(it * 100).toInt()}%" } ?: ""),
                         color = Color.White, fontSize = 12.sp,
-                        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 8.dp, vertical = 3.dp)
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                     TextButton(onClick = { c.cancelTask() }) { Text(L.common.cancel, color = Color.White, fontSize = 12.5.sp) }
                 }
@@ -436,7 +437,7 @@ private fun VideoOverlay(
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(if (skipForward) Icons.Filled.FastForward else Icons.Filled.FastRewind, null, tint = Color.White, modifier = Modifier.size(if (fullscreen) 34.dp else 26.dp))
+                    Icon(if (skipForward) ai.antigem.ui.icons.LucideIcons.FastForward else ai.antigem.ui.icons.LucideIcons.Rewind, null, tint = Color.White, modifier = Modifier.size(if (fullscreen) 34.dp else 26.dp))
                     Text("$skipSeconds seconds", color = Color.White, fontSize = if (fullscreen) 13.sp else 11.sp, fontWeight = FontWeight.Medium)
                 }
             }
@@ -451,16 +452,16 @@ private fun VideoOverlay(
             ) {
                 val menu: @Composable () -> Unit = {
                     Box {
-                        ControlIcon(Icons.Filled.MoreVert, L.common.more) { menuOpen = true; poke() }
+                        ControlIcon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more) { menuOpen = true; poke() }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(
                                 text = { Text(L.components.videoPlayerUi.playbackSpeedSpeedlabel(speedLabel(c.speed))) },
-                                leadingIcon = { Icon(Icons.Filled.Speed, null) },
+                                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Gauge, null) },
                                 onClick = { menuOpen = false; speedMenuOpen = true }
                             )
                             DropdownMenuItem(
                                 text = { Text(if (c.muted) L.common.unmute else L.common.mute) },
-                                leadingIcon = { Icon(if (c.muted) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff, null) },
+                                leadingIcon = { Icon(if (c.muted) ai.antigem.ui.icons.LucideIcons.Volume2 else ai.antigem.ui.icons.LucideIcons.VolumeOff, null) },
                                 onClick = { menuOpen = false; c.toggleMute() }
                             )
                             HorizontalDivider()
@@ -469,18 +470,18 @@ private fun VideoOverlay(
                             if (!c.isStream) {
                                 DropdownMenuItem(
                                     text = { Text(L.common.download) },
-                                    leadingIcon = { Icon(Icons.Filled.Download, null) },
+                                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Download, null) },
                                     onClick = { menuOpen = false; ImageDownloadHelper.downloadVideo(context, c.source, title, scope) }
                                 )
                                 DropdownMenuItem(
                                     text = { Text(L.common.share) },
-                                    leadingIcon = { Icon(Icons.Filled.Share, null) },
+                                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Share2, null) },
                                     onClick = { menuOpen = false; c.share() }
                                 )
                             }
                             DropdownMenuItem(
                                 text = { Text(L.components.videoPlayerUi.openInAnotherApp) },
-                                leadingIcon = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) },
+                                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.ExternalLink, null) },
                                 onClick = { menuOpen = false; c.openElsewhere() }
                             )
                         }
@@ -488,7 +489,7 @@ private fun VideoOverlay(
                             PLAYBACK_SPEEDS.forEach { s ->
                                 DropdownMenuItem(
                                     text = { Text(speedLabel(s), fontWeight = if (s == c.speed) FontWeight.Bold else FontWeight.Normal) },
-                                    leadingIcon = { if (s == c.speed) Icon(Icons.Filled.Check, null) else Spacer(Modifier.size(24.dp)) },
+                                    leadingIcon = { if (s == c.speed) Icon(ai.antigem.ui.icons.LucideIcons.Check, null) else Spacer(Modifier.size(24.dp)) },
                                     onClick = { speedMenuOpen = false; c.setPlaybackSpeed(s) }
                                 )
                             }
@@ -505,16 +506,16 @@ private fun VideoOverlay(
                 // center: back 10 s, play / pause, forward 10 s
                 if (!c.isBuffering) {
                     Row(Modifier.align(Alignment.Center), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (fullscreen) 40.dp else 24.dp)) {
-                        ControlIcon(Icons.Filled.Replay10, L.components.videoPlayerUi.back10Seconds, size = big * 0.62f) { c.seekBy(-SKIP_MS); poke() }
+                        ControlIcon(ai.antigem.ui.icons.LucideIcons.RotateCcw, L.components.videoPlayerUi.back10Seconds, size = big * 0.62f) { c.seekBy(-SKIP_MS); poke() }
                         PlayDisc(
                             when {
-                                c.completed -> Icons.Filled.Replay
-                                c.isPlaying -> Icons.Filled.Pause
-                                else -> Icons.Filled.PlayArrow
+                                c.completed -> ai.antigem.ui.icons.LucideIcons.RotateCcw
+                                c.isPlaying -> ai.antigem.ui.icons.LucideIcons.Pause
+                                else -> ai.antigem.ui.icons.LucideIcons.Play
                             },
                             big
                         ) { c.toggle(); poke() }
-                        ControlIcon(Icons.Filled.Forward10, L.components.videoPlayerUi.forward10Seconds, size = big * 0.62f) { c.seekBy(SKIP_MS); poke() }
+                        ControlIcon(ai.antigem.ui.icons.LucideIcons.RotateCw, L.components.videoPlayerUi.forward10Seconds, size = big * 0.62f) { c.seekBy(SKIP_MS); poke() }
                     }
                 }
 
@@ -540,8 +541,8 @@ private fun VideoOverlay(
                             Text(speedLabel(c.speed), color = Color.White, fontSize = 10.5.sp, modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.2f)).padding(horizontal = 4.dp, vertical = 1.dp))
                         }
                         Spacer(Modifier.weight(1f))
-                        if (onRotate != null) ControlIcon(Icons.Filled.ScreenRotation, L.components.videoPlayerUi.rotate, size = 22.dp) { onRotate(); poke() }
-                        ControlIcon(if (fullscreen) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen, if (fullscreen) L.components.videoPlayerUi.exitFullScreen else L.components.videoPlayerUi.fullScreen, size = if (fullscreen) 28.dp else 24.dp) { onToggleFullscreen() }
+                        if (onRotate != null) ControlIcon(Icons.Outlined.ScreenRotation, L.components.videoPlayerUi.rotate, size = 22.dp) { onRotate(); poke() }
+                        ControlIcon(if (fullscreen) ai.antigem.ui.icons.LucideIcons.Minimize else ai.antigem.ui.icons.LucideIcons.Maximize, if (fullscreen) L.components.videoPlayerUi.exitFullScreen else L.components.videoPlayerUi.fullScreen, size = if (fullscreen) 28.dp else 24.dp) { onToggleFullscreen() }
                     }
                     SeekBar(
                         c = c,
@@ -564,7 +565,7 @@ private fun BoxScope.TopBar(title: String, onBack: () -> Unit, pad: Dp, menu: @C
             .padding(horizontal = pad, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        ControlIcon(Icons.AutoMirrored.Filled.ArrowBack, L.common.close) { onBack() }
+        ControlIcon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.close) { onBack() }
         Spacer(Modifier.width(8.dp))
         Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         menu()

@@ -20,8 +20,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -97,7 +97,7 @@ fun RoutinesPage(onBack: () -> Unit, onChat: (String) -> Unit) {
         }
         ExtendedFloatingActionButton(
             onClick = { creating = true },
-            icon = { Icon(Icons.Rounded.Add, contentDescription = null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null) },
             text = { Text(L.teams.routinesUi.newRoutine) },
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)
         )
@@ -148,7 +148,7 @@ private fun RoutineRow(r: Routine, onEdit: () -> Unit, onDelete: () -> Unit, onC
         Switch(checked = !r.paused, onCheckedChange = { on -> Routines.setPaused(r.id, !on) },
             modifier = Modifier.mergedIntoRow())
         Box {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.teams.routinesUi.more) }
+            IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.teams.routinesUi.more) }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(L.teams.routinesUi.runNow) }, onClick = {
                     menu = false

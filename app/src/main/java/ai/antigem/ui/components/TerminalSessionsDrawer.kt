@@ -31,12 +31,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Keyboard
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.StopCircle
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -354,7 +354,7 @@ fun TerminalSessionsDrawer(
                     Row(modifier = Modifier.fillMaxWidth().height(48.dp)) {
                         if (onOpenSettings != null) {
                             DrawerButton(
-                                icon = Icons.Rounded.Settings,
+                                icon = ai.antigem.ui.icons.LucideIcons.Settings,
                                 contentDescription = L.components.terminalSessionsDrawer.terminalSettings,
                                 modifier = Modifier.weight(1f),
                                 onClick = {
@@ -364,7 +364,7 @@ fun TerminalSessionsDrawer(
                             )
                         }
                         DrawerButton(
-                            icon = Icons.Rounded.Keyboard,
+                            icon = ai.antigem.ui.icons.LucideIcons.Keyboard,
                             contentDescription = L.components.terminalSessionsDrawer.keyboard,
                             modifier = Modifier.weight(1f),
                             onClick = {
@@ -373,7 +373,7 @@ fun TerminalSessionsDrawer(
                             }
                         )
                         DrawerButton(
-                            icon = Icons.Rounded.Add,
+                            icon = ai.antigem.ui.icons.LucideIcons.Plus,
                             contentDescription = L.components.terminalSessionsDrawer.newSession,
                             modifier = Modifier.weight(1f),
                             enabled = canCreateSession,
@@ -388,7 +388,7 @@ fun TerminalSessionsDrawer(
                             }
                         )
                         DrawerButton(
-                            icon = Icons.Rounded.StopCircle,
+                            icon = ai.antigem.ui.icons.LucideIcons.CircleStop,
                             contentDescription = L.components.terminalSessionsDrawer.closeAllSessions,
                             modifier = Modifier.weight(1f),
                             enabled = sessions.isNotEmpty(),
@@ -412,11 +412,11 @@ fun TerminalSessionsDrawer(
     if (confirmCloseAll) {
         AlertDialog(
             onDismissRequest = { confirmCloseAll = false },
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(23.dp),
             containerColor = AppColors.editorBg,
             icon = {
                 Icon(
-                    imageVector = Icons.Rounded.StopCircle,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.CircleStop,
                     contentDescription = null,
                     tint = AppColors.danger,
                     modifier = Modifier.size(26.dp)
@@ -446,13 +446,13 @@ fun TerminalSessionsDrawer(
                         onCloseAllSessions()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.danger),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(13.dp)
                 ) {
                     Text(L.components.terminalSessionsDrawer.closeAll, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { confirmCloseAll = false }, shape = RoundedCornerShape(10.dp)) {
+                TextButton(onClick = { confirmCloseAll = false }, shape = RoundedCornerShape(13.dp)) {
                     Text(L.common.cancel, color = Color.Gray, fontSize = 13.sp)
                 }
             }
@@ -498,7 +498,7 @@ private fun DrawerSessionRow(
         )
         IconButton(onClick = onRename, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
             Icon(
-                imageVector = Icons.Rounded.Edit,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Pencil,
                 contentDescription = L.components.terminalSessionsDrawer.renameSessionName(title),
                 tint = AppColors.editorText.copy(alpha = 0.75f),
                 modifier = Modifier.size(18.dp)
@@ -507,7 +507,7 @@ private fun DrawerSessionRow(
         // asks first (the terminal's "Close Tab?" dialog)
         IconButton(onClick = onClose, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
             Icon(
-                imageVector = Icons.Rounded.Delete,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Trash2,
                 contentDescription = L.components.terminalSessionsDrawer.closeSessionName(title),
                 tint = AppColors.danger.copy(alpha = 0.85f),
                 modifier = Modifier.size(18.dp)
@@ -565,7 +565,7 @@ internal fun RenameSessionDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         containerColor = AppColors.editorBg,
         title = { Text(L.components.terminalSessionsDrawer.renameSession, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Color.White) },
         text = {
@@ -591,13 +591,13 @@ internal fun RenameSessionDialog(
                 onClick = { submit() },
                 enabled = text.text.isNotBlank(),
                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                shape = RoundedCornerShape(10.dp)
+                shape = RoundedCornerShape(13.dp)
             ) {
                 Text(L.common.rename, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, shape = RoundedCornerShape(10.dp)) {
+            TextButton(onClick = onDismiss, shape = RoundedCornerShape(13.dp)) {
                 Text(L.common.cancel, color = Color.Gray, fontSize = 13.sp)
             }
         }

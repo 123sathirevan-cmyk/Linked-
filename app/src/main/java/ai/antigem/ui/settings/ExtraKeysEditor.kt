@@ -115,10 +115,10 @@ fun ExtraKeysEditorDialog(onDismiss: () -> Unit) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.back) }
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back) }
                     Text(L.settings.extraKeys.extraKeysAndShortcuts, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     Box {
-                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, L.settings.extraKeys.moreOptions) }
+                        IconButton(onClick = { menuOpen = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.settings.extraKeys.moreOptions) }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(text = { Text(L.settings.extraKeys.importFromTermux) }, onClick = { menuOpen = false; importing = true })
                             DropdownMenuItem(text = { Text(L.settings.extraKeys.copyAsTermuxSettings) }, onClick = {
@@ -142,7 +142,7 @@ fun ExtraKeysEditorDialog(onDismiss: () -> Unit) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             // the row as the terminal shows it
                             Row(
-                                Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(8.dp)).background(AppColors.terminalBg).padding(3.dp),
+                                Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.terminalBg).padding(3.dp),
                                 horizontalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
                                 row.forEachIndexed { i, spec ->
@@ -157,10 +157,10 @@ fun ExtraKeysEditorDialog(onDismiss: () -> Unit) {
                                         onClickLabel = L.settings.extraKeys.addAKey, role = Role.Button
                                     ) { editing = r to row.size },
                                     contentAlignment = Alignment.Center
-                                ) { Icon(Icons.Filled.Add, L.settings.extraKeys.addAKey, tint = keyTextColor().copy(alpha = 0.7f), modifier = Modifier.size(18.dp)) }
+                                ) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, L.settings.extraKeys.addAKey, tint = keyTextColor().copy(alpha = 0.7f), modifier = Modifier.size(18.dp)) }
                             }
                             Box {
-                                IconButton(onClick = { rowMenu = true }) { Icon(Icons.Filled.MoreVert, L.settings.extraKeys.rowNumber(r + 1)) }
+                                IconButton(onClick = { rowMenu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.settings.extraKeys.rowNumber(r + 1)) }
                                 DropdownMenu(expanded = rowMenu, onDismissRequest = { rowMenu = false }) {
                                     if (r > 0) DropdownMenuItem(text = { Text(L.settings.extraKeys.moveUp) }, onClick = {
                                         rowMenu = false
@@ -179,7 +179,7 @@ fun ExtraKeysEditorDialog(onDismiss: () -> Unit) {
                         }
                     }
                     OutlinedButton(onClick = { editing = rows.size to 0 }) {
-                        Icon(Icons.Filled.Add, null, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.settings.extraKeys.addRow)
                     }
@@ -390,9 +390,9 @@ private fun KeyEditDialog(
                                 else -> if (label != name) "$label $name" else name
                             }
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f),
-                                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) {
+                                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) {
                                     when {
                                         pickInto == "popup" -> popup = name
                                         macro -> key = (key.trim() + " " + name).trim()
@@ -406,8 +406,8 @@ private fun KeyEditDialog(
                 if (onMove != null || onDelete != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (onMove != null) {
-                            IconButton(onClick = { onMove(-1) }, enabled = canMoveLeft) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, L.settings.extraKeys.moveLeft) }
-                            IconButton(onClick = { onMove(1) }, enabled = canMoveRight) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, L.settings.extraKeys.moveRight) }
+                            IconButton(onClick = { onMove(-1) }, enabled = canMoveLeft) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronLeft, L.settings.extraKeys.moveLeft) }
+                            IconButton(onClick = { onMove(1) }, enabled = canMoveRight) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, L.settings.extraKeys.moveRight) }
                         }
                         Spacer(Modifier.weight(1f))
                         if (onDelete != null) TextButton(onClick = onDelete) { Text(L.common.delete, color = MaterialTheme.colorScheme.error) }

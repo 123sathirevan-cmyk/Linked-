@@ -20,13 +20,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.rounded.AutoMode
-import androidx.compose.material.icons.rounded.DoNotDisturbOn
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Map
-import androidx.compose.material.icons.rounded.PanTool
-import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material.icons.outlined.AutoMode
+import androidx.compose.material.icons.outlined.DoNotDisturbOn
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.PanTool
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,12 +61,12 @@ fun permissionModeColor(mode: String): Color = when (mode) {
 }
 
 fun permissionModeIcon(mode: String): ImageVector = when (mode) {
-    "plan" -> Icons.Rounded.Map
-    "acceptEdits" -> Icons.Rounded.EditNote
-    "auto" -> Icons.Rounded.AutoMode
-    "bypassPermissions" -> Icons.Rounded.WarningAmber
-    "dontAsk" -> Icons.Rounded.DoNotDisturbOn
-    else -> Icons.Rounded.PanTool
+    "plan" -> ai.antigem.ui.icons.LucideIcons.Map
+    "acceptEdits" -> ai.antigem.ui.icons.LucideIcons.SquarePen
+    "auto" -> Icons.Outlined.AutoMode
+    "bypassPermissions" -> ai.antigem.ui.icons.LucideIcons.TriangleAlert
+    "dontAsk" -> ai.antigem.ui.icons.LucideIcons.CircleMinus
+    else -> ai.antigem.ui.icons.LucideIcons.Hand
 }
 
 /** Bottom sheet shell shared by the chat pickers (Claude Code's, and OpenCode's with [agent]). */
@@ -104,7 +104,7 @@ internal fun PickerOption(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = if (selected) color.copy(alpha = 0.08f) else claudeCardColor(),
         border = BorderStroke(if (selected) 1.5.dp else 1.dp, if (selected) color.copy(alpha = 0.7f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)),
         // TalkBack: "Selected" / "Not selected" (the check mark alone is only visual)
@@ -112,7 +112,7 @@ internal fun PickerOption(
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.13f)),
+                Modifier.size(36.dp).clip(RoundedCornerShape(13.dp)).background(color.copy(alpha = 0.13f)),
                 contentAlignment = Alignment.Center
             ) {
                 if (leading != null) leading() else if (icon != null) Icon(icon, null, tint = color, modifier = Modifier.size(19.dp))
@@ -125,7 +125,7 @@ internal fun PickerOption(
             if (selected) {
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.size(22.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(14.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = Color.White, modifier = Modifier.size(14.dp))
                 }
             }
         }
@@ -157,7 +157,7 @@ fun ClaudePermissionModeSheet(
         }
         note?.let {
             Row(Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
-                Icon(Icons.Rounded.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(it, fontSize = 11.5.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
             }
@@ -212,7 +212,7 @@ fun ClaudeEffortSheet(
                 color = color,
                 selected = level == current,
                 leading = {
-                    if (level == null) Icon(Icons.Rounded.AutoMode, null, tint = color, modifier = Modifier.size(18.dp))
+                    if (level == null) Icon(Icons.Outlined.AutoMode, null, tint = color, modifier = Modifier.size(18.dp))
                     else EffortBars(index, levels.size, color)
                 },
                 onClick = {

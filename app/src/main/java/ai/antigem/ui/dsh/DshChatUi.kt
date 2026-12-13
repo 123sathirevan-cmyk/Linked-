@@ -26,25 +26,25 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.PanTool
-import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material.icons.rounded.Checklist
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.DataUsage
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.OpenInBrowser
-import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.PanTool
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DataUsage
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.OpenInBrowser
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -107,7 +107,7 @@ fun dshApprovalItems(pending: List<DshPending>, backend: DshChatBackend, message
             return@map ApprovalItem(
                 key = p.key,
                 agent = AgentKind.DSH,
-                icon = Icons.Rounded.Lightbulb,
+                icon = ai.antigem.ui.icons.LucideIcons.Lightbulb,
                 title = L.agent.dshTranscript.reviewThePlan,
                 subtitle = review.str("question"),
                 markdown = review.str("detail"),
@@ -146,14 +146,14 @@ fun dshApprovalItems(pending: List<DshPending>, backend: DshChatBackend, message
 
 /** Icon and title of an approval for dsh's tool [name]. */
 private fun dshApprovalTitle(name: String): Pair<androidx.compose.ui.graphics.vector.ImageVector, String> = when {
-    name == "bash" || name == "pwsh" || name.startsWith("terminal_") || name == "job_kill" -> Icons.Rounded.Terminal to L.common.runACommand
-    name == "write" -> Icons.Rounded.EditNote to L.opencode.chatUi.createAFile
-    name == "edit" || name == "apply_patch" || name == "str_replace_editor" -> Icons.Rounded.EditNote to L.opencode.chatUi.changeAFile
-    name == "web_fetch" -> Icons.Rounded.Language to L.opencode.chatUi.fetchAWebPage
-    name == "web_search" -> Icons.Rounded.Language to L.common.searchTheWeb
-    name.startsWith("mcp__") -> Icons.Rounded.Hub to L.dsh.chatUi.useAnMcpTool
-    name.isBlank() -> Icons.Rounded.Shield to L.dsh.chatUi.allowThis
-    else -> Icons.Rounded.Shield to "Allow ${name}?"
+    name == "bash" || name == "pwsh" || name.startsWith("terminal_") || name == "job_kill" -> ai.antigem.ui.icons.LucideIcons.Terminal to L.common.runACommand
+    name == "write" -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.opencode.chatUi.createAFile
+    name == "edit" || name == "apply_patch" || name == "str_replace_editor" -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.opencode.chatUi.changeAFile
+    name == "web_fetch" -> ai.antigem.ui.icons.LucideIcons.Globe to L.opencode.chatUi.fetchAWebPage
+    name == "web_search" -> ai.antigem.ui.icons.LucideIcons.Globe to L.common.searchTheWeb
+    name.startsWith("mcp__") -> ai.antigem.ui.icons.LucideIcons.Network to L.dsh.chatUi.useAnMcpTool
+    name.isBlank() -> ai.antigem.ui.icons.LucideIcons.Shield to L.dsh.chatUi.allowThis
+    else -> ai.antigem.ui.icons.LucideIcons.Shield to "Allow ${name}?"
 }
 
 /** A tool as "Always allow …" names it ("commands", an MCP tool as server · tool). */
@@ -175,9 +175,9 @@ fun dshApprovalDescription(mode: String): String = when (mode) {
 }
 
 fun dshApprovalIcon(mode: String): androidx.compose.ui.graphics.vector.ImageVector = when (mode) {
-    DshApprovals.FULL -> Icons.Rounded.WarningAmber
-    DshApprovals.EDITS -> Icons.Rounded.EditNote
-    else -> Icons.Rounded.PanTool
+    DshApprovals.FULL -> ai.antigem.ui.icons.LucideIcons.TriangleAlert
+    DshApprovals.EDITS -> ai.antigem.ui.icons.LucideIcons.SquarePen
+    else -> ai.antigem.ui.icons.LucideIcons.Hand
 }
 
 @Composable
@@ -221,7 +221,7 @@ fun DshControlsStrip(backend: DshChatBackend) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)) {
         if (restartPending) {
             Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Info, null, tint = DshAccent, modifier = Modifier.size(12.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = DshAccent, modifier = Modifier.size(12.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.dsh.chatUi.newSettingsApplyWhenDeepseekHarness, fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f), maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -231,7 +231,7 @@ fun DshControlsStrip(backend: DshChatBackend) {
             // Code / Plan: a picker, so the chip always says which one is on
             ControlChip(
                 text = if (plan) L.dsh.chatUi.plan else L.dsh.chatUi.code,
-                icon = if (plan) Icons.Rounded.Lightbulb else Icons.Rounded.Code,
+                icon = if (plan) ai.antigem.ui.icons.LucideIcons.Lightbulb else ai.antigem.ui.icons.LucideIcons.CodeXml,
                 color = if (plan) ai.antigem.theme.AppColors.accentTeal else DshAccent,
                 highlighted = plan,
                 onClick = { modeSheet = true }
@@ -245,7 +245,7 @@ fun DshControlsStrip(backend: DshChatBackend) {
             )
             if (efforts.isNotEmpty()) ControlChip(
                 text = L.dsh.chatUi.reasoningDsheffortlabel(dshEffortLabel(effort)),
-                icon = Icons.Rounded.Psychology,
+                icon = ai.antigem.ui.icons.LucideIcons.Brain,
                 color = DshAccent,
                 highlighted = effort == "high" || effort == "xhigh" || effort == "max",
                 onClick = { effortSheet = true }
@@ -260,7 +260,7 @@ fun DshControlsStrip(backend: DshChatBackend) {
                         used > 0 -> L.dsh.chatUi.contextTokens(tokens(used))
                         else -> L.dsh.chatUi.context
                     },
-                    icon = Icons.Rounded.DataUsage,
+                    icon = ai.antigem.ui.icons.LucideIcons.ChartPie,
                     color = if (share >= 80) ai.antigem.theme.AppColors.warning else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                     highlighted = share >= 80,
                     onClick = { contextSheet = true }
@@ -270,14 +270,14 @@ fun DshControlsStrip(backend: DshChatBackend) {
                 val done = todos.count { it.second == "completed" }
                 ControlChip(
                     text = L.dsh.chatUi.toDosDoneTodoscount(done, todos.size),
-                    icon = Icons.Rounded.Checklist,
+                    icon = ai.antigem.ui.icons.LucideIcons.ListChecks,
                     color = if (done == todos.size) ai.antigem.theme.AppColors.success else DshAccent,
                     onClick = { todoSheet = true }
                 )
             }
             ControlChip(
                 text = L.dsh.chatUi.browser,
-                icon = Icons.Rounded.Language,
+                icon = ai.antigem.ui.icons.LucideIcons.Globe,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                 onClick = { browserDialog = true }
             )
@@ -298,7 +298,7 @@ fun DshControlsStrip(backend: DshChatBackend) {
                     },
                     color = DshAccent,
                     selected = e == effort,
-                    icon = Icons.Rounded.Psychology,
+                    icon = ai.antigem.ui.icons.LucideIcons.Brain,
                     onClick = { backend.selectEffort(e); effortSheet = false }
                 )
             }
@@ -313,11 +313,11 @@ fun DshControlsStrip(backend: DshChatBackend) {
         ai.antigem.ui.claude.ClaudePickerSheet(L.dsh.chatUi.mode, L.dsh.chatUi.howItWorksOnThisChat, { modeSheet = false }, agent = AgentKind.DSH) {
             ai.antigem.ui.claude.PickerOption(
                 title = L.dsh.chatUi.code, description = L.dsh.chatUi.codeDescription, color = DshAccent, selected = !plan,
-                icon = Icons.Rounded.Code, onClick = { if (plan) backend.setPlanMode(false); modeSheet = false }
+                icon = ai.antigem.ui.icons.LucideIcons.CodeXml, onClick = { if (plan) backend.setPlanMode(false); modeSheet = false }
             )
             ai.antigem.ui.claude.PickerOption(
                 title = L.dsh.chatUi.plan, description = L.dsh.chatUi.planDescription, color = ai.antigem.theme.AppColors.accentTeal,
-                selected = plan, icon = Icons.Rounded.Lightbulb, onClick = { if (!plan) backend.setPlanMode(true); modeSheet = false }
+                selected = plan, icon = ai.antigem.ui.icons.LucideIcons.Lightbulb, onClick = { if (!plan) backend.setPlanMode(true); modeSheet = false }
             )
             SheetNote(L.dsh.chatUi.planNote)
         }
@@ -408,7 +408,7 @@ fun DshContextDialog(info: DshTranscript.ContextInfo, canCompact: Boolean, onCom
 @Composable
 private fun SheetNote(text: String) {
     Row(Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
-        Icon(Icons.Rounded.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
         Spacer(Modifier.width(6.dp))
         Text(text, fontSize = 11.5.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
     }
@@ -442,7 +442,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
     val l = link
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.Language, null, tint = DshAccent) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Globe, null, tint = DshAccent) },
         title = { Text(L.dsh.chatUi.openInABrowser, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -513,7 +513,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = DshAccent, contentColor = Color.White)
                     ) {
-                        Icon(Icons.Rounded.OpenInBrowser, null, Modifier.size(16.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, null, Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.dsh.chatUi.inTheAppsBrowser)
                     }
@@ -527,7 +527,7 @@ fun DshBrowserDialog(backend: DshChatBackend, sessionId: String?, onDismiss: () 
                         ai.antigem.ui.components.AppToastHelper.showToast(L.dsh.chatUi.linkCopied, ai.antigem.ui.components.ChatToastType.SUCCESS)
                         onDismiss()
                     }) {
-                        Icon(Icons.Rounded.ContentCopy, null, Modifier.size(15.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Copy, null, Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.dsh.chatUi.copyTheLink)
                     }
@@ -585,8 +585,8 @@ fun DshModelSheet(backend: DshChatBackend, onOpenSettings: () -> Unit, onDismiss
             if (models.size > 8) {
                 OutlinedTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
-                    leadingIcon = { Icon(Icons.Rounded.Search, null) }, placeholder = { Text(L.dsh.chatUi.searchModels) },
-                    shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()
+                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) }, placeholder = { Text(L.dsh.chatUi.searchModels) },
+                    shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(8.dp))
             }
@@ -618,7 +618,7 @@ fun DshModelSheet(backend: DshChatBackend, onOpenSettings: () -> Unit, onDismiss
             }
             Spacer(Modifier.height(6.dp))
             TextButton(onClick = { onDismiss(); onOpenSettings() }) {
-                Icon(Icons.Rounded.Settings, null, Modifier.size(16.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Settings, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.dsh.chatUi.providersAndKeys)
             }
@@ -629,10 +629,10 @@ fun DshModelSheet(backend: DshChatBackend, onOpenSettings: () -> Unit, onDismiss
 @Composable
 private fun DshModelRow(m: AiModel, isOn: Boolean, onPick: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = if (isOn) DshAccent.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, if (isOn) DshAccent.copy(alpha = 0.6f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(14.dp)).selectable(selected = isOn, role = Role.RadioButton, onClick = onPick)
+        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(18.dp)).selectable(selected = isOn, role = Role.RadioButton, onClick = onPick)
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -642,14 +642,14 @@ private fun DshModelRow(m: AiModel, isOn: Boolean, onPick: () -> Unit) {
                     fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f), maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
             }
-            if (m.supportsImages == true) Icon(Icons.Rounded.Image, L.dsh.chatUi.readsImages, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(16.dp))
+            if (m.supportsImages == true) Icon(ai.antigem.ui.icons.LucideIcons.Image, L.dsh.chatUi.readsImages, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(16.dp))
             if (m.supportsThinking) {
                 Spacer(Modifier.width(4.dp))
-                Icon(Icons.Rounded.Psychology, L.dsh.chatUi.reasoning, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(16.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Brain, L.dsh.chatUi.reasoning, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(16.dp))
             }
             if (isOn) {
                 Spacer(Modifier.width(6.dp))
-                Icon(Icons.Rounded.Check, null, tint = DshAccent, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = DshAccent, modifier = Modifier.size(20.dp))
             }
         }
     }
@@ -744,5 +744,5 @@ fun DshSetupPromptOnScreen(entry: ai.antigem.ui.agents.AgentStatusEntry?, onServ
 /** Settings rows that open a dsh page from the chat (install, providers). */
 @Composable
 fun DshProvidersHint() {
-    OutlinedButton(onClick = { openDshSettings(DshSettingsPage.PROVIDERS) }, shape = RoundedCornerShape(12.dp)) { Text(L.dsh.chatUi.providersAndKeys) }
+    OutlinedButton(onClick = { openDshSettings(DshSettingsPage.PROVIDERS) }, shape = RoundedCornerShape(16.dp)) { Text(L.dsh.chatUi.providersAndKeys) }
 }

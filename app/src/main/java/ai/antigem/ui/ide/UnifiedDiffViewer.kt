@@ -9,7 +9,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -81,7 +81,7 @@ fun UnifiedDiffViewer(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.Difference,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Diff,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(18.dp)
@@ -159,7 +159,7 @@ fun UnifiedDiffViewer(
                     modifier = Modifier.size(30.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Edit,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Pencil,
                         contentDescription = L.ide.unifiedDiffViewer.openCurrentFileEditable,
                         tint = ai.antigem.theme.AppColors.success,
                         modifier = Modifier.size(17.dp)
@@ -172,7 +172,7 @@ fun UnifiedDiffViewer(
                     modifier = Modifier.size(30.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.History,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.History,
                         contentDescription = L.ide.unifiedDiffViewer.openRevisionFileReadOnly,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(18.dp)
@@ -185,7 +185,7 @@ fun UnifiedDiffViewer(
                     modifier = Modifier.size(30.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                         contentDescription = L.ide.unifiedDiffViewer.closeDiff,
                         tint = ai.antigem.theme.AppColors.editorMuted,
                         modifier = Modifier.size(18.dp)

@@ -11,7 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -68,13 +68,13 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
 
         state.message?.let { msg ->
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = (if (state.isError) MaterialTheme.colorScheme.error else QuotaGreen).copy(alpha = 0.1f)
             ) {
                 Row(Modifier.fillMaxWidth().padding(start = 14.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     // a task's result comes by itself: TalkBack reads it out
                     Text(msg, fontSize = 12.5.sp, color = if (state.isError) MaterialTheme.colorScheme.error else QuotaGreen, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
-                    IconButton(onClick = X11DesktopManager::clearMessage) { Icon(Icons.Default.Close, L.common.dismiss, Modifier.size(18.dp)) }
+                    IconButton(onClick = X11DesktopManager::clearMessage) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.dismiss, Modifier.size(18.dp)) }
                 }
             }
         }
@@ -84,7 +84,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
             return@Column
         }
         if (!state.bootstrapInstalled) {
-            Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+            Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(L.settings.x11Desktop.installTheLinuxEnvironmentFirst, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                     Hint(L.settings.x11Desktop.theDesktopRunsInAntigemsTerminal)
@@ -110,7 +110,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                     app == null -> {
                         Hint(L.settings.x11Desktop.antigemsOwnBuildOfTermuxX11)
                         Button(enabled = !busy, onClick = X11DesktopManager::installApp) {
-                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.downloadInstall)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.downloadInstall)
                         }
                     }
                     state.appOk -> {
@@ -130,7 +130,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                             fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error
                         )
                         Button(enabled = !busy, onClick = { X11DesktopManager.uninstallApp(context) }) {
-                            Icon(Icons.Rounded.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.uninstallTermuxX11)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Trash2, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.uninstallTermuxX11)
                         }
                     }
                 }
@@ -168,7 +168,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
             }
             if (!state.companionOk) {
                 Button(enabled = !busy, onClick = X11DesktopManager::installCompanion) {
-                    Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installNeededcompanion(state.neededCompanion))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installNeededcompanion(state.neededCompanion))
                 }
             } else {
                 OutlinedButton(enabled = !busy, onClick = X11DesktopManager::installCompanion) { Text(L.common.reinstall) }
@@ -198,7 +198,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                 )
                 if (!state.desktopOk) {
                     Button(enabled = !busy, onClick = X11DesktopManager::installDesktop) {
-                        Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installLabel(state.desktop.label))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installLabel(state.desktop.label))
                     }
                 }
                 TaskOutput(state, Task.DESKTOP)
@@ -213,14 +213,14 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                         else "The X server is running on display :0. Programs started from the terminal with DISPLAY=:0 show up on the desktop.")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(enabled = !busy, onClick = { X11DesktopManager.open(context) }) {
-                            Icon(Icons.Rounded.DesktopWindows, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.openDesktop)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Monitor, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.openDesktop)
                         }
                         OutlinedButton(enabled = !busy, onClick = { X11DesktopManager.stop(context) }) { Text(L.common.stop) }
                     }
                 } else {
                     if (!state.canStart) Hint(L.settings.x11Desktop.finishTheStepsAboveFirst)
                     Button(enabled = !busy && state.canStart, onClick = { X11DesktopManager.start(context) }) {
-                        Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.startLabel(state.desktop.label))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Play, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.startLabel(state.desktop.label))
                     }
                 }
                 TaskOutput(state, Task.START)
@@ -230,7 +230,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
         // Web Browser: Chromium or Firefox from tur-repo
         val browserInstalled = state.browser in state.installedBrowsers
         Card(
-            shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder,
+            shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder,
             modifier = Modifier.searchableSetting(SettingsSection.X11_DESKTOP, L.settings.x11Desktop.webBrowser, keywords = "chromium firefox install")
         ) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -262,7 +262,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                         enabled = !busy && state.desktopOk,
                         onClick = X11DesktopManager::installBrowser
                     ) {
-                        Icon(Icons.Rounded.Download, null, Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(L.settings.x11Desktop.installLabel(state.browser.label))
                     }
@@ -281,7 +281,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
         // Optional: Android 12+ kills apps' extra processes past a limit, and a desktop starts many
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             Card(
-                shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder,
+                shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder,
                 modifier = Modifier.searchableSetting(
                     SettingsSection.X11_DESKTOP, L.settings.x11Desktop.ifTheDesktopClosesByItself, hint = L.settings.x11Desktop.android12AndNewerStopThe,
                     keywords = "phantom process limit killed crash"
@@ -311,10 +311,10 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
 
 @Composable
 private fun IntroCard(running: Boolean, cardBg: Color, cardBorder: BorderStroke) {
-    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.DesktopWindows, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Monitor, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(L.settings.x11Desktop.linuxDesktop, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).semantics { heading() })
                 if (running) Pill(L.common.running, QuotaGreen)
@@ -351,7 +351,7 @@ private fun ManualSetupCard(desktop: Desktop, cardBg: Color, cardBorder: BorderS
         L.settings.x11Desktop.n5StartItThenOpenTermux to start
     )
     Card(
-        shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder,
+        shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder,
         modifier = Modifier.searchableSetting(SettingsSection.X11_DESKTOP, L.settings.x11Desktop.setUpManually, hint = L.settings.x11Desktop.preferTheTerminalTheseAreThe, keywords = "commands terminal steps")
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -372,7 +372,7 @@ private fun ManualSetupCard(desktop: Desktop, cardBg: Color, cardBorder: BorderS
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f)) { Mono(command) }
                         IconButton(onClick = { SafeClipboard.copy(context, "Command", command) }) {
-                            Icon(Icons.Rounded.ContentCopy, L.common.copy, Modifier.size(18.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.common.copy, Modifier.size(18.dp))
                         }
                     }
                 }

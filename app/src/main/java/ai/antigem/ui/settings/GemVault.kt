@@ -366,7 +366,7 @@ private fun VaultContent(onClose: () -> Unit) {
         }
 
         IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp)) {
-            Icon(Icons.Filled.Close, L.common.close, tint = Color.White.copy(alpha = 0.8f))
+            Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close, tint = Color.White.copy(alpha = 0.8f))
         }
     }
 }

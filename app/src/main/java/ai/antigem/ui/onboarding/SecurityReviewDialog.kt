@@ -45,13 +45,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.rounded.GppBad
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material.icons.outlined.GppBad
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -384,7 +384,7 @@ fun SecurityReviewFlow(
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f))
                     )
                     Spacer(Modifier.height(16.dp))
-                    Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = QuotaRed, modifier = Modifier.size(30.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = QuotaRed, modifier = Modifier.size(30.dp))
                     Spacer(Modifier.height(10.dp))
                     Text(
                         text = L.onboarding.securityReview.skipConfirmTitle,
@@ -405,7 +405,7 @@ fun SecurityReviewFlow(
                     Spacer(Modifier.height(18.dp))
                     Button(
                         onClick = { showNeglectConfirm = false },
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(21.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)
                     ) {
@@ -464,7 +464,7 @@ private fun SecurityIntroContent(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Shield,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Shield,
                     contentDescription = null,
                     tint = accent,
                     modifier = Modifier.size(42.dp)
@@ -497,7 +497,7 @@ private fun SecurityIntroContent(
             )
             Spacer(Modifier.height(22.dp))
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(21.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -532,7 +532,7 @@ private fun SecurityIntroContent(
         ) {
             Button(
                 onClick = onStartQuiz,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(21.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -660,12 +660,12 @@ private fun SecurityQuestionContent(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(21.dp))
                             .background(containerColor)
                             .border(
                                 width = if (selected) 1.5.dp else 1.dp,
                                 color = borderColor,
-                                shape = RoundedCornerShape(16.dp)
+                                shape = RoundedCornerShape(21.dp)
                             )
                             // the whole row is one radio item for TalkBack ("selected, radio button"), the radio only draws
                             .selectable(selected = selected, role = Role.RadioButton) { onSelectOption(optionIdx) }
@@ -708,7 +708,7 @@ private fun SecurityQuestionContent(
             Button(
                 onClick = onNext,
                 enabled = selectedOptionIdx != null,
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(21.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -722,7 +722,7 @@ private fun SecurityQuestionContent(
                 )
                 Spacer(Modifier.width(8.dp))
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.ArrowRight,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )
@@ -772,7 +772,7 @@ private fun SecurityResultContent(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = if (passed) Icons.Rounded.VerifiedUser else Icons.Rounded.GppBad,
+                    imageVector = if (passed) ai.antigem.ui.icons.LucideIcons.ShieldCheck else ai.antigem.ui.icons.LucideIcons.ShieldX,
                     contentDescription = null,
                     tint = accent,
                     modifier = Modifier.size(44.dp)
@@ -799,7 +799,7 @@ private fun SecurityResultContent(
                 ) {
                     if (passed) {
                         Icon(
-                            imageVector = Icons.Filled.CheckCircle,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.CircleCheck,
                             contentDescription = null,
                             tint = accent,
                             modifier = Modifier.size(16.dp)
@@ -845,7 +845,7 @@ private fun SecurityResultContent(
             if (passed) {
                 Button(
                     onClick = onContinuePassed,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(21.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = QuotaGreen, contentColor = Color.White),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -864,7 +864,7 @@ private fun SecurityResultContent(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.BookOpen,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
@@ -877,14 +877,14 @@ private fun SecurityResultContent(
             } else {
                 Button(
                     onClick = onLearnMore,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(21.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White),
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 52.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.BookOpen,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -899,14 +899,14 @@ private fun SecurityResultContent(
                 Spacer(Modifier.height(10.dp))
                 OutlinedButton(
                     onClick = onRetake,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(21.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Refresh,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )

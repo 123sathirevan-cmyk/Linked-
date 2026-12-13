@@ -226,7 +226,7 @@ internal fun SetupPrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = color,
             contentColor = contentColor,
@@ -257,7 +257,7 @@ internal fun SetupTextButton(text: String, onClick: () -> Unit, modifier: Modifi
 @Composable
 internal fun SetupCard(modifier: Modifier = Modifier, tint: Color? = null, content: @Composable ColumnScope.() -> Unit) {
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = tint?.copy(alpha = 0.08f) ?: AppColors.card,
         border = BorderStroke(1.dp, tint?.copy(alpha = 0.35f) ?: AppColors.border.copy(alpha = 0.6f)),
         modifier = modifier.fillMaxWidth()
@@ -340,7 +340,7 @@ internal fun SetupStepBar(step: Int, total: Int, label: String, onBack: (() -> U
                 androidx.compose.animation.AnimatedVisibility(visible = onBack != null, enter = fadeIn(), exit = fadeOut()) {
                     IconButton(onClick = { onBack?.invoke() }) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            ai.antigem.ui.icons.LucideIcons.ArrowLeft,
                             contentDescription = L.common.back,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                             modifier = Modifier.size(20.dp)

@@ -233,7 +233,7 @@ private fun CallContent(st: AgyVoiceCall.State, agentWorking: Boolean, onOpenAgy
             // ---- top bar
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { if (st.phase == Phase.FAILED) AgyVoiceCall.end() else AgyVoiceCall.setMinimized(true) }) {
-                    Icon(Icons.Rounded.KeyboardArrowDown, L.voice.agyVoiceCallUi.minimize, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(28.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, L.voice.agyVoiceCallUi.minimize, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(28.dp))
                 }
                 Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                     Text(st.title.ifBlank { L.common.antigravity }, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -252,7 +252,7 @@ private fun CallContent(st: AgyVoiceCall.State, agentWorking: Boolean, onOpenAgy
                     }
                 }
                 IconButton(onClick = { showLog = true }) {
-                    Icon(Icons.Rounded.Info, L.voice.agyVoiceCallUi.callLog, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Info, L.voice.agyVoiceCallUi.callLog, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
                 }
             }
 
@@ -297,15 +297,15 @@ private fun CallContent(st: AgyVoiceCall.State, agentWorking: Boolean, onOpenAgy
             Spacer(Modifier.height(14.dp))
             if (st.phase != Phase.FAILED) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                    RoundControl(if (st.muted) Icons.Rounded.MicOff else Icons.Rounded.Mic, if (st.muted) L.common.unmute else L.common.mute, active = st.muted) { AgyVoiceCall.toggleMute() }
+                    RoundControl(if (st.muted) ai.antigem.ui.icons.LucideIcons.MicOff else ai.antigem.ui.icons.LucideIcons.Mic, if (st.muted) L.common.unmute else L.common.mute, active = st.muted) { AgyVoiceCall.toggleMute() }
                     AudioOutputControl(st)
-                    RoundControl(if (captionsOn) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionDisabled, L.voice.agyVoiceCallUi.captions, active = captionsOn, toggledOn = captionsOn) {
+                    RoundControl(if (captionsOn) ai.antigem.ui.icons.LucideIcons.Captions else ai.antigem.ui.icons.LucideIcons.CaptionsOff, L.voice.agyVoiceCallUi.captions, active = captionsOn, toggledOn = captionsOn) {
                         AgyVoicePreferences.setCaptions(!captionsOn)
                     }
-                    RoundControl(Icons.Rounded.Tune, L.common.voice, active = false) { showVoices = true }
+                    RoundControl(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, L.common.voice, active = false) { showVoices = true }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Surface(onClick = { AgyVoiceCall.end() }, shape = CircleShape, color = CallRed, modifier = Modifier.size(64.dp)) {
-                            Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.CallEnd, L.voice.agyVoiceCallUi.endCall, tint = Color.White, modifier = Modifier.size(30.dp)) }
+                            Box(contentAlignment = Alignment.Center) { Icon(ai.antigem.ui.icons.LucideIcons.PhoneOff, L.voice.agyVoiceCallUi.endCall, tint = Color.White, modifier = Modifier.size(30.dp)) }
                         }
                         Spacer(Modifier.height(6.dp))
                         Text(L.voice.agyVoiceCallUi.end, color = Color.White.copy(alpha = 0.7f), fontSize = 11.5.sp, modifier = Modifier.clearAndSetSemantics { })
@@ -427,7 +427,7 @@ private fun AudioOutputControl(st: AgyVoiceCall.State) {
     }
     Box {
         RoundControl(
-            icon = output?.icon ?: Icons.Rounded.VolumeUp,
+            icon = output?.icon ?: ai.antigem.ui.icons.LucideIcons.Volume2,
             label = label,
             active = speakerOn || (!speakerToggle && output != null),
             toggledOn = speakerOn.takeIf { speakerToggle },
@@ -452,7 +452,7 @@ private fun AudioOutputControl(st: AgyVoiceCall.State) {
                 DropdownMenuItem(
                     text = { Text(option.label) },
                     leadingIcon = { Icon(option.icon, contentDescription = null) },
-                    trailingIcon = { if (isActive) Icon(Icons.Rounded.Check, contentDescription = null) },
+                    trailingIcon = { if (isActive) Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null) },
                     colors = MenuDefaults.itemColors(
                         textColor = Color.White,
                         leadingIconColor = Color.White.copy(alpha = 0.8f),
@@ -479,10 +479,10 @@ private val AudioOutput.label: String
 
 private val AudioOutput.icon: ImageVector
     get() = when (this) {
-        AudioOutput.EARPIECE -> Icons.Rounded.Hearing
-        AudioOutput.SPEAKER -> Icons.Rounded.VolumeUp
-        AudioOutput.BLUETOOTH -> Icons.Rounded.Bluetooth
-        AudioOutput.HEADPHONES -> Icons.Rounded.Headphones
+        AudioOutput.EARPIECE -> ai.antigem.ui.icons.LucideIcons.Ear
+        AudioOutput.SPEAKER -> ai.antigem.ui.icons.LucideIcons.Volume2
+        AudioOutput.BLUETOOTH -> ai.antigem.ui.icons.LucideIcons.Bluetooth
+        AudioOutput.HEADPHONES -> ai.antigem.ui.icons.LucideIcons.Headphones
     }
 
 // ------------------------------------------------------------------------------------------------ orb
@@ -647,7 +647,7 @@ private fun Captions(st: AgyVoiceCall.State, voice: AgyVoice, modifier: Modifier
 
 @Composable
 private fun FailureCard(st: AgyVoiceCall.State, onRetry: () -> Unit, onUpdate: () -> Unit, onDetails: () -> Unit, onClose: () -> Unit) {
-    Surface(shape = RoundedCornerShape(18.dp), color = Color.White.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(23.dp), color = Color.White.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Text(L.voice.agyVoiceCallUi.theCallCouldntContinue, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(6.dp))
@@ -718,7 +718,7 @@ private fun VoicePanel(callVoice: String, callLanguage: String, inCall: Boolean,
                                 marked = v.name
                                 ai.antigem.data.voice.AgyVoicePreview.play(context, v.name)
                             },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = if (on) rgb(v.core).copy(alpha = 0.22f) else Color.White.copy(alpha = 0.05f),
                             border = BorderStroke(1.dp, if (on) rgb(v.core) else Color.White.copy(alpha = 0.06f)),
                             modifier = Modifier.weight(1f).semantics { selected = on; role = Role.RadioButton }
@@ -730,8 +730,8 @@ private fun VoicePanel(callVoice: String, callLanguage: String, inCall: Boolean,
                                     Text(v.name, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, modifier = Modifier.weight(1f))
                                     when {
                                         sampleLoading == v.name || samplePlaying == v.name ->
-                                            Icon(Icons.Rounded.VolumeUp, L.voice.agyVoiceCallUi.playing, tint = rgb(v.glint), modifier = Modifier.size(15.dp))
-                                        inUse -> Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(15.dp)) // "In use now" below says it
+                                            Icon(ai.antigem.ui.icons.LucideIcons.Volume2, L.voice.agyVoiceCallUi.playing, tint = rgb(v.glint), modifier = Modifier.size(15.dp))
+                                        inUse -> Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = Color.White, modifier = Modifier.size(15.dp)) // "In use now" below says it
                                     }
                                 }
                                 Text(
@@ -762,7 +762,7 @@ private fun VoicePanel(callVoice: String, callLanguage: String, inCall: Boolean,
                     ) {
                         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (inUse) {
-                                Icon(Icons.Rounded.Check, L.common.inUse, tint = if (on) Ink else Color.White, modifier = Modifier.size(13.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.Check, L.common.inUse, tint = if (on) Ink else Color.White, modifier = Modifier.size(13.dp))
                                 Spacer(Modifier.width(4.dp))
                             }
                             Text(
@@ -893,7 +893,7 @@ fun AgyVoiceCallPill(agentWorking: Boolean, modifier: Modifier = Modifier) {
     val pulse by animateFloatAsState(1f + 0.35f * max(level, if (st.muted) 0f else mic * 0.7f), tween(120), label = "pill")
     Surface(
         onClick = { AgyVoiceCall.setMinimized(false) },
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = Color.Transparent,
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
     ) {
@@ -918,11 +918,11 @@ fun AgyVoiceCallPill(agentWorking: Boolean, modifier: Modifier = Modifier) {
             }
             if (st.phase != Phase.FAILED) {
                 IconButton(onClick = { AgyVoiceCall.toggleMute() }) {
-                    Icon(if (st.muted) Icons.Rounded.MicOff else Icons.Rounded.Mic, if (st.muted) L.common.unmute else L.common.mute, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(20.dp))
+                    Icon(if (st.muted) ai.antigem.ui.icons.LucideIcons.MicOff else ai.antigem.ui.icons.LucideIcons.Mic, if (st.muted) L.common.unmute else L.common.mute, tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(20.dp))
                 }
             }
             Surface(onClick = { AgyVoiceCall.end() }, shape = CircleShape, color = CallRed, modifier = Modifier.padding(end = 6.dp).size(34.dp)) {
-                Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.CallEnd, L.voice.agyVoiceCallUi.endCall, tint = Color.White, modifier = Modifier.size(18.dp)) }
+                Box(contentAlignment = Alignment.Center) { Icon(ai.antigem.ui.icons.LucideIcons.PhoneOff, L.voice.agyVoiceCallUi.endCall, tint = Color.White, modifier = Modifier.size(18.dp)) }
             }
         }
     }
@@ -970,11 +970,11 @@ fun AgyVoiceFloatingCircle(
                 st.phase == Phase.FAILED -> Box(
                     Modifier.align(Alignment.BottomEnd).size(20.dp).clip(CircleShape).background(CallRed),
                     contentAlignment = Alignment.Center
-                ) { Icon(Icons.Rounded.Info, L.voice.agyVoiceCallUi.callEnded, tint = Color.White, modifier = Modifier.size(12.dp)) }
+                ) { Icon(ai.antigem.ui.icons.LucideIcons.Info, L.voice.agyVoiceCallUi.callEnded, tint = Color.White, modifier = Modifier.size(12.dp)) }
                 st.muted -> Box(
                     Modifier.align(Alignment.BottomEnd).size(20.dp).clip(CircleShape).background(CallRed),
                     contentAlignment = Alignment.Center
-                ) { Icon(Icons.Rounded.MicOff, L.voice.agyVoiceCallUi.muted, tint = Color.White, modifier = Modifier.size(12.dp)) }
+                ) { Icon(ai.antigem.ui.icons.LucideIcons.MicOff, L.voice.agyVoiceCallUi.muted, tint = Color.White, modifier = Modifier.size(12.dp)) }
             }
         }
     }
@@ -1037,7 +1037,7 @@ fun AgyVoiceFloatingPanel(
                 // ---- top bar
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { if (failed) AgyVoiceCall.end() else onMinimize() }) {
-                        Icon(Icons.Rounded.KeyboardArrowDown, L.voice.agyVoiceCallUi.minimize, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(26.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, L.voice.agyVoiceCallUi.minimize, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(26.dp))
                     }
                     Column(Modifier.weight(1f).padding(horizontal = 2.dp)) {
                         Text(
@@ -1056,7 +1056,7 @@ fun AgyVoiceFloatingPanel(
                         }
                     }
                     IconButton(onClick = onHide) {
-                        Icon(Icons.Rounded.VisibilityOff, L.voice.agyVoiceCallUi.hideForThisCall, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.EyeOff, L.voice.agyVoiceCallUi.hideForThisCall, tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
                     }
                 }
                 // ---- status
@@ -1094,15 +1094,15 @@ fun AgyVoiceFloatingPanel(
                 if (!failed) {
                     Spacer(Modifier.height(10.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                        RoundControl(if (st.muted) Icons.Rounded.MicOff else Icons.Rounded.Mic, if (st.muted) L.common.unmute else L.common.mute, active = st.muted) { AgyVoiceCall.toggleMute() }
+                        RoundControl(if (st.muted) ai.antigem.ui.icons.LucideIcons.MicOff else ai.antigem.ui.icons.LucideIcons.Mic, if (st.muted) L.common.unmute else L.common.mute, active = st.muted) { AgyVoiceCall.toggleMute() }
                         AudioOutputControl(st)
-                        RoundControl(if (captionsOn) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionDisabled, L.voice.agyVoiceCallUi.captions, active = captionsOn, toggledOn = captionsOn) {
+                        RoundControl(if (captionsOn) ai.antigem.ui.icons.LucideIcons.Captions else ai.antigem.ui.icons.LucideIcons.CaptionsOff, L.voice.agyVoiceCallUi.captions, active = captionsOn, toggledOn = captionsOn) {
                             AgyVoicePreferences.setCaptions(!captionsOn)
                         }
-                        RoundControl(Icons.AutoMirrored.Rounded.OpenInNew, L.common.open, active = false) { onOpenApp() }
+                        RoundControl(ai.antigem.ui.icons.LucideIcons.ExternalLink, L.common.open, active = false) { onOpenApp() }
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Surface(onClick = { AgyVoiceCall.end() }, shape = CircleShape, color = CallRed, modifier = Modifier.size(56.dp)) {
-                                Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.CallEnd, L.voice.agyVoiceCallUi.endCall, tint = Color.White, modifier = Modifier.size(26.dp)) }
+                                Box(contentAlignment = Alignment.Center) { Icon(ai.antigem.ui.icons.LucideIcons.PhoneOff, L.voice.agyVoiceCallUi.endCall, tint = Color.White, modifier = Modifier.size(26.dp)) }
                             }
                             Spacer(Modifier.height(6.dp))
                             Text(L.voice.agyVoiceCallUi.end, color = Color.White.copy(alpha = 0.7f), fontSize = 11.5.sp, modifier = Modifier.clearAndSetSemantics { })

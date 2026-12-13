@@ -45,7 +45,7 @@ fun NeedsStrip(onOpen: () -> Unit) {
     val name = first.memberId?.let { TeamCore.member(it)?.name } ?: L.teams.needsUi.teams
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
-            .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(10.dp)).clickable(onClick = onOpen)
+            .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(13.dp)).clickable(onClick = onOpen)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -154,7 +154,7 @@ fun HeldStrip() {
     if (held.count == 0) return
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
-            .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 8.dp)
+            .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(13.dp)).padding(horizontal = 12.dp, vertical = 8.dp)
     ) {
         Text(L.teams.needsUi.countThingsWaitFromBeforeAntigem(held.count), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSecondaryContainer)

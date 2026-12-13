@@ -22,10 +22,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -117,7 +117,7 @@ fun AgentApprovalPanel(
     val accent = item.agent.accent()
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, accent.copy(alpha = 0.38f)),
         shadowElevation = 6.dp
@@ -143,7 +143,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
         // header
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(accent.copy(alpha = 0.14f)),
+                Modifier.size(34.dp).clip(RoundedCornerShape(13.dp)).background(accent.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center
             ) { Icon(item.icon, null, tint = accent, modifier = Modifier.size(19.dp)) }
             Spacer(Modifier.width(10.dp))
@@ -164,7 +164,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                         .padding(horizontal = 7.dp, vertical = 2.dp)
                 )
@@ -172,7 +172,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
             if (count > 1 && (onAllowAll != null || onDenyAll != null)) {
                 Box {
                     IconButton(onClick = { overflow = true }, modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(32.dp)) {
-                        Icon(Icons.Rounded.MoreVert, L.common.more, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(18.dp))
                     }
                     DropdownMenu(expanded = overflow, onDismissRequest = { overflow = false }) {
                         onAllowAll?.let {
@@ -209,7 +209,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
             if (!item.preview.isNullOrBlank()) {
                 Spacer(Modifier.height(8.dp))
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)),
                     modifier = Modifier.fillMaxWidth()
@@ -227,7 +227,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
             if (!item.markdown.isNullOrBlank()) {
                 Spacer(Modifier.height(8.dp))
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.04f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -248,7 +248,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
                     onValueChange = { feedback = it },
                     placeholder = { Text(item.denyPlaceholder, fontSize = 12.5.sp) },
                     textStyle = MaterialTheme.typography.bodyMedium,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 4
                 )
@@ -258,7 +258,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
                     Button(
                         onClick = { item.onDeny(feedback.trim().ifBlank { null }) },
                         colors = ButtonDefaults.buttonColors(containerColor = if (item.secondary.isEmpty()) DenyRed else accent),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) { Text(item.denyLabel, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
                 }
                 return@Column
@@ -269,17 +269,17 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
                 Button(
                     onClick = item.primary.onClick,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = AllowGreen)
                 ) {
                     // fixed icons and colours: a language can't change what a button looks like (only English labels here)
-                    Icon(Icons.Rounded.Check, null, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Check, null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(item.primary.label, fontWeight = FontWeight.SemiBold)
                 }
                 item.secondary.forEach { choice ->
                     Spacer(Modifier.height(6.dp))
-                    OutlinedButton(onClick = choice.onClick, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+                    OutlinedButton(onClick = choice.onClick, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
                         Text(choice.label, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
@@ -295,7 +295,7 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { denying = true }, contentPadding = PaddingValues(horizontal = 10.dp)) {
-                    Icon(Icons.Rounded.Close, null, tint = DenyRed, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.X, null, tint = DenyRed, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(item.denyLabel, color = DenyRed, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
@@ -304,13 +304,13 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
                     Box {
                         OutlinedButton(
                             onClick = { alwaysMenu = true },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             contentPadding = PaddingValues(start = 12.dp, end = 6.dp),
                             // TalkBack: "Always allow options" rather than a bare "Always" (it opens the list of always-allow choices)
                             modifier = Modifier.semantics { contentDescription = L.agents.agentApproval.alwaysAllowOptions }
                         ) {
                             Text(L.agents.agentApproval.always, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
-                            Icon(Icons.Rounded.ExpandMore, null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                            Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                         }
                         DropdownMenu(expanded = alwaysMenu, onDismissRequest = { alwaysMenu = false }) {
                             item.always.forEach { choice ->
@@ -333,11 +333,11 @@ private fun ApprovalBody(item: ApprovalItem, count: Int, onAllowAll: (() -> Unit
                 }
                 Button(
                     onClick = item.primary.onClick,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = AllowGreen),
                     contentPadding = PaddingValues(horizontal = 18.dp)
                 ) {
-                    Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = Color.White, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(item.primary.label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
                 }

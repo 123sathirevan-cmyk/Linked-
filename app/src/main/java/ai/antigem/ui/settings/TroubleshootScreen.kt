@@ -26,24 +26,24 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Article
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Dns
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Memory
-import androidx.compose.material.icons.rounded.PhoneAndroid
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.RocketLaunch
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material.icons.automirrored.outlined.Article
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.RocketLaunch
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -203,28 +203,28 @@ private fun levelColor(level: Level?): Color = when (level) {
 }
 
 private fun levelIcon(level: Level): ImageVector = when (level) {
-    Level.OK -> Icons.Rounded.CheckCircle
-    Level.INFO -> Icons.Rounded.Info
-    Level.WARN -> Icons.Rounded.WarningAmber
-    Level.BAD -> Icons.Rounded.ErrorOutline
+    Level.OK -> ai.antigem.ui.icons.LucideIcons.CircleCheck
+    Level.INFO -> ai.antigem.ui.icons.LucideIcons.Info
+    Level.WARN -> ai.antigem.ui.icons.LucideIcons.TriangleAlert
+    Level.BAD -> ai.antigem.ui.icons.LucideIcons.CircleAlert
 }
 
 private fun kindIcon(kind: Troubleshoot.Kind): ImageVector = when (kind) {
-    Troubleshoot.Kind.SETUP -> Icons.Rounded.PhoneAndroid
-    Troubleshoot.Kind.NETWORK -> Icons.Rounded.Wifi
-    Troubleshoot.Kind.BRIDGE -> Icons.Rounded.Dns
-    Troubleshoot.Kind.AGY -> Icons.Rounded.RocketLaunch
-    Troubleshoot.Kind.CLAUDE -> Icons.Rounded.AutoAwesome
-    Troubleshoot.Kind.OPENCODE -> Icons.Rounded.Code
-    Troubleshoot.Kind.CODEX -> Icons.Rounded.Terminal
-    Troubleshoot.Kind.DSH -> Icons.Rounded.Terminal
-    Troubleshoot.Kind.INTERNET -> Icons.Rounded.Public
-    Troubleshoot.Kind.PROCESSES -> Icons.Rounded.Memory
+    Troubleshoot.Kind.SETUP -> ai.antigem.ui.icons.LucideIcons.Smartphone
+    Troubleshoot.Kind.NETWORK -> ai.antigem.ui.icons.LucideIcons.Wifi
+    Troubleshoot.Kind.BRIDGE -> ai.antigem.ui.icons.LucideIcons.Server
+    Troubleshoot.Kind.AGY -> ai.antigem.ui.icons.LucideIcons.Rocket
+    Troubleshoot.Kind.CLAUDE -> ai.antigem.ui.icons.LucideIcons.Sparkles
+    Troubleshoot.Kind.OPENCODE -> ai.antigem.ui.icons.LucideIcons.CodeXml
+    Troubleshoot.Kind.CODEX -> ai.antigem.ui.icons.LucideIcons.Terminal
+    Troubleshoot.Kind.DSH -> ai.antigem.ui.icons.LucideIcons.Terminal
+    Troubleshoot.Kind.INTERNET -> ai.antigem.ui.icons.LucideIcons.Globe
+    Troubleshoot.Kind.PROCESSES -> ai.antigem.ui.icons.LucideIcons.Cpu
 }
 
 @Composable
 private fun TsCard(cardBg: Color, cardBorder: BorderStroke, content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(21.dp)
     Box(Modifier.fillMaxWidth().clip(shape).background(cardBg).border(cardBorder, shape)) { content() }
 }
 
@@ -278,7 +278,7 @@ private fun HeaderCard(
                     onClick = onRun, enabled = !running,
                     modifier = Modifier.searchableSetting(SettingsSection.TROUBLESHOOT, L.settings.troubleshoot.runAgain, keywords = "diagnose check problems test").weight(1f)
                 ) {
-                    Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(T.runAgain, fontSize = 13.sp)
+                    Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(T.runAgain, fontSize = 13.sp)
                 }
                 // Share only (no copy): the clipboard cuts long text without telling anyone; the file keeps all of it
                 Button(onClick = { result?.let(onShare) }, enabled = result != null && !running,
@@ -286,7 +286,7 @@ private fun HeaderCard(
                         SettingsSection.TROUBLESHOOT, L.settings.troubleshoot.share, hint = L.settings.troubleshoot.privacyNote, keywords = "report send diagnostics"
                     ).weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = AppColors.info)) {
-                    Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(T.share, fontSize = 13.sp)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Share2, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(T.share, fontSize = 13.sp)
                 }
             }
             Text(T.privacyNote, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), lineHeight = 15.sp)
@@ -345,13 +345,13 @@ private fun SectionCard(section: Troubleshoot.Section, open: Boolean, cardBg: Co
                 Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(Modifier.size(30.dp).clip(RoundedCornerShape(8.dp)).background(levelColor(section.level).copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(30.dp).clip(RoundedCornerShape(10.dp)).background(levelColor(section.level).copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
                     Icon(kindIcon(section.kind), null, tint = levelColor(section.level), modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Text(section.title, fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold, color = onSurface, modifier = Modifier.weight(1f))
                 section.level?.let { Box(Modifier.size(8.dp).clip(CircleShape).background(levelColor(it))); Spacer(Modifier.width(6.dp)) }
-                Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = onSurface.copy(alpha = 0.45f))
+                Icon(if (open) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, null, tint = onSurface.copy(alpha = 0.45f))
             }
             AnimatedVisibility(open) {
                 Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -386,7 +386,7 @@ private fun LinesBox(title: String, lines: List<String>) {
 @Composable
 private fun MonoBox(text: String, maxHeight: Int) {
     Box(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(AppColors.codeBg)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(AppColors.codeBg)
             .heightIn(max = maxHeight.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())
             .padding(10.dp)
     ) {
@@ -410,14 +410,14 @@ private fun LogCard(log: Troubleshoot.Log, open: Boolean, cardBg: Color, cardBor
     TsCard(cardBg, cardBorder) {
         Column {
             Row(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.AutoMirrored.Rounded.Article, null, tint = AppColors.accentIndigo, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Newspaper, null, tint = AppColors.accentIndigo, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(log.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = onSurface)
                     Text(if (live && open) T.liveLines(lines.size.toString()) else T.lineCount(lines.size.toString()),
                         fontSize = 11.5.sp, color = onSurface.copy(alpha = 0.55f))
                 }
-                Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = onSurface.copy(alpha = 0.45f))
+                Icon(if (open) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, null, tint = onSurface.copy(alpha = 0.45f))
             }
             AnimatedVisibility(open) {
                 Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {

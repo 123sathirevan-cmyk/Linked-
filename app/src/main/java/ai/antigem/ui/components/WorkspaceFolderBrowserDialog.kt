@@ -8,11 +8,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -75,7 +75,7 @@ fun WorkspaceFolderBrowserDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier
                 .fillMaxWidth(0.95f)
@@ -100,7 +100,7 @@ fun WorkspaceFolderBrowserDialog(
                         enabled = parentPath.isNotBlank() && !isLoading
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ArrowLeft,
                             contentDescription = L.components.workspaceFolderBrowser.parentDirectory,
                             tint = if (parentPath.isNotBlank()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
                         )
@@ -134,7 +134,7 @@ fun WorkspaceFolderBrowserDialog(
                         enabled = !isLoading
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Refresh,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                             contentDescription = L.common.refresh,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                         )
@@ -148,7 +148,7 @@ fun WorkspaceFolderBrowserDialog(
                         enabled = !isLoading
                     ) {
                         Icon(
-                            imageVector = Icons.Default.CreateNewFolder,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.FolderPlus,
                             contentDescription = L.components.workspaceFolderBrowser.newFolder,
                             tint = ClaudeTerracotta
                         )
@@ -220,11 +220,11 @@ fun WorkspaceFolderBrowserDialog(
                             ) {
                                 items(directories, key = { it.path }) { dir ->
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(8.dp))
+                                            .clip(RoundedCornerShape(10.dp))
                                             .clickable(onClickLabel = L.common.open, role = Role.Button) { loadDir(dir.path) }
                                     ) {
                                         Row(
@@ -232,7 +232,7 @@ fun WorkspaceFolderBrowserDialog(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.Folder,
+                                                imageVector = ai.antigem.ui.icons.LucideIcons.Folder,
                                                 contentDescription = null,
                                                 tint = ClaudeTerracotta,
                                                 modifier = Modifier.size(20.dp)
@@ -265,7 +265,7 @@ fun WorkspaceFolderBrowserDialog(
                     OutlinedButton(
                         onClick = onDismiss,
                         modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(13.dp)
                     ) {
                         Text(L.common.cancel, fontSize = 13.sp)
                     }
@@ -276,12 +276,12 @@ fun WorkspaceFolderBrowserDialog(
                             onSelectFolder(ProjectItem(name = folderName, path = currentPath))
                         },
                         modifier = Modifier.weight(1.4f),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                         enabled = !isLoading && errorMessage == null && currentPath.isNotBlank() && currentPath != "~"
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Check,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)
@@ -319,7 +319,7 @@ fun WorkspaceFolderBrowserDialog(
                         placeholder = { Text(L.components.workspaceFolderBrowser.folderName) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(10.dp)
                     )
                 }
             },

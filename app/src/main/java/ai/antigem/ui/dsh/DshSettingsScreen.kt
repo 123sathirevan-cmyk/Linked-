@@ -15,14 +15,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Cloud
-import androidx.compose.material.icons.rounded.Dns
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material.icons.outlined.Cloud
+import androidx.compose.material.icons.outlined.Dns
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -98,19 +98,19 @@ fun DshSettingsGroup(backend: DshChatBackend, cardBg: Color, onOpen: (DshSetting
         cardBg = cardBg,
         groups = listOf(
             listOf(
-                row(DshSettingsPage.SERVER, Icons.Rounded.Dns,
+                row(DshSettingsPage.SERVER, ai.antigem.ui.icons.LucideIcons.Server,
                     if (state == DshState.READY) listOfNotNull(status?.version?.ifBlank { null }, if (status?.running == true) L.dsh.settings.stateRunning else null).joinToString(" · ").ifBlank { state.label }
                     else state.label,
                     if (state == DshState.READY) DshAccent else MaterialTheme.colorScheme.error),
-                row(DshSettingsPage.PROVIDERS, Icons.Rounded.Cloud, if (keys > 0) "$keys set up" else L.dsh.settings.noKeyYet,
+                row(DshSettingsPage.PROVIDERS, ai.antigem.ui.icons.LucideIcons.Cloud, if (keys > 0) "$keys set up" else L.dsh.settings.noKeyYet,
                     if (keys > 0) null else ai.antigem.theme.AppColors.warning)
             ),
             listOf(
-                row(DshSettingsPage.MCP, Icons.Rounded.Hub, c?.mcp?.count { !it.disabled }?.takeIf { it > 0 }?.let { "$it on" }),
-                row(DshSettingsPage.PLUGINS, Icons.Rounded.Extension),
-                row(DshSettingsPage.SKILLS, Icons.Rounded.Psychology),
-                row(DshSettingsPage.BROWSER, Icons.Rounded.Language, if (c?.web == true) L.dsh.settings.on else L.common.off),
-                row(DshSettingsPage.PERMISSIONS, Icons.Rounded.WarningAmber, ai.antigem.ui.dsh.dshApprovalLabel(approvals.default),
+                row(DshSettingsPage.MCP, ai.antigem.ui.icons.LucideIcons.Network, c?.mcp?.count { !it.disabled }?.takeIf { it > 0 }?.let { "$it on" }),
+                row(DshSettingsPage.PLUGINS, ai.antigem.ui.icons.LucideIcons.Puzzle),
+                row(DshSettingsPage.SKILLS, ai.antigem.ui.icons.LucideIcons.Brain),
+                row(DshSettingsPage.BROWSER, ai.antigem.ui.icons.LucideIcons.Globe, if (c?.web == true) L.dsh.settings.on else L.common.off),
+                row(DshSettingsPage.PERMISSIONS, ai.antigem.ui.icons.LucideIcons.TriangleAlert, ai.antigem.ui.dsh.dshApprovalLabel(approvals.default),
                     if (approvals.default == ai.antigem.data.agent.dsh.DshApprovals.FULL) ai.antigem.theme.AppColors.warning else null)
             )
         )
@@ -207,7 +207,7 @@ private fun DshServerPage(backend: DshChatBackend) {
                     )
                 }
                 if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Rounded.Refresh, L.dsh.settings.refresh) }
+                else IconButton(onClick = { scope.launch { reload() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.dsh.settings.refresh) }
             }
             st?.custom_bin?.takeIf { it.isNotBlank() }?.let {
                 Spacer(Modifier.height(4.dp))
@@ -235,20 +235,20 @@ private fun DshServerPage(backend: DshChatBackend) {
                     Button(
                         onClick = { confirmInstall = true },
                         enabled = !jobRunning,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = DshAccent, contentColor = Color.White)
                     ) { Text(if (jobRunning) L.dsh.settings.installing else L.dsh.settings.install) }
                 } else if (st?.installed == true) {
-                    if (!customBin) OutlinedButton(onClick = { backend.startCliJob("update") }, enabled = !jobRunning, shape = RoundedCornerShape(12.dp)) {
+                    if (!customBin) OutlinedButton(onClick = { backend.startCliJob("update") }, enabled = !jobRunning, shape = RoundedCornerShape(16.dp)) {
                         Text(if (jobRunning && job?.kind == "update") L.dsh.settings.updating else if (st.update_available) L.dsh.settings.update else L.dsh.settings.checkRepair)
                     }
                     OutlinedButton(
                         onClick = { busy = true; backend.restartServer(done(L.dsh.settings.deepseekHarnessRestarted)) },
-                        enabled = !busy && !jobRunning, shape = RoundedCornerShape(12.dp)
+                        enabled = !busy && !jobRunning, shape = RoundedCornerShape(16.dp)
                     ) { Text(if (st.running) L.dsh.settings.restart else L.dsh.settings.start) }
                     if (st.running) OutlinedButton(
                         onClick = { busy = true; backend.stopServer(done(L.dsh.settings.deepseekHarnessStopped)) },
-                        enabled = !busy && !jobRunning, shape = RoundedCornerShape(12.dp)
+                        enabled = !busy && !jobRunning, shape = RoundedCornerShape(16.dp)
                     ) { Text(L.dsh.settings.stop) }
                 }
                 if (jobRunning || busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = DshAccent)
@@ -272,7 +272,7 @@ private fun DshServerPage(backend: DshChatBackend) {
                 Text(
                     j.log.trim().lines().takeLast(if (showLog) 200 else 14).joinToString("\n"),
                     fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, lineHeight = 14.sp,
-                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(8.dp))
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)).padding(8.dp)
                 )
                 TextButton(onClick = { showLog = !showLog }) { Text(if (showLog) L.dsh.settings.showLess else L.dsh.settings.showTheWholeLog) }
@@ -319,7 +319,7 @@ private fun DshServerPage(backend: DshChatBackend) {
             Text(
                 st.logs.takeLast(30).joinToString("\n"),
                 fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, lineHeight = 14.sp,
-                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(8.dp))
+                modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)).padding(8.dp)
             )
         }
@@ -397,7 +397,7 @@ private fun DshBrowserPage(backend: DshChatBackend) {
             if (restartPending) Muted(L.dsh.settings.appliesWhenDeepseekHarnessRestartsIt, Modifier.padding(top = 6.dp))
             if (on) {
                 Spacer(Modifier.height(10.dp))
-                Button(onClick = { showLink = true }, shape = RoundedCornerShape(12.dp),
+                Button(onClick = { showLink = true }, shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = DshAccent, contentColor = Color.White)) { Text(L.dsh.settings.openInABrowser) }
             }
         }

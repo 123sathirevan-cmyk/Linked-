@@ -26,8 +26,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.SmartButton
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -134,7 +135,7 @@ fun InteractiveUiView(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
     ) {
@@ -150,7 +151,7 @@ fun InteractiveUiView(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f, fill = false)) {
                     Icon(
-                        imageVector = Icons.Default.SmartButton,
+                        imageVector = Icons.Outlined.SmartButton,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(17.dp)
@@ -179,7 +180,7 @@ fun InteractiveUiView(
                     // Tab Selector: App vs Code
                     Row(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
+                            .clip(RoundedCornerShape(8.dp))
                             .background(MaterialTheme.colorScheme.surface)
                             .padding(2.dp)
                     ) {
@@ -221,7 +222,7 @@ fun InteractiveUiView(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                             contentDescription = L.components.interactiveUiView.restartApp,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                             modifier = Modifier.size(15.dp)
@@ -237,7 +238,7 @@ fun InteractiveUiView(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Fullscreen,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Maximize,
                             contentDescription = L.components.interactiveUiView.openFullscreen,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(18.dp)
@@ -314,7 +315,7 @@ fun InteractiveUiView(
                                     val on = name == shown
                                     Box(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(8.dp))
                                             .background(if (on) ClaudeTerracotta else MaterialTheme.colorScheme.surface)
                                             .clickable { shown = name }
                                             .padding(horizontal = 8.dp, vertical = 3.dp)
@@ -361,7 +362,7 @@ fun InteractiveUiView(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f, fill = false)) {
                             Icon(
-                                imageVector = Icons.Default.SmartButton,
+                                imageVector = Icons.Outlined.SmartButton,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(20.dp)
@@ -380,14 +381,14 @@ fun InteractiveUiView(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton(onClick = { reloadKey++ }) {
                                 Icon(
-                                    imageVector = Icons.Default.Refresh,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                     contentDescription = L.components.interactiveUiView.restartApp,
                                     tint = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                             IconButton(onClick = { isFullscreen = false }) {
                                 Icon(
-                                    imageVector = Icons.Default.FullscreenExit,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Minimize,
                                     contentDescription = L.components.interactiveUiView.exitFullscreen,
                                     tint = ClaudeTerracotta
                                 )

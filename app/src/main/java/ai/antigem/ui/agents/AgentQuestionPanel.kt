@@ -29,9 +29,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -136,7 +136,7 @@ fun AgentQuestionPanel(
 
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, accent.copy(alpha = 0.38f)),
         shadowElevation = 6.dp
@@ -145,9 +145,9 @@ fun AgentQuestionPanel(
             // header
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
-                    Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(accent.copy(alpha = 0.14f)),
+                    Modifier.size(34.dp).clip(RoundedCornerShape(13.dp)).background(accent.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
-                ) { Icon(Icons.AutoMirrored.Rounded.HelpOutline, null, tint = accent, modifier = Modifier.size(19.dp)) }
+                ) { Icon(ai.antigem.ui.icons.LucideIcons.CircleHelp, null, tint = accent, modifier = Modifier.size(19.dp)) }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -187,7 +187,7 @@ fun AgentQuestionPanel(
                     }
                 }
                 IconButton(onClick = onCancel, modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(30.dp)) {
-                    Icon(Icons.Rounded.Close, L.agents.agentQuestion.dismissQuestion, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.X, L.agents.agentQuestion.dismissQuestion, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
                 }
             }
 
@@ -256,7 +256,7 @@ fun AgentQuestionPanel(
                                     value = otherText[q.id].orEmpty(),
                                     onValueChange = { otherText[q.id] = it },
                                     placeholder = { Text(L.agents.agentQuestion.yourAnswer, fontSize = 13.sp) },
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(16.dp),
                                     textStyle = MaterialTheme.typography.bodyMedium,
                                     modifier = Modifier.fillMaxWidth(),
                                     maxLines = 4
@@ -289,7 +289,7 @@ fun AgentQuestionPanel(
                         }
                     },
                     enabled = !isLast || canSubmit,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
                     contentPadding = PaddingValues(horizontal = 18.dp)
                 ) {
@@ -309,7 +309,7 @@ fun AgentQuestionPanel(
 
 @Composable
 private fun OptionCard(label: String, description: String?, selected: Boolean, multi: Boolean, accent: Color, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Surface(
         onClick = onClick,
         shape = shape,
@@ -335,7 +335,7 @@ private fun OptionCard(label: String, description: String?, selected: Boolean, m
                 contentAlignment = Alignment.Center
             ) {
                 if (selected) {
-                    if (multi) Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(13.dp))
+                    if (multi) Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = Color.White, modifier = Modifier.size(13.dp))
                     else Box(Modifier.size(7.dp).clip(CircleShape).background(Color.White))
                 }
             }

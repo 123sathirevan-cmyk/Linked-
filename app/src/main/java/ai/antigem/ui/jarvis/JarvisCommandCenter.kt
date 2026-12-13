@@ -120,9 +120,9 @@ fun JarvisCommandStrip(chatId: String, onOpenChat: (String) -> Unit, toolsMissin
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(21.dp))
             .background(accent.copy(alpha = 0.07f))
-            .border(1.dp, accent.copy(alpha = 0.26f), RoundedCornerShape(16.dp))
+            .border(1.dp, accent.copy(alpha = 0.26f), RoundedCornerShape(21.dp))
             .animateContentSize()
     ) {
         Row(
@@ -141,7 +141,7 @@ fun JarvisCommandStrip(chatId: String, onOpenChat: (String) -> Unit, toolsMissin
                 Text("${mission.doneCount}/${mission.steps.size}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = accent)
                 Spacer(Modifier.width(2.dp))
             }
-            Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, if (expanded) L.jarvis.commandCenter.hideTheBoard else L.jarvis.commandCenter.showTheBoard, tint = onSurface.copy(alpha = 0.6f))
+            Icon(if (expanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, if (expanded) L.jarvis.commandCenter.hideTheBoard else L.jarvis.commandCenter.showTheBoard, tint = onSurface.copy(alpha = 0.6f))
         }
         if (mission.steps.isNotEmpty()) {
             val p = mission.doneCount.toFloat() / mission.steps.size
@@ -157,12 +157,12 @@ fun JarvisCommandStrip(chatId: String, onOpenChat: (String) -> Unit, toolsMissin
         ) {
             // "chat only" (Settings → Jarvis): nothing is ever said, so no Voice switch
             if (!voice && voiceSide) {
-                ToggleChip(if (m.speak) L.jarvis.commandCenter.voiceOn else L.jarvis.commandCenter.voiceOff, if (m.speak) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff, m.speak) {
+                ToggleChip(if (m.speak) L.jarvis.commandCenter.voiceOn else L.jarvis.commandCenter.voiceOff, if (m.speak) ai.antigem.ui.icons.LucideIcons.Volume2 else ai.antigem.ui.icons.LucideIcons.VolumeOff, m.speak) {
                     JarvisManagers.setSpeak(key, !m.speak)
                 }
             }
             if (!mission.isEmpty) {
-                ToggleChip(if (mission.autopilot) L.jarvis.commandCenter.autopilotOn else L.jarvis.commandCenter.autopilot, Icons.Filled.Autorenew, mission.autopilot) {
+                ToggleChip(if (mission.autopilot) L.jarvis.commandCenter.autopilotOn else L.jarvis.commandCenter.autopilot, ai.antigem.ui.icons.LucideIcons.RefreshCw, mission.autopilot) {
                     JarvisManagers.setAutopilot(key, !mission.autopilot)
                 }
             }
@@ -175,7 +175,7 @@ fun JarvisCommandStrip(chatId: String, onOpenChat: (String) -> Unit, toolsMissin
             // the chat's agent answered that it has no jarvis_mcp tools
             Row(
                 Modifier.fillMaxWidth().padding(start = 12.dp, end = 10.dp, bottom = 8.dp)
-                    .clip(RoundedCornerShape(10.dp)).background(Amber.copy(alpha = 0.12f))
+                    .clip(RoundedCornerShape(13.dp)).background(Amber.copy(alpha = 0.12f))
                     .clickable(role = Role.Button) { ai.antigem.data.jarvis.JarvisController.requestSettings("JARVIS_SETUP") }
                     .padding(horizontal = 10.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -294,7 +294,7 @@ private fun Board(key: String, m: JarvisManagers.Manager, mine: List<JarvisTasks
                         if (t.role.isNotBlank()) Text(t.role, fontSize = 11.sp, color = onSurface.copy(alpha = 0.55f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     if (running > 0) Text(L.jarvis.commandCenter.runningWorking(running), fontSize = 11.sp, color = Violet)
-                    IconMini(Icons.Filled.Close, L.jarvis.commandCenter.removeTeam, onSurface.copy(alpha = 0.45f)) { JarvisManagers.removeTeam(key, t.name) }
+                    IconMini(ai.antigem.ui.icons.LucideIcons.X, L.jarvis.commandCenter.removeTeam, onSurface.copy(alpha = 0.45f)) { JarvisManagers.removeTeam(key, t.name) }
                 }
             }
         }
@@ -303,7 +303,7 @@ private fun Board(key: String, m: JarvisManagers.Manager, mine: List<JarvisTasks
         mine.take(20).forEach { t ->
             val c = taskColor(t.state)
             Row(
-                Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) { onOpenChat(t.id) }.padding(vertical = 4.dp),
+                Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(13.dp)).clickable(role = Role.Button) { onOpenChat(t.id) }.padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(Modifier.size(8.dp).clip(CircleShape).background(c))
@@ -315,9 +315,9 @@ private fun Board(key: String, m: JarvisManagers.Manager, mine: List<JarvisTasks
                         fontSize = 10.5.sp, color = c.copy(alpha = 0.9f), maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                 }
-                IconMini(Icons.AutoMirrored.Filled.OpenInNew, L.common.open, onSurface.copy(alpha = 0.6f)) { onOpenChat(t.id) }
-                if (t.active) IconMini(Icons.Filled.Stop, L.common.stop, Danger) { scope.launch { JarvisTasks.stop(t.id) } }
-                else IconMini(Icons.Filled.Close, L.common.dismiss, onSurface.copy(alpha = 0.45f)) { JarvisTasks.close(t.id) }
+                IconMini(ai.antigem.ui.icons.LucideIcons.ExternalLink, L.common.open, onSurface.copy(alpha = 0.6f)) { onOpenChat(t.id) }
+                if (t.active) IconMini(ai.antigem.ui.icons.LucideIcons.Square, L.common.stop, Danger) { scope.launch { JarvisTasks.stop(t.id) } }
+                else IconMini(ai.antigem.ui.icons.LucideIcons.X, L.common.dismiss, onSurface.copy(alpha = 0.45f)) { JarvisTasks.close(t.id) }
             }
         }
     }
@@ -383,9 +383,9 @@ fun JarvisEventCard(raw: String, onOpenChat: (String) -> Unit) {
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(Cyan.copy(alpha = 0.05f))
-            .border(1.dp, Cyan.copy(alpha = 0.2f), RoundedCornerShape(14.dp))
+            .border(1.dp, Cyan.copy(alpha = 0.2f), RoundedCornerShape(18.dp))
             .semantics { if (hasDetails) stateDescription = if (open) L.components.a11y.expanded else L.components.a11y.collapsed }
             .clickable(enabled = hasDetails, role = if (hasDetails) Role.Button else null) { open = !open }
             .padding(horizontal = 12.dp, vertical = 9.dp)
@@ -422,7 +422,7 @@ fun JarvisEventCard(raw: String, onOpenChat: (String) -> Unit) {
                     }
                 }
                 if (e.taskId.isNotBlank() && JarvisTasks.find(e.taskId) != null) {
-                    IconMini(Icons.AutoMirrored.Filled.OpenInNew, L.jarvis.commandCenter.openTheTasksChat, onSurface.copy(alpha = 0.55f)) { onOpenChat(e.taskId) }
+                    IconMini(ai.antigem.ui.icons.LucideIcons.ExternalLink, L.jarvis.commandCenter.openTheTasksChat, onSurface.copy(alpha = 0.55f)) { onOpenChat(e.taskId) }
                 }
             }
         }
@@ -456,9 +456,9 @@ fun JarvisChatWelcome(onExample: (String) -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(Cyan.copy(alpha = 0.06f))
-                    .border(1.dp, Cyan.copy(alpha = 0.22f), RoundedCornerShape(14.dp))
+                    .border(1.dp, Cyan.copy(alpha = 0.22f), RoundedCornerShape(18.dp))
                     .clickable(role = Role.Button) { onExample(ex) }
                     .padding(horizontal = 12.dp, vertical = 10.dp)
             )

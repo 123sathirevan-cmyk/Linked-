@@ -21,17 +21,17 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.DataObject
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Layers
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DataObject
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -55,7 +55,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
+import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import coil.compose.AsyncImage
@@ -215,7 +215,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.ContentCopy,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                                 contentDescription = L.common.copy,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                                 modifier = Modifier.size(15.dp)
@@ -233,7 +233,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Edit,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Pencil,
                                 contentDescription = L.components.messageBubble.editPrompt,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(15.dp)
@@ -251,7 +251,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Refresh,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                 contentDescription = L.components.messageBubble.retryPrompt,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                                 modifier = Modifier.size(16.dp)
@@ -269,7 +269,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.DataObject,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Braces,
                                     contentDescription = L.components.messageBubble.viewRawRequestPayload,
                                     tint = ai.antigem.theme.AppColors.accentTeal,
                                     modifier = Modifier.size(16.dp)
@@ -331,7 +331,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.ContentCopy,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                                     contentDescription = L.components.messageBubble.copyMessage,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(15.dp)
@@ -352,7 +352,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Refresh,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                     contentDescription = L.components.messageBubble.regenerateResponse,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(16.dp)
@@ -367,7 +367,7 @@ fun MessageBubble(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.DataObject,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Braces,
                                         contentDescription = L.components.messageBubble.viewRawRequestPayload,
                                         tint = ai.antigem.theme.AppColors.accentTeal,
                                         modifier = Modifier.size(16.dp)
@@ -382,7 +382,7 @@ fun MessageBubble(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.Layers,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Layers,
                                         contentDescription = L.components.a11y.viewArtifacts(artifactsCount),
                                         tint = ClaudeTerracotta,
                                         modifier = Modifier.size(16.dp)
@@ -523,7 +523,7 @@ fun UserMessageBubble(
                 if (message.viaVoice) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Rounded.HeadsetMic,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Headset,
                             contentDescription = null,
                             tint = GeminiBlue,
                             modifier = Modifier.size(13.dp)
@@ -584,7 +584,7 @@ fun UserMessageBubble(
                             Spacer(modifier = Modifier.height(4.dp))
                             Row(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(RoundedCornerShape(8.dp))
                                     // TalkBack: "Expanded" / "Collapsed"
                                     .semantics { stateDescription = if (isTextExpanded) L.components.a11y.expanded else L.components.a11y.collapsed }
                                     .clickable(role = Role.Button) {
@@ -643,7 +643,7 @@ fun UserMessageBubble(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.History,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.History,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                     modifier = Modifier.size(12.dp)
@@ -677,7 +677,7 @@ fun UserMessageBubble(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.ContentCopy,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                         contentDescription = L.common.copy,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                         modifier = Modifier.size(15.dp)
@@ -694,7 +694,7 @@ fun UserMessageBubble(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Visibility,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Eye,
                         contentDescription = L.components.messageBubble.viewFullPrompt,
                         // coloured when AntiGem added context to this prompt
                         tint = if (contextBlocks > 0) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
@@ -727,7 +727,7 @@ fun UserMessageBubble(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Edit,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Pencil,
                         contentDescription = L.components.messageBubble.undoAndEditPrompt,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(15.dp)
@@ -745,7 +745,7 @@ fun UserMessageBubble(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.History,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.History,
                             contentDescription = L.components.messageBubble.restoreToBeforeThisMessage,
                             tint = ai.antigem.theme.AppColors.info,
                             modifier = Modifier.size(16.dp)
@@ -764,7 +764,7 @@ fun UserMessageBubble(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.DataObject,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Braces,
                             contentDescription = L.components.messageBubble.viewRawRequestPayload,
                             tint = ai.antigem.theme.AppColors.accentTeal,
                             modifier = Modifier.size(16.dp)
@@ -820,7 +820,7 @@ fun AssistantMessageFooter(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.ContentCopy,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                     contentDescription = L.components.messageBubble.copyMessage,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                     modifier = Modifier.size(15.dp)
@@ -843,7 +843,7 @@ fun AssistantMessageFooter(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Refresh,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                     contentDescription = L.components.messageBubble.regenerateResponse,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                     modifier = Modifier.size(16.dp)
@@ -877,7 +877,7 @@ fun AssistantMessageFooter(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.DataObject,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Braces,
                         contentDescription = L.components.messageBubble.viewRawRequestPayload,
                         tint = ai.antigem.theme.AppColors.accentTeal,
                         modifier = Modifier.size(16.dp)
@@ -892,7 +892,7 @@ fun AssistantMessageFooter(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Layers,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Layers,
                         contentDescription = L.components.a11y.viewArtifacts(artifactsCount),
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(16.dp)
@@ -934,7 +934,7 @@ fun ModelTypingIndicator(
 
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = ClaudeTerracotta.copy(alpha = 0.08f),
         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.22f))
     ) {
@@ -1009,11 +1009,11 @@ fun TokenUsageTelemetryPill(
     val showCost by ai.antigem.data.preferences.ReplyCostSetting.show.collectAsState()
 
     Surface(
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(8.dp),
         color = colors.surfaceVariant.copy(alpha = if (isDark) 0.45f else 0.7f),
         border = BorderStroke(0.5.dp, colors.onSurface.copy(alpha = if (isDark) 0.12f else 0.18f)),
         modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(8.dp))
             .clickable(onClickLabel = L.common.details, role = Role.Button) { showDetails = true }
     ) {
         // one line, always: the model name gives way (…) before anything wraps
@@ -1035,13 +1035,13 @@ fun TokenUsageTelemetryPill(
         ) {
             TokenUsageMetric(
                 value = formatCompactTokens(usage.promptTokens),
-                icon = Icons.Rounded.ArrowDownward,
+                icon = ai.antigem.ui.icons.LucideIcons.ArrowDown,
                 iconTint = lerp(metadataColor, AppColors.info, 0.22f),
                 color = valueColor
             )
             TokenUsageMetric(
                 value = formatCompactTokens(usage.outputTokens),
-                icon = Icons.Rounded.ArrowUpward,
+                icon = ai.antigem.ui.icons.LucideIcons.ArrowUp,
                 iconTint = lerp(metadataColor, AppColors.success, 0.22f),
                 color = valueColor
             )
@@ -1051,7 +1051,7 @@ fun TokenUsageTelemetryPill(
                 }
                 TokenUsageMetric(
                     value = "$cacheCount ($cachePct%)",
-                    icon = Icons.Rounded.Storage,
+                    icon = ai.antigem.ui.icons.LucideIcons.Database,
                     iconTint = lerp(metadataColor, AppColors.warning, 0.22f),
                     color = valueColor,
                     fontWeight = FontWeight.Bold
@@ -1060,7 +1060,7 @@ fun TokenUsageTelemetryPill(
             if (usage.durationMs > 0) {
                 TokenUsageMetric(
                     value = formatDuration(usage.durationMs),
-                    icon = Icons.Rounded.Schedule,
+                    icon = ai.antigem.ui.icons.LucideIcons.Clock,
                     iconTint = metadataColor,
                     color = metadataColor,
                     fontWeight = FontWeight.Normal
@@ -1143,14 +1143,14 @@ fun ContextSummaryCheckpointBanner(
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 8.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             // TalkBack: "Expanded" / "Collapsed"
             .semantics { stateDescription = if (expanded) L.components.a11y.expanded else L.components.a11y.collapsed }
             .clickable(
                 role = Role.Button,
                 onClickLabel = if (expanded) L.common.hide else L.common.show
             ) { expanded = !expanded },
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.35f))
     ) {
@@ -1278,7 +1278,7 @@ internal fun UserMessageImageItem(
 
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
             .then(if (onImageClick == null) Modifier else Modifier.clickable(role = Role.Button, onClickLabel = L.components.a11y.viewImage) {
                 when {
@@ -1413,11 +1413,11 @@ private fun UserMessageDocumentItem(
     }
 
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(13.dp),
         color = MaterialTheme.colorScheme.background.copy(alpha = 0.55f),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .clickable(role = Role.Button, onClickLabel = L.components.messageBubble.openName(attachment.name)) {
                 if (attachment.reference && attachment.path.isNotBlank()) {
                     // a file on the agent's machine (sent by path): opened like any file link (encoded, the handler decodes)
@@ -1489,7 +1489,7 @@ private fun UserMessageDocumentItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.InsertDriveFile,
+                imageVector = ai.antigem.ui.icons.LucideIcons.File,
                 contentDescription = null,
                 tint = ClaudeTerracotta,
                 modifier = Modifier.size(24.dp)

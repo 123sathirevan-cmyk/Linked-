@@ -9,14 +9,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Logout
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Email
-import androidx.compose.material.icons.rounded.Speed
-import androidx.compose.material.icons.rounded.Token
-import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material.icons.rounded.WorkspacePremium
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.Token
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -109,7 +109,7 @@ fun ProfileDetailDialog(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Close,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.X,
                             contentDescription = L.common.close,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                         )
@@ -190,7 +190,7 @@ fun ProfileDetailDialog(
                 if (tierName.isNotBlank()) {
                     Spacer(modifier = Modifier.height(10.dp))
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(21.dp),
                         color = ClaudeTerracotta.copy(alpha = 0.12f),
                         border = androidx.compose.foundation.BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.35f))
                     ) {
@@ -199,7 +199,7 @@ fun ProfileDetailDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.WorkspacePremium,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Award,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(16.dp)
@@ -229,7 +229,7 @@ fun ProfileDetailDialog(
                     Spacer(modifier = Modifier.height(14.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                     ) {
@@ -244,7 +244,7 @@ fun ProfileDetailDialog(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Rounded.Token,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Coins,
                                             contentDescription = null,
                                             tint = QuotaGreen,
                                             modifier = Modifier.size(14.dp)
@@ -279,7 +279,7 @@ fun ProfileDetailDialog(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Rounded.Speed,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Gauge,
                                             contentDescription = null,
                                             tint = ClaudeTerracotta,
                                             modifier = Modifier.size(14.dp)
@@ -317,7 +317,7 @@ fun ProfileDetailDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Email,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Mail,
                             contentDescription = L.drawer.profileDetail.email,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                             modifier = Modifier.size(18.dp)
@@ -349,7 +349,7 @@ fun ProfileDetailDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.VerifiedUser,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.ShieldCheck,
                         contentDescription = L.drawer.profileDetail.status,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(18.dp)
@@ -376,7 +376,7 @@ fun ProfileDetailDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
                             .clickable {
                                 try {
                                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(authInfo.upgradeSubscriptionUri))
@@ -387,7 +387,7 @@ fun ProfileDetailDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ExternalLink,
                             contentDescription = L.drawer.profileDetail.upgrade,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(18.dp)
@@ -415,7 +415,7 @@ fun ProfileDetailDialog(
                 // Logout Button
                 OutlinedButton(
                     onClick = { confirmSignOut = true },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     ),
@@ -423,7 +423,7 @@ fun ProfileDetailDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.Logout,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.LogOut,
                         contentDescription = L.drawer.profileDetail.signOut,
                         modifier = Modifier.size(18.dp)
                     )

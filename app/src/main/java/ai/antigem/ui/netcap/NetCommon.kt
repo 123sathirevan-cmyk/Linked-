@@ -12,18 +12,18 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Css
-import androidx.compose.material.icons.rounded.DataObject
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.FontDownload
-import androidx.compose.material.icons.rounded.Html
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.Javascript
-import androidx.compose.material.icons.rounded.Memory
-import androidx.compose.material.icons.rounded.Movie
-import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Css
+import androidx.compose.material.icons.outlined.DataObject
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.FontDownload
+import androidx.compose.material.icons.outlined.Html
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Javascript
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Movie
+import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -120,17 +120,17 @@ internal val Mono = FontFamily.Monospace
 
 /** A content type as an icon for the list ({} for JSON, an image for images…); null for unknown types. */
 internal fun typeIcon(type: String): ImageVector? = when (type) {
-    "json" -> Icons.Rounded.DataObject
-    "html" -> Icons.Rounded.Html
-    "js" -> Icons.Rounded.Javascript
-    "css" -> Icons.Rounded.Css
-    "xml" -> Icons.Rounded.Code
-    "image" -> Icons.Rounded.Image
-    "media" -> Icons.Rounded.Movie
-    "font" -> Icons.Rounded.FontDownload
-    "form" -> Icons.Rounded.TextFields
-    "text" -> Icons.Rounded.Description
-    "proto", "grpc", "binary" -> Icons.Rounded.Memory
+    "json" -> ai.antigem.ui.icons.LucideIcons.Braces
+    "html" -> Icons.Outlined.Html
+    "js" -> Icons.Outlined.Javascript
+    "css" -> Icons.Outlined.Css
+    "xml" -> ai.antigem.ui.icons.LucideIcons.CodeXml
+    "image" -> ai.antigem.ui.icons.LucideIcons.Image
+    "media" -> ai.antigem.ui.icons.LucideIcons.Film
+    "font" -> ai.antigem.ui.icons.LucideIcons.Type
+    "form" -> ai.antigem.ui.icons.LucideIcons.Type
+    "text" -> ai.antigem.ui.icons.LucideIcons.FileText
+    "proto", "grpc", "binary" -> ai.antigem.ui.icons.LucideIcons.Cpu
     else -> null
 }
 
@@ -153,7 +153,7 @@ internal fun NetTopBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onBack != null) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.back, tint = AppColors.onBackground) }
+            IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back, tint = AppColors.onBackground) }
         } else Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
@@ -184,7 +184,7 @@ internal fun AppIcon(pkg: String, size: Dp = 28.dp) {
         Box(
             Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(AppColors.fill),
             contentAlignment = Alignment.Center
-        ) { Icon(Icons.Rounded.Apps, null, tint = AppColors.textSecondary, modifier = Modifier.size(size * 0.6f)) }
+        ) { Icon(ai.antigem.ui.icons.LucideIcons.LayoutGrid, null, tint = AppColors.textSecondary, modifier = Modifier.size(size * 0.6f)) }
     }
 }
 
@@ -237,7 +237,7 @@ internal fun NetSearchField(
     trailing: (@Composable () -> Unit)? = null,
     onDone: (() -> Unit)? = null
 ) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(13.dp)
     Row(
         modifier.clip(shape).background(AppColors.fill).padding(horizontal = 10.dp).height(40.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -258,7 +258,7 @@ internal fun NetSearchField(
         }
         if (value.isNotEmpty()) {
             Icon(
-                Icons.Filled.Close, L.common.clear, tint = AppColors.textSecondary,
+                ai.antigem.ui.icons.LucideIcons.X, L.common.clear, tint = AppColors.textSecondary,
                 modifier = Modifier.size(18.dp).clip(CircleShape).clickable { onValueChange(""); onDone?.invoke() }
             )
         }
@@ -272,9 +272,9 @@ internal fun NetCard(title: String? = null, modifier: Modifier = Modifier, conte
     Column(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(AppColors.card)
-            .border(BorderStroke(1.dp, AppColors.border), RoundedCornerShape(14.dp))
+            .border(BorderStroke(1.dp, AppColors.border), RoundedCornerShape(18.dp))
             .padding(12.dp)
     ) {
         if (title != null) {

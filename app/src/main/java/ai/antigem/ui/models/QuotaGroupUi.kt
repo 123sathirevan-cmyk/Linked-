@@ -22,9 +22,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.SwapHoriz
-import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -79,7 +79,7 @@ fun QuotaMeter(window: QuotaWindowUi, modifier: Modifier = Modifier) {
     val muted = MaterialTheme.colorScheme.onSurface
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(10.dp),
         color = muted.copy(alpha = 0.04f),
         border = BorderStroke(1.dp, muted.copy(alpha = 0.07f))
     ) {
@@ -168,7 +168,7 @@ fun EditGroupsAction(editing: Boolean, accent: Color, onToggle: () -> Unit) {
     IconButton(onClick = onToggle, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(38.dp)) {
         Box(Modifier.size(32.dp).clip(CircleShape).background(bg), contentAlignment = Alignment.Center) {
             Icon(
-                if (editing) Icons.Filled.Check else Icons.Rounded.Edit,
+                if (editing) ai.antigem.ui.icons.LucideIcons.Check else ai.antigem.ui.icons.LucideIcons.Pencil,
                 contentDescription = if (editing) L.models.quotaGroupUi.doneEditingGroups else L.models.quotaGroupUi.editQuotaGroups,
                 tint = accent,
                 modifier = Modifier.size(18.dp)
@@ -182,12 +182,12 @@ fun EditGroupsAction(editing: Boolean, accent: Color, onToggle: () -> Unit) {
 fun EditGroupsBanner(accent: Color, modifier: Modifier = Modifier, onDone: () -> Unit) {
     Surface(
         modifier = modifier.fillMaxWidth().padding(top = 10.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = accent.copy(alpha = 0.08f),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.3f))
     ) {
         Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Tune, null, tint = accent, modifier = Modifier.size(18.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, null, tint = accent, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(L.models.quotaGroupUi.editQuotaGroups, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -218,16 +218,16 @@ fun GroupMoveButton(
     Box {
         Surface(
             onClick = { open = true },
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(10.dp),
             color = accent.copy(alpha = 0.1f),
             border = BorderStroke(1.dp, accent.copy(alpha = 0.28f))
         ) {
             Row(Modifier.padding(start = 8.dp, end = 4.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.SwapHoriz, null, tint = accent, modifier = Modifier.size(14.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeftRight, null, tint = accent, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(5.dp))
                 Text(current?.title ?: L.models.quotaGroupUi.noGroup, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = accent, maxLines = 1)
                 if (isMoved) Text("  · moved", fontSize = 10.5.sp, color = muted.copy(alpha = 0.5f))
-                Icon(Icons.Filled.ArrowDropDown, null, tint = accent, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, null, tint = accent, modifier = Modifier.size(18.dp))
             }
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -265,7 +265,7 @@ fun GroupMoveButton(
 @Composable
 private fun CheckSlot(on: Boolean, accent: Color) {
     Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) {
-        if (on) Icon(Icons.Filled.Check, null, tint = accent, modifier = Modifier.size(18.dp))
+        if (on) Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = accent, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -273,10 +273,10 @@ private fun CheckSlot(on: Boolean, accent: Color) {
 @Composable
 fun ActiveModelBadge(accent: Color) {
     Row(
-        Modifier.clip(RoundedCornerShape(6.dp)).background(accent.copy(alpha = 0.15f)).padding(horizontal = 7.dp, vertical = 3.dp),
+        Modifier.clip(RoundedCornerShape(8.dp)).background(accent.copy(alpha = 0.15f)).padding(horizontal = 7.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Filled.Check, null, tint = accent, modifier = Modifier.size(12.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = accent, modifier = Modifier.size(12.dp))
         Spacer(Modifier.width(3.dp))
         Text(L.common.active, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = accent)
     }

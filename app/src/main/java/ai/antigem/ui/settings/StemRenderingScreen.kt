@@ -9,9 +9,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.outlined.CloudDownload
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -70,7 +70,7 @@ fun StemRenderingScreen() {
 
         // ----- the bundle -----
         Surface(
-            shape = RoundedCornerShape(16.dp), color = cardColor,
+            shape = RoundedCornerShape(21.dp), color = cardColor,
             modifier = Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.settings.stemRendering.offlineBundle, keywords = "download remove tikz cache libraries").fillMaxWidth()
         ) {
             Column(Modifier.padding(14.dp)) {
@@ -94,12 +94,12 @@ fun StemRenderingScreen() {
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                         .background(warn.copy(alpha = 0.12f))
                         .padding(10.dp),
                     verticalAlignment = Alignment.Top
                 ) {
-                    Icon(Icons.Rounded.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = warn, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
                         L.settings.stemRendering.heavyOnThePhoneEachDiagram,
@@ -138,7 +138,7 @@ fun StemRenderingScreen() {
                             }
                         } else {
                             Button(onClick = { RenderBundle.download(context) }) {
-                                Icon(Icons.Rounded.CloudDownload, null, modifier = Modifier.size(18.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.CloudDownload, null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(if (s is RenderBundle.Status.Failed) L.common.tryAgain else L.settings.stemRendering.downloadBundle)
                             }
@@ -159,7 +159,7 @@ fun StemRenderingScreen() {
             fontSize = 12.sp, color = muted
         )
         Spacer(Modifier.height(10.dp))
-        Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(vertical = 6.dp)) {
                 RenderComponent.entries.forEachIndexed { i, c ->
                     if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 14.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
@@ -189,7 +189,7 @@ fun StemRenderingScreen() {
 
         // ----- agents -----
         Spacer(Modifier.height(22.dp))
-        Surface(shape = RoundedCornerShape(16.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(21.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -223,7 +223,7 @@ fun StemRenderingScreen() {
                             fontFamily = FontFamily.Monospace, fontSize = 11.5.sp, lineHeight = 16.sp,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(13.dp))
                                 .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                                 .padding(10.dp)
                         )
@@ -238,7 +238,7 @@ fun StemRenderingScreen() {
             onClick = { showGuide = true },
             modifier = Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.settings.stemRendering.guideSyntaxAndLiveExamples, keywords = "help docs how").fillMaxWidth()
         ) {
-            Icon(Icons.AutoMirrored.Rounded.MenuBook, null, modifier = Modifier.size(18.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.BookOpen, null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(L.settings.stemRendering.guideSyntaxAndLiveExamples)
         }
@@ -273,7 +273,7 @@ private fun StemGuideDialog(onDismiss: () -> Unit) {
                     Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) { Icon(Icons.Default.Close, L.common.close) }
+                    IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
                     Spacer(Modifier.width(6.dp))
                     Text(L.settings.stemRendering.stemDiagramsGuide, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }

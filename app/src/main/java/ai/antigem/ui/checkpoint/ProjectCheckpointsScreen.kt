@@ -9,17 +9,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.PlaylistAddCheck
-import androidx.compose.material.icons.automirrored.rounded.Undo
-import androidx.compose.material.icons.rounded.AllInclusive
-import androidx.compose.material.icons.rounded.CleaningServices
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.PowerSettingsNew
-import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
+import androidx.compose.material.icons.automirrored.outlined.Undo
+import androidx.compose.material.icons.outlined.AllInclusive
+import androidx.compose.material.icons.outlined.CleaningServices
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.PowerSettingsNew
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -87,7 +87,7 @@ fun ProjectCheckpointsScreen() {
             )
             loadError?.let {
                 Spacer(Modifier.height(12.dp))
-                Notice(Icons.Rounded.WarningAmber, AppColors.danger, it)
+                Notice(ai.antigem.ui.icons.LucideIcons.TriangleAlert, AppColors.danger, it)
                 TextButton(onClick = { refresh++ }) { Text(L.common.tryAgain) }
             }
 
@@ -108,9 +108,9 @@ fun ProjectCheckpointsScreen() {
                         color = if (value == CheckpointSettings.MODE_OFF) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
                         selected = mode == value,
                         icon = when (value) {
-                            CheckpointSettings.MODE_OFF -> Icons.Rounded.PowerSettingsNew
-                            CheckpointSettings.MODE_SELECTED -> Icons.AutoMirrored.Rounded.PlaylistAddCheck
-                            else -> Icons.Rounded.AllInclusive
+                            CheckpointSettings.MODE_OFF -> ai.antigem.ui.icons.LucideIcons.Power
+                            CheckpointSettings.MODE_SELECTED -> ai.antigem.ui.icons.LucideIcons.ListChecks
+                            else -> ai.antigem.ui.icons.LucideIcons.Infinity
                         },
                         onClick = {
                             if (s != null && mode != value) scope.launch {
@@ -126,7 +126,7 @@ fun ProjectCheckpointsScreen() {
 
             if (s != null) {
                 SectionLabel(L.checkpoint.projectCheckpoints.keep)
-                Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, L.checkpoint.projectCheckpoints.deleteCheckpointsOlderThan, hint = L.checkpoint.projectCheckpoints.oldCheckpointsAreRemovedAutomaticallyThe, keywords = "retention days age cleanup") {
                             ChoiceRow(L.checkpoint.projectCheckpoints.deleteCheckpointsOlderThan, s.retentionDays, listOf(7 to "7 days", 30 to "30 days", 90 to "90 days", 0 to L.common.never)) {
@@ -184,7 +184,7 @@ fun ProjectCheckpointsScreen() {
             }
 
             SectionLabel(L.checkpoint.projectCheckpoints.goodToKnow)
-            Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(
                         L.checkpoint.projectCheckpoints.onlyFilesInsideTheProjectGo,
@@ -194,7 +194,7 @@ fun ProjectCheckpointsScreen() {
                         L.checkpoint.projectCheckpoints.theCopiesLiveWithTheBridge
                     ).forEach { t ->
                         Row(verticalAlignment = Alignment.Top) {
-                            Icon(Icons.Rounded.Info, null, tint = muted, modifier = Modifier.size(14.dp).padding(top = 2.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = muted, modifier = Modifier.size(14.dp).padding(top = 2.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(t, fontSize = 12.sp, lineHeight = 16.sp)
                         }
@@ -220,7 +220,7 @@ fun ProjectCheckpointsScreen() {
         var forget by remember(p.path) { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { deleteAllFor = null },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             containerColor = MaterialTheme.colorScheme.surface,
             title = { Text(L.checkpoint.projectCheckpoints.deleteAllCheckpoints, fontWeight = FontWeight.Bold, fontSize = 18.sp) },
             text = {
@@ -290,11 +290,11 @@ private fun ProjectCard(
         CheckpointSettings.MODE_ALL -> p.decision != "off"
         else -> p.decision == "on"
     }
-    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(start = 14.dp, end = 10.dp, top = 12.dp, bottom = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.toggleRowSemantics(switchOn, onToggle, enabled = mode != CheckpointSettings.MODE_OFF && p.exists)) {
-                Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.Folder, null, tint = color, modifier = Modifier.size(19.dp))
+                Box(Modifier.size(36.dp).clip(RoundedCornerShape(13.dp)).background(color.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
+                    Icon(ai.antigem.ui.icons.LucideIcons.Folder, null, tint = color, modifier = Modifier.size(19.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
@@ -323,13 +323,13 @@ private fun ProjectCard(
             if (p.hasData) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(onClick = onHistory) {
-                        Icon(Icons.Rounded.History, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.history)
+                        Icon(ai.antigem.ui.icons.LucideIcons.History, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.history)
                     }
                     TextButton(onClick = onClean) {
-                        Icon(Icons.Rounded.CleaningServices, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.cleanOld)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Brush, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.cleanOld)
                     }
                     TextButton(onClick = onDeleteAll) {
-                        Icon(Icons.Rounded.DeleteOutline, null, Modifier.size(16.dp), tint = AppColors.danger); Spacer(Modifier.width(5.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Trash, null, Modifier.size(16.dp), tint = AppColors.danger); Spacer(Modifier.width(5.dp))
                         Text(L.checkpoint.projectCheckpoints.deleteAll, color = AppColors.danger)
                     }
                 }
@@ -343,7 +343,7 @@ private fun CleanOldDialog(p: CheckpointProjectInfo, onDismiss: () -> Unit, onPi
     var days by remember { mutableIntStateOf(7) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(L.checkpoint.projectCheckpoints.cleanOldCheckpoints, fontWeight = FontWeight.Bold, fontSize = 18.sp) },
         text = {
@@ -351,7 +351,7 @@ private fun CleanOldDialog(p: CheckpointProjectInfo, onDismiss: () -> Unit, onPi
                 Text(L.checkpoint.projectCheckpoints.deleteTheCheckpointsOfNameOlder(p.name), fontSize = 14.sp)
                 Spacer(Modifier.height(6.dp))
                 listOf(1 to "1 day", 3 to "3 days", 7 to "7 days", 30 to "30 days").forEach { (d, label) ->
-                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { days = d }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { days = d }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(selected = days == d, onClick = { days = d })
                         Text(label, fontSize = 14.sp)
                     }
@@ -378,15 +378,15 @@ private fun CheckpointHistory(project: CheckpointProjectInfo, onBack: () -> Unit
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, L.common.back) }
+            IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back) }
             Column(Modifier.weight(1f)) {
                 Text(project.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text("${items?.size ?: project.count} checkpoints · ${formatBytes(project.sizeBytes)}", fontSize = 12.sp, color = muted)
             }
-            IconButton(onClick = onClean) { Icon(Icons.Rounded.CleaningServices, L.checkpoint.projectCheckpoints.cleanOld) }
-            IconButton(onClick = onDeleteAll) { Icon(Icons.Rounded.DeleteOutline, L.checkpoint.projectCheckpoints.deleteAll, tint = AppColors.danger) }
+            IconButton(onClick = onClean) { Icon(ai.antigem.ui.icons.LucideIcons.Brush, L.checkpoint.projectCheckpoints.cleanOld) }
+            IconButton(onClick = onDeleteAll) { Icon(ai.antigem.ui.icons.LucideIcons.Trash, L.checkpoint.projectCheckpoints.deleteAll, tint = AppColors.danger) }
         }
-        error?.let { Box(Modifier.padding(16.dp)) { Notice(Icons.Rounded.WarningAmber, AppColors.danger, it) } }
+        error?.let { Box(Modifier.padding(16.dp)) { Notice(ai.antigem.ui.icons.LucideIcons.TriangleAlert, AppColors.danger, it) } }
         val list = items
         if (list == null && error == null) {
             Box(Modifier.fillMaxWidth().padding(30.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp) }
@@ -415,10 +415,10 @@ private fun CheckpointHistory(project: CheckpointProjectInfo, onBack: () -> Unit
 private fun HistoryRow(cp: CheckpointSummary, onClick: () -> Unit) {
     val agent = agentOf(cp.agent)
     val color = if (cp.isPreRestore) AppColors.info else agent?.accent() ?: MaterialTheme.colorScheme.primary
-    Surface(onClick = onClick, shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+    Surface(onClick = onClick, shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
-                Icon(if (cp.isPreRestore) Icons.AutoMirrored.Rounded.Undo else Icons.Rounded.History, null, tint = color, modifier = Modifier.size(18.dp))
+            Box(Modifier.size(34.dp).clip(RoundedCornerShape(13.dp)).background(color.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
+                Icon(if (cp.isPreRestore) ai.antigem.ui.icons.LucideIcons.Undo2 else ai.antigem.ui.icons.LucideIcons.History, null, tint = color, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
@@ -448,9 +448,9 @@ fun TrackProjectDialog(state: CheckpointProjectState, onAnswer: (String?) -> Uni
     val name = state.path.trimEnd('/').substringAfterLast('/').ifBlank { state.path }
     AlertDialog(
         onDismissRequest = { onAnswer(null) },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         containerColor = MaterialTheme.colorScheme.surface,
-        icon = { Icon(Icons.Rounded.History, null, tint = MaterialTheme.colorScheme.primary) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.History, null, tint = MaterialTheme.colorScheme.primary) },
         title = { Text(L.checkpoint.projectCheckpoints.keepCheckpointsForName(name), fontWeight = FontWeight.Bold, fontSize = 18.sp) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -459,7 +459,7 @@ fun TrackProjectDialog(state: CheckpointProjectState, onAnswer: (String?) -> Uni
                     fontSize = 14.sp, lineHeight = 20.sp
                 )
                 if (!state.isGit) {
-                    Notice(Icons.Rounded.WarningAmber, AppColors.warning,
+                    Notice(ai.antigem.ui.icons.LucideIcons.TriangleAlert, AppColors.warning,
                         L.checkpoint.projectCheckpoints.thisFolderIsNotAGit)
                 }
                 Text(L.checkpoint.projectCheckpoints.youCanChangeThisAnyTime, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)

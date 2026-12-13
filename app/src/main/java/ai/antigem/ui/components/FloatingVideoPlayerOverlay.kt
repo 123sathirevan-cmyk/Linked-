@@ -123,7 +123,7 @@ fun FloatingVideoPlayerOverlay(
 
                         // Central Play/Pause badge
                         Icon(
-                            imageVector = if (activeState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            imageVector = if (activeState.isPlaying) ai.antigem.ui.icons.LucideIcons.Pause else ai.antigem.ui.icons.LucideIcons.Play,
                             contentDescription = if (activeState.isPlaying) L.common.pause else L.components.floatingVideoPlayerOverlay.play,
                             tint = Color.White,
                             modifier = Modifier.size(22.dp)
@@ -143,7 +143,7 @@ fun FloatingVideoPlayerOverlay(
             } else {
                 // Expanded Glassmorphic Control Card
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = bgColor.copy(alpha = 0.96f),
                     border = BorderStroke(1.dp, borderColor),
                     shadowElevation = 10.dp,
@@ -177,7 +177,7 @@ fun FloatingVideoPlayerOverlay(
                                     )
                                 } else {
                                     Icon(
-                                        imageVector = Icons.Filled.PlayArrow,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Play,
                                         contentDescription = null,
                                         tint = Color(0xFFFF0000),
                                         modifier = Modifier.size(16.dp)
@@ -217,7 +217,7 @@ fun FloatingVideoPlayerOverlay(
                                     modifier = Modifier.size(24.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.ExpandLess,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.ChevronUp,
                                         contentDescription = L.common.collapse,
                                         tint = contentColor.copy(alpha = 0.6f),
                                         modifier = Modifier.size(16.dp)
@@ -233,7 +233,7 @@ fun FloatingVideoPlayerOverlay(
                                     modifier = Modifier.size(24.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.Close,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                         contentDescription = L.components.floatingVideoPlayerOverlay.stopClose,
                                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.75f),
                                         modifier = Modifier.size(14.dp)
@@ -279,7 +279,7 @@ fun FloatingVideoPlayerOverlay(
                                 modifier = Modifier.size(34.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (activeState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                                    imageVector = if (activeState.isPlaying) ai.antigem.ui.icons.LucideIcons.Pause else ai.antigem.ui.icons.LucideIcons.Play,
                                     contentDescription = if (activeState.isPlaying) L.common.pause else L.components.floatingVideoPlayerOverlay.play,
                                     tint = Color.White,
                                     modifier = Modifier.size(18.dp)

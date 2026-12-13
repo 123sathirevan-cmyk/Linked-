@@ -96,7 +96,7 @@ internal fun AvatarCropDialog(
     val image = remember(src) { src.asImageBitmap() }
     Dialog(onDismissRequest = { if (!busy) onDismiss() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(23.dp), color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.padding(16.dp).widthIn(max = 420.dp)
         ) {
             BoxWithConstraints(Modifier.padding(16.dp)) {
@@ -112,7 +112,7 @@ internal fun AvatarCropDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.fillMaxWidth())
                     Canvas(
-                        Modifier.size(side).clip(RoundedCornerShape(8.dp)).pointerInput(src, v) {
+                        Modifier.size(side).clip(RoundedCornerShape(10.dp)).pointerInput(src, v) {
                             detectTransformGestures { _, pan, gestureZoom, _ ->
                                 if (busy) return@detectTransformGestures
                                 val z = (zoom * gestureZoom).coerceIn(1f, MAX_ZOOM)

@@ -18,14 +18,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.Cloud
-import androidx.compose.material.icons.rounded.DataUsage
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Cloud
+import androidx.compose.material.icons.outlined.DataUsage
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -101,17 +101,17 @@ fun CodexSettingsGroup(backend: CodexChatBackend, cardBg: Color, onOpen: (CodexS
         cardBg = cardBg,
         groups = listOf(
             listOf(
-                row(CodexSettingsPage.ACCOUNT, Icons.Rounded.AccountCircle,
+                row(CodexSettingsPage.ACCOUNT, ai.antigem.ui.icons.LucideIcons.CircleUser,
                     if (account != null) account?.plan?.replaceFirstChar { it.uppercase() }?.let { "$it plan" } ?: L.common.signedIn else state.label,
                     if (ready) CodexAccent else MaterialTheme.colorScheme.error),
-                row(CodexSettingsPage.USAGE, Icons.Rounded.DataUsage, limits?.primary?.let { "${it.usedPercent.toInt()}% used" }),
-                row(CodexSettingsPage.PROVIDERS, Icons.Rounded.Cloud, providers.size.takeIf { it > 0 }?.let { L.codex.providers.countProviders(it) })
+                row(CodexSettingsPage.USAGE, ai.antigem.ui.icons.LucideIcons.ChartPie, limits?.primary?.let { "${it.usedPercent.toInt()}% used" }),
+                row(CodexSettingsPage.PROVIDERS, ai.antigem.ui.icons.LucideIcons.Cloud, providers.size.takeIf { it > 0 }?.let { L.codex.providers.countProviders(it) })
             ),
             listOf(
-                row(CodexSettingsPage.PERMISSIONS, Icons.Rounded.Tune, codexModeLabel(mode)),
-                row(CodexSettingsPage.MCP, Icons.Rounded.Hub, mcp?.takeIf { it > 0 }?.let { "$it servers" }),
-                row(CodexSettingsPage.PLUGINS, Icons.Rounded.Extension),
-                row(CodexSettingsPage.SKILLS, Icons.Rounded.Psychology)
+                row(CodexSettingsPage.PERMISSIONS, ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, codexModeLabel(mode)),
+                row(CodexSettingsPage.MCP, ai.antigem.ui.icons.LucideIcons.Network, mcp?.takeIf { it > 0 }?.let { "$it servers" }),
+                row(CodexSettingsPage.PLUGINS, ai.antigem.ui.icons.LucideIcons.Puzzle),
+                row(CodexSettingsPage.SKILLS, ai.antigem.ui.icons.LucideIcons.Brain)
             )
         )
     )
@@ -206,11 +206,11 @@ fun CodexSettingsScreen(
                     Button(
                         onClick = { backend.startCliJob("install") },
                         enabled = !jobRunning,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = CodexAccent, contentColor = Color.White)
                     ) { Text(if (jobRunning) L.common.installing else L.codex.settings.installCodex) }
                 } else {
-                    OutlinedButton(onClick = { backend.startCliJob("update") }, enabled = !jobRunning, shape = RoundedCornerShape(12.dp)) {
+                    OutlinedButton(onClick = { backend.startCliJob("update") }, enabled = !jobRunning, shape = RoundedCornerShape(16.dp)) {
                         Text(if (jobRunning) L.common.checking else L.common.checkForUpdates)
                     }
                     Spacer(Modifier.width(8.dp))
@@ -226,7 +226,7 @@ fun CodexSettingsScreen(
                             }
                         },
                         enabled = !restarting && !jobRunning,
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) { Text(if (restarting) L.common.restarting else L.common.restart) }
                 }
                 if (jobRunning || restarting) {
@@ -248,7 +248,7 @@ fun CodexSettingsScreen(
                 Text(
                     j.log.trim().lines().takeLast(14).joinToString("\n"),
                     fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, lineHeight = 14.sp,
-                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(8.dp))
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)).padding(8.dp)
                 )
             }
@@ -279,7 +279,7 @@ fun CodexSettingsScreen(
                     )
                 }
                 if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+                else IconButton(onClick = { scope.launch { reload() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
             }
             val l = login
             when {
@@ -297,7 +297,7 @@ fun CodexSettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Button(
                             onClick = { open(l.url) },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CodexAccent, contentColor = Color.White)
                         ) { Text(L.codex.settings.openSignInPage) }
                         Spacer(Modifier.width(8.dp))
@@ -316,7 +316,7 @@ fun CodexSettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Button(
                             onClick = { backend.startLogin(deviceCode = remote) },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CodexAccent, contentColor = Color.White)
                         ) { Text(L.codex.settings.signInWithChatgpt) }
                         Spacer(Modifier.width(8.dp))
@@ -332,7 +332,7 @@ fun CodexSettingsScreen(
                 account != null -> {
                     Spacer(Modifier.height(8.dp))
                     var confirmSignOut by remember { mutableStateOf(false) }
-                    OutlinedButton(onClick = { confirmSignOut = true }, shape = RoundedCornerShape(12.dp)) { Text(L.common.signOut) }
+                    OutlinedButton(onClick = { confirmSignOut = true }, shape = RoundedCornerShape(16.dp)) { Text(L.common.signOut) }
                     if (confirmSignOut) {
                         ai.antigem.ui.agents.ConfirmSignOutDialog(
                             AgentKind.CODEX.label(), account?.email,
@@ -370,7 +370,7 @@ fun CodexSettingsScreen(
                                 fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                         }
                     }
-                    IconButton(onClick = { scope.launch { backend.refreshRateLimits() } }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+                    IconButton(onClick = { scope.launch { backend.refreshRateLimits() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
                 }
                 Spacer(Modifier.height(8.dp))
                 val lim = limits

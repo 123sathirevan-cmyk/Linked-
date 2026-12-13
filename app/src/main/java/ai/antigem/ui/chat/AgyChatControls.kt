@@ -16,14 +16,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.DataUsage
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.DataUsage
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -89,10 +89,10 @@ private fun presetDescription(p: AgyPreset): String = when (p) {
 }
 
 private fun presetIcon(p: AgyPreset): ImageVector = when (p) {
-    AgyPreset.DEFAULT -> Icons.Rounded.Shield
-    AgyPreset.FULL_MACHINE -> Icons.Rounded.FolderOpen
-    AgyPreset.TURBO -> Icons.Rounded.Bolt
-    AgyPreset.CUSTOM -> Icons.Rounded.Tune
+    AgyPreset.DEFAULT -> ai.antigem.ui.icons.LucideIcons.Shield
+    AgyPreset.FULL_MACHINE -> ai.antigem.ui.icons.LucideIcons.FolderOpen
+    AgyPreset.TURBO -> ai.antigem.ui.icons.LucideIcons.Zap
+    AgyPreset.CUSTOM -> ai.antigem.ui.icons.LucideIcons.SlidersHorizontal
 }
 
 // the colours of the presets' badges in Settings
@@ -198,7 +198,7 @@ fun AgyControlsStrip(
         if (model != null && levels.size > 1) {
             ControlChip(
                 text = L.chat.agyChatControls.thinkingLevel(model.tier?.ifBlank { null } ?: model.levelKey),
-                icon = Icons.Rounded.Psychology,
+                icon = ai.antigem.ui.icons.LucideIcons.Brain,
                 color = AgyAccent,
                 highlighted = true,
                 onClick = { levelSheet = true }
@@ -208,7 +208,7 @@ fun AgyControlsStrip(
             val fraction = u.estimated_tokens_used.toDouble() / maxTokens
             ControlChip(
                 text = L.chat.agyChatControls.contextPercent((fraction * 100).toInt()),
-                icon = Icons.Rounded.DataUsage,
+                icon = ai.antigem.ui.icons.LucideIcons.ChartPie,
                 color = usageColor(fraction),
                 onClick = { contextDialog = true }
             )
@@ -216,7 +216,7 @@ fun AgyControlsStrip(
         if (browserChip) {
             ControlChip(
                 text = L.chat.agyChatControls.browser,
-                icon = Icons.Rounded.Language,
+                icon = ai.antigem.ui.icons.LucideIcons.Globe,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                 onClick = { browserDialog = true }
             )
@@ -244,7 +244,7 @@ fun AgyControlsStrip(
             // the presets are the hub's own settings: every Antigravity chat follows them, a project with its own wins
             val note = if (projects.any { !it.isInheritingGlobal }) L.chat.agyChatControls.forEveryAntigravityChatProjectsWith else L.chat.agyChatControls.forEveryAntigravityChat
             Row(Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
-                Icon(Icons.Rounded.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(note, fontSize = 11.5.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
             }

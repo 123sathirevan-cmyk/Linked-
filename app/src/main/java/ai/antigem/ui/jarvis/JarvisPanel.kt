@@ -130,8 +130,8 @@ fun JarvisPanel(onTalk: () -> Unit, onNoticeAction: (String) -> Unit, floating: 
                     }
                     Text(sub, color = Color.White.copy(alpha = 0.55f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                RoundIcon(Icons.Filled.Tune, L.common.quickSettings, Cyan) { JarvisController.quickSettingsOpen.value = true }
-                RoundIcon(Icons.Filled.Close, L.common.close, Color.White.copy(alpha = 0.7f)) { close() }
+                RoundIcon(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, L.common.quickSettings, Cyan) { JarvisController.quickSettingsOpen.value = true }
+                RoundIcon(ai.antigem.ui.icons.LucideIcons.X, L.common.close, Color.White.copy(alpha = 0.7f)) { close() }
             }
             Spacer(Modifier.height(12.dp))
 
@@ -216,9 +216,9 @@ fun JarvisPanel(onTalk: () -> Unit, onNoticeAction: (String) -> Unit, floating: 
                 )
                 Spacer(Modifier.width(8.dp))
                 if (input.isNotBlank()) {
-                    RoundIcon(Icons.Filled.Send, L.common.send, Cyan, filled = true) { JarvisController.submitText(input); input = "" }
+                    RoundIcon(ai.antigem.ui.icons.LucideIcons.Send, L.common.send, Cyan, filled = true) { JarvisController.submitText(input); input = "" }
                 } else {
-                    RoundIcon(Icons.Filled.Mic, L.jarvis.panel.talk, Cyan, filled = true) { close(); onTalk() }
+                    RoundIcon(ai.antigem.ui.icons.LucideIcons.Mic, L.jarvis.panel.talk, Cyan, filled = true) { close(); onTalk() }
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -249,9 +249,9 @@ private fun TaskRow(t: JarvisTasks.Task, onOpen: () -> Unit, onStop: () -> Unit,
         Modifier
             .fillMaxWidth()
             .padding(bottom = 6.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(Color.White.copy(alpha = 0.04f))
-            .border(1.dp, c.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
+            .border(1.dp, c.copy(alpha = 0.25f), RoundedCornerShape(18.dp))
             .clickable(role = Role.Button) { onOpen() }
             .padding(start = 12.dp, end = 6.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -266,9 +266,9 @@ private fun TaskRow(t: JarvisTasks.Task, onOpen: () -> Unit, onStop: () -> Unit,
                 color = c.copy(alpha = 0.85f), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
         }
-        RoundIcon(Icons.Filled.OpenInNew, L.common.open, Color.White.copy(alpha = 0.7f), small = true) { onOpen() }
-        if (t.active) RoundIcon(Icons.Filled.Stop, L.common.stop, Danger, small = true) { onStop() }
-        else RoundIcon(Icons.Filled.Close, L.common.dismiss, Color.White.copy(alpha = 0.5f), small = true) { onDismiss() }
+        RoundIcon(ai.antigem.ui.icons.LucideIcons.ExternalLink, L.common.open, Color.White.copy(alpha = 0.7f), small = true) { onOpen() }
+        if (t.active) RoundIcon(ai.antigem.ui.icons.LucideIcons.Square, L.common.stop, Danger, small = true) { onStop() }
+        else RoundIcon(ai.antigem.ui.icons.LucideIcons.X, L.common.dismiss, Color.White.copy(alpha = 0.5f), small = true) { onDismiss() }
     }
 }
 

@@ -15,10 +15,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -326,7 +326,7 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
                                             Text(m.title, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
                                             Hint("${m.plugins.size} plugin(s)" + (if (builtIn) L.codex.plugins.builtIntoCodex else "") + (if (m.title != m.name) " · ${m.name}" else ""))
                                         }
-                                        Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, if (open) L.codex.plugins.hidePlugins else L.codex.plugins.showPlugins)
+                                        Icon(if (open) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, if (open) L.codex.plugins.hidePlugins else L.codex.plugins.showPlugins)
                                     }
                                     if (op != null) Progress(op)
                                     else {
@@ -335,10 +335,10 @@ fun CodexPluginsPage(backend: CodexChatBackend) {
                                                 val errs = (res as? JsonObject)?.a("errors").orEmpty().mapNotNull { (it as? JsonObject)?.str("message") }
                                                 if (errs.isEmpty()) L.codex.plugins.titleIsUpToDate(m.title) else "${m.title}: ${errs.first()}"
                                             }
-                                        }) { Icon(Icons.Rounded.Refresh, L.codex.plugins.updateCatalog) }
+                                        }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.codex.plugins.updateCatalog) }
                                         if (!builtIn) IconButton(onClick = {
                                             run("m:" + m.name, "remove", "marketplace/remove", buildJsonObject { put("marketplaceName", m.name) }) { "${m.title} removed" }
-                                        }) { Icon(Icons.Rounded.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
+                                        }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
                                     }
                                 }
                             }

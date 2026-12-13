@@ -30,9 +30,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
-import androidx.compose.material.icons.automirrored.rounded.ViewList
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
+import androidx.compose.material.icons.automirrored.outlined.ViewList
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -628,15 +628,15 @@ fun FileExplorer(
                             onMenu = { selMenuOpen = it },
                             menu = {
                                 val sel = selected.values.toList()
-                                DropdownMenuItem(text = { Text(L.common.share) }, leadingIcon = { Icon(Icons.Rounded.Share, null) }, onClick = { selMenuOpen = false; shareEntries(sel) })
-                                DropdownMenuItem(text = { Text(L.files.fileExplorer.compressToZip) }, leadingIcon = { Icon(Icons.Rounded.FolderZip, null) }, onClick = { selMenuOpen = false; compressTargets = sel })
-                                DropdownMenuItem(text = { Text(L.files.fileExplorer.copyTo) }, leadingIcon = { Icon(Icons.Rounded.FileCopy, null) }, onClick = { selMenuOpen = false; destRequest = DestRequest(DestOp.COPY, sel, side) })
-                                DropdownMenuItem(text = { Text(L.files.fileExplorer.moveTo) }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.DriveFileMove, null) }, onClick = { selMenuOpen = false; destRequest = DestRequest(DestOp.MOVE, sel, side) })
+                                DropdownMenuItem(text = { Text(L.common.share) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Share2, null) }, onClick = { selMenuOpen = false; shareEntries(sel) })
+                                DropdownMenuItem(text = { Text(L.files.fileExplorer.compressToZip) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FolderArchive, null) }, onClick = { selMenuOpen = false; compressTargets = sel })
+                                DropdownMenuItem(text = { Text(L.files.fileExplorer.copyTo) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null) }, onClick = { selMenuOpen = false; destRequest = DestRequest(DestOp.COPY, sel, side) })
+                                DropdownMenuItem(text = { Text(L.files.fileExplorer.moveTo) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FolderInput, null) }, onClick = { selMenuOpen = false; destRequest = DestRequest(DestOp.MOVE, sel, side) })
                                 if (sel.size == 1) {
-                                    DropdownMenuItem(text = { Text(L.common.rename) }, leadingIcon = { Icon(Icons.Rounded.DriveFileRenameOutline, null) }, onClick = { selMenuOpen = false; renameTarget = sel.first() })
-                                    DropdownMenuItem(text = { Text(L.common.details) }, leadingIcon = { Icon(Icons.Rounded.Info, null) }, onClick = { selMenuOpen = false; detailsFor = sel.first() })
+                                    DropdownMenuItem(text = { Text(L.common.rename) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.PencilLine, null) }, onClick = { selMenuOpen = false; renameTarget = sel.first() })
+                                    DropdownMenuItem(text = { Text(L.common.details) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Info, null) }, onClick = { selMenuOpen = false; detailsFor = sel.first() })
                                 }
-                                DropdownMenuItem(text = { Text(L.files.fileExplorer.copyPaths) }, leadingIcon = { Icon(Icons.Rounded.Link, null) }, onClick = {
+                                DropdownMenuItem(text = { Text(L.files.fileExplorer.copyPaths) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Link, null) }, onClick = {
                                     selMenuOpen = false; if (copyText(context, sel.joinToString("\n") { it.path })) snack(L.files.fileExplorer.pathsCopied)
                                 })
                             }
@@ -676,46 +676,46 @@ fun FileExplorer(
                         )
                         else -> Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             IconButton(onClick = { if (!goBack()) onClose() }) {
-                                Icon(if (inDialog && history.isEmpty()) Icons.Rounded.Close else Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.common.back)
+                                Icon(if (inDialog && history.isEmpty()) ai.antigem.ui.icons.LucideIcons.X else ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.common.back)
                             }
                             Column(Modifier.weight(1f).padding(start = 2.dp).semantics(mergeDescendants = true) { heading() }) {
                                 if (title != null) Text(title, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(folderName, fontSize = if (title != null) 18.sp else 20.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
-                            IconButton(onClick = { searching = true }) { Icon(Icons.Rounded.Search, contentDescription = L.common.search) }
+                            IconButton(onClick = { searching = true }) { Icon(ai.antigem.ui.icons.LucideIcons.Search, contentDescription = L.common.search) }
                             // phone-only mode: tabs on demand (server / PC mode always shows them)
                             if (multiTab && !phoneTab) {
                                 IconButton(onClick = { setTabsOn(!tabMode) }) {
-                                    Icon(Icons.Rounded.Tab, contentDescription = if (tabMode) L.files.fileExplorer.turnOffTabs else L.files.fileExplorer.openFoldersInTabs,
+                                    Icon(ai.antigem.ui.icons.LucideIcons.PanelTop, contentDescription = if (tabMode) L.files.fileExplorer.turnOffTabs else L.files.fileExplorer.openFoldersInTabs,
                                         tint = if (tabMode) MaterialTheme.colorScheme.primary else LocalContentColor.current)
                                 }
                             }
                             IconButton(onClick = { ExplorerPrefs.update { it.copy(grid = !it.grid) } }) {
-                                Icon(if (settings.grid) Icons.AutoMirrored.Rounded.ViewList else Icons.Rounded.GridView, contentDescription = if (settings.grid) L.files.fileExplorer.listView else L.files.fileExplorer.gridView)
+                                Icon(if (settings.grid) ai.antigem.ui.icons.LucideIcons.List else ai.antigem.ui.icons.LucideIcons.LayoutGrid, contentDescription = if (settings.grid) L.files.fileExplorer.listView else L.files.fileExplorer.gridView)
                             }
                             Box {
-                                IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.common.more) }
-                                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, shape = RoundedCornerShape(14.dp)) {
-                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.newFolder) }, leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) }, onClick = { menuOpen = false; newIsDir = true })
-                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.newFile) }, leadingIcon = { Icon(Icons.Rounded.NoteAdd, null) }, onClick = { menuOpen = false; newIsDir = false })
+                                IconButton(onClick = { menuOpen = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.common.more) }
+                                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, shape = RoundedCornerShape(18.dp)) {
+                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.newFolder) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FolderPlus, null) }, onClick = { menuOpen = false; newIsDir = true })
+                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.newFile) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FilePlus, null) }, onClick = { menuOpen = false; newIsDir = false })
                                     HorizontalDivider()
-                                    DropdownMenuItem(text = { Text(L.common.selectAll) }, leadingIcon = { Icon(Icons.Rounded.SelectAll, null) }, onClick = { menuOpen = false; visible.forEach { selected[it.path] = it } })
+                                    DropdownMenuItem(text = { Text(L.common.selectAll) }, leadingIcon = { Icon(Icons.Outlined.SelectAll, null) }, onClick = { menuOpen = false; visible.forEach { selected[it.path] = it } })
                                     DropdownMenuItem(
                                         text = { Text(L.files.fileExplorer.showHiddenFiles) },
-                                        leadingIcon = { Icon(if (settings.showHidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff, null) },
+                                        leadingIcon = { Icon(if (settings.showHidden) ai.antigem.ui.icons.LucideIcons.Eye else ai.antigem.ui.icons.LucideIcons.EyeOff, null) },
                                         trailingIcon = { Checkbox(checked = settings.showHidden, onCheckedChange = null) },
                                         onClick = { ExplorerPrefs.update { it.copy(showHidden = !it.showHidden) } },
                                         // TalkBack: "Show hidden files, checkbox, checked" (the Checkbox has no click of its own)
                                         modifier = Modifier.semantics { this.role = Role.Checkbox; toggleableState = ToggleableState(settings.showHidden) }
                                     )
-                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.sortView) }, leadingIcon = { Icon(Icons.Rounded.Sort, null) }, onClick = { menuOpen = false; viewOptionsOpen = true })
-                                    DropdownMenuItem(text = { Text(L.common.refresh) }, leadingIcon = { Icon(Icons.Rounded.Refresh, null) }, onClick = { menuOpen = false; reload(silent = false) })
+                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.sortView) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.ArrowDownWideNarrow, null) }, onClick = { menuOpen = false; viewOptionsOpen = true })
+                                    DropdownMenuItem(text = { Text(L.common.refresh) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, null) }, onClick = { menuOpen = false; reload(silent = false) })
                                     HorizontalDivider()
                                     if (onOpenFolderInIde != null && side == ExplorerSide.BRIDGE) {
-                                        DropdownMenuItem(text = { Text(L.files.fileExplorer.openThisFolderInIde) }, leadingIcon = { Icon(Icons.Rounded.Code, null) }, onClick = { menuOpen = false; onOpenFolderInIde(path) })
+                                        DropdownMenuItem(text = { Text(L.files.fileExplorer.openThisFolderInIde) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, null) }, onClick = { menuOpen = false; onOpenFolderInIde(path) })
                                     }
-                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.copyFolderPath) }, leadingIcon = { Icon(Icons.Rounded.Link, null) }, onClick = { menuOpen = false; if (copyText(context, path)) snack(L.files.fileExplorer.pathCopied) })
-                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.folderDetails) }, leadingIcon = { Icon(Icons.Rounded.Info, null) }, onClick = {
+                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.copyFolderPath) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Link, null) }, onClick = { menuOpen = false; if (copyText(context, path)) snack(L.files.fileExplorer.pathCopied) })
+                                    DropdownMenuItem(text = { Text(L.files.fileExplorer.folderDetails) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Info, null) }, onClick = {
                                         menuOpen = false
                                         detailsFor = ExplorerEntry(name = path.trimEnd('/').substringAfterLast('/').ifBlank { "/" }, path = path, isDir = true, childCount = entries.size)
                                     })
@@ -768,7 +768,7 @@ fun FileExplorer(
             Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding()) {
                 AnimatedVisibility(busy != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(18.dp),
                         color = MaterialTheme.colorScheme.inverseSurface,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()
                     ) {
@@ -828,10 +828,10 @@ fun FileExplorer(
             AnimatedVisibility(!selecting && !searching && loaded, enter = fadeIn(), exit = fadeOut()) {
                 FloatingActionButton(
                     onClick = { createOpen = true },
-                    shape = RoundedCornerShape(18.dp),
+                    shape = RoundedCornerShape(23.dp),
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary
-                ) { Icon(Icons.Rounded.Add, contentDescription = L.common.create) }
+                ) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = L.common.create) }
             }
         }
     ) { padding ->
@@ -849,13 +849,13 @@ fun FileExplorer(
             }
             when {
                 !storageOk && (!loaded || entries.isEmpty()) -> EmptyState(
-                    Icons.Rounded.PhoneAndroid, L.files.fileExplorer.allowAccessToThisPhonesFiles,
+                    ai.antigem.ui.icons.LucideIcons.Smartphone, L.files.fileExplorer.allowAccessToThisPhonesFiles,
                     L.files.fileExplorer.antigemNeedsAllFilesAccessTo
                 ) {
                     Button(onClick = { ai.antigem.data.local.TermuxStorageSetupManager.requestStoragePermission(context) }) { Text(L.common.allow) }
                 }
                 !loaded && loadError == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.semantics { contentDescription = L.common.loading }) }
-                !loaded -> EmptyState(Icons.Rounded.CloudOff, L.files.fileExplorer.filesAreNotAvailable, loadError ?: "") {
+                !loaded -> EmptyState(ai.antigem.ui.icons.LucideIcons.CloudOff, L.files.fileExplorer.filesAreNotAvailable, loadError ?: "") {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(onClick = { scope.launch { loadError = null; load(path, null) } }) { Text(L.common.retry) }
                         OutlinedButton(onClick = { scope.launch { loadError = null; load("~", null) } }) { Text(L.files.fileExplorer.goHome) }
@@ -869,11 +869,11 @@ fun FileExplorer(
                     }
                 }
                 searching && visible.isEmpty() && query.isNotBlank() -> EmptyState(
-                    Icons.Rounded.SearchOff, L.files.fileExplorer.noMatches,
+                    ai.antigem.ui.icons.LucideIcons.SearchX, L.files.fileExplorer.noMatches,
                     if (deep) L.files.fileExplorer.nothingNamedLikeQueryBelowFoldername(query, folderName) else L.files.fileExplorer.nothingInThisFolderPressSearch
                 )
                 visible.isEmpty() && !searching -> EmptyState(
-                    Icons.Rounded.FolderOpen,
+                    ai.antigem.ui.icons.LucideIcons.FolderOpen,
                     if (entries.isEmpty()) L.files.fileExplorer.thisFolderIsEmpty else L.files.fileExplorer.onlyHiddenFilesHere,
                     if (entries.isEmpty()) L.files.fileExplorer.tapToCreateAFileOr else L.files.fileExplorer.turnOnShowHiddenFilesIn
                 )
@@ -1032,7 +1032,7 @@ fun FileExplorer(
     newIsDir?.let { isDir ->
         NameDialog(
             title = if (isDir) L.files.fileExplorer.newFolder else L.files.fileExplorer.newFile,
-            icon = if (isDir) Icons.Rounded.CreateNewFolder else Icons.Rounded.NoteAdd,
+            icon = if (isDir) ai.antigem.ui.icons.LucideIcons.FolderPlus else ai.antigem.ui.icons.LucideIcons.FilePlus,
             initial = "",
             confirmLabel = L.common.create,
             selectStem = false,
@@ -1148,7 +1148,7 @@ fun FileExplorer(
     renameTarget?.let { e ->
         NameDialog(
             title = L.common.rename,
-            icon = Icons.Rounded.DriveFileRenameOutline,
+            icon = ai.antigem.ui.icons.LucideIcons.PencilLine,
             initial = e.name,
             confirmLabel = L.common.rename,
             selectStem = !e.isDir,
@@ -1174,7 +1174,7 @@ fun FileExplorer(
         val suggested = if (targets.size == 1) targets.first().name.substringBeforeLast('.').ifBlank { targets.first().name } + ".zip" else "$folderName.zip"
         NameDialog(
             title = if (targets.size == 1) "Compress \"${targets.first().name}\"" else L.files.fileExplorer.compressTargetscountItems(targets.size),
-            icon = Icons.Rounded.FolderZip,
+            icon = ai.antigem.ui.icons.LucideIcons.FolderArchive,
             initial = suggested,
             confirmLabel = L.files.fileExplorer.compress,
             selectStem = true,
@@ -1233,7 +1233,7 @@ fun FileExplorer(
     confirmOverwrite?.let { name ->
         AlertDialog(
             onDismissRequest = { confirmOverwrite = null },
-            icon = { Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error) },
             title = { Text("Replace \"$name\"?", fontWeight = FontWeight.SemiBold) },
             text = { Text(L.files.fileExplorer.aFileWithThisNameAlready(folderName)) },
             confirmButton = {
@@ -1342,10 +1342,10 @@ private fun PickSelectionBar(
     onPick: () -> Unit
 ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onClear) { Icon(Icons.Rounded.Close, contentDescription = L.files.fileExplorer.clearSelection) }
+        IconButton(onClick = onClear) { Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.files.fileExplorer.clearSelection) }
         // live region: TalkBack says "3 selected" as files are picked
         Text(L.files.fileExplorer.countSelected(count), fontSize = 19.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
-        IconButton(onClick = onSelectAll) { Icon(if (allSelected) Icons.Rounded.Deselect else Icons.Rounded.SelectAll, contentDescription = if (allSelected) L.files.fileExplorer.deselectAll else L.files.fileExplorer.selectAllFiles) }
+        IconButton(onClick = onSelectAll) { Icon(if (allSelected) ai.antigem.ui.icons.LucideIcons.SquareDashed else Icons.Outlined.SelectAll, contentDescription = if (allSelected) L.files.fileExplorer.deselectAll else L.files.fileExplorer.selectAllFiles) }
         Button(onClick = onPick, enabled = count > 0, modifier = Modifier.padding(end = 8.dp)) { Text("$label ($count)") }
     }
 }
@@ -1364,16 +1364,16 @@ private fun SelectionBar(
     menu: @Composable ColumnScope.() -> Unit
 ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onClear) { Icon(Icons.Rounded.Close, contentDescription = L.files.fileExplorer.clearSelection) }
+        IconButton(onClick = onClear) { Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.files.fileExplorer.clearSelection) }
         // live region: TalkBack says "3 selected" as entries are picked
         Text(L.files.fileExplorer.countSelected(count), fontSize = 19.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
-        IconButton(onClick = onSelectAll) { Icon(if (allSelected) Icons.Rounded.Deselect else Icons.Rounded.SelectAll, contentDescription = if (allSelected) L.files.fileExplorer.deselectAll else L.common.selectAll) }
-        IconButton(onClick = onCopy) { Icon(Icons.Rounded.ContentCopy, contentDescription = L.common.copy) }
-        IconButton(onClick = onCut) { Icon(Icons.Rounded.ContentCut, contentDescription = L.files.fileExplorer.cut) }
-        IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, contentDescription = L.common.delete, tint = MaterialTheme.colorScheme.error) }
+        IconButton(onClick = onSelectAll) { Icon(if (allSelected) ai.antigem.ui.icons.LucideIcons.SquareDashed else Icons.Outlined.SelectAll, contentDescription = if (allSelected) L.files.fileExplorer.deselectAll else L.common.selectAll) }
+        IconButton(onClick = onCopy) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = L.common.copy) }
+        IconButton(onClick = onCut) { Icon(ai.antigem.ui.icons.LucideIcons.Scissors, contentDescription = L.files.fileExplorer.cut) }
+        IconButton(onClick = onDelete) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, contentDescription = L.common.delete, tint = MaterialTheme.colorScheme.error) }
         Box {
-            IconButton(onClick = { onMenu(true) }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.common.more) }
-            DropdownMenu(expanded = menuOpen, onDismissRequest = { onMenu(false) }, shape = RoundedCornerShape(14.dp), content = menu)
+            IconButton(onClick = { onMenu(true) }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.common.more) }
+            DropdownMenu(expanded = menuOpen, onDismissRequest = { onMenu(false) }, shape = RoundedCornerShape(18.dp), content = menu)
         }
     }
 }
@@ -1392,18 +1392,18 @@ private fun SearchBar(
     LaunchedEffect(Unit) { focus.requestFocus() }
     Column {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.files.fileExplorer.closeSearch) }
+            IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.files.fileExplorer.closeSearch) }
             TextField(
                 value = query,
                 onValueChange = onQuery,
                 placeholder = { Text(L.files.fileExplorer.searchInFoldername(folderName), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 singleLine = true,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 colors = TextFieldDefaults.colors(
                     focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
                     unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent
                 ),
-                trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { onQuery("") }) { Icon(Icons.Rounded.Close, L.common.clear) } }) else null,
+                trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { onQuery("") }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.clear) } }) else null,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { onSubmit() }),
                 modifier = Modifier.weight(1f).padding(end = 8.dp).focusRequester(focus)
@@ -1411,7 +1411,7 @@ private fun SearchBar(
         }
         Row(Modifier.padding(start = 16.dp, bottom = 8.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = !deep, onClick = { onDeep(false) }, label = { Text(L.files.fileExplorer.thisFolder) })
-            FilterChip(selected = deep, onClick = { onDeep(true) }, label = { Text(L.files.fileExplorer.allSubfolders) }, leadingIcon = { Icon(Icons.Rounded.AccountTree, null, Modifier.size(16.dp)) })
+            FilterChip(selected = deep, onClick = { onDeep(true) }, label = { Text(L.files.fileExplorer.allSubfolders) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FolderTree, null, Modifier.size(16.dp)) })
         }
     }
 }
@@ -1419,14 +1419,14 @@ private fun SearchBar(
 @Composable
 private fun ClipboardBar(count: Int, firstName: String, move: Boolean, enabled: Boolean, fromLabel: String? = null, onPaste: () -> Unit, onCancel: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
         tonalElevation = 3.dp,
         shadowElevation = 4.dp,
         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth()
     ) {
         Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (move) Icons.Rounded.ContentCut else Icons.Rounded.ContentCopy, null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(20.dp))
+            Icon(if (move) ai.antigem.ui.icons.LucideIcons.Scissors else ai.antigem.ui.icons.LucideIcons.Copy, null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -1439,8 +1439,8 @@ private fun ClipboardBar(count: Int, firstName: String, move: Boolean, enabled: 
                 )
             }
             TextButton(onClick = onCancel) { Text(L.common.cancel) }
-            Button(onClick = onPaste, enabled = enabled, shape = RoundedCornerShape(12.dp)) {
-                Icon(Icons.Rounded.ContentPaste, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp)); Text(L.files.fileExplorer.paste)
+            Button(onClick = onPaste, enabled = enabled, shape = RoundedCornerShape(16.dp)) {
+                Icon(ai.antigem.ui.icons.LucideIcons.ClipboardPaste, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp)); Text(L.files.fileExplorer.paste)
             }
         }
     }
@@ -1450,15 +1450,15 @@ private fun ClipboardBar(count: Int, firstName: String, move: Boolean, enabled: 
 private fun ConfirmFolderBar(folderName: String, path: String, label: String, enabled: Boolean, onConfirm: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainer, tonalElevation = 2.dp, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Folder, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Folder, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(folderName, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(path, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             }
             Spacer(Modifier.width(10.dp))
-            Button(onClick = onConfirm, enabled = enabled, shape = RoundedCornerShape(12.dp)) {
-                Icon(Icons.Rounded.Check, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp)); Text(label, maxLines = 1)
+            Button(onClick = onConfirm, enabled = enabled, shape = RoundedCornerShape(16.dp)) {
+                Icon(ai.antigem.ui.icons.LucideIcons.Check, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp)); Text(label, maxLines = 1)
             }
         }
     }
@@ -1476,15 +1476,15 @@ private fun SaveBar(name: String, folderName: String, onName: (String) -> Unit, 
                     onValueChange = onName,
                     singleLine = true,
                     placeholder = { Text(L.files.fileExplorer.fileName) },
-                    leadingIcon = { Icon(Icons.Rounded.Description, null) },
-                    shape = RoundedCornerShape(12.dp),
+                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FileText, null) },
+                    shape = RoundedCornerShape(16.dp),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { if (enabled) onSave() }),
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(10.dp))
-                Button(onClick = onSave, enabled = enabled, shape = RoundedCornerShape(12.dp), modifier = Modifier.height(52.dp)) {
-                    Icon(Icons.Rounded.Save, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.common.save)
+                Button(onClick = onSave, enabled = enabled, shape = RoundedCornerShape(16.dp), modifier = Modifier.height(52.dp)) {
+                    Icon(ai.antigem.ui.icons.LucideIcons.Save, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.common.save)
                 }
             }
         }
@@ -1512,7 +1512,7 @@ private fun SideTabs(side: ExplorerSide, bridgeName: String, enabled: Boolean, o
             Surface(
                 onClick = { onSide(s) },
                 enabled = enabled || on,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHigh,
                 border = androidx.compose.foundation.BorderStroke(1.dp, if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.55f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                 // TalkBack: "Selected, This phone, tab" (the colour alone showed it)
@@ -1526,8 +1526,8 @@ private fun SideTabs(side: ExplorerSide, bridgeName: String, enabled: Boolean, o
                 }
             }
         }
-        Tab(ExplorerSide.BRIDGE, bridgeName, Icons.Rounded.Computer, Modifier.weight(1f))
-        Tab(ExplorerSide.PHONE, L.common.thisPhone, Icons.Rounded.PhoneAndroid, Modifier.weight(1f))
+        Tab(ExplorerSide.BRIDGE, bridgeName, ai.antigem.ui.icons.LucideIcons.Monitor, Modifier.weight(1f))
+        Tab(ExplorerSide.PHONE, L.common.thisPhone, ai.antigem.ui.icons.LucideIcons.Smartphone, Modifier.weight(1f))
     }
 }
 
@@ -1562,7 +1562,7 @@ private fun FolderTabs(
                 val on = i == active
                 Surface(
                     onClick = { onOpen(i) },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceContainerHigh,
                     border = androidx.compose.foundation.BorderStroke(1.dp, if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.55f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                     // TalkBack: which tab is shown (the colour alone showed it)
@@ -1571,9 +1571,9 @@ private fun FolderTabs(
                     Row(Modifier.padding(start = 10.dp, end = if (tabs.size > 1) 2.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             when {
-                                showSides && t.side == ExplorerSide.PHONE -> Icons.Rounded.PhoneAndroid
-                                showSides -> Icons.Rounded.Computer
-                                else -> Icons.Rounded.Folder
+                                showSides && t.side == ExplorerSide.PHONE -> ai.antigem.ui.icons.LucideIcons.Smartphone
+                                showSides -> ai.antigem.ui.icons.LucideIcons.Monitor
+                                else -> ai.antigem.ui.icons.LucideIcons.Folder
                             },
                             null,
                             tint = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1587,7 +1587,7 @@ private fun FolderTabs(
                         )
                         if (tabs.size > 1) {
                             IconButton(onClick = { onClose(i) }, modifier = Modifier.size(28.dp)) {
-                                Icon(Icons.Rounded.Close, contentDescription = L.files.fileExplorer.closeTabName(t.label), modifier = Modifier.size(14.dp),
+                                Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.files.fileExplorer.closeTabName(t.label), modifier = Modifier.size(14.dp),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
@@ -1597,12 +1597,12 @@ private fun FolderTabs(
         }
         Box {
             IconButton(onClick = { if (showSides) addMenu = true else onAdd(ExplorerSide.BRIDGE) }) {
-                Icon(Icons.Rounded.Add, contentDescription = L.common.newTab)
+                Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = L.common.newTab)
             }
-            DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }, shape = RoundedCornerShape(14.dp)) {
-                DropdownMenuItem(text = { Text(L.files.fileExplorer.newTabOnBridgename(bridgeName)) }, leadingIcon = { Icon(Icons.Rounded.Computer, null) },
+            DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }, shape = RoundedCornerShape(18.dp)) {
+                DropdownMenuItem(text = { Text(L.files.fileExplorer.newTabOnBridgename(bridgeName)) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Monitor, null) },
                     onClick = { addMenu = false; onAdd(ExplorerSide.BRIDGE) })
-                DropdownMenuItem(text = { Text(L.files.fileExplorer.newTabOnThisPhone) }, leadingIcon = { Icon(Icons.Rounded.PhoneAndroid, null) },
+                DropdownMenuItem(text = { Text(L.files.fileExplorer.newTabOnThisPhone) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Smartphone, null) },
                     onClick = { addMenu = false; onAdd(ExplorerSide.PHONE) })
             }
         }

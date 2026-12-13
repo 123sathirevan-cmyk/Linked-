@@ -31,8 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.rounded.AddCircleOutline
-import androidx.compose.material.icons.rounded.RemoveCircleOutline
+import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -150,7 +150,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
                 Text(L.homescreen.widgetConfigActivity.titleWidget(kind.title), fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Text(kind.description, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            IconButton(onClick = { finish() }) { Icon(Icons.Default.Close, L.common.cancel) }
+            IconButton(onClick = { finish() }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.cancel) }
         }
     }
 
@@ -169,7 +169,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
         ) + enabledAgents().map { a -> a.name to (HomeIcons.agentLabel(a) to L.homescreen.widgetConfigActivity.onlyAgentlabelChatsStartsOne(HomeIcons.agentLabel(a))) }
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Text(L.common.show, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)) {
+            Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)) {
                 Column {
                     options.forEach { (value, text) ->
                         Row(
@@ -236,10 +236,10 @@ class WidgetConfigActivity : SafeComponentActivity() {
                 items(chosen.toList(), key = { "on_" + it.id }) { a ->
                     val i = chosen.indexOf(a)
                     ActionRow(a) {
-                        IconButton(onClick = { if (i > 0) { chosen.removeAt(i); chosen.add(i - 1, a) } }, enabled = i > 0) { Icon(Icons.Default.KeyboardArrowUp, L.homescreen.widgetConfigActivity.moveUp) }
-                        IconButton(onClick = { if (i < chosen.size - 1) { chosen.removeAt(i); chosen.add(i + 1, a) } }, enabled = i < chosen.size - 1) { Icon(Icons.Default.KeyboardArrowDown, L.homescreen.widgetConfigActivity.moveDown) }
+                        IconButton(onClick = { if (i > 0) { chosen.removeAt(i); chosen.add(i - 1, a) } }, enabled = i > 0) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronUp, L.homescreen.widgetConfigActivity.moveUp) }
+                        IconButton(onClick = { if (i < chosen.size - 1) { chosen.removeAt(i); chosen.add(i + 1, a) } }, enabled = i < chosen.size - 1) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, L.homescreen.widgetConfigActivity.moveDown) }
                         IconButton(onClick = { if (chosen.size > 1) chosen.remove(a) }, enabled = chosen.size > 1) {
-                            Icon(Icons.Rounded.RemoveCircleOutline, L.common.remove, tint = MaterialTheme.colorScheme.error)
+                            Icon(ai.antigem.ui.icons.LucideIcons.CircleMinus, L.common.remove, tint = MaterialTheme.colorScheme.error)
                         }
                     }
                 }
@@ -247,7 +247,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
                 if (rest.isNotEmpty()) item { SectionLabel(L.common.add) }
                 items(rest, key = { "off_" + it.id }) { a ->
                     ActionRow(a, onClick = { chosen.add(a) }) {
-                        IconButton(onClick = { chosen.add(a) }) { Icon(Icons.Rounded.AddCircleOutline, L.common.add, tint = MaterialTheme.colorScheme.primary) }
+                        IconButton(onClick = { chosen.add(a) }) { Icon(ai.antigem.ui.icons.LucideIcons.CirclePlus, L.common.add, tint = MaterialTheme.colorScheme.primary) }
                     }
                 }
             }
@@ -274,7 +274,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
     @Composable
     private fun ActionRow(a: HomeAction, onClick: (() -> Unit)? = null, trailing: @Composable () -> Unit) {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
                 .padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -302,7 +302,7 @@ internal fun ActionDisc(a: HomeAction, size: Int) {
 @Composable
 internal fun ChatPickRow(c: HomeChat, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(onClick = onClick)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically

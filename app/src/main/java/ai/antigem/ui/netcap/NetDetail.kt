@@ -16,7 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -84,12 +84,12 @@ internal fun FlowDetailScreen(id: Long) {
         ) {
             if (f != null && f.row.isHttp && f.row.kind != "ws" && netSess.isEmpty()) {
                 TextButton(onClick = { host.navigate(NetDest.Composer(id)) }) {
-                    Icon(Icons.Rounded.EditNote, null, Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.SquarePen, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(L.netcap.ui.editAndSendShort)
                 }
             }
-            IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, L.common.more, tint = AppColors.onBackground) }
+            IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, tint = AppColors.onBackground) }
         }
         if (f != null && menu) {
             // an APIs-tab send: only what fits it (it isn't in the capture, so rules and resend don't apply)
@@ -213,7 +213,7 @@ private fun Overview(f: NetFlow) {
         if (r.error.isNotEmpty()) {
             NetCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.ErrorOutline, null, tint = AppColors.danger)
+                    Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, null, tint = AppColors.danger)
                     Spacer(Modifier.width(8.dp))
                     Text(r.error, color = AppColors.danger, fontSize = 13.5.sp)
                 }
@@ -224,7 +224,7 @@ private fun Overview(f: NetFlow) {
         if (r.tls == "passthrough" || r.tls == "untrusted") {
             NetCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.LockOpen, null, tint = AppColors.warning)
+                    Icon(ai.antigem.ui.icons.LucideIcons.LockOpen, null, tint = AppColors.warning)
                     Spacer(Modifier.width(8.dp))
                     Text(if (r.tls == "untrusted") L.netcap.ui.tlsUntrusted else L.netcap.ui.tlsPassthrough, color = AppColors.onBackground, fontSize = 13.sp)
                 }
@@ -361,13 +361,13 @@ private fun MessagesView(flowId: Long) {
             ToggleChip("↑", dirFilter == "out") { dirFilter = if (dirFilter == "out") "" else "out" }
             ToggleChip("↓", dirFilter == "in") { dirFilter = if (dirFilter == "in") "" else "in" }
         }
-        if (shown.isEmpty()) { EmptyState(Icons.Rounded.Forum, L.netcap.ui.noMessages); return@Column }
+        if (shown.isEmpty()) { EmptyState(ai.antigem.ui.icons.LucideIcons.MessagesSquare, L.netcap.ui.noMessages); return@Column }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             items(shown, key = { it.index }) { m ->
                 val out = m.dir == "out"
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = if (out) Arrangement.End else Arrangement.Start) {
                     Column(
-                        Modifier.fillMaxWidth(0.86f).clip(RoundedCornerShape(12.dp))
+                        Modifier.fillMaxWidth(0.86f).clip(RoundedCornerShape(16.dp))
                             .background(if (out) AppColors.primary.copy(alpha = 0.12f) else AppColors.card)
                             .clickable {
                                 scope.launch {

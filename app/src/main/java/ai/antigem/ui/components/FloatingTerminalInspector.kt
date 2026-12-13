@@ -17,7 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -66,7 +66,7 @@ fun FloatingTerminalInspector(
     Box(modifier = modifier) {
         Surface(
             onClick = { isInspectorOpen = true },
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             color = ai.antigem.theme.AppColors.editorBg.copy(alpha = 0.94f),
             border = androidx.compose.foundation.BorderStroke(
                 1.dp,
@@ -121,7 +121,7 @@ fun FloatingTerminalInspector(
                 Spacer(modifier = Modifier.width(5.dp))
 
                 Icon(
-                    imageVector = Icons.Default.Terminal,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
                     contentDescription = L.common.terminal,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(14.dp)
@@ -198,7 +198,7 @@ private fun TerminalInspectorDialogContent(
         modifier = Modifier
             .fillMaxSize()
             .padding(12.dp),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = ai.antigem.theme.AppColors.editorBg,
         tonalElevation = 8.dp,
         border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
@@ -213,7 +213,7 @@ private fun TerminalInspectorDialogContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.Terminal,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(18.dp)
@@ -235,7 +235,7 @@ private fun TerminalInspectorDialogContent(
                     modifier = Modifier.size(30.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                         contentDescription = L.common.close,
                         tint = Color.Gray,
                         modifier = Modifier.size(18.dp)
@@ -260,10 +260,10 @@ private fun TerminalInspectorDialogContent(
                     Surface(
                         modifier = Modifier
                             .padding(end = 6.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .clickable { onSelectTab(tab.id) },
                         color = if (isSelected) ai.antigem.theme.AppColors.editorLine else ai.antigem.theme.AppColors.editorBg,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         border = androidx.compose.foundation.BorderStroke(
                             1.dp,
                             if (isSelected) ClaudeTerracotta.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.08f)
@@ -299,7 +299,7 @@ private fun TerminalInspectorDialogContent(
                             if (isSelected && tabs.size > 1 && !tab.isPrimary) {
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                     contentDescription = L.common.closeTab,
                                     tint = Color.Gray,
                                     modifier = Modifier
@@ -314,10 +314,10 @@ private fun TerminalInspectorDialogContent(
                 // New Tab '+' Button
                 Surface(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .clickable { onCreateTab() },
                     color = ai.antigem.theme.AppColors.editorPanel,
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
                 ) {
                     Row(
@@ -325,7 +325,7 @@ private fun TerminalInspectorDialogContent(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Add,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Plus,
                             contentDescription = L.components.floatingTerminalInspector.newSession,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(15.dp)
@@ -344,7 +344,7 @@ private fun TerminalInspectorDialogContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Folder,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Folder,
                         contentDescription = null,
                         tint = Color.Gray,
                         modifier = Modifier.size(13.dp)
@@ -366,7 +366,7 @@ private fun TerminalInspectorDialogContent(
                             modifier = Modifier.size(24.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.DeleteSweep,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Trash2,
                                 contentDescription = L.components.floatingTerminalInspector.clearTabHistory,
                                 tint = Color.Gray,
                                 modifier = Modifier.size(15.dp)
@@ -391,7 +391,7 @@ private fun TerminalInspectorDialogContent(
                         verticalArrangement = Arrangement.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Terminal,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
                             contentDescription = null,
                             tint = Color.DarkGray,
                             modifier = Modifier.size(36.dp)
@@ -490,19 +490,19 @@ private fun TerminalInspectorDialogContent(
                         enabled = commandInput.isNotBlank() && !isExecutingManual,
                         modifier = Modifier
                             .size(40.dp)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
                             .background(if (commandInput.isNotBlank()) ClaudeTerracotta else Color.DarkGray)
                     ) {
                         if (isExecutingManual) {
                             Icon(
-                                imageVector = Icons.Default.HourglassTop,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Hourglass,
                                 contentDescription = L.common.running,
                                 tint = Color.White,
                                 modifier = Modifier.size(16.dp)
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Default.PlayArrow,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Play,
                                 contentDescription = L.common.run,
                                 tint = Color.White,
                                 modifier = Modifier.size(18.dp)
@@ -528,7 +528,7 @@ private fun TerminalCommandCard(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(10.dp),
         color = ai.antigem.theme.AppColors.editorBg,
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
@@ -586,7 +586,7 @@ private fun TerminalCommandCard(
                         modifier = Modifier.size(22.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.StopCircle,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.CircleStop,
                             contentDescription = L.components.floatingTerminalInspector.killProcess,
                             tint = Color.Red,
                             modifier = Modifier.size(16.dp)
@@ -601,7 +601,7 @@ private fun TerminalCommandCard(
                     modifier = Modifier.size(22.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.ContentCopy,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                         contentDescription = L.common.copy,
                         tint = Color.Gray,
                         modifier = Modifier.size(13.dp)

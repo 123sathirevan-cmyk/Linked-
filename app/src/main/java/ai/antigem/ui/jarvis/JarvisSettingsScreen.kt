@@ -19,7 +19,7 @@ import androidx.compose.foundation.background
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -115,7 +115,7 @@ fun JarvisSettingsScreen(cardBg: Color, cardBorder: BorderStroke, onOpen: (Jarvi
             return@Column
         }
         val c = ai.antigem.theme.AppColors
-        val I = androidx.compose.material.icons.Icons.Rounded
+        val I = androidx.compose.material.icons.Icons.Outlined
         fun row(page: JarvisSettingsPage, icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color, title: String, value: String? = null) =
             ai.antigem.ui.settings.SettingsRowItem(icon, tint, title, value) { onOpen(page) }
         listOf(
@@ -981,7 +981,7 @@ fun JarvisSettingsSectionPage(page: JarvisSettingsPage, cardBg: Color, cardBorde
 private fun FoldedPhrases(title: String, count: Int, editor: @Composable () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { open = !open }.padding(vertical = 4.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { open = !open }.padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text("$title · $count", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f), modifier = Modifier.weight(1f))
@@ -1019,7 +1019,7 @@ private fun PhraseEditor(phrases: List<String>, other: List<String>, otherName: 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         // light chips (a rounded outline with the phrase and ×; tap removes it): the lists hold ~20 phrases each, and
         // as Material InputChips they made opening Jarvis' settings stall for about half a second
-        val chipShape = RoundedCornerShape(8.dp)
+        val chipShape = RoundedCornerShape(10.dp)
         val chipBorder = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
         val xColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
         phrases.forEach { p ->
@@ -1199,7 +1199,7 @@ private fun JarvisAvatarSection(cardBg: Color, cardBorder: BorderStroke) {
 private fun JCard(bg: Color, border: BorderStroke, title: String, content: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = bg),
         border = border
     ) {

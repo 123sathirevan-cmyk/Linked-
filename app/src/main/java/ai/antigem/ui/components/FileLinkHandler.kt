@@ -13,7 +13,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -128,7 +128,7 @@ fun FileDetailsDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = ClaudeTerracotta.copy(alpha = 0.15f),
                     modifier = Modifier.size(36.dp)
                 ) {
@@ -161,7 +161,7 @@ fun FileDetailsDialog(
         text = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -224,7 +224,7 @@ fun FileDetailsDialog(
                         if (SafeClipboard.copy(context, "File Path", details.fullPath)) Toast.makeText(context, L.components.fileLinkHandler.pathCopiedToClipboard, Toast.LENGTH_SHORT).show()
                     }
                 ) {
-                    Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(L.components.fileLinkHandler.copyPath)
                 }
@@ -242,9 +242,9 @@ fun FileDetailsDialog(
                 ) {
                     Icon(
                         imageVector = when {
-                            details.isMarkdown -> Icons.Rounded.Visibility
-                            opensInIde -> Icons.Rounded.Code
-                            else -> Icons.Rounded.Apps
+                            details.isMarkdown -> ai.antigem.ui.icons.LucideIcons.Eye
+                            opensInIde -> ai.antigem.ui.icons.LucideIcons.CodeXml
+                            else -> ai.antigem.ui.icons.LucideIcons.LayoutGrid
                         },
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
@@ -315,7 +315,7 @@ fun MarkdownDocViewerModal(
                     },
                     navigationIcon = {
                         IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.Close, contentDescription = L.common.close)
+                            Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close)
                         }
                     },
                     actions = {
@@ -324,7 +324,7 @@ fun MarkdownDocViewerModal(
                                 if (SafeClipboard.copy(context, "Markdown Content", content)) Toast.makeText(context, L.components.fileLinkHandler.markdownContentCopied, Toast.LENGTH_SHORT).show()
                             }
                         ) {
-                            Icon(Icons.Rounded.ContentCopy, contentDescription = L.components.fileLinkHandler.copyContent)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = L.components.fileLinkHandler.copyContent)
                         }
                         IconButton(
                             onClick = {
@@ -333,7 +333,7 @@ fun MarkdownDocViewerModal(
                             }
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Edit,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Pencil,
                                 contentDescription = L.components.fileLinkHandler.editInIde,
                                 tint = ClaudeTerracotta
                             )

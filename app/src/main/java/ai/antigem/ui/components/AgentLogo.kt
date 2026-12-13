@@ -4,7 +4,7 @@ import ai.antigem.R
 import ai.antigem.domain.model.AgentKind
 import androidx.compose.foundation.Image
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -42,7 +42,7 @@ internal fun AgentLogo(
         AgentKind.LOCAL -> null
     }
     if (logo == null) {
-        Icon(Icons.Rounded.Memory, contentDescription, tint = agent.accent(), modifier = modifier)
+        Icon(ai.antigem.ui.icons.LucideIcons.Cpu, contentDescription, tint = agent.accent(), modifier = modifier)
     } else {
         Image(painterResource(logo), contentDescription, modifier = modifier)
     }

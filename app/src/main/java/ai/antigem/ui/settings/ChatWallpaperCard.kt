@@ -72,7 +72,7 @@ fun ChatWallpaperCard(cardBg: Color) {
     fun choosePicture() = pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = cardBg,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
         modifier = Modifier.searchableSetting(
@@ -95,9 +95,9 @@ fun ChatWallpaperCard(cardBg: Color) {
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                         color = if (selected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                         modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(18.dp))
                             .background(if (selected) ClaudeTerracotta.copy(alpha = 0.14f) else Color.Transparent)
-                            .border(1.dp, if (selected) ClaudeTerracotta.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), RoundedCornerShape(14.dp))
+                            .border(1.dp, if (selected) ClaudeTerracotta.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), RoundedCornerShape(18.dp))
                             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
                             .padding(horizontal = 12.dp, vertical = 6.dp)
                     )
@@ -122,8 +122,8 @@ fun ChatWallpaperCard(cardBg: Color) {
                     Box(
                         Modifier
                             .size(width = 64.dp, height = 104.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
+                            .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), RoundedCornerShape(13.dp))
                             .themeWallpaperPreview()
                             .clickable(onClickLabel = L.settings.chatWallpaper.changePicture) { choosePicture() }
                     ) {
@@ -140,7 +140,7 @@ fun ChatWallpaperCard(cardBg: Color) {
                         }
                     }
                     Spacer(Modifier.width(14.dp))
-                    OutlinedButton(onClick = { choosePicture() }, shape = RoundedCornerShape(10.dp)) {
+                    OutlinedButton(onClick = { choosePicture() }, shape = RoundedCornerShape(13.dp)) {
                         Text(L.settings.chatWallpaper.changePicture, fontSize = 13.sp)
                     }
                 }
@@ -176,7 +176,7 @@ fun ChatWallpaperCard(cardBg: Color) {
                             keywords = "blur wallpaper"
                         )
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         // one TalkBack item with its on/off state (same tap and ripple as before)
                         .toggleable(value = ChatWallpaper.soften, role = Role.Switch) { ChatWallpaper.changeSoften(it) }
                         .padding(vertical = 4.dp),

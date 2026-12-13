@@ -15,30 +15,30 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.ChatBubbleOutline
-import androidx.compose.material.icons.rounded.ChevronLeft
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.DragIndicator
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Layers
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.SwapVert
-import androidx.compose.material.icons.rounded.Groups
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material.icons.rounded.Widgets
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.ChevronLeft
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.DragIndicator
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.LockOpen
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -84,16 +84,16 @@ private const val ORIENTATION_HOLD_MS = 500L
 
 /** Icons the collapsed pill can show (Settings → Appearance), by saved id. The first one is the default. */
 val FloatingSwitcherHandleIcons: List<Pair<String, ImageVector>> = listOf(
-    "spark" to Icons.Rounded.AutoAwesome,
-    "grid" to Icons.Rounded.GridView,
-    "apps" to Icons.Rounded.Apps,
-    "dashboard" to Icons.Rounded.Dashboard,
-    "widgets" to Icons.Rounded.Widgets,
-    "layers" to Icons.Rounded.Layers,
-    "hub" to Icons.Rounded.Hub,
-    "drag" to Icons.Rounded.DragIndicator,
+    "spark" to ai.antigem.ui.icons.LucideIcons.Sparkles,
+    "grid" to ai.antigem.ui.icons.LucideIcons.LayoutGrid,
+    "apps" to ai.antigem.ui.icons.LucideIcons.LayoutGrid,
+    "dashboard" to ai.antigem.ui.icons.LucideIcons.LayoutDashboard,
+    "widgets" to ai.antigem.ui.icons.LucideIcons.Blocks,
+    "layers" to ai.antigem.ui.icons.LucideIcons.Layers,
+    "hub" to ai.antigem.ui.icons.LucideIcons.Network,
+    "drag" to ai.antigem.ui.icons.LucideIcons.GripVertical,
     // the first switcher's pill: an arrow toward where the bar opens (this one is only its sample in the picker)
-    FLOATING_SWITCHER_ARROW_ICON to Icons.Rounded.ChevronLeft
+    FLOATING_SWITCHER_ARROW_ICON to ai.antigem.ui.icons.LucideIcons.ChevronLeft
 )
 
 /** Handle icon id of the direction arrow, which turns with the pill's corner and the bar's orientation. */
@@ -234,17 +234,17 @@ fun FloatingSwitcherWidget(
     // The pill's icon. The "arrow" choice points toward where the bar opens (away from the anchored corner).
     val pillIcon: ImageVector = handleIconOverride ?: if (handleIcon == FLOATING_SWITCHER_ARROW_ICON) {
         if (isVertical) {
-            if (anchorBottom) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore
+            if (anchorBottom) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown
         } else {
-            if (anchorRight) Icons.Rounded.ChevronLeft else Icons.Rounded.ChevronRight
+            if (anchorRight) ai.antigem.ui.icons.LucideIcons.ChevronLeft else ai.antigem.ui.icons.LucideIcons.ChevronRight
         }
     } else floatingSwitcherHandleIcon(handleIcon)
 
     // Directional arrow in the expanded panel: collapse points back to the anchor.
     val collapseArrowIcon: ImageVector = if (isVertical) {
-        if (anchorBottom) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess
+        if (anchorBottom) ai.antigem.ui.icons.LucideIcons.ChevronDown else ai.antigem.ui.icons.LucideIcons.ChevronUp
     } else {
-        if (anchorRight) Icons.Rounded.ChevronRight else Icons.Rounded.ChevronLeft
+        if (anchorRight) ai.antigem.ui.icons.LucideIcons.ChevronRight else ai.antigem.ui.icons.LucideIcons.ChevronLeft
     }
 
     // The keyboard's final height, not the animated one: the screens lay out with the final height too (the chat's
@@ -425,7 +425,7 @@ fun FloatingSwitcherWidget(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (positionLocked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
+                        imageVector = if (positionLocked) ai.antigem.ui.icons.LucideIcons.Lock else ai.antigem.ui.icons.LucideIcons.LockOpen,
                         contentDescription = label,
                         tint = if (positionLocked) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                         modifier = Modifier.size(18.dp)
@@ -451,17 +451,17 @@ fun FloatingSwitcherWidget(
                     else -> false
                 }
                 val iconVector: ImageVector = when (id) {
-                    "chat" -> Icons.Rounded.ChatBubbleOutline
-                    "ide" -> Icons.Rounded.Code
-                    "terminal" -> Icons.Rounded.Terminal
-                    "browser" -> Icons.Rounded.Language
-                    "notes" -> Icons.Rounded.EditNote
-                    "files" -> Icons.Rounded.FolderOpen
-                    "run" -> Icons.Rounded.PlayCircle
-                    "private" -> Icons.Rounded.Shield
-                    "network" -> Icons.Rounded.SwapVert
-                    "teams" -> Icons.Rounded.Groups
-                    else -> Icons.Rounded.ChatBubbleOutline
+                    "chat" -> ai.antigem.ui.icons.LucideIcons.MessageSquare
+                    "ide" -> ai.antigem.ui.icons.LucideIcons.CodeXml
+                    "terminal" -> ai.antigem.ui.icons.LucideIcons.Terminal
+                    "browser" -> ai.antigem.ui.icons.LucideIcons.Globe
+                    "notes" -> ai.antigem.ui.icons.LucideIcons.SquarePen
+                    "files" -> ai.antigem.ui.icons.LucideIcons.FolderOpen
+                    "run" -> ai.antigem.ui.icons.LucideIcons.CirclePlay
+                    "private" -> ai.antigem.ui.icons.LucideIcons.Shield
+                    "network" -> ai.antigem.ui.icons.LucideIcons.ArrowUpDown
+                    "teams" -> ai.antigem.ui.icons.LucideIcons.Users
+                    else -> ai.antigem.ui.icons.LucideIcons.MessageSquare
                 }
                 val contentDesc = when (id) {
                     "chat" -> L.common.chat
@@ -671,7 +671,7 @@ fun FloatingSwitcherWidget(
                                         verticalArrangement = Arrangement.spacedBy(2.dp * hs)
                                     ) {
                                         Icon(
-                                            imageVector = if (expanded) Icons.Rounded.ChevronRight else Icons.Rounded.ChevronLeft,
+                                            imageVector = if (expanded) ai.antigem.ui.icons.LucideIcons.ChevronRight else ai.antigem.ui.icons.LucideIcons.ChevronLeft,
                                             contentDescription = when {
                                                 expanded -> L.components.floatingSwitcherWidget.collapseSwitcher
                                                 tapOpensOverview -> L.components.floatingSwitcherWidget.openPageOverview
@@ -682,7 +682,7 @@ fun FloatingSwitcherWidget(
                                         )
                                         if (positionLocked) {
                                             Icon(
-                                                imageVector = Icons.Rounded.Lock,
+                                                imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                                                 contentDescription = null,
                                                 tint = ClaudeTerracotta,
                                                 modifier = Modifier.size(10.dp * hs)
@@ -825,7 +825,7 @@ fun FloatingSwitcherWidget(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Rounded.Lock,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                                             contentDescription = null,
                                             tint = Color.White,
                                             modifier = Modifier.size(8.dp)

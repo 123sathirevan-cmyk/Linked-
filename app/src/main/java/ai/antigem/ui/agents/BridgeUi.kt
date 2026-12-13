@@ -14,7 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -175,7 +175,7 @@ fun AgyCliCard(modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) { BridgeInfo.refreshAgyCli() }
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
         modifier = modifier.searchableSetting(SettingsSection.AGY_CLI, L.agents.bridgeUi.antigravityCliAgy, keywords = "install update version").fillMaxWidth()
     ) {
@@ -183,7 +183,7 @@ fun AgyCliCard(modifier: Modifier = Modifier) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(L.agents.bridgeUi.antigravityCliAgy, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f).semantics { heading() })
                 if (checking) CircularProgressIndicator(Modifier.size(18.dp).semantics { contentDescription = L.common.checking }, strokeWidth = 2.dp)
-                else IconButton(onClick = { BridgeInfo.refreshAgyCli() }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
+                else IconButton(onClick = { BridgeInfo.refreshAgyCli() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
             }
             val running = job?.running == true
             when {
@@ -238,7 +238,7 @@ fun AgyCliCard(modifier: Modifier = Modifier) {
                     color = if (!j.running && j.exitCode != 0) Color.Red else subtle,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                 )
-                Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
                     Text(
                         j.log.lines().takeLast(30).joinToString("\n"),
                         fontFamily = FontFamily.Monospace, fontSize = 10.5.sp,
@@ -274,7 +274,7 @@ fun AgyAccountCard(
     val cli by BridgeInfo.agyCli.collectAsState()
     val subtle = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
         modifier = modifier.searchableSetting(SettingsSection.AGY_CLI, L.common.account, keywords = "google sign in out login antigravity").fillMaxWidth()
     ) {

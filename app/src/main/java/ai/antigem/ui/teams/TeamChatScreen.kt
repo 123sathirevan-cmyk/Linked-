@@ -25,9 +25,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenu
@@ -77,7 +77,7 @@ fun TeamChatPage(chatId: String, isVisible: Boolean, onBack: () -> Unit) {
     var confirmDelete by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
         TeamsTopBar(title = chat.title, onBack = onBack) {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.teams.teamChat.more) }
+            IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.teams.teamChat.more) }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(L.teams.teamChat.membersHere) }, onClick = { menu = false; people = true })
                 val muted = chat.mutedUntil > System.currentTimeMillis()
@@ -190,7 +190,7 @@ fun TeamChatContent(chatId: String, isVisible: Boolean, modifier: Modifier = Mod
             LazyRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 items(queued.size) { i ->
                     AssistChip(onClick = { ChatEngine.dropQueued(chatId, i) }, label = { Text(queued[i].take(40), maxLines = 1) },
-                        trailingIcon = { Icon(Icons.Rounded.Close, contentDescription = L.teams.teamChat.removeFromTheQueue, modifier = Modifier.size(16.dp)) })
+                        trailingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.teams.teamChat.removeFromTheQueue, modifier = Modifier.size(16.dp)) })
                 }
             }
         }
@@ -208,7 +208,7 @@ fun TeamChatContent(chatId: String, isVisible: Boolean, modifier: Modifier = Mod
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(L.teams.teamChat.replyingToSpeakernameValue(speakerName(r), r.text.take(50)), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f),
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                IconButton(onClick = { replyTo = null }) { Icon(Icons.Rounded.Close, contentDescription = L.teams.teamChat.cancelReply) }
+                IconButton(onClick = { replyTo = null }) { Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.teams.teamChat.cancelReply) }
             }
         }
         Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -218,7 +218,7 @@ fun TeamChatContent(chatId: String, isVisible: Boolean, modifier: Modifier = Mod
                 ChatEngine.postUser(chatId, text.trim(), replyTo?.seq)
                 text = ""
                 replyTo = null
-            }) { Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = L.teams.teamChat.send) }
+            }) { Icon(ai.antigem.ui.icons.LucideIcons.Send, contentDescription = L.teams.teamChat.send) }
         }
     }
 }
@@ -239,7 +239,7 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, onReply: () -> Unit) {
     when (l.speaker) {
         "core" -> if (l.taskRef != null) {
             // a task card: one line that updates in place; tap → the task
-            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(10.dp),
+            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(13.dp),
                 modifier = Modifier.fillMaxWidth().clickable { TeamsNav.openTask(l.taskRef) }) {
                 Text(l.text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(10.dp))
             }
@@ -247,7 +247,7 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, onReply: () -> Unit) {
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         "user" -> Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
             Column(
-                Modifier.widthIn(max = 320.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(14.dp))
+                Modifier.widthIn(max = 320.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(18.dp))
                     .combinedClickable(onClick = {}, onLongClick = { menu = true }).padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 replied?.let { Text("↪ ${speakerName(it)}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onPrimaryContainer) }

@@ -160,7 +160,7 @@ fun CertMissingDialog(onInstall: () -> Unit, onStartAnyway: () -> Unit, onDismis
                 Text(L.netcap.cert.missingText, fontSize = 14.sp)
                 Spacer(Modifier.height(8.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp)).clickable { noAsk = !noAsk },
+                    Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).clickable { noAsk = !noAsk },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(noAsk, { noAsk = it })

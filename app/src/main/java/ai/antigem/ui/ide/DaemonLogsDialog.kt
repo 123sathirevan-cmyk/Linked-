@@ -53,7 +53,7 @@ fun DaemonLogsDialog(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.Terminal,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -62,7 +62,7 @@ fun DaemonLogsDialog(
                 }
 
                 IconButton(onClick = onDismiss) {
-                    Icon(imageVector = Icons.Default.Close, contentDescription = L.common.close)
+                    Icon(imageVector = ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close)
                 }
             }
         },
@@ -74,7 +74,7 @@ fun DaemonLogsDialog(
             ) {
                 // Status Header Card
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = when (status) {
                         DaemonStatus.RUNNING -> ai.antigem.theme.AppColors.success
                         DaemonStatus.STARTING -> ai.antigem.theme.AppColors.warning
@@ -125,7 +125,7 @@ fun DaemonLogsDialog(
                             modifier = Modifier.height(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Refresh,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                 contentDescription = L.common.retry,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -144,7 +144,7 @@ fun DaemonLogsDialog(
 
                 // Terminal Log Console
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(8.dp),
                     color = ai.antigem.theme.AppColors.editorBg,
                     modifier = Modifier
                         .fillMaxSize()

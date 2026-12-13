@@ -19,22 +19,22 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PanTool
-import androidx.compose.material.icons.rounded.Psychology
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.PanTool
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -100,7 +100,7 @@ fun codexApprovalItems(pending: List<CodexPending>, backend: CodexChatBackend, m
                 ApprovalItem(
                     key = p.key,
                     agent = AgentKind.CODEX,
-                    icon = if (network != null) Icons.Rounded.Language else Icons.Rounded.Terminal,
+                    icon = if (network != null) ai.antigem.ui.icons.LucideIcons.Globe else ai.antigem.ui.icons.LucideIcons.Terminal,
                     title = if (network != null) L.codex.chatUi.allowNetworkAccess else L.common.runACommand,
                     subtitle = network?.let { "${it.str("protocol").orEmpty()} ${it.str("host").orEmpty()}".trim() } ?: prm.str("cwd"),
                     preview = command.takeIf { it.isNotBlank() }?.let { "$ $it" },
@@ -117,7 +117,7 @@ fun codexApprovalItems(pending: List<CodexPending>, backend: CodexChatBackend, m
             "item/fileChange/requestApproval", "applyPatchApproval" -> ApprovalItem(
                 key = p.key,
                 agent = AgentKind.CODEX,
-                icon = Icons.Rounded.EditNote,
+                icon = ai.antigem.ui.icons.LucideIcons.SquarePen,
                 title = L.codex.chatUi.changeFiles,
                 subtitle = tool?.command,
                 target = prm.str("grantRoot")?.let { L.codex.chatUi.writeAccessToValue(it) },
@@ -138,7 +138,7 @@ fun codexApprovalItems(pending: List<CodexPending>, backend: CodexChatBackend, m
             "item/permissions/requestApproval" -> ApprovalItem(
                 key = p.key,
                 agent = AgentKind.CODEX,
-                icon = Icons.Rounded.Lock,
+                icon = ai.antigem.ui.icons.LucideIcons.Lock,
                 title = L.codex.chatUi.grantMoreAccess,
                 subtitle = prm.str("cwd"),
                 preview = prm.o("permissions")?.toString(),
@@ -150,7 +150,7 @@ fun codexApprovalItems(pending: List<CodexPending>, backend: CodexChatBackend, m
             "mcpServer/elicitation/request" -> ApprovalItem(
                 key = p.key,
                 agent = AgentKind.CODEX,
-                icon = Icons.Rounded.Extension,
+                icon = ai.antigem.ui.icons.LucideIcons.Puzzle,
                 title = prm.str("title") ?: L.codex.chatUi.nameAsks(prm.str("serverName") ?: L.codex.chatUi.anMcpServer),
                 subtitle = prm.str("serverName"),
                 target = prm.str("url"),
@@ -161,7 +161,7 @@ fun codexApprovalItems(pending: List<CodexPending>, backend: CodexChatBackend, m
             else -> ApprovalItem(
                 key = p.key,
                 agent = AgentKind.CODEX,
-                icon = Icons.Rounded.Shield,
+                icon = ai.antigem.ui.icons.LucideIcons.Shield,
                 title = L.codex.chatUi.allowThis,
                 subtitle = p.method,
                 reason = reason,
@@ -193,10 +193,10 @@ fun codexModeColor(mode: String): androidx.compose.ui.graphics.Color = when (mod
 }
 
 fun codexModeIcon(mode: String): ImageVector = when (mode) {
-    CodexPreferences.MODE_READ_ONLY -> Icons.Rounded.Lock
-    CodexPreferences.MODE_ASK -> Icons.Rounded.PanTool
-    CodexPreferences.MODE_FULL -> Icons.Rounded.WarningAmber
-    else -> Icons.Rounded.VerifiedUser
+    CodexPreferences.MODE_READ_ONLY -> ai.antigem.ui.icons.LucideIcons.Lock
+    CodexPreferences.MODE_ASK -> ai.antigem.ui.icons.LucideIcons.Hand
+    CodexPreferences.MODE_FULL -> ai.antigem.ui.icons.LucideIcons.TriangleAlert
+    else -> ai.antigem.ui.icons.LucideIcons.ShieldCheck
 }
 
 fun codexEffortLabel(effort: String): String = when (effort) {
@@ -229,21 +229,21 @@ fun CodexControlsStrip(backend: CodexChatBackend) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             if (plan && lastPlan != null && !running) ControlChip(
                 text = L.codex.chatUi.implementPlan,
-                icon = Icons.Rounded.PlayArrow,
+                icon = ai.antigem.ui.icons.LucideIcons.Play,
                 color = ai.antigem.theme.AppColors.success,
                 highlighted = true,
                 onClick = { backend.implementPlan() }
             )
             ControlChip(
                 text = if (plan) L.codex.chatUi.planMode else L.codex.chatUi.plan,
-                icon = Icons.Rounded.Lightbulb,
+                icon = ai.antigem.ui.icons.LucideIcons.Lightbulb,
                 color = ai.antigem.theme.AppColors.accentTeal,
                 highlighted = plan,
                 onClick = { backend.setPlanMode(!plan) }
             )
             if (efforts.isNotEmpty()) ControlChip(
                 text = L.codex.chatUi.reasoningCodexeffortlabel(codexEffortLabel(effort)),
-                icon = Icons.Rounded.Psychology,
+                icon = ai.antigem.ui.icons.LucideIcons.Brain,
                 color = CodexAccent,
                 highlighted = effort == "high" || effort == "xhigh" || effort == "max" || effort == "ultra",
                 onClick = { effortSheet = true }
@@ -271,7 +271,7 @@ fun CodexControlsStrip(backend: CodexChatBackend) {
                     },
                     color = CodexAccent,
                     selected = e == effort,
-                    icon = Icons.Rounded.Psychology,
+                    icon = ai.antigem.ui.icons.LucideIcons.Brain,
                     onClick = { backend.selectEffort(e); effortSheet = false }
                 )
             }
@@ -346,7 +346,7 @@ fun CodexProviderSwitchDialog(backend: CodexChatBackend) {
 @Composable
 private fun SheetNote(text: String) {
     Row(Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
-        Icon(Icons.Rounded.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
         Spacer(Modifier.width(6.dp))
         Text(text, fontSize = 11.5.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
     }
@@ -432,8 +432,8 @@ fun CodexModelSheet(backend: CodexChatBackend, onOpenSettings: () -> Unit, onDis
             if (models.size > 8) {
                 androidx.compose.material3.OutlinedTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
-                    leadingIcon = { Icon(Icons.Rounded.Search, null) }, placeholder = { Text(L.codex.providers.searchModels) },
-                    shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()
+                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) }, placeholder = { Text(L.codex.providers.searchModels) },
+                    shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(8.dp))
             }
@@ -461,7 +461,7 @@ fun CodexModelSheet(backend: CodexChatBackend, onOpenSettings: () -> Unit, onDis
             }
             Spacer(Modifier.height(6.dp))
             TextButton(onClick = { onDismiss(); onOpenSettings() }) {
-                Icon(Icons.Rounded.Settings, null, Modifier.size(16.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Settings, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.codex.chatUi.codexAccountAndSettings)
             }
@@ -476,11 +476,11 @@ private const val OWN_MODELS = "_own"
 @Composable
 private fun CodexModelRow(m: ai.antigem.domain.model.AiModel, isOn: Boolean, onPick: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = if (isOn) CodexAccent.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, if (isOn) CodexAccent.copy(alpha = 0.6f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
         // selectable: TalkBack says "Selected" / "Not selected" (same tap and ripple as clickable)
-        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(14.dp)).selectable(selected = isOn, role = Role.RadioButton, onClick = onPick)
+        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(18.dp)).selectable(selected = isOn, role = Role.RadioButton, onClick = onPick)
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -489,7 +489,7 @@ private fun CodexModelRow(m: ai.antigem.domain.model.AiModel, isOn: Boolean, onP
                     m.description, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f), maxLines = 2, overflow = TextOverflow.Ellipsis
                 )
             }
-            if (isOn) Icon(Icons.Rounded.Check, null, tint = CodexAccent, modifier = Modifier.size(20.dp))
+            if (isOn) Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = CodexAccent, modifier = Modifier.size(20.dp))
         }
     }
 }

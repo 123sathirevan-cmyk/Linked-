@@ -18,16 +18,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material.icons.rounded.CheckBox
-import androidx.compose.material.icons.rounded.CheckBoxOutlineBlank
-import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.outlined.CheckBox
+import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.runtime.LaunchedEffect
@@ -37,14 +37,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Chat
-import androidx.compose.material.icons.rounded.AppShortcut
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material.icons.rounded.Widgets
+import androidx.compose.material.icons.automirrored.outlined.Chat
+import androidx.compose.material.icons.outlined.AppShortcut
+import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -143,7 +143,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
 
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SearchableSetting(SettingsSection.HOME_SCREEN, L.homescreen.settings.widgets, hint = L.homescreen.settings.liveAntigemOnYourHomeScreen, keywords = "launcher add pin live") {
-            Section(Icons.Rounded.Widgets, L.homescreen.settings.widgets) {
+            Section(ai.antigem.ui.icons.LucideIcons.Blocks, L.homescreen.settings.widgets) {
                 Hint(L.homescreen.settings.liveAntigemOnYourHomeScreen)
                 Spacer(Modifier.height(8.dp))
                 WidgetKind.entries.forEach { k ->
@@ -181,7 +181,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
         }
 
         SearchableSetting(SettingsSection.HOME_SCREEN, L.homescreen.settings.shortcuts, hint = L.homescreen.settings.anIconThatOpensOneThing, keywords = "launcher icon pin quick") {
-            Section(Icons.Rounded.AppShortcut, L.homescreen.settings.shortcuts) {
+            Section(ai.antigem.ui.icons.LucideIcons.AppWindow, L.homescreen.settings.shortcuts) {
                 Hint(L.homescreen.settings.anIconThatOpensOneThing)
                 Spacer(Modifier.height(10.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
@@ -200,7 +200,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
         }
 
         SearchableSetting(SettingsSection.HOME_SCREEN, L.homescreen.settings.aChatOnTheHomeScreen, hint = L.homescreen.settings.anIconThatOpensOneChat, keywords = "pin shortcut icon conversation") {
-            Section(Icons.AutoMirrored.Rounded.Chat, L.homescreen.settings.aChatOnTheHomeScreen) {
+            Section(ai.antigem.ui.icons.LucideIcons.MessageCircle, L.homescreen.settings.aChatOnTheHomeScreen) {
                 Hint(
                     L.homescreen.settings.anIconThatOpensOneChat
                 )
@@ -212,7 +212,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
         }
 
         SearchableSetting(SettingsSection.HOME_SCREEN, L.homescreen.settings.appIconMenu, keywords = "long press launcher shortcuts") {
-            Section(Icons.Rounded.TouchApp, L.homescreen.settings.appIconMenu) {
+            Section(ai.antigem.ui.icons.LucideIcons.Pointer, L.homescreen.settings.appIconMenu) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.searchableSetting(
@@ -229,7 +229,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
         }
 
         SearchableSetting(SettingsSection.HOME_SCREEN, L.homescreen.settings.scriptsShortcuts, hint = L.homescreen.settings.likeTermuxWidgetFilesInShortcuts, keywords = "termux widget bash tasks") {
-            Section(Icons.Rounded.Terminal, L.homescreen.settings.scriptsShortcuts) {
+            Section(ai.antigem.ui.icons.LucideIcons.Terminal, L.homescreen.settings.scriptsShortcuts) {
                 Hint(L.homescreen.settings.likeTermuxWidgetFilesInShortcuts)
                 if (scriptList.chroot) {
                     Spacer(Modifier.height(4.dp))
@@ -279,7 +279,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
                         FilterChip(
                             selected = false,
                             onClick = { HomePrefs.setScriptsSort(sortBy, !sortDesc) },
-                            leadingIcon = { Icon(if (sortDesc) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward, null, Modifier.size(16.dp)) },
+                            leadingIcon = { Icon(if (sortDesc) ai.antigem.ui.icons.LucideIcons.ArrowDown else ai.antigem.ui.icons.LucideIcons.ArrowUp, null, Modifier.size(16.dp)) },
                             label = {
                                 Text(
                                     when (sortBy) {
@@ -308,14 +308,14 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
                         if (hasIconMenu || s.link) {
                             Box {
                                 IconButton(onClick = { moreOpen = true }) {
-                                    Icon(Icons.Rounded.MoreVert, L.homescreen.settings.moreForName(s.label))
+                                    Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.homescreen.settings.moreForName(s.label))
                                 }
                                 DropdownMenu(expanded = moreOpen, onDismissRequest = { moreOpen = false }) {
                                     if (hasIconMenu) {
                                         DropdownMenuItem(
                                             text = { Text(L.homescreen.settings.inAppIconMenu) },
                                             leadingIcon = {
-                                                Icon(if (inMenu) Icons.Rounded.CheckBox else Icons.Rounded.CheckBoxOutlineBlank, null)
+                                                Icon(if (inMenu) ai.antigem.ui.icons.LucideIcons.SquareCheck else ai.antigem.ui.icons.LucideIcons.Square, null)
                                             },
                                             onClick = {
                                                 moreOpen = false
@@ -363,7 +363,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
                                 HomeWidgets.refreshScripts(context)
                                 readingScripts = false
                             }
-                        }) { Icon(Icons.Rounded.Refresh, L.homescreen.settings.lookAgain) }
+                        }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.homescreen.settings.lookAgain) }
                         Hint(L.homescreen.settings.addedOrRenamedScriptsLookAgain)
                     }
                 }
@@ -375,7 +375,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
         }
 
         SearchableSetting(SettingsSection.HOME_SCREEN, L.homescreen.settings.widgetLook, keywords = "colors background opacity glass") {
-            Section(Icons.Rounded.Palette, L.homescreen.settings.widgetLook) {
+            Section(ai.antigem.ui.icons.LucideIcons.Palette, L.homescreen.settings.widgetLook) {
                 Text(L.homescreen.settings.colors, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = colors == HomePrefs.COLORS_APP, onClick = { HomePrefs.setColors(HomePrefs.COLORS_APP); HomeWidgets.refreshAll(context) },
@@ -409,7 +409,7 @@ fun HomeScreenSettingsCard(modifier: Modifier = Modifier) {
         }
 
         SearchableSetting(SettingsSection.HOME_SCREEN, L.homescreen.settings.linkKey, hint = L.homescreen.settings.shortcutsAndWidgetsCarryAKey, keywords = "security new reset leaked") {
-            Section(Icons.Rounded.Key, L.homescreen.settings.linkKey) {
+            Section(ai.antigem.ui.icons.LucideIcons.KeyRound, L.homescreen.settings.linkKey) {
                 Hint(L.homescreen.settings.shortcutsAndWidgetsCarryAKey)
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(onClick = { askNewKey = true }) { Text(L.homescreen.settings.newKey) }
@@ -521,11 +521,11 @@ private fun AddScriptDialog(onDismiss: () -> Unit, onAdded: (String) -> Unit) {
                     LazyColumn(Modifier.heightIn(max = 380.dp)) {
                         if (home != null && cur != home && cur.startsWith("$home/")) {
                             item {
-                                PickRow(Icons.Rounded.ArrowUpward, L.homescreen.settings.upOneFolder) { dir = cur.substringBeforeLast('/') }
+                                PickRow(ai.antigem.ui.icons.LucideIcons.ArrowUp, L.homescreen.settings.upOneFolder) { dir = cur.substringBeforeLast('/') }
                             }
                         }
                         items(entries, key = { (if (it.dir) "d:" else "f:") + it.name }) { e ->
-                            PickRow(if (e.dir) Icons.Rounded.Folder else Icons.Rounded.Description, e.name + if (e.dir) "/" else "") {
+                            PickRow(if (e.dir) ai.antigem.ui.icons.LucideIcons.Folder else ai.antigem.ui.icons.LucideIcons.FileText, e.name + if (e.dir) "/" else "") {
                                 if (e.dir) dir = "$cur/${e.name}"
                                 else {
                                     picked = "$cur/${e.name}"
@@ -602,7 +602,7 @@ private fun PickRow(icon: ImageVector, text: String, onClick: () -> Unit) {
 
 @Composable
 private fun Section(icon: ImageVector, title: String, content: @Composable () -> Unit) {
-    Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))

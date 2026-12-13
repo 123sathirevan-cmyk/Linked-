@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -102,7 +102,7 @@ fun ChrootBuildScreen(onClose: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         // header, like the chroot setup page
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { if (!busy) onClose() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.back, tint = AppColors.onBackground) }
+            IconButton(onClick = { if (!busy) onClose() }) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back, tint = AppColors.onBackground) }
             Column(Modifier.weight(1f)) {
                 Text(L.common.ubuntuChrootRoot, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = AppColors.onBackground)
                 Text(L.settings.chrootBuild.needsTheChrootBuildOfAntigem, fontSize = 11.5.sp, color = AppColors.textSecondary)
@@ -114,7 +114,7 @@ fun ChrootBuildScreen(onClose: () -> Unit) {
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = chrootColumnSpacing
         ) {
-            ChrootSection(L.settings.chrootBuild.theChrootBuild, L.settings.chrootBuild.thisIsTheNormalBuildOf, Icons.Rounded.Storage, AppColors.success) {
+            ChrootSection(L.settings.chrootBuild.theChrootBuild, L.settings.chrootBuild.thisIsTheNormalBuildOf, ai.antigem.ui.icons.LucideIcons.Database, AppColors.success) {
                 Text(
                     L.settings.chrootBuild.onARootedPhoneAgentsCan,
                     fontSize = 12.5.sp, lineHeight = 17.sp, color = AppColors.onBackground
@@ -160,7 +160,7 @@ fun ChrootBuildScreen(onClose: () -> Unit) {
             Button(
                 onClick = { if (s is ChrootBuildStep.Downloaded) install(s.file) else start() },
                 enabled = !busy,
-                modifier = Modifier.fillMaxWidth().height(50.dp), shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth().height(50.dp), shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
             ) {
                 Text(
@@ -174,7 +174,7 @@ fun ChrootBuildScreen(onClose: () -> Unit) {
             }
             OutlinedButton(
                 onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_PAGE)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } },
-                modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(14.dp)
+                modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(18.dp)
             ) { Text(L.settings.chrootBuild.openTheReleasesPageAntigemV) }
         }
     }

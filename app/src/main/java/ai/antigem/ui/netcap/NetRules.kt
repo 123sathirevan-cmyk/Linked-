@@ -14,7 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -40,17 +40,17 @@ import org.json.JSONObject
 internal data class RuleType(val id: String, val label: String, val hint: String, val icon: ImageVector)
 
 internal fun ruleTypes() = listOf(
-    RuleType("rewrite", L.netcap.ui.rtRewrite, L.netcap.ui.rtRewriteHint, Icons.Rounded.AutoFixHigh),
-    RuleType("mock", L.netcap.ui.rtMock, L.netcap.ui.rtMockHint, Icons.Rounded.TheaterComedy),
-    RuleType("map_local", L.netcap.ui.rtMapLocal, L.netcap.ui.rtMapLocalHint, Icons.Rounded.DriveFileMove),
-    RuleType("map_remote", L.netcap.ui.rtMapRemote, L.netcap.ui.rtMapRemoteHint, Icons.Rounded.AltRoute),
-    RuleType("block", L.netcap.ui.rtBlock, L.netcap.ui.rtBlockHint, Icons.Rounded.Block),
-    RuleType("delay", L.netcap.ui.rtDelay, L.netcap.ui.rtDelayHint, Icons.Rounded.Speed),
-    RuleType("breakpoint", L.netcap.ui.rtBreakpoint, L.netcap.ui.rtBreakpointHint, Icons.Rounded.PauseCircle),
-    RuleType("tag", L.netcap.ui.rtTag, L.netcap.ui.rtTagHint, Icons.Rounded.Sell),
-    RuleType("set_var", L.netcap.ui.rtSetVar, L.netcap.ui.rtSetVarHint, Icons.Rounded.DataObject),
-    RuleType("passthrough", L.netcap.ui.rtPassthrough, L.netcap.ui.rtPassthroughHint, Icons.Rounded.LockOpen),
-    RuleType("ignore", L.netcap.ui.rtIgnore, L.netcap.ui.rtIgnoreHint, Icons.Rounded.VisibilityOff),
+    RuleType("rewrite", L.netcap.ui.rtRewrite, L.netcap.ui.rtRewriteHint, ai.antigem.ui.icons.LucideIcons.WandSparkles),
+    RuleType("mock", L.netcap.ui.rtMock, L.netcap.ui.rtMockHint, ai.antigem.ui.icons.LucideIcons.Drama),
+    RuleType("map_local", L.netcap.ui.rtMapLocal, L.netcap.ui.rtMapLocalHint, ai.antigem.ui.icons.LucideIcons.FolderInput),
+    RuleType("map_remote", L.netcap.ui.rtMapRemote, L.netcap.ui.rtMapRemoteHint, ai.antigem.ui.icons.LucideIcons.Route),
+    RuleType("block", L.netcap.ui.rtBlock, L.netcap.ui.rtBlockHint, ai.antigem.ui.icons.LucideIcons.Ban),
+    RuleType("delay", L.netcap.ui.rtDelay, L.netcap.ui.rtDelayHint, ai.antigem.ui.icons.LucideIcons.Gauge),
+    RuleType("breakpoint", L.netcap.ui.rtBreakpoint, L.netcap.ui.rtBreakpointHint, ai.antigem.ui.icons.LucideIcons.CirclePause),
+    RuleType("tag", L.netcap.ui.rtTag, L.netcap.ui.rtTagHint, ai.antigem.ui.icons.LucideIcons.Tag),
+    RuleType("set_var", L.netcap.ui.rtSetVar, L.netcap.ui.rtSetVarHint, ai.antigem.ui.icons.LucideIcons.Braces),
+    RuleType("passthrough", L.netcap.ui.rtPassthrough, L.netcap.ui.rtPassthroughHint, ai.antigem.ui.icons.LucideIcons.LockOpen),
+    RuleType("ignore", L.netcap.ui.rtIgnore, L.netcap.ui.rtIgnoreHint, ai.antigem.ui.icons.LucideIcons.EyeOff),
 )
 
 /** All rules (made here, by an agent, or by a file in the rules folder) and the variables. */
@@ -76,7 +76,7 @@ internal fun RulesTab() {
         if (list == null) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }; return@Box }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp, 6.dp, 12.dp, LIST_BOTTOM), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item { NewRowButton(L.netcap.ui.newRule) { pickType = true } }
-            if (list.isEmpty()) item { EmptyState(Icons.Rounded.Rule, L.netcap.ui.noRules, L.netcap.ui.noRulesHint) }
+            if (list.isEmpty()) item { EmptyState(ai.antigem.ui.icons.LucideIcons.ListChecks, L.netcap.ui.noRules, L.netcap.ui.noRulesHint) }
             items(list, key = { it.id }) { r -> RuleRow(r) { on -> rules = rules?.map { x -> if (x.id == r.id) x.copy(enabled = on) else x } } }
             item {
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -87,7 +87,7 @@ internal fun RulesTab() {
             }
             items(vars, key = { "v:" + it.first }) { (k, v) ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(AppColors.card).clickable { editVar = k to v }.padding(10.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(AppColors.card).clickable { editVar = k to v }.padding(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("{{$k}}", color = AppColors.primary, fontFamily = Mono, fontSize = 13.sp)
@@ -148,11 +148,11 @@ internal fun RuleRow(r: NetRule, onToggled: (Boolean) -> Unit) {
     val scope = rememberCoroutineScope()
     val type = ruleTypes().firstOrNull { it.id == r.type }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppColors.card)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(AppColors.card)
             .clickable { host.navigate(NetDest.RuleEdit(JSONObject(r.raw.toString()))) }.padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(type?.icon ?: Icons.Rounded.Rule, null, tint = if (r.enabled) AppColors.primary else AppColors.textSecondary, modifier = Modifier.size(20.dp))
+        Icon(type?.icon ?: ai.antigem.ui.icons.LucideIcons.ListChecks, null, tint = if (r.enabled) AppColors.primary else AppColors.textSecondary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(r.name.ifEmpty { type?.label ?: r.type }, color = AppColors.onBackground, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -310,7 +310,7 @@ internal fun RuleEditScreen(rule: JSONObject) {
 
     Column(Modifier.fillMaxSize()) {
         NetTopBar(if (id.isEmpty()) L.netcap.ui.newRule else L.netcap.ui.editRule, subtitle = id.ifEmpty { null }, onBack = host.back) {
-            if (id.isNotEmpty()) IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Rounded.Delete, L.common.delete, tint = AppColors.danger) }
+            if (id.isNotEmpty()) IconButton(onClick = { confirmDelete = true }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = AppColors.danger) }
             Button(enabled = !saving, onClick = {
                 saving = true
                 scope.launch {
@@ -380,10 +380,10 @@ internal fun RuleEditScreen(rule: JSONObject) {
                                 OutlinedTextField(rr.with, { rr.with = it }, label = { Text(L.netcap.ui.replaceWith) }, singleLine = true, modifier = Modifier.fillMaxWidth(), textStyle = TextStyle(fontFamily = Mono, fontSize = 13.sp))
                                 Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(rr.regex, { rr.regex = it }); Text(L.netcap.ui.regex, color = AppColors.onBackground, fontSize = 13.sp) }
                             }
-                            IconButton(onClick = { replaces.remove(rr) }) { Icon(Icons.Filled.Close, L.common.remove, tint = AppColors.textSecondary) }
+                            IconButton(onClick = { replaces.remove(rr) }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.remove, tint = AppColors.textSecondary) }
                         }
                     }
-                    TextButton(onClick = { replaces.add(ReplaceRow("", "", false)) }) { Icon(Icons.Filled.Add, null); Text(L.netcap.ui.addReplace) }
+                    TextButton(onClick = { replaces.add(ReplaceRow("", "", false)) }) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, null); Text(L.netcap.ui.addReplace) }
                     KVEditor(L.netcap.ui.jsonSet, jsonSet, keyHint = ".data.user.role", valueHint = "\"admin\"")
                     OutlinedTextField(jsonDelete, { jsonDelete = it }, label = { Text(L.netcap.ui.jsonDelete) }, singleLine = true, modifier = Modifier.fillMaxWidth(), textStyle = TextStyle(fontFamily = Mono, fontSize = 13.sp))
                     Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(clearBody, { clearBody = it }); Text(L.netcap.ui.clearBody, color = AppColors.onBackground, fontSize = 13.sp) }
@@ -411,7 +411,7 @@ internal fun RuleEditScreen(rule: JSONObject) {
                         host.navigate(NetDest.Text(L.netcap.ui.testRule, r.optString("text")))
                     }
                 }
-            }) { Icon(Icons.Rounded.Science, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.testRule) }
+            }) { Icon(ai.antigem.ui.icons.LucideIcons.FlaskConical, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.testRule) }
             Spacer(Modifier.height(30.dp))
         }
     }
@@ -452,9 +452,9 @@ private fun KVEditor(title: String, list: MutableList<KV>, keyHint: String = "X-
                 OutlinedTextField(kv.k, { kv.k = it }, placeholder = { Text(keyHint) }, singleLine = true, modifier = Modifier.weight(0.45f), textStyle = TextStyle(fontFamily = Mono, fontSize = 12.5.sp))
                 Spacer(Modifier.width(4.dp))
                 OutlinedTextField(kv.v, { kv.v = it }, placeholder = { Text(valueHint) }, singleLine = true, modifier = Modifier.weight(0.55f), textStyle = TextStyle(fontFamily = Mono, fontSize = 12.5.sp))
-                IconButton(onClick = { list.remove(kv) }) { Icon(Icons.Filled.Close, L.common.remove, tint = AppColors.textSecondary) }
+                IconButton(onClick = { list.remove(kv) }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.remove, tint = AppColors.textSecondary) }
             }
         }
-        TextButton(onClick = { list.add(KV("", "")) }) { Icon(Icons.Filled.Add, null); Text(L.common.add) }
+        TextButton(onClick = { list.add(KV("", "")) }) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, null); Text(L.common.add) }
     }
 }

@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material3.*
@@ -34,7 +34,7 @@ fun SpeechToTextModeDialog(
 ) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
             modifier = Modifier.fillMaxWidth(0.92f)
@@ -70,7 +70,7 @@ fun SpeechToTextModeDialog(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Close,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.X,
                             contentDescription = L.common.close,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                             modifier = Modifier.size(16.dp)
@@ -84,7 +84,7 @@ fun SpeechToTextModeDialog(
                 SpeechModeOptionCard(
                     title = L.components.speechToTextMode.autoTranscribe,
                     subtitle = L.components.speechToTextMode.recordAVoiceClipAndConvert,
-                    icon = Icons.Rounded.GraphicEq,
+                    icon = ai.antigem.ui.icons.LucideIcons.AudioLines,
                     accentColor = ClaudeTerracotta,
                     onClick = onSelectAutoTranscribe
                 )
@@ -95,7 +95,7 @@ fun SpeechToTextModeDialog(
                 SpeechModeOptionCard(
                     title = L.components.speechToTextMode.liveDictation,
                     subtitle = L.components.speechToTextMode.streamWordsInRealTimeAs,
-                    icon = Icons.Rounded.Mic,
+                    icon = ai.antigem.ui.icons.LucideIcons.Mic,
                     accentColor = GeminiBlue,
                     onClick = onSelectLiveDictation
                 )
@@ -127,12 +127,12 @@ private fun SpeechModeOptionCard(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .clickable(role = Role.Button, onClick = onClick)
     ) {
         Row(

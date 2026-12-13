@@ -16,7 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -93,7 +93,7 @@ fun AgentTimeoutCard(
 
     ClaudeCard(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Timer, null, tint = accent, modifier = Modifier.size(18.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Timer, null, tint = accent, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(L.agents.timeout.responseTimeout, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
             if (saving) {
@@ -105,7 +105,7 @@ fun AgentTimeoutCard(
                     fontWeight = FontWeight.SemiBold,
                     color = accent,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(accent.copy(alpha = 0.14f))
                         .padding(horizontal = 8.dp, vertical = 3.dp)
                 )
@@ -173,7 +173,7 @@ fun AgentTimeoutCard(
                 Button(
                     onClick = { applyCustom() },
                     enabled = !saving && customText.isNotBlank(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White)
                 ) {
                     Text(L.agents.timeout.apply, fontSize = 12.5.sp)
