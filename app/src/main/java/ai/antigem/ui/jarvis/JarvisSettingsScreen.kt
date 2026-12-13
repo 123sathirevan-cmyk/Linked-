@@ -115,7 +115,7 @@ fun JarvisSettingsScreen(cardBg: Color, cardBorder: BorderStroke, onOpen: (Jarvi
             return@Column
         }
         val c = ai.antigem.theme.AppColors
-        val I = androidx.compose.material.icons.Icons.Outlined
+        val I = androidx.compose.material.icons.Icons.Rounded
         fun row(page: JarvisSettingsPage, icon: androidx.compose.ui.graphics.vector.ImageVector, tint: Color, title: String, value: String? = null) =
             ai.antigem.ui.settings.SettingsRowItem(icon, tint, title, value) { onOpen(page) }
         listOf(
