@@ -4165,7 +4165,7 @@ private fun McpSubScreen(
                 McpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, LucideIcons.Puzzle, ClaudeTerracotta, null),
                 McpPreset(L.common.pluginDeveloper, L.settings.dialog.buildTestAntigemPlugins, LucideIcons.SquareTerminal, GeminiPurple,
                     localSpec(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
-                McpPreset(L.common.miniAppDeveloper, L.settings.dialog.buildTestSignMiniApps, androidx.compose.material.icons.LucideIcons.LayoutGrid, GeminiBlue,
+                McpPreset(L.common.miniAppDeveloper, L.settings.dialog.buildTestSignMiniApps, LucideIcons.LayoutGrid, GeminiBlue,
                     localSpec(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
                 McpPreset(L.common.browser, L.common.controlTheInAppBrowser, LucideIcons.Globe, GeminiBlue, localSpec("browser_mcp", "/browser")),
                 McpPreset(L.common.terminal, L.settings.dialog.runCommandsInTheTerminal, LucideIcons.Terminal, QuotaGreen, localSpec("terminal_mcp", "/terminal")),
