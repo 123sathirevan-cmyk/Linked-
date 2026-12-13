@@ -42,7 +42,7 @@ internal fun AgentLogo(
         AgentKind.LOCAL -> null
     }
     if (logo == null) {
-        Icon(Icons.Outlined.Memory, contentDescription, tint = agent.accent(), modifier = modifier)
+        Icon(ai.antigem.ui.icons.LucideIcons.Cpu, contentDescription, tint = agent.accent(), modifier = modifier)
     } else {
         Image(painterResource(logo), contentDescription, modifier = modifier)
     }

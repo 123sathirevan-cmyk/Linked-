@@ -89,14 +89,14 @@ internal fun DeveloperRuntimeScreen(cardBg: Color, cardBorder: BorderStroke) {
         if (s == null) {
             CircularProgressIndicator(Modifier.size(28.dp).align(Alignment.CenterHorizontally), strokeWidth = 2.5.dp)
         } else {
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Info, L.settings.developer.runtime.app, s.app)
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Memory, L.settings.developer.runtime.memory, s.memory)
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Settings, L.settings.developer.runtime.process, s.process)
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Lan, L.settings.developer.runtime.ports,
+            InfoCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.Info, L.settings.developer.runtime.app, s.app)
+            InfoCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.Cpu, L.settings.developer.runtime.memory, s.memory)
+            InfoCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.Settings, L.settings.developer.runtime.process, s.process)
+            InfoCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.Network, L.settings.developer.runtime.ports,
                 listOf("127.0.0.1" to if (s.ports.isEmpty()) L.settings.developer.runtime.none else s.ports.joinToString(", ")))
         }
         DevCard(cardBg, cardBorder) {
-            DevCardTitle(Icons.Outlined.Folder, L.settings.developer.runtime.folders)
+            DevCardTitle(ai.antigem.ui.icons.LucideIcons.Folder, L.settings.developer.runtime.folders)
             val f = folders
             if (f == null) {
                 Text(L.settings.developer.runtime.foldersHint, fontSize = 11.5.sp, lineHeight = 15.sp,

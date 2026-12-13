@@ -235,7 +235,7 @@ fun AgentToolCallCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(8.dp))
                 // TalkBack: "Expanded" / "Collapsed", and "double-tap to expand / collapse"
                 .semantics { stateDescription = if (isExpanded) L.components.a11y.expanded else L.components.a11y.collapsed }
                 .clickable(onClickLabel = if (isExpanded) L.common.collapse else L.common.expand) { ToolCallExpansionCache.setExpanded(toolCall, !isExpanded) }
@@ -244,7 +244,7 @@ fun AgentToolCallCard(
         ) {
             // Frontend Expand Chevron (-> / rotating arrow)
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
                 // the row says Expanded / Collapsed
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -257,24 +257,24 @@ fun AgentToolCallCard(
 
             val isTimer = toolCall.command.contains("timer", ignoreCase = true) || toolCall.command.contains("schedule", ignoreCase = true)
             val toolIcon = when {
-                isSystemNotice -> if (isTimer) Icons.Outlined.Schedule else Icons.Outlined.Notifications
-                isSearch -> Icons.Outlined.Search
-                isReader -> Icons.Outlined.Language
-                isMath -> Icons.Outlined.Functions
-                isViewFile -> Icons.Default.Description
-                isEditFile -> Icons.Default.Edit
-                isListDir -> Icons.Default.Folder
-                isFind || isGrep -> Icons.Default.Search
-                isGenImg -> Icons.Default.Image
-                isMcp -> Icons.Default.Build
-                isUnknownTool -> Icons.Default.Extension
-                else -> Icons.Default.Terminal
+                isSystemNotice -> if (isTimer) ai.antigem.ui.icons.LucideIcons.Clock else ai.antigem.ui.icons.LucideIcons.Bell
+                isSearch -> ai.antigem.ui.icons.LucideIcons.Search
+                isReader -> ai.antigem.ui.icons.LucideIcons.Globe
+                isMath -> ai.antigem.ui.icons.LucideIcons.Sigma
+                isViewFile -> ai.antigem.ui.icons.LucideIcons.FileText
+                isEditFile -> ai.antigem.ui.icons.LucideIcons.Pencil
+                isListDir -> ai.antigem.ui.icons.LucideIcons.Folder
+                isFind || isGrep -> ai.antigem.ui.icons.LucideIcons.Search
+                isGenImg -> ai.antigem.ui.icons.LucideIcons.Image
+                isMcp -> ai.antigem.ui.icons.LucideIcons.Wrench
+                isUnknownTool -> ai.antigem.ui.icons.LucideIcons.Puzzle
+                else -> ai.antigem.ui.icons.LucideIcons.Terminal
             }
 
             // Tool / State Icon
             if (isPendingApproval) {
                 Icon(
-                    imageVector = Icons.Default.HourglassEmpty,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Hourglass,
                     contentDescription = L.components.agentToolCallCard.pendingApproval,
                     tint = ai.antigem.theme.AppColors.warning,
                     modifier = Modifier.size(14.dp)
@@ -295,21 +295,21 @@ fun AgentToolCallCard(
                 )
             } else if (isTerminated) {
                 Icon(
-                    imageVector = Icons.Default.Cancel,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.CircleX,
                     contentDescription = L.components.agentToolCallCard.terminated,
                     tint = ai.antigem.theme.AppColors.danger,
                     modifier = Modifier.size(14.dp)
                 )
             } else if (isRejected) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                     contentDescription = L.components.agentToolCallCard.rejected2,
                     tint = Color.Gray,
                     modifier = Modifier.size(14.dp)
                 )
             } else if (isFailed) {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.TriangleAlert,
                     contentDescription = L.common.failed,
                     tint = Color.Red,
                     modifier = Modifier.size(14.dp)
@@ -358,7 +358,7 @@ fun AgentToolCallCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Stop,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Square,
                         contentDescription = L.components.agentToolCallCard.stopCommand,
                         tint = ai.antigem.theme.AppColors.danger,
                         modifier = Modifier.size(12.dp)
@@ -377,7 +377,7 @@ fun AgentToolCallCard(
                         .padding(horizontal = 5.dp, vertical = 1.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Image, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(11.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Image, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(11.dp))
                     Spacer(modifier = Modifier.width(3.dp))
                     Text(badgeCount.toString(), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -455,7 +455,7 @@ fun AgentToolCallCard(
                     }
                 }
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = ai.antigem.theme.AppColors.terminalBg,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -470,7 +470,7 @@ fun AgentToolCallCard(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(ai.antigem.theme.AppColors.editorBg)
                                 .clickable(onClickLabel = L.components.agentToolCallCard.fullView) {
                                     if (displayUri.isNotBlank()) showFullScreenViewer = true
@@ -524,7 +524,7 @@ fun AgentToolCallCard(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Fullscreen,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Maximize,
                                     contentDescription = L.components.agentToolCallCard.fullView,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
@@ -546,7 +546,7 @@ fun AgentToolCallCard(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Download,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Download,
                                     contentDescription = L.components.agentToolCallCard.downloadImage,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(16.dp)
@@ -563,13 +563,13 @@ fun AgentToolCallCard(
             Row(
                 modifier = Modifier
                     .padding(start = 24.dp, bottom = 2.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .clickable(role = Role.Button) { links.onOpenConversation(linked) }
                     .padding(horizontal = 6.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.Forum,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.MessagesSquare,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(13.dp)
@@ -591,7 +591,7 @@ fun AgentToolCallCard(
             exit = fadeOut() + shrinkVertically()
         ) {
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(10.dp),
                 color = ai.antigem.theme.AppColors.terminalBg,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f)),
                 modifier = Modifier
@@ -669,7 +669,7 @@ fun AgentToolCallCard(
                                         color = ClaudeTerracotta.copy(alpha = 0.75f),
                                         modifier = Modifier
                                             .padding(top = 2.dp)
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(8.dp))
                                             .clickable(role = Role.Button) { ToolCallExpansionCache.togglePart(toolCall, "command") }
                                             .padding(vertical = 4.dp)
                                     )
@@ -686,7 +686,7 @@ fun AgentToolCallCard(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.ExternalLink,
                                     contentDescription = L.components.agentToolCallCard.openFile,
                                     tint = Color.Gray,
                                     modifier = Modifier.size(13.dp)
@@ -702,7 +702,7 @@ fun AgentToolCallCard(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                                 contentDescription = L.components.agentToolCallCard.copyOutput,
                                 tint = Color.Gray,
                                 modifier = Modifier.size(13.dp)

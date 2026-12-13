@@ -155,23 +155,23 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
     // the Network Interceptor preset only while it is on (Settings → Network Interceptor)
     val netcapOn by ai.antigem.data.netcap.NetcapFeature.active.collectAsState()
     val presets = listOfNotNull(
-        OpenCodeMcpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, Icons.Outlined.Extension, ClaudeTerracotta, null),
-        OpenCodeMcpPreset(L.common.pluginDeveloper, L.opencode.mcp.buildTestAntigemPlugins, Icons.Outlined.DeveloperMode, GeminiPurple, local(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
-        OpenCodeMcpPreset(L.common.miniAppDeveloper, L.opencode.mcp.buildTestSignMiniApps, Icons.Outlined.Apps, GeminiBlue, local(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
-        OpenCodeMcpPreset(L.common.browser, L.common.controlTheInAppBrowser, Icons.Outlined.Language, GeminiBlue, local("browser_mcp", "/browser")),
-        OpenCodeMcpPreset(L.common.terminal, L.opencode.mcp.runCommandsInTheTerminal, Icons.Outlined.Terminal, QuotaGreen, local("terminal_mcp", "/terminal")),
-        OpenCodeMcpPreset(L.opencode.mcp.android, L.opencode.mcp.tapTypeReadThisPhone, Icons.Outlined.PhoneAndroid, ai.antigem.theme.AppColors.accentTeal, local(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
-        OpenCodeMcpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, Icons.Outlined.NetworkCheck, ai.antigem.theme.AppColors.accentIndigo, local(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
-        OpenCodeMcpPreset(L.common.notesToDos, L.opencode.mcp.readEditYourNotes, Icons.Outlined.EditNote, ai.antigem.theme.AppColors.warning, local(bridge.NOTES_MCP_NAME, "/notes")),
-        OpenCodeMcpPreset(L.common.jarvis, L.opencode.mcp.voiceControlOfThisApp, Icons.Outlined.RecordVoiceOver, ai.antigem.theme.AppColors.accentTeal, local(bridge.JARVIS_MCP_NAME, "/jarvis")),
-        OpenCodeMcpPreset(L.common.theme, L.opencode.mcp.createSwitchAppThemes, Icons.Outlined.Palette, ai.antigem.theme.AppColors.accentAlt, local(bridge.THEME_MCP_NAME, "/theme")),
-        OpenCodeMcpPreset(L.common.language, L.opencode.mcp.translateTheAppAddLanguages, Icons.Outlined.Translate, ai.antigem.theme.AppColors.accentTeal, local(bridge.LANGUAGE_MCP_NAME, "/language")),
-        OpenCodeMcpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, Icons.Outlined.Pets, ai.antigem.theme.AppColors.accentPink, local(bridge.PET_MCP_NAME, "/pet")),
-        OpenCodeMcpPreset(L.common.stitch, L.opencode.mcp.googleStitchUiDesignApiKey, Icons.Outlined.Palette, ai.antigem.theme.AppColors.accentPink,
+        OpenCodeMcpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, ai.antigem.ui.icons.LucideIcons.Puzzle, ClaudeTerracotta, null),
+        OpenCodeMcpPreset(L.common.pluginDeveloper, L.opencode.mcp.buildTestAntigemPlugins, ai.antigem.ui.icons.LucideIcons.SquareTerminal, GeminiPurple, local(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
+        OpenCodeMcpPreset(L.common.miniAppDeveloper, L.opencode.mcp.buildTestSignMiniApps, ai.antigem.ui.icons.LucideIcons.LayoutGrid, GeminiBlue, local(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
+        OpenCodeMcpPreset(L.common.browser, L.common.controlTheInAppBrowser, ai.antigem.ui.icons.LucideIcons.Globe, GeminiBlue, local("browser_mcp", "/browser")),
+        OpenCodeMcpPreset(L.common.terminal, L.opencode.mcp.runCommandsInTheTerminal, ai.antigem.ui.icons.LucideIcons.Terminal, QuotaGreen, local("terminal_mcp", "/terminal")),
+        OpenCodeMcpPreset(L.opencode.mcp.android, L.opencode.mcp.tapTypeReadThisPhone, ai.antigem.ui.icons.LucideIcons.Smartphone, ai.antigem.theme.AppColors.accentTeal, local(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
+        OpenCodeMcpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, ai.antigem.ui.icons.LucideIcons.Activity, ai.antigem.theme.AppColors.accentIndigo, local(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
+        OpenCodeMcpPreset(L.common.notesToDos, L.opencode.mcp.readEditYourNotes, ai.antigem.ui.icons.LucideIcons.SquarePen, ai.antigem.theme.AppColors.warning, local(bridge.NOTES_MCP_NAME, "/notes")),
+        OpenCodeMcpPreset(L.common.jarvis, L.opencode.mcp.voiceControlOfThisApp, ai.antigem.ui.icons.LucideIcons.MicVocal, ai.antigem.theme.AppColors.accentTeal, local(bridge.JARVIS_MCP_NAME, "/jarvis")),
+        OpenCodeMcpPreset(L.common.theme, L.opencode.mcp.createSwitchAppThemes, ai.antigem.ui.icons.LucideIcons.Palette, ai.antigem.theme.AppColors.accentAlt, local(bridge.THEME_MCP_NAME, "/theme")),
+        OpenCodeMcpPreset(L.common.language, L.opencode.mcp.translateTheAppAddLanguages, ai.antigem.ui.icons.LucideIcons.Languages, ai.antigem.theme.AppColors.accentTeal, local(bridge.LANGUAGE_MCP_NAME, "/language")),
+        OpenCodeMcpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, ai.antigem.ui.icons.LucideIcons.PawPrint, ai.antigem.theme.AppColors.accentPink, local(bridge.PET_MCP_NAME, "/pet")),
+        OpenCodeMcpPreset(L.common.stitch, L.opencode.mcp.googleStitchUiDesignApiKey, ai.antigem.ui.icons.LucideIcons.Palette, ai.antigem.theme.AppColors.accentPink,
             McpDraft(name = "stitch", url = "https://stitch.googleapis.com/mcp", headers = "X-Goog-Api-Key: ")),
         // REA runs in the terminal's proot-distro Ubuntu; its tile picks the tool groups
-        OpenCodeMcpPreset("REA", L.opencode.mcp.reverseEngineeringApkNative, Icons.Outlined.BugReport, ai.antigem.theme.AppColors.accentPink, null),
-        OpenCodeMcpPreset(L.opencode.mcp.customServer, L.opencode.mcp.anyRemoteHttpOrLocalCommand, Icons.Outlined.Add, OpenCodeAccent, McpDraft())
+        OpenCodeMcpPreset("REA", L.opencode.mcp.reverseEngineeringApkNative, ai.antigem.ui.icons.LucideIcons.Bug, ai.antigem.theme.AppColors.accentPink, null),
+        OpenCodeMcpPreset(L.opencode.mcp.customServer, L.opencode.mcp.anyRemoteHttpOrLocalCommand, ai.antigem.ui.icons.LucideIcons.Plus, OpenCodeAccent, McpDraft())
     ).filterNotNull()
     // REA servers: local servers running the rea-mcp launcher (name → env)
     val reaServers = servers.mapNotNull { srv ->
@@ -213,7 +213,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
                 )
             }
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = OpenCodeAccent)
-            else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            else IconButton(onClick = { scope.launch { reload() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
         }
         Spacer(Modifier.height(10.dp))
         Text(
@@ -275,7 +275,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
                 else -> status to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             }
             Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Hub, null, tint = OpenCodeAccent, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Network, null, tint = OpenCodeAccent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
                     Text(srv.name, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -328,7 +328,7 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
                                 .onFailure { AppToastHelper.showToast(L.opencode.mcp.couldNotRemoveMessage(it.message), ChatToastType.ERROR) }
                             reload()
                         }
-                    }) { Icon(Icons.Outlined.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = MaterialTheme.colorScheme.error) }
                 }
             }
             if (deviceIdOutdated) McpDeviceIdWarning(Modifier.padding(top = 4.dp))

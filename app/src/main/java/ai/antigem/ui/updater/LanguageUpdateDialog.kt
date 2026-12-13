@@ -104,7 +104,7 @@ fun LanguageUpdateDialog(offer: LanguageUpdateCheck.Offer, onNotNow: () -> Unit,
                         Modifier.size(44.dp).clip(CircleShape).background(primary.copy(alpha = 0.14f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Rounded.Translate, null, tint = primary, modifier = Modifier.size(22.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Languages, null, tint = primary, modifier = Modifier.size(22.dp))
                     }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
@@ -119,7 +119,7 @@ fun LanguageUpdateDialog(offer: LanguageUpdateCheck.Offer, onNotNow: () -> Unit,
                 Spacer(Modifier.height(16.dp))
 
                 // the language: names, who made it, how much is translated now
-                Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
                     Column(Modifier.fillMaxWidth().padding(14.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             CodeBadge(pack.code, 44.dp)
@@ -171,8 +171,8 @@ fun LanguageUpdateDialog(offer: LanguageUpdateCheck.Offer, onNotNow: () -> Unit,
                     label = "languageUpdateStep"
                 ) { s ->
                     when (s) {
-                        Step.DONE -> StatusLine(Icons.Rounded.CheckCircle, L.settings.language.updatedToast(pack.label), success)
-                        Step.FAILED -> StatusLine(Icons.Rounded.ErrorOutline, repoErrorText(error), danger)
+                        Step.DONE -> StatusLine(ai.antigem.ui.icons.LucideIcons.CircleCheck, L.settings.language.updatedToast(pack.label), success)
+                        Step.FAILED -> StatusLine(ai.antigem.ui.icons.LucideIcons.CircleAlert, repoErrorText(error), danger)
                         else -> Text(L.updater.languageUpdate.about(pack.label), fontSize = 13.sp, lineHeight = 18.sp, color = muted)
                     }
                 }
@@ -189,15 +189,15 @@ fun LanguageUpdateDialog(offer: LanguageUpdateCheck.Offer, onNotNow: () -> Unit,
                     Button(
                         onClick = { if (step == Step.DONE) onDone() else update() },
                         enabled = !busy,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                         colors = if (step == Step.DONE) ButtonDefaults.buttonColors(containerColor = success, contentColor = androidx.compose.ui.graphics.Color.White)
                         else ButtonDefaults.buttonColors()
                     ) {
                         when (step) {
                             Step.UPDATING -> CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
-                            Step.DONE -> Icon(Icons.Rounded.CheckCircle, null, Modifier.size(17.dp))
-                            else -> Icon(Icons.Rounded.Download, null, Modifier.size(17.dp))
+                            Step.DONE -> Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, null, Modifier.size(17.dp))
+                            else -> Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(17.dp))
                         }
                         Spacer(Modifier.width(8.dp))
                         Text(
@@ -219,7 +219,7 @@ fun LanguageUpdateDialog(offer: LanguageUpdateCheck.Offer, onNotNow: () -> Unit,
 @Composable
 private fun StatusLine(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, color: androidx.compose.ui.graphics.Color) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(color.copy(alpha = 0.12f)).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(icon, null, tint = color, modifier = Modifier.size(18.dp))

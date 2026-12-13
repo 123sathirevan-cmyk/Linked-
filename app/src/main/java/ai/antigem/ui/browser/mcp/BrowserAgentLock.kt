@@ -250,9 +250,9 @@ fun BrowserAgentLockOverlay(onUnlock: () -> Unit, modifier: Modifier = Modifier)
                 .background(Color(0xF2202124), RoundedCornerShape(50))
                 .padding(start = 4.dp, end = 4.dp, top = 3.dp, bottom = 3.dp)
         ) {
-            Icon(Icons.Filled.DragIndicator, contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.GripVertical, contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(2.dp))
-            Icon(Icons.Outlined.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(6.dp))
             Text(L.browser.browserAgentLock.aiControlsThisTab, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.width(2.dp))
@@ -280,7 +280,7 @@ fun BrowserJsDialogCard(tab: BrowserTabSession, modifier: Modifier = Modifier) {
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } },
         contentAlignment = Alignment.Center
     ) {
-        Surface(shape = RoundedCornerShape(18.dp), tonalElevation = 6.dp, shadowElevation = 8.dp, modifier = Modifier.padding(24.dp).widthIn(max = 380.dp)) {
+        Surface(shape = RoundedCornerShape(23.dp), tonalElevation = 6.dp, shadowElevation = 8.dp, modifier = Modifier.padding(24.dp).widthIn(max = 380.dp)) {
             Column(Modifier.padding(20.dp)) {
                 Text(
                     when (dialog.type) {

@@ -253,7 +253,7 @@ internal fun LinuxSetupStep(
             LinuxPhase.UNSUPPORTED -> UnsupportedPage(onServerOrPc = onServerOrPc, onSkip = onSkip)
 
             LinuxPhase.PICK -> SetupPage(
-                icon = Icons.Outlined.Terminal,
+                icon = ai.antigem.ui.icons.LucideIcons.Terminal,
                 title = L.settings.fullScreenLocalToolsInstaller.setUpYourLinuxEnvironment,
                 subtitle = L.settings.fullScreenLocalToolsInstaller.antigemRunsItsTerminalIdeAnd,
                 bottom = {
@@ -264,7 +264,7 @@ internal fun LinuxSetupStep(
                             SourceKind.ZIP -> if (zipUri != null) L.settings.fullScreenLocalToolsInstaller.installFromZip
                             else L.settings.fullScreenLocalToolsInstaller.chooseAZipFile
                         },
-                        icon = Icons.Default.Download,
+                        icon = ai.antigem.ui.icons.LucideIcons.Download,
                         onClick = { installSelected(fallbackToFull = false) }
                     )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -287,7 +287,7 @@ internal fun LinuxSetupStep(
             }
 
             LinuxPhase.FINDING -> SetupPage(
-                icon = Icons.Outlined.CloudDownload,
+                icon = ai.antigem.ui.icons.LucideIcons.CloudDownload,
                 title = L.settings.fullScreenLocalToolsInstaller.findingTheLatestRelease,
                 subtitle = L.settings.fullScreenLocalToolsInstaller.checkingForTheLatestVerifiedArchive,
                 bottom = { SetupTextButton(L.common.cancel, { LocalEnvironmentManager.resetState() }) }
@@ -304,13 +304,13 @@ internal fun LinuxSetupStep(
             LinuxPhase.CONFIRM -> {
                 val info = (state as? LocalInstallerState.AwaitingConfirmation)?.packageInfo
                 SetupPage(
-                    icon = Icons.Outlined.CloudDownload,
+                    icon = ai.antigem.ui.icons.LucideIcons.CloudDownload,
                     title = L.settings.fullScreenLocalToolsInstaller.readyToInstall,
                     subtitle = L.settings.fullScreenLocalToolsInstaller.reviewTheDetailsAndConfirm,
                     bottom = {
                         SetupPrimaryButton(
                             text = L.settings.fullScreenLocalToolsInstaller.confirmInstall,
-                            icon = Icons.Default.Download,
+                            icon = ai.antigem.ui.icons.LucideIcons.Download,
                             enabled = info != null,
                             onClick = {
                                 info?.let { LocalEnvironmentManager.launchInstall(context, authPreferences, BootstrapSource.DirectUrl(it.url)) }
@@ -354,7 +354,7 @@ internal fun LinuxSetupStep(
                     bottom = {
                         SetupPrimaryButton(
                             text = if (standalone) L.settings.fullScreenLocalToolsInstaller.continueToAntigem else L.onboarding.linuxSetup.nextAgents,
-                            icon = Icons.AutoMirrored.Filled.ArrowForward,
+                            icon = ai.antigem.ui.icons.LucideIcons.ArrowRight,
                             onClick = { onDone(readyAs ?: FirstSetup.Linux.INSTALLED) }
                         )
                     }
@@ -375,7 +375,7 @@ internal fun LinuxSetupStep(
             LinuxPhase.ERROR -> {
                 val failedMirror = lastMirror
                 SetupPage(
-                    icon = Icons.Outlined.ErrorOutline,
+                    icon = ai.antigem.ui.icons.LucideIcons.CircleAlert,
                     tint = AppColors.danger,
                     title = L.settings.fullScreenLocalToolsInstaller.setupDidntFinish,
                     subtitle = when {
@@ -390,11 +390,11 @@ internal fun LinuxSetupStep(
                             Spacer(Modifier.height(10.dp))
                             SetupPrimaryButton(
                                 text = if (mirror == failedMirror) L.common.tryAgain else L.settings.fullScreenLocalToolsInstaller.downloadFromLabel(mirror.label),
-                                icon = if (mirror == failedMirror) Icons.Default.Refresh else Icons.Default.Download,
+                                icon = if (mirror == failedMirror) ai.antigem.ui.icons.LucideIcons.RefreshCw else ai.antigem.ui.icons.LucideIcons.Download,
                                 onClick = { installFull() }
                             )
                         } else {
-                            SetupPrimaryButton(L.common.tryAgain, { installSelected(fallbackToFull = true) }, icon = Icons.Default.Refresh)
+                            SetupPrimaryButton(L.common.tryAgain, { installSelected(fallbackToFull = true) }, icon = ai.antigem.ui.icons.LucideIcons.RefreshCw)
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                             SetupTextButton(L.settings.fullScreenLocalToolsInstaller.changeSource, { LocalEnvironmentManager.resetState() }, Modifier.weight(1f))
@@ -426,12 +426,12 @@ internal fun LinuxSetupStep(
 private fun UnsupportedPage(onServerOrPc: () -> Unit, onSkip: () -> Unit) {
     val abis = remember { android.os.Build.SUPPORTED_ABIS?.joinToString(", ").orEmpty() }
     SetupPage(
-        icon = Icons.Outlined.Memory,
+        icon = ai.antigem.ui.icons.LucideIcons.Cpu,
         tint = AppColors.warning,
         title = L.onboarding.linuxSetup.unsupportedTitle,
         subtitle = L.onboarding.linuxSetup.unsupportedText,
         bottom = {
-            SetupPrimaryButton(L.onboarding.linuxSetup.useServerOrPc, onServerOrPc, icon = Icons.Outlined.Dns)
+            SetupPrimaryButton(L.onboarding.linuxSetup.useServerOrPc, onServerOrPc, icon = ai.antigem.ui.icons.LucideIcons.Server)
             SetupTextButton(L.settings.fullScreenLocalToolsInstaller.skipForNow, onSkip)
         }
     ) {
@@ -439,8 +439,8 @@ private fun UnsupportedPage(onServerOrPc: () -> Unit, onSkip: () -> Unit) {
             Text(L.settings.fullScreenLocalToolsInstaller.youCanStillUseAntigem, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
             Spacer(Modifier.height(10.dp))
             listOf(
-                Icons.Outlined.Dns to L.onboarding.linuxSetup.unsupportedServer,
-                Icons.Outlined.Computer to L.onboarding.linuxSetup.unsupportedPc
+                ai.antigem.ui.icons.LucideIcons.Server to L.onboarding.linuxSetup.unsupportedServer,
+                ai.antigem.ui.icons.LucideIcons.Monitor to L.onboarding.linuxSetup.unsupportedPc
             ).forEach { (icon, text) ->
                 Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
                     Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
@@ -467,7 +467,7 @@ internal fun ServerOrPcStep(
     val context = LocalContext.current
     var choice by rememberSaveable { mutableStateOf<FirstSetup.Linux?>(null) }
     SetupPage(
-        icon = Icons.Outlined.Dns,
+        icon = ai.antigem.ui.icons.LucideIcons.Server,
         title = L.onboarding.linuxSetup.serverTitle,
         subtitle = L.onboarding.linuxSetup.serverSubtitle,
         bottom = {
@@ -485,7 +485,7 @@ internal fun ServerOrPcStep(
     ) {
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             ChoiceCard(
-                icon = Icons.Outlined.Dns,
+                icon = ai.antigem.ui.icons.LucideIcons.Server,
                 title = L.onboarding.linuxSetup.serverModeTitle,
                 tag = null,
                 description = L.onboarding.linuxSetup.serverModeText,
@@ -494,7 +494,7 @@ internal fun ServerOrPcStep(
                 modifier = Modifier.staggerIn(2)
             )
             ChoiceCard(
-                icon = Icons.Outlined.Computer,
+                icon = ai.antigem.ui.icons.LucideIcons.Monitor,
                 title = L.settings.dialog.connectToPc,
                 tag = null,
                 description = L.onboarding.linuxSetup.pcText,
@@ -516,7 +516,7 @@ internal fun ServerOrPcStep(
             Spacer(Modifier.height(18.dp))
             SetupCard(Modifier.staggerIn(5), tint = AppColors.warning) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AppColors.warning, modifier = Modifier.size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = AppColors.warning, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(L.onboarding.linuxSetup.noServerTitle, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
                 }
@@ -535,11 +535,11 @@ internal fun ServerOrPcStep(
                                 }
                             }
                     },
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, AppColors.danger.copy(alpha = 0.6f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Outlined.DeleteForever, contentDescription = null, tint = AppColors.danger, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Trash2, contentDescription = null, tint = AppColors.danger, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.onboarding.linuxSetup.uninstall, color = AppColors.danger, fontWeight = FontWeight.SemiBold)
                 }
@@ -606,7 +606,7 @@ private fun InstallingHero() {
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
         )
-        HeroIcon(Icons.Outlined.Terminal, MaterialTheme.colorScheme.primary, size = 72)
+        HeroIcon(ai.antigem.ui.icons.LucideIcons.Terminal, MaterialTheme.colorScheme.primary, size = 72)
     }
 }
 
@@ -624,7 +624,7 @@ private fun SourcePicker(
     var others by rememberSaveable { mutableStateOf(selected != SourceKind.FULL) }
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ChoiceCard(
-            icon = Icons.Outlined.CloudDownload,
+            icon = ai.antigem.ui.icons.LucideIcons.CloudDownload,
             title = L.settings.fullScreenLocalToolsInstaller.fullEnvironment,
             tag = L.onboarding.linuxSetup.recommendedTag(LocalEnvironmentManager.ROOTFS_SIZE_LABEL),
             description = L.settings.fullScreenLocalToolsInstaller.verifiedRootfsWithTheToolsAnd,
@@ -640,7 +640,7 @@ private fun SourcePicker(
         Row(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .semantics { stateDescription = if (others) L.components.a11y.expanded else L.components.a11y.collapsed }
                 .clickable(role = Role.Button) { others = !others }
                 .padding(horizontal = 6.dp, vertical = 8.dp)
@@ -654,12 +654,12 @@ private fun SourcePicker(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.weight(1f)
             )
-            Icon(if (others) Icons.Default.ExpandLess else Icons.Default.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(if (others) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         }
         AnimatedVisibility(visible = others, enter = expandVertically(tween(280, easing = EnterEasing)) + fadeIn(), exit = shrinkVertically(tween(200)) + fadeOut()) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 ChoiceCard(
-                    icon = Icons.Outlined.Bolt,
+                    icon = ai.antigem.ui.icons.LucideIcons.Zap,
                     title = L.settings.fullScreenLocalToolsInstaller.minimal,
                     tag = "~33 MB",
                     description = L.settings.fullScreenLocalToolsInstaller.cleanTermuxBaseForGetbootstraparchCore(LocalEnvironmentManager.getBootstrapArch()),
@@ -667,7 +667,7 @@ private fun SourcePicker(
                     onClick = { onSelect(SourceKind.MINIMAL) }
                 )
                 ChoiceCard(
-                    icon = Icons.Outlined.Storage,
+                    icon = ai.antigem.ui.icons.LucideIcons.Database,
                     title = L.common.ubuntuChrootRoot,
                     tag = L.onboarding.linuxSetup.rootedTag,
                     description = L.settings.fullScreenLocalToolsInstaller.aRealUbuntuInsteadOfAntigems,
@@ -676,7 +676,7 @@ private fun SourcePicker(
                     choice = false
                 )
                 ChoiceCard(
-                    icon = Icons.Outlined.FolderOpen,
+                    icon = ai.antigem.ui.icons.LucideIcons.FolderOpen,
                     title = L.settings.fullScreenLocalToolsInstaller.fromAZipFile,
                     tag = null,
                     description = L.settings.fullScreenLocalToolsInstaller.aBootstrapBackupOrCustomRootfs,
@@ -685,7 +685,7 @@ private fun SourcePicker(
                 ) {
                     AnimatedVisibility(visible = selected == SourceKind.ZIP) {
                         Column(Modifier.padding(top = 12.dp)) {
-                            OutlinedButton(onClick = onPickZip, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                            OutlinedButton(onClick = onPickZip, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
                                 Text(
                                     if (zipName != null) L.settings.fullScreenLocalToolsInstaller.chooseAnotherFile else L.settings.fullScreenLocalToolsInstaller.chooseFile,
                                     fontSize = 13.5.sp
@@ -723,7 +723,7 @@ private fun MirrorChooser(selected: RootfsMirror, onSelect: (RootfsMirror) -> Un
             val isSelected = m == selected
             Surface(
                 onClick = { onSelect(m) },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = if (isSelected) accent.copy(alpha = 0.12f) else AppColors.card,
                 border = BorderStroke(1.dp, if (isSelected) accent else AppColors.border.copy(alpha = 0.6f)),
                 modifier = Modifier.weight(1f).semantics { this.selected = isSelected; role = Role.RadioButton }
@@ -740,7 +740,7 @@ private fun MirrorChooser(selected: RootfsMirror, onSelect: (RootfsMirror) -> Un
                     )
                     IconButton(onClick = { runCatching { uriHandler.openUri(LocalEnvironmentManager.rootfsPage(m)) } }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
                         Icon(
-                            Icons.Outlined.OpenInNew,
+                            ai.antigem.ui.icons.LucideIcons.ExternalLink,
                             contentDescription = L.settings.fullScreenLocalToolsInstaller.openTheLabelDownloadPage(m.label),
                             tint = if (isSelected) accent else AppColors.textSecondary,
                             modifier = Modifier.size(16.dp)
@@ -770,7 +770,7 @@ private fun ChoiceCard(
     val isSelected = selected
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = if (selected) accent.copy(alpha = 0.06f) else AppColors.card,
         border = BorderStroke(if (selected) 1.5.dp else 1.dp, borderColor),
         modifier = modifier.fillMaxWidth().semantics {
@@ -797,7 +797,7 @@ private fun ChoiceCard(
                             .then(if (selected) Modifier.background(accent) else Modifier.border(1.5.dp, AppColors.border, CircleShape)),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (selected) Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(14.dp))
+                        if (selected) Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(14.dp))
                     }
                 }
             }
@@ -877,7 +877,7 @@ private fun StepRow(index: Int, title: String, done: Boolean, current: Boolean, 
                     label = "stepMark"
                 ) { mark ->
                     when (mark) {
-                        2 -> Icon(Icons.Default.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
+                        2 -> Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
                         1 -> CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
                         else -> Text("${index + 1}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = AppColors.textSecondary)
                     }
@@ -966,7 +966,7 @@ private fun DeviceInfoLine() {
         else -> null
     }
     Row(Modifier.fillMaxWidth().staggerIn(4), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Outlined.Memory, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(14.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.Cpu, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(6.dp))
         Text(hw.arch, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = AppColors.textSecondary)
         listOfNotNull(va, atomics).forEach { (label, color) ->
@@ -989,7 +989,7 @@ private fun InstallerLog(lines: List<String>) {
     Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(13.dp))
                 .semantics { stateDescription = if (expanded) L.components.a11y.expanded else L.components.a11y.collapsed }
                 .clickable(role = Role.Button) { expanded = !expanded }
                 .padding(horizontal = 8.dp, vertical = 6.dp),
@@ -1001,7 +1001,7 @@ private fun InstallerLog(lines: List<String>) {
                 fontWeight = FontWeight.Medium,
                 color = AppColors.textSecondary
             )
-            Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
+            Icon(if (expanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
         }
         AnimatedVisibility(visible = expanded) {
             LazyColumn(
@@ -1010,7 +1010,7 @@ private fun InstallerLog(lines: List<String>) {
                     .fillMaxWidth()
                     .padding(top = 6.dp)
                     .heightIn(min = 80.dp, max = 220.dp)
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(AppColors.terminalBg)
                     .padding(12.dp)
             ) {

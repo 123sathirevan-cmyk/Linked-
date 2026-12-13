@@ -140,7 +140,7 @@ internal fun DeveloperOptionsScreen(
 
         // updates
         DevCard(cardBg, cardBorder) {
-            DevCardTitle(Icons.Outlined.NewReleases, L.settings.developer.updates)
+            DevCardTitle(ai.antigem.ui.icons.LucideIcons.BadgeAlert, L.settings.developer.updates)
             SearchableSetting(
                 SettingsSection.DEVELOPER, L.settings.developer.alwaysBeta, hint = L.settings.developer.alwaysBetaHint,
                 keywords = "beta preview testing stable channel"
@@ -154,17 +154,17 @@ internal fun DeveloperOptionsScreen(
         // debugging pages (rows that open a page: found in search by the page itself)
         SettingsRowGroup(
             listOf(
-                SettingsRowItem(Icons.Outlined.Speed, c.success, SettingsSection.DIAGNOSTICS.title,
+                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Gauge, c.success, SettingsSection.DIAGNOSTICS.title,
                     if (hudOn) L.settings.dialog.hudOn else null, if (hudOn) QuotaGreen else null) { onNavigate(SettingsSection.DIAGNOSTICS) },
-                SettingsRowItem(Icons.AutoMirrored.Outlined.Subject, c.accentIndigo, SettingsSection.DEV_LOGS.title) { onNavigate(SettingsSection.DEV_LOGS) },
-                SettingsRowItem(Icons.Outlined.Memory, c.accentTeal, SettingsSection.DEV_RUNTIME.title) { onNavigate(SettingsSection.DEV_RUNTIME) },
+                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.AlignLeft, c.accentIndigo, SettingsSection.DEV_LOGS.title) { onNavigate(SettingsSection.DEV_LOGS) },
+                SettingsRowItem(ai.antigem.ui.icons.LucideIcons.Cpu, c.accentTeal, SettingsSection.DEV_RUNTIME.title) { onNavigate(SettingsSection.DEV_RUNTIME) },
             ),
             cardBg
         )
 
         // tools
         DevCard(cardBg, cardBorder) {
-            DevCardTitle(Icons.Outlined.Build, L.settings.developer.tools)
+            DevCardTitle(ai.antigem.ui.icons.LucideIcons.Wrench, L.settings.developer.tools)
             SearchableSetting(
                 SettingsSection.DEVELOPER, L.settings.developer.perfMeter, hint = L.settings.developer.perfMeterHint,
                 keywords = "cpu process manager memory ram performance task overlay"
@@ -239,7 +239,7 @@ private fun restartApp(context: Context) {
 internal fun DevCard(cardBg: Color, cardBorder: BorderStroke, content: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = cardBg),
         border = cardBorder
     ) {

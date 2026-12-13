@@ -210,7 +210,7 @@ internal fun ActiveFilePathBar(
                     .padding(horizontal = 10.dp, vertical = 3.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.FolderOpen,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.FolderOpen,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(13.dp)

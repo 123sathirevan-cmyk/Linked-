@@ -218,7 +218,7 @@ private fun agyGroupColor(g: QuotaGroup): Color = when {
 @Composable
 private fun NoModelsCard() {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = ai.antigem.theme.AppColors.card,
         modifier = Modifier.fillMaxWidth().padding(top = 14.dp)
     ) {
@@ -260,7 +260,7 @@ private fun AgyModelCard(
     Surface(
         onClick = { onSelect((active ?: variantWithLevel(variants, currentLevel) ?: defaultVariant(variants)).model.id) },
         enabled = !editing,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = ai.antigem.theme.AppColors.card,
         border = BorderStroke(if (isActive) 1.5.dp else 1.dp, borderColor),
         // TalkBack: "Selected" / "Not selected"
@@ -445,7 +445,7 @@ fun QuotaBadgeChip(
 
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(8.dp),
         color = MaterialTheme.colorScheme.background
     ) {
         Row(

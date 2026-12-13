@@ -249,7 +249,7 @@ private fun ManageSpaceScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.common.back)
+                    Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.common.back)
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Column {
@@ -271,7 +271,7 @@ private fun ManageSpaceScreen(
 
             // Storage Breakdown Card
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(21.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
                 modifier = Modifier.fillMaxWidth()
@@ -285,7 +285,7 @@ private fun ManageSpaceScreen(
                                 .background(ClaudeTerracotta.copy(alpha = 0.15f)),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(Icons.Default.Storage, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Database, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                         }
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
@@ -313,14 +313,14 @@ private fun ManageSpaceScreen(
 
             // Option 1: Safe Cache Cleanup
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.CleaningServices, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Brush, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(L.settings.manageSpaceActivity.temporaryCache, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
@@ -348,7 +348,7 @@ private fun ManageSpaceScreen(
                                 refreshSizes()
                             }
                         },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(L.settings.manageSpaceActivity.clearTemporaryCache)
@@ -360,14 +360,14 @@ private fun ManageSpaceScreen(
 
             // Option 2: Full Reset (Danger Zone with Confirmation)
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.15f),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(22.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(22.dp))
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
                             text = L.settings.manageSpaceActivity.dangerZoneFactoryReset,
@@ -386,10 +386,10 @@ private fun ManageSpaceScreen(
                     Button(
                         onClick = { showResetConfirmation = true },
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Icon(Icons.Default.DeleteForever, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Trash2, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.settings.manageSpaceActivity.wipeAllAppData)
                     }
@@ -401,7 +401,7 @@ private fun ManageSpaceScreen(
     if (showResetConfirmation) {
         AlertDialog(
             onDismissRequest = { showResetConfirmation = false },
-            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
             title = { Text(L.settings.manageSpaceActivity.confirmFullReset, fontWeight = FontWeight.Bold) },
             text = { Text(L.settings.manageSpaceActivity.areYouSureYouWantTo) },
             confirmButton = {
@@ -433,7 +433,7 @@ private fun ManageSpaceScreen(
             },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.Lock,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(28.dp)
@@ -456,7 +456,7 @@ private fun ManageSpaceScreen(
                     )
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                        shape = RoundedCornerShape(6.dp)
+                        shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
                             text = "iknowwhatiamdoing", // typed back and compared: never translated  // i18n: keep (compared with what the user types)
@@ -472,7 +472,7 @@ private fun ManageSpaceScreen(
                         onValueChange = { resetPasswordInput = it },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         isError = resetPasswordInput.isNotEmpty() && !isMatch
                     )
                 }
@@ -491,7 +491,7 @@ private fun ManageSpaceScreen(
                         containerColor = MaterialTheme.colorScheme.error,
                         disabledContainerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.3f)
                     ),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.settings.manageSpaceActivity.deleteEverything, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -502,12 +502,12 @@ private fun ManageSpaceScreen(
                         showResetPasswordDialog = false
                         resetPasswordInput = ""
                     },
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.common.cancel)
                 }
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             containerColor = MaterialTheme.colorScheme.surface
         )
     }

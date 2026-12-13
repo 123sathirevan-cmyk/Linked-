@@ -86,12 +86,12 @@ fun CascadeMcpCatalogDialog(
                         Box(
                             modifier = Modifier
                                 .size(40.dp)
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(13.dp))
                                 .background(ClaudeTerracotta.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Storefront,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Store,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(22.dp)
@@ -112,7 +112,7 @@ fun CascadeMcpCatalogDialog(
                         }
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = L.common.close)
+                        Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close)
                     }
                 }
 
@@ -128,7 +128,7 @@ fun CascadeMcpCatalogDialog(
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = { Text(L.settings.cascadeMcpCatalog.searchMcpPackagesEGFirebase, fontSize = 13.sp) },
                     leadingIcon = {
-                        Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                     },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
@@ -136,12 +136,12 @@ fun CascadeMcpCatalogDialog(
                                 searchQuery = ""
                                 onSearch("")
                             }) {
-                                Icon(Icons.Default.Clear, contentDescription = L.common.clear, modifier = Modifier.size(16.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.clear, modifier = Modifier.size(16.dp))
                             }
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(16.dp)
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -208,7 +208,7 @@ private fun CascadePluginCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
         ),
@@ -241,7 +241,7 @@ private fun CascadePluginCard(
                         )
                         if (plugin.trustLevel.isNotBlank()) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(8.dp),
                                 color = GeminiBlue.copy(alpha = 0.12f)
                             ) {
                                 Text(
@@ -267,7 +267,7 @@ private fun CascadePluginCard(
                 // Install or Installed badge
                 if (isInstalled) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = QuotaGreen.copy(alpha = 0.15f),
                         border = BorderStroke(1.dp, QuotaGreen.copy(alpha = 0.4f))
                     ) {
@@ -276,7 +276,7 @@ private fun CascadePluginCard(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Icon(Icons.Default.Check, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(14.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(14.dp))
                             Text(L.common.installed, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = QuotaGreen)
                         }
                     }
@@ -284,7 +284,7 @@ private fun CascadePluginCard(
                     Button(
                         onClick = onInstall,
                         enabled = !isInstalling,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(32.dp)
@@ -292,7 +292,7 @@ private fun CascadePluginCard(
                         if (isInstalling) {
                             CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = Color.White)
                         } else {
-                            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(L.common.install, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
@@ -341,7 +341,7 @@ private fun CascadePluginCard(
                         onClick = onViewReadme,
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                     ) {
-                        Icon(Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(14.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.FileText, contentDescription = null, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(L.settings.cascadeMcpCatalog.readme, fontSize = 11.5.sp)
                     }
@@ -391,7 +391,7 @@ fun ReadmePreviewDialog(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .fillMaxHeight(0.82f),
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 8.dp
         ) {
@@ -415,7 +415,7 @@ fun ReadmePreviewDialog(
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = L.common.close)
+                        Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close)
                     }
                 }
 

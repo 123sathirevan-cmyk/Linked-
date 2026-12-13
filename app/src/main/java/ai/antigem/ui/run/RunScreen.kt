@@ -312,17 +312,17 @@ private fun PanelHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onClose) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.back, tint = AppColors.editorText)
+            Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back, tint = AppColors.editorText)
         }
         Box(
             Modifier.size(32.dp).clip(RoundedCornerShape(9.dp)).background(ClaudeTerracotta.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center
-        ) { Icon(Icons.Filled.PlayArrow, null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp)) }
+        ) { Icon(ai.antigem.ui.icons.LucideIcons.Play, null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp)) }
         Spacer(Modifier.width(8.dp))
         Text(L.common.run, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = AppColors.editorText, modifier = Modifier.semantics { heading() })
         Spacer(Modifier.width(12.dp))
         Row(
-            Modifier.clip(RoundedCornerShape(10.dp)).background(AppColors.editorBg).padding(3.dp).selectableGroup(),
+            Modifier.clip(RoundedCornerShape(13.dp)).background(AppColors.editorBg).padding(3.dp).selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             SegmentButton(L.run.screen.commands, selected = !showRuns, onClick = onShowCommands)
@@ -342,7 +342,7 @@ private fun SegmentButton(label: String, selected: Boolean, enabled: Boolean = t
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(10.dp),
         color = if (selected) ClaudeTerracotta.copy(alpha = 0.18f) else Color.Transparent,
         modifier = Modifier.semantics { role = Role.Tab; this.selected = selected }
     ) {
@@ -477,7 +477,7 @@ private fun CommandsView(
         HorizontalDivider(color = AppColors.editorBorder, thickness = 0.5.dp)
         Row(Modifier.fillMaxWidth().padding(10.dp), horizontalArrangement = Arrangement.End) {
             Button(onClick = onNew, colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)) {
-                Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.run.screen.newCommand)
+                Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.run.screen.newCommand)
             }
         }
     }
@@ -496,13 +496,13 @@ private fun FolderRow(
     Box(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 4.dp)) {
         Surface(
             onClick = { menu = true },
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = AppColors.editorPanel,
             border = BorderStroke(1.dp, AppColors.editorBorder),
             modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
         ) {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.FolderOpen, null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.FolderOpen, null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -513,7 +513,7 @@ private fun FolderRow(
                         Text(shortPath(folder), fontSize = 11.sp, color = AppColors.editorMuted, maxLines = 1, overflow = TextOverflow.Ellipsis, fontFamily = FontFamily.Monospace)
                     }
                 }
-                Icon(Icons.Filled.UnfoldMore, L.run.screen.changeFolder, tint = AppColors.editorMuted, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.ChevronsUpDown, L.run.screen.changeFolder, tint = AppColors.editorMuted, modifier = Modifier.size(20.dp))
             }
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -536,7 +536,7 @@ private fun FolderRow(
             }
             if (choices.isNotEmpty()) HorizontalDivider()
             DropdownMenuItem(
-                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) },
                 text = { Text(L.run.screen.browse) },
                 onClick = { menu = false; onBrowse() }
             )
@@ -558,15 +558,15 @@ private fun CommandRow(
     var menu by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = AppColors.editorPanel,
         border = BorderStroke(0.5.dp, AppColors.editorBorder),
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).combinedClickable(onClick = onRun, onLongClick = { menu = true }, onClickLabel = L.common.run, onLongClickLabel = L.run.screen.showOptions, role = Role.Button)
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).combinedClickable(onClick = onRun, onLongClick = { menu = true }, onClickLabel = L.common.run, onLongClickLabel = L.run.screen.showOptions, role = Role.Button)
     ) {
         Row(Modifier.padding(start = 6.dp, end = 2.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onRun) {
                 Box(Modifier.size(32.dp).clip(CircleShape).background(ClaudeTerracotta.copy(alpha = 0.15f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.PlayArrow, L.run.screen.runName(name), tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Play, L.run.screen.runName(name), tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
                 }
             }
             Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
@@ -577,11 +577,11 @@ private fun CommandRow(
                 }
             }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, L.common.more, tint = AppColors.editorMuted) }
+                IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, tint = AppColors.editorMuted) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(leadingIcon = { Icon(Icons.Outlined.Edit, null) }, text = { Text(L.common.edit) }, onClick = { menu = false; onEdit() })
-                    DropdownMenuItem(leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, text = { Text(L.run.screen.duplicate) }, onClick = { menu = false; onDuplicate() })
-                    DropdownMenuItem(leadingIcon = { Icon(Icons.Outlined.Delete, null) }, text = { Text(L.common.delete) }, onClick = { menu = false; confirmDelete = true })
+                    DropdownMenuItem(leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, null) }, text = { Text(L.common.edit) }, onClick = { menu = false; onEdit() })
+                    DropdownMenuItem(leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null) }, text = { Text(L.run.screen.duplicate) }, onClick = { menu = false; onDuplicate() })
+                    DropdownMenuItem(leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, null) }, text = { Text(L.common.delete) }, onClick = { menu = false; confirmDelete = true })
                 }
             }
         }
@@ -600,7 +600,7 @@ private fun CommandRow(
 private fun TemplateRow(t: RunTemplate, onRun: () -> Unit, onAdd: (() -> Unit)?) {
     Surface(
         onClick = onRun,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = AppColors.editorPanel,
         border = BorderStroke(0.5.dp, AppColors.editorBorder),
         modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
@@ -608,7 +608,7 @@ private fun TemplateRow(t: RunTemplate, onRun: () -> Unit, onAdd: (() -> Unit)?)
         Row(Modifier.padding(start = 6.dp, end = 2.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onRun) {
                 Box(Modifier.size(32.dp).clip(CircleShape).background(ClaudeTerracotta.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.PlayArrow, L.run.screen.runName(t.name), tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Play, L.run.screen.runName(t.name), tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
                 }
             }
             Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
@@ -622,7 +622,7 @@ private fun TemplateRow(t: RunTemplate, onRun: () -> Unit, onAdd: (() -> Unit)?)
                 }
             }
             if (onAdd != null) {
-                IconButton(onClick = onAdd) { Icon(Icons.Outlined.BookmarkAdd, L.run.screen.saveToThisProject, tint = AppColors.editorMuted) }
+                IconButton(onClick = onAdd) { Icon(ai.antigem.ui.icons.LucideIcons.BookmarkPlus, L.run.screen.saveToThisProject, tint = AppColors.editorMuted) }
             }
         }
     }
@@ -648,7 +648,7 @@ private fun FilterPill(label: String, selected: Boolean, role: Role = Role.Tab, 
 
 @Composable
 private fun Banner(text: String, color: Color) {
-    Surface(shape = RoundedCornerShape(10.dp), color = color.copy(alpha = 0.12f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+    Surface(shape = RoundedCornerShape(13.dp), color = color.copy(alpha = 0.12f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Text(text, fontSize = 12.sp, color = color, modifier = Modifier.padding(10.dp))
     }
 }
@@ -683,7 +683,7 @@ private fun CommandEditorDialog(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(23.dp),
             color = AppColors.editorBg,
             border = BorderStroke(1.dp, AppColors.editorBorder),
             modifier = Modifier.fillMaxWidth(0.94f).imePadding()
@@ -767,7 +767,7 @@ private fun RunsView(
                 val isSel = run.id == selected.id
                 Surface(
                     onClick = { onSelect(run.id) },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = if (isSel) AppColors.editorPanel else Color.Transparent,
                     border = BorderStroke(1.dp, if (isSel) ClaudeTerracotta.copy(alpha = 0.55f) else AppColors.editorBorder),
                     modifier = Modifier.semantics { role = Role.Tab; this.selected = isSel }
@@ -777,7 +777,7 @@ private fun RunsView(
                         Spacer(Modifier.width(7.dp))
                         Text(run.name, fontSize = 12.5.sp, color = AppColors.editorText, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 160.dp))
                         IconButton(onClick = { RunManager.remove(run.id) }, modifier = Modifier.size(30.dp)) {
-                            Icon(Icons.Filled.Close, if (run.status == RunStatus.RUNNING) L.run.screen.stopAndClose else L.common.close, tint = AppColors.editorMuted, modifier = Modifier.size(15.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.X, if (run.status == RunStatus.RUNNING) L.run.screen.stopAndClose else L.common.close, tint = AppColors.editorMuted, modifier = Modifier.size(15.dp))
                         }
                     }
                 }
@@ -796,15 +796,15 @@ private fun RunsView(
             }
             if (selected.status == RunStatus.RUNNING) {
                 TextButton(onClick = { RunManager.stop(selected.id) }) {
-                    Icon(Icons.Filled.Stop, null, tint = AppColors.danger, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(L.common.stop, color = AppColors.danger)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Square, null, tint = AppColors.danger, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(L.common.stop, color = AppColors.danger)
                 }
             } else {
                 IconButton(onClick = { onSendToChat(selected) }) {
-                    Icon(Icons.Outlined.ForwardToInbox, L.run.screen.sendOutputToChat, tint = if (selected.status == RunStatus.FAILED) ClaudeTerracotta else AppColors.editorMuted)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Send, L.run.screen.sendOutputToChat, tint = if (selected.status == RunStatus.FAILED) ClaudeTerracotta else AppColors.editorMuted)
                 }
             }
             IconButton(onClick = { RunManager.restart(context, selected.id) }) {
-                Icon(Icons.Filled.Refresh, L.run.screen.runAgain, tint = AppColors.editorText)
+                Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.run.screen.runAgain, tint = AppColors.editorText)
             }
         }
         if (selected.status == RunStatus.FAILED) {
@@ -814,7 +814,7 @@ private fun RunsView(
                 modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
             ) {
                 Row(Modifier.padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.ForwardToInbox, null, tint = AppColors.danger, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Send, null, tint = AppColors.danger, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.run.screen.failedSendTheOutputToThe, fontSize = 12.sp, color = AppColors.danger)
                 }
@@ -841,9 +841,9 @@ private fun RunsView(
 private fun StatusDot(status: RunStatus, modifier: Modifier = Modifier) {
     when (status) {
         RunStatus.RUNNING -> CircularProgressIndicator(modifier.semantics { contentDescription = L.common.running }, strokeWidth = 2.dp, color = ClaudeTerracotta)
-        RunStatus.SUCCEEDED -> Icon(Icons.Filled.CheckCircle, L.common.done, tint = AppColors.success, modifier = modifier)
-        RunStatus.FAILED -> Icon(Icons.Filled.Error, L.common.failed, tint = AppColors.danger, modifier = modifier)
-        RunStatus.STOPPED -> Icon(Icons.Filled.StopCircle, L.common.stopped, tint = AppColors.editorMuted, modifier = modifier)
+        RunStatus.SUCCEEDED -> Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, L.common.done, tint = AppColors.success, modifier = modifier)
+        RunStatus.FAILED -> Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, L.common.failed, tint = AppColors.danger, modifier = modifier)
+        RunStatus.STOPPED -> Icon(ai.antigem.ui.icons.LucideIcons.CircleStop, L.common.stopped, tint = AppColors.editorMuted, modifier = modifier)
     }
 }
 
@@ -913,10 +913,10 @@ private fun RunBubble(runs: List<RunEntry>, seen: Set<String>) {
                     when {
                         running > 0 -> {
                             CircularProgressIndicator(Modifier.size(44.dp), strokeWidth = 2.5.dp, color = ClaudeTerracotta)
-                            Icon(Icons.Filled.PlayArrow, L.run.screen.runsRunningcountRunning(running), tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Play, L.run.screen.runsRunningcountRunning(running), tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                         }
-                        failed -> Icon(Icons.Filled.Close, L.run.screen.aRunFailed, tint = AppColors.danger, modifier = Modifier.size(26.dp))
-                        else -> Icon(Icons.Filled.Check, L.run.screen.runsFinished, tint = AppColors.success, modifier = Modifier.size(26.dp))
+                        failed -> Icon(ai.antigem.ui.icons.LucideIcons.X, L.run.screen.aRunFailed, tint = AppColors.danger, modifier = Modifier.size(26.dp))
+                        else -> Icon(ai.antigem.ui.icons.LucideIcons.Check, L.run.screen.runsFinished, tint = AppColors.success, modifier = Modifier.size(26.dp))
                     }
                 }
             }

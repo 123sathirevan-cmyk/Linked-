@@ -111,7 +111,7 @@ fun FileDetailsDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
             modifier = Modifier
@@ -135,12 +135,12 @@ fun FileDetailsDialog(
                             .background(
                                 if (isDir) MaterialTheme.colorScheme.secondaryContainer
                                 else MaterialTheme.colorScheme.primaryContainer,
-                                shape = RoundedCornerShape(10.dp)
+                                shape = RoundedCornerShape(13.dp)
                             ),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = if (isDir) Icons.Default.Folder else Icons.Default.InsertDriveFile,
+                            imageVector = if (isDir) ai.antigem.ui.icons.LucideIcons.Folder else ai.antigem.ui.icons.LucideIcons.File,
                             contentDescription = null,
                             tint = if (isDir) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(24.dp)
@@ -180,7 +180,7 @@ fun FileDetailsDialog(
 
                 // Detail Items
                 DetailRow(
-                    icon = Icons.Outlined.Category,
+                    icon = ai.antigem.ui.icons.LucideIcons.Shapes,
                     label = L.components.fileDetails.type,
                     value = typeName
                 )
@@ -188,11 +188,11 @@ fun FileDetailsDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 DetailRow(
-                    icon = Icons.Outlined.FolderOpen,
+                    icon = ai.antigem.ui.icons.LucideIcons.FolderOpen,
                     label = L.common.location,
                     value = path,
                     isMonospace = true,
-                    actionIcon = Icons.Default.ContentCopy,
+                    actionIcon = ai.antigem.ui.icons.LucideIcons.Copy,
                     actionDescription = L.components.fileDetails.copyPath,
                     onActionClick = {
                         if (SafeClipboard.copy(context, "File Path", path)) Toast.makeText(context, L.components.fileDetails.pathCopiedToClipboard, Toast.LENGTH_SHORT).show()
@@ -203,7 +203,7 @@ fun FileDetailsDialog(
 
                 val parentPath = remember(path) { File(path).parent ?: "/" }
                 DetailRow(
-                    icon = Icons.Outlined.DriveFileMove,
+                    icon = ai.antigem.ui.icons.LucideIcons.FolderInput,
                     label = L.components.fileDetails.parentDirectory,
                     value = parentPath,
                     isMonospace = true
@@ -221,7 +221,7 @@ fun FileDetailsDialog(
                     }
                 }
                 DetailRow(
-                    icon = Icons.Outlined.DataUsage,
+                    icon = ai.antigem.ui.icons.LucideIcons.ChartPie,
                     label = L.common.size,
                     value = sizeText
                 )
@@ -229,7 +229,7 @@ fun FileDetailsDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 DetailRow(
-                    icon = Icons.Outlined.Security,
+                    icon = ai.antigem.ui.icons.LucideIcons.ShieldCheck,
                     label = L.common.permissions,
                     value = permissionsInfo,
                     isMonospace = true
@@ -239,7 +239,7 @@ fun FileDetailsDialog(
                     Spacer(modifier = Modifier.height(10.dp))
                     val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm:ss a", Locale.getDefault()) }
                     DetailRow(
-                        icon = Icons.Outlined.Schedule,
+                        icon = ai.antigem.ui.icons.LucideIcons.Clock,
                         label = L.components.fileDetails.lastModified,
                         value = dateFormat.format(Date(resolvedModTime))
                     )
@@ -272,7 +272,7 @@ private fun DetailRow(
     onActionClick: (() -> Unit)? = null
 ) {
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(10.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
         modifier = Modifier.fillMaxWidth()
     ) {

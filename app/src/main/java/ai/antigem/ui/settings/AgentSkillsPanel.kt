@@ -282,7 +282,7 @@ fun AgentSkillsPanel(agent: AgentKind, accent: Color, onChanged: () -> Unit = {}
             }
             IconButton(onClick = { scope.launch { reload() } }, enabled = !loading) {
                 if (loading) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = accent)
-                else Icon(Icons.Outlined.Refresh, L.common.refresh)
+                else Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh)
             }
         }
         loadError?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp)) }
@@ -306,13 +306,13 @@ fun AgentSkillsPanel(agent: AgentKind, accent: Color, onChanged: () -> Unit = {}
                         Text(s.name, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         if (!s.enabled) {
                             Spacer(Modifier.width(6.dp))
-                            Surface(shape = RoundedCornerShape(6.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)) {
+                            Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)) {
                                 Text(L.common.off, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp))
                             }
                         }
                         if (s.kind == "plugin") {
                             Spacer(Modifier.width(6.dp))
-                            Surface(shape = RoundedCornerShape(6.dp), color = accent.copy(alpha = 0.15f)) {
+                            Surface(shape = RoundedCornerShape(8.dp), color = accent.copy(alpha = 0.15f)) {
                                 Text(L.settings.agentSkills.plugin, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = accent, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp))
                             }
                         }
@@ -338,8 +338,8 @@ fun AgentSkillsPanel(agent: AgentKind, accent: Color, onChanged: () -> Unit = {}
                                 .onFailure { toast(it.message ?: L.settings.agentSkills.couldNotUpdateName(s.name), ok = false) }
                             busy.remove(s.id)
                         }
-                    }) { Icon(Icons.Outlined.Refresh, L.settings.agentSkills.updateFromGithub, tint = accent) }
-                    IconButton(onClick = { confirmRemove = s }) { Icon(Icons.Outlined.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.85f)) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.settings.agentSkills.updateFromGithub, tint = accent) }
+                    IconButton(onClick = { confirmRemove = s }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = QuotaRed.copy(alpha = 0.85f)) }
                 }
             }
         }
@@ -377,7 +377,7 @@ fun AgentSkillsPanel(agent: AgentKind, accent: Color, onChanged: () -> Unit = {}
 fun AgentSkillsDialog(agent: AgentKind, accent: Color, title: String, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(23.dp), color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.88f)
         ) {
             Column(Modifier.padding(top = 12.dp)) {
@@ -452,7 +452,7 @@ fun AgyGitHubPluginDialog(accent: Color, onInstalled: () -> Unit, onDismiss: () 
                 if (failed) SetupWithAiLink(accent) { aiSetup = source.trim() to output?.lines()?.firstOrNull() }
                 output?.let {
                     Spacer(Modifier.height(10.dp))
-                    Surface(shape = RoundedCornerShape(8.dp), color = (if (failed) MaterialTheme.colorScheme.error else accent).copy(alpha = 0.08f)) {
+                    Surface(shape = RoundedCornerShape(10.dp), color = (if (failed) MaterialTheme.colorScheme.error else accent).copy(alpha = 0.08f)) {
                         Text(it, fontSize = 11.sp, fontFamily = FontFamily.Monospace, lineHeight = 14.sp,
                             color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
                             modifier = Modifier.padding(8.dp).fillMaxWidth())
@@ -472,14 +472,14 @@ fun AgyGitHubPluginDialog(accent: Color, onInstalled: () -> Unit, onDismiss: () 
 /** A slim row at the top of a list: what it adds, and a button that opens the GitHub dialog. */
 @Composable
 fun GitHubActionRow(title: String, subtitle: String, button: String, accent: Color, onClick: () -> Unit) {
-    Surface(shape = RoundedCornerShape(12.dp), color = accent.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(16.dp), color = accent.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(title, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                 Text(subtitle, fontSize = 11.sp, lineHeight = 14.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
             }
             Spacer(Modifier.width(8.dp))
-            OutlinedButton(onClick = onClick, shape = RoundedCornerShape(10.dp)) { Text(button, fontSize = 12.sp, color = accent) }
+            OutlinedButton(onClick = onClick, shape = RoundedCornerShape(13.dp)) { Text(button, fontSize = 12.sp, color = accent) }
         }
     }
 }

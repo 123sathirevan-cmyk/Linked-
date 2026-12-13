@@ -13,6 +13,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import android.app.UiModeManager
 import android.content.Context
@@ -140,6 +141,13 @@ fun GeminiTheme(
         MaterialTheme(
             colorScheme = colorScheme,
             typography = typography,
+            shapes = androidx.compose.material3.Shapes(
+                extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(13.dp),
+                small = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
+                medium = androidx.compose.foundation.shape.RoundedCornerShape(23.dp),
+                large = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+                extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(32.dp),
+            ),
             content = content
         )
     }

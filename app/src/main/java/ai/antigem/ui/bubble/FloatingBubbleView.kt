@@ -128,7 +128,7 @@ fun FloatingBubbleContent(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     Icon(
-                        imageVector = Icons.Default.AutoAwesome,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Sparkles,
                         contentDescription = L.bubble.floatingBubbleView.aiAssistantBubble,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(28.dp)

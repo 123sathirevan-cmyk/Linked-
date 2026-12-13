@@ -154,28 +154,28 @@ internal fun ApiRequestScreen(id: String?, parent: String?, prefill: JSONObject?
                 contentPadding = PaddingValues(horizontal = 14.dp), modifier = Modifier.padding(end = 2.dp)
             ) {
                 if (sending) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
-                else Icon(Icons.Outlined.Send, null, Modifier.size(16.dp))
+                else Icon(ai.antigem.ui.icons.LucideIcons.Send, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.netcap.api.send)
             }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, L.common.more, tint = AppColors.onBackground) }
+                IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, tint = AppColors.onBackground) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(L.netcap.api.rename) }, leadingIcon = { Icon(Icons.Outlined.DriveFileRenameOutline, null) },
+                    DropdownMenuItem(text = { Text(L.netcap.api.rename) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.PencilLine, null) },
                         onClick = { menu = false; askName = true })
-                    if (itemId != null) DropdownMenuItem(text = { Text(L.netcap.api.duplicate) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = {
+                    if (itemId != null) DropdownMenuItem(text = { Text(L.netcap.api.duplicate) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null) }, onClick = {
                         menu = false
                         scope.launch { netTry { ApiClient.duplicate(itemId!!) }?.let { ApiUi.reload(); host.navigate(NetDest.ApiRequest(it, null)) } }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.copyCurl) }, leadingIcon = { Icon(Icons.Outlined.Terminal, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.copyCurl) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Terminal, null) }, onClick = {
                         menu = false
                         scope.launch { copyApiCode(context, itemId, d, resultKey, "curl") }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.copyPython) }, leadingIcon = { Icon(Icons.Outlined.Code, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.copyPython) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, null) }, onClick = {
                         menu = false
                         scope.launch { copyApiCode(context, itemId, d, resultKey, "python") }
                     })
-                    if (itemId != null) DropdownMenuItem(text = { Text(L.common.delete, color = AppColors.danger) }, leadingIcon = { Icon(Icons.Outlined.Delete, null, tint = AppColors.danger) }, onClick = {
+                    if (itemId != null) DropdownMenuItem(text = { Text(L.common.delete, color = AppColors.danger) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, null, tint = AppColors.danger) }, onClick = {
                         menu = false
                         scope.launch { netTry { ApiClient.delete(itemId!!) }?.let { ApiUi.reload(); host.back() } }
                     })
@@ -279,7 +279,7 @@ private fun UrlBar(d: ApiDraft) {
         var open by remember { mutableStateOf(false) }
         Box {
             Box(
-                Modifier.clip(RoundedCornerShape(10.dp)).background(methodColor(d.method).copy(alpha = 0.15f)).clickable { open = true }
+                Modifier.clip(RoundedCornerShape(13.dp)).background(methodColor(d.method).copy(alpha = 0.15f)).clickable { open = true }
                     .padding(horizontal = 12.dp, vertical = 11.dp)
             ) { Text(d.method.ifEmpty { "GET" }, color = methodColor(d.method), fontFamily = Mono, fontWeight = FontWeight.Bold, fontSize = 13.sp) }
             DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -289,7 +289,7 @@ private fun UrlBar(d: ApiDraft) {
             }
         }
         Spacer(Modifier.width(8.dp))
-        Box(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(AppColors.fill).padding(horizontal = 10.dp, vertical = 10.dp)) {
+        Box(Modifier.weight(1f).clip(RoundedCornerShape(13.dp)).background(AppColors.fill).padding(horizontal = 10.dp, vertical = 10.dp)) {
             if (d.url.isEmpty()) Text("https://api.example.com/v1/{{path}}", color = AppColors.textSecondary, fontFamily = Mono, fontSize = 13.sp)
             BasicTextField(
                 d.url, { d.url = it.replace("\n", "") },
@@ -339,7 +339,7 @@ internal fun ApiRowsEditor(
         itemsIndexed(rows, key = { _, r -> System.identityHashCode(r) }) { _, r ->
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(r.on, { r.on = it })
-                Column(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(AppColors.fill).padding(horizontal = 8.dp, vertical = 6.dp)) {
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(AppColors.fill).padding(horizontal = 8.dp, vertical = 6.dp)) {
                     Box {
                         if (r.key.isEmpty()) Text(L.netcap.api.key, color = AppColors.textSecondary, fontFamily = Mono, fontSize = 12.5.sp)
                         BasicTextField(r.key, { r.key = it.replace("\n", "") }, singleLine = true,
@@ -359,21 +359,21 @@ internal fun ApiRowsEditor(
                 }
                 if (files) {
                     IconButton(onClick = { r.type = if (r.type == "file") "text" else "file"; if (r.type == "file" && r.file.isEmpty()) onPickFile?.invoke(r) }) {
-                        Icon(if (r.type == "file") Icons.Outlined.AttachFile else Icons.Outlined.TextFields, L.netcap.api.textOrFile,
+                        Icon(if (r.type == "file") ai.antigem.ui.icons.LucideIcons.Paperclip else ai.antigem.ui.icons.LucideIcons.Type, L.netcap.api.textOrFile,
                             tint = if (r.type == "file") AppColors.primary else AppColors.textSecondary)
                     }
                 }
                 if (secrets) {
                     IconButton(onClick = { r.secret = !r.secret }) {
-                        Icon(if (r.secret) Icons.Outlined.Lock else Icons.Outlined.LockOpen, L.netcap.api.secret,
+                        Icon(if (r.secret) ai.antigem.ui.icons.LucideIcons.Lock else ai.antigem.ui.icons.LucideIcons.LockOpen, L.netcap.api.secret,
                             tint = if (r.secret) AppColors.warning else AppColors.textSecondary)
                     }
                 }
-                IconButton(onClick = { rows.remove(r) }) { Icon(Icons.Filled.Close, L.common.remove, tint = AppColors.textSecondary) }
+                IconButton(onClick = { rows.remove(r) }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.remove, tint = AppColors.textSecondary) }
             }
         }
         item {
-            TextButton(onClick = { rows.add(ApiRow()) }) { Icon(Icons.Filled.Add, null); Spacer(Modifier.width(6.dp)); Text(addText) }
+            TextButton(onClick = { rows.add(ApiRow()) }) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, null); Spacer(Modifier.width(6.dp)); Text(addText) }
         }
     }
 }
@@ -393,7 +393,7 @@ internal fun ApiCodeEditor(fileName: String, text: String, onChange: (String) ->
         },
         update = { v -> v.applyThemeColors(theme); v.updateContentIfDifferent(text) },
         onRelease = { v -> v.onContentChangeListener = null },
-        modifier = modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp).clip(RoundedCornerShape(10.dp))
+        modifier = modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp).clip(RoundedCornerShape(13.dp))
     )
 }
 
@@ -441,7 +441,7 @@ private fun ApiBodyTab(d: ApiDraft) {
                             val p = withContext(Dispatchers.Default) { prettyMaybe(t) }
                             if (p != t) d.bodyRaw = p
                         }
-                    }) { Icon(Icons.Outlined.DataObject, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.netcap.ui.formatJson) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.Braces, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.netcap.ui.formatJson) }
                     else OutlinedTextField(d.bodyContentType, { d.bodyContentType = it.trim() }, singleLine = true, label = { Text("Content-Type") },
                         placeholder = { Text("text/plain") }, modifier = Modifier.weight(1f).padding(horizontal = 6.dp))
                     Spacer(Modifier.weight(if (d.bodyMode == "json") 1f else 0.01f))
@@ -458,7 +458,7 @@ private fun ApiBodyTab(d: ApiDraft) {
             "file" -> Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Hint(L.netcap.api.fileBodyHint)
                 OutlinedButton(onClick = { pickFor = null; picker.launch(arrayOf("*/*")) }) {
-                    Icon(Icons.Outlined.AttachFile, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.pickFile)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Paperclip, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.pickFile)
                 }
                 if (d.bodyFile.isNotEmpty()) {
                     val f = remember(d.bodyFile) { File(d.bodyFile) }
@@ -498,7 +498,7 @@ internal fun ApiAuthEditor(d: ApiDraft, folder: Boolean) {
                 textStyle = TextStyle(fontFamily = Mono, fontSize = 13.sp),
                 visualTransformation = if (secret && !show && !v.contains("{{")) androidx.compose.ui.text.input.PasswordVisualTransformation() else vars,
                 trailingIcon = if (secret) {
-                    { IconButton(onClick = { show = !show }) { Icon(if (show) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, null) } }
+                    { IconButton(onClick = { show = !show }) { Icon(if (show) ai.antigem.ui.icons.LucideIcons.EyeOff else ai.antigem.ui.icons.LucideIcons.Eye, null) } }
                 } else null
             )
         }
@@ -594,7 +594,7 @@ private fun ApiResponseTab(r: ApiClient.SendResult?, sending: Boolean) {
     val host = LocalNetHost.current
     if (r == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            if (sending) CircularProgressIndicator() else EmptyState(Icons.Outlined.Send, L.netcap.api.sendToSee)
+            if (sending) CircularProgressIndicator() else EmptyState(ai.antigem.ui.icons.LucideIcons.Send, L.netcap.api.sendToSee)
         }
         return
     }
@@ -633,7 +633,7 @@ private fun ApiResponseTab(r: ApiClient.SendResult?, sending: Boolean) {
                     if (r.tests.isEmpty()) item { Hint(L.netcap.api.noTests) }
                     itemsIndexed(r.tests) { _, t ->
                         Row(verticalAlignment = Alignment.Top) {
-                            Icon(if (t.ok) Icons.Outlined.CheckCircle else Icons.Outlined.Cancel, null,
+                            Icon(if (t.ok) ai.antigem.ui.icons.LucideIcons.CircleCheck else ai.antigem.ui.icons.LucideIcons.CircleX, null,
                                 tint = if (t.ok) AppColors.success else AppColors.danger, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Column {

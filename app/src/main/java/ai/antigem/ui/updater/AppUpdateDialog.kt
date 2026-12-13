@@ -79,7 +79,7 @@ fun AppUpdateDialog(
         )
     ) {
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             color = surfaceColor,
             tonalElevation = 6.dp,
             modifier = Modifier
@@ -87,7 +87,7 @@ fun AppUpdateDialog(
                 .padding(horizontal = 4.dp)
                 .border(
                     BorderStroke(1.dp, onSurfaceColor.copy(alpha = 0.12f)),
-                    shape = RoundedCornerShape(20.dp)
+                    shape = RoundedCornerShape(26.dp)
                 )
         ) {
             Column(
@@ -109,7 +109,7 @@ fun AppUpdateDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.RocketLaunch,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Rocket,
                             contentDescription = null,
                             tint = primaryColor,
                             modifier = Modifier.size(22.dp)
@@ -141,7 +141,7 @@ fun AppUpdateDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                         .background(surfaceVariantColor.copy(alpha = 0.5f))
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -161,7 +161,7 @@ fun AppUpdateDialog(
                             fontFamily = FontFamily.Monospace
                         )
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ArrowRight,
                             contentDescription = null,
                             tint = primaryColor,
                             modifier = Modifier
@@ -202,9 +202,9 @@ fun AppUpdateDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 160.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                         .background(changelogBg)
-                        .border(1.dp, onSurfaceColor.copy(alpha = 0.08f), RoundedCornerShape(10.dp))
+                        .border(1.dp, onSurfaceColor.copy(alpha = 0.08f), RoundedCornerShape(13.dp))
                         .drawWithContent {
                             drawContent()
                             val max = changelogScroll.maxValue
@@ -314,13 +314,13 @@ fun AppUpdateDialog(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(QuotaGreen.copy(alpha = 0.12f))
-                                .border(1.dp, QuotaGreen.copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+                                .border(1.dp, QuotaGreen.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
                                 .padding(8.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.CheckCircle,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.CircleCheck,
                                 contentDescription = null,
                                 tint = QuotaGreen,
                                 modifier = Modifier.size(16.dp)
@@ -339,13 +339,13 @@ fun AppUpdateDialog(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(QuotaRed.copy(alpha = 0.12f))
-                                .border(1.dp, QuotaRed.copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+                                .border(1.dp, QuotaRed.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
                                 .padding(8.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.ErrorOutline,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.CircleAlert,
                                 contentDescription = null,
                                 tint = QuotaRed,
                                 modifier = Modifier.size(16.dp)
@@ -385,7 +385,7 @@ fun AppUpdateDialog(
                         colors = ButtonDefaults.textButtonColors(contentColor = primaryColor)
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ExternalLink,
                             contentDescription = null, // the text next to it says GitHub
                             modifier = Modifier.size(14.dp)
                         )
@@ -433,7 +433,7 @@ fun AppUpdateDialog(
                                 containerColor = primaryColor,
                                 contentColor = Color.White
                             ),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(38.dp)
                         ) {
                             val btnText = when (downloadState) {
@@ -443,7 +443,7 @@ fun AppUpdateDialog(
                                 else -> L.common.update
                             }
                             Icon(
-                                imageVector = if (downloadState is DownloadState.Completed) Icons.Rounded.InstallMobile else Icons.Rounded.Download,
+                                imageVector = if (downloadState is DownloadState.Completed) ai.antigem.ui.icons.LucideIcons.Download else ai.antigem.ui.icons.LucideIcons.Download,
                                 contentDescription = null,
                                 modifier = Modifier.size(15.dp)
                             )

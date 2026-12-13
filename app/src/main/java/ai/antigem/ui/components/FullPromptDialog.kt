@@ -80,7 +80,7 @@ fun FullPromptDialog(prompt: String, attachmentCount: Int = 0, onDismiss: () -> 
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
             modifier = Modifier.fillMaxWidth(0.95f).widthIn(max = 720.dp).fillMaxHeight(0.88f)
@@ -91,7 +91,7 @@ fun FullPromptDialog(prompt: String, attachmentCount: Int = 0, onDismiss: () -> 
                         Text("Full prompt", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                         Text(stats, fontSize = 12.sp, color = muted)
                     }
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, contentDescription = L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close) }
                 }
                 Text(
                     "Exactly what was sent to the agent, including the parts the chat hides." +
@@ -101,7 +101,7 @@ fun FullPromptDialog(prompt: String, attachmentCount: Int = 0, onDismiss: () -> 
                 )
                 Spacer(Modifier.height(10.dp))
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     modifier = Modifier.fillMaxWidth().weight(1f).padding(end = 8.dp)
                 ) {
@@ -123,7 +123,7 @@ fun FullPromptDialog(prompt: String, attachmentCount: Int = 0, onDismiss: () -> 
                     TextButton(onClick = {
                         if (SafeClipboard.copy(context, "Full prompt", prompt)) Toast.makeText(context, "Copied the full prompt", Toast.LENGTH_SHORT).show()
                     }) {
-                        Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = null, modifier = Modifier.size(16.dp))
                         Text("Copy all", modifier = Modifier.padding(start = 6.dp))
                     }
                     TextButton(onClick = onDismiss) { Text("Close") }

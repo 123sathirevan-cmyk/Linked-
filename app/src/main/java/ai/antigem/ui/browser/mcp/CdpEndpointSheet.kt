@@ -91,7 +91,7 @@ fun CdpEndpointSheet(onDismiss: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .clickable(role = Role.Switch) { CdpEndpoint.setEnabled(context, !endpoint.enabled) }
                     .padding(vertical = 6.dp)
             ) {
@@ -114,7 +114,7 @@ fun CdpEndpointSheet(onDismiss: () -> Unit) {
                 }
             }
 
-            Surface(shape = RoundedCornerShape(12.dp), color = warning.copy(alpha = 0.12f)) {
+            Surface(shape = RoundedCornerShape(16.dp), color = warning.copy(alpha = 0.12f)) {
                 Text(L.browser.cdp.warning, fontSize = 12.sp, lineHeight = 17.sp, color = warning, modifier = Modifier.padding(12.dp))
             }
 
@@ -150,14 +150,14 @@ private fun Section(title: String) {
 @Composable
 private fun CopyRow(text: String, secret: Boolean = true) {
     val context = LocalContext.current
-    Surface(shape = RoundedCornerShape(10.dp), color = ai.antigem.theme.AppColors.fill, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(13.dp), color = ai.antigem.theme.AppColors.fill, modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 12.dp)) {
             Text(
                 text, fontSize = 12.sp, lineHeight = 16.sp, fontFamily = FontFamily.Monospace,
                 modifier = Modifier.weight(1f).padding(vertical = 8.dp)
             )
             IconButton(onClick = { SafeClipboard.copy(context, "Text", text, sensitive = secret) }) {
-                Icon(Icons.Outlined.ContentCopy, L.common.copy, Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.common.copy, Modifier.size(18.dp))
             }
         }
     }

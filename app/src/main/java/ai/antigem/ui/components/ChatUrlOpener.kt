@@ -100,12 +100,12 @@ fun ChatLinkOpenSheet(
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Language,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Globe,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp)
@@ -131,7 +131,7 @@ fun ChatLinkOpenSheet(
             Spacer(Modifier.height(14.dp))
 
             ChatLinkChoiceCard(
-                icon = Icons.Outlined.Language,
+                icon = ai.antigem.ui.icons.LucideIcons.Globe,
                 title = L.chat.linkOpener.builtInBrowser,
                 subtitle = L.chat.linkOpener.builtInBrowserDesc,
                 recommended = true,
@@ -139,7 +139,7 @@ fun ChatLinkOpenSheet(
             )
 
             ChatLinkChoiceCard(
-                icon = Icons.Outlined.OpenInBrowser,
+                icon = ai.antigem.ui.icons.LucideIcons.AppWindow,
                 title = L.chat.linkOpener.externalBrowser,
                 subtitle = L.chat.linkOpener.externalBrowserDesc,
                 recommended = false,
@@ -151,7 +151,7 @@ fun ChatLinkOpenSheet(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(13.dp))
                     .clickable { rememberChoice = !rememberChoice }
                     .semantics {
                         role = Role.Checkbox
@@ -184,7 +184,7 @@ private fun ChatLinkChoiceCard(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = if (recommended) MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
         else MaterialTheme.colorScheme.surfaceContainerLow,
         border = if (recommended) BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)) else null,
@@ -200,7 +200,7 @@ private fun ChatLinkChoiceCard(
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(tint.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {

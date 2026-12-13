@@ -72,12 +72,12 @@ fun GitHubScreen(cardBg: Color, cardBorder: BorderStroke, onOpenProject: (Projec
 
         state.message?.let { msg ->
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = (if (state.isError) MaterialTheme.colorScheme.error else QuotaGreen).copy(alpha = 0.1f)
             ) {
                 Row(Modifier.fillMaxWidth().padding(start = 14.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(msg, fontSize = 12.5.sp, color = if (state.isError) MaterialTheme.colorScheme.error else QuotaGreen, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
-                    IconButton(onClick = GitHubManager::clearMessage) { Icon(Icons.Default.Close, L.common.dismiss, Modifier.size(18.dp)) }
+                    IconButton(onClick = GitHubManager::clearMessage) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.dismiss, Modifier.size(18.dp)) }
                 }
             }
         }
@@ -110,7 +110,7 @@ fun GitHubScreen(cardBg: Color, cardBorder: BorderStroke, onOpenProject: (Projec
 private fun GitHubStatusCard(state: GitHubManager.State, cardBg: Color, cardBorder: BorderStroke) {
     val account = state.account
     val onSurfaceDim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(21.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             if (account?.avatarUrl != null) {
                 AsyncImage(
@@ -119,11 +119,11 @@ private fun GitHubStatusCard(state: GitHubManager.State, cardBg: Color, cardBord
                 )
             } else {
                 val (icon, tint) = when {
-                    state.ghInstalled == false -> Icons.Outlined.Download to Amber
-                    state.signedIn -> Icons.Outlined.AccountCircle to QuotaGreen
-                    else -> Icons.Outlined.AccountTree to onSurfaceDim
+                    state.ghInstalled == false -> ai.antigem.ui.icons.LucideIcons.Download to Amber
+                    state.signedIn -> ai.antigem.ui.icons.LucideIcons.CircleUser to QuotaGreen
+                    else -> ai.antigem.ui.icons.LucideIcons.FolderTree to onSurfaceDim
                 }
-                Box(Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
                     Icon(icon, null, tint = tint, modifier = Modifier.size(28.dp))
                 }
             }
@@ -151,7 +151,7 @@ private fun GitHubStatusCard(state: GitHubManager.State, cardBg: Color, cardBord
                 }
             }
             if (state.refreshing) CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp).semantics { contentDescription = L.common.loading }, strokeWidth = 2.dp)
-            else IconButton(onClick = { GitHubManager.refresh() }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            else IconButton(onClick = { GitHubManager.refresh() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
         }
     }
 }
@@ -173,7 +173,7 @@ private fun InstallCard(state: GitHubManager.State, cardBg: Color, cardBorder: B
             if (!state.installing) {
                 Hint("gh isn't installed in the terminal yet. This installs the gh package with pkg, so you can sign in to GitHub and use your repositories with git.")
                 Button(onClick = GitHubManager::installGh) {
-                    Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.gitHub.installGh)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.gitHub.installGh)
                 }
             } else {
                 LinearProgressIndicator(Modifier.fillMaxWidth().clip(CircleShape))
@@ -197,19 +197,19 @@ private fun SignInCard(state: GitHubManager.State, cardBg: Color, cardBorder: Bo
                 Login.Idle, is Login.Failed -> {
                     Hint(L.settings.gitHub.signInWithYourBrowserGithub)
                     if (login is Login.Failed) {
-                        Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.error.copy(alpha = 0.1f)) {
+                        Surface(shape = RoundedCornerShape(13.dp), color = MaterialTheme.colorScheme.error.copy(alpha = 0.1f)) {
                             Text(login.message, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.fillMaxWidth().padding(12.dp).semantics { liveRegion = LiveRegionMode.Polite })
                         }
                     }
                     Button(onClick = GitHubManager::startBrowserLogin) {
-                        Icon(Icons.Outlined.Login, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.gitHub.signInWithBrowser)
+                        Icon(ai.antigem.ui.icons.LucideIcons.LogIn, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.gitHub.signInWithBrowser)
                     }
                     TokenLogin()
                 }
                 Login.Starting -> Busy(L.settings.gitHub.askingGithubForASignIn) { GitHubManager.cancelLogin() }
                 is Login.WaitingForBrowser -> {
                     Text(L.settings.gitHub.yourOneTimeCode, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)) {
+                    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)) {
                         Text(
                             login.code, fontFamily = FontFamily.Monospace, fontSize = 28.sp, fontWeight = FontWeight.Bold,
                             letterSpacing = 4.sp, color = MaterialTheme.colorScheme.primary,
@@ -221,7 +221,7 @@ private fun SignInCard(state: GitHubManager.State, cardBg: Color, cardBorder: Bo
                         ai.antigem.data.security.SecretClipboard.copy(context, "GitHub code", login.code)
                         openUrl(context, login.url)
                     }, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Outlined.OpenInBrowser, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.gitHub.copyCodeOpenGithub)
+                        Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.gitHub.copyCodeOpenGithub)
                     }
                     Busy(L.settings.gitHub.waitingForYouToApproveIn) { GitHubManager.cancelLogin() }
                 }
@@ -269,7 +269,7 @@ private fun AccountCard(state: GitHubManager.State, cardBg: Color, cardBorder: B
     val context = LocalContext.current
     val account = state.account
     var confirmLogout by remember { mutableStateOf(false) }
-    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.searchableSetting(SettingsSection.GITHUB, L.common.account, keywords = "sign out logout profile")
             .fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -333,7 +333,7 @@ private fun GitSetupCard(state: GitHubManager.State, cardBg: Color, cardBorder: 
     val account = state.account
     var name by remember(state.gitUserName, account) { mutableStateOf(state.gitUserName ?: account?.name ?: account?.login.orEmpty()) }
     var email by remember(state.gitUserEmail, account) { mutableStateOf(state.gitUserEmail ?: account?.email ?: account?.noreplyEmail.orEmpty()) }
-    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.searchableSetting(SettingsSection.GITHUB, L.settings.gitHub.git, hint = L.settings.gitHub.withoutThisGitAsksForA, keywords = "credential helper https login")
             .fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(L.settings.gitHub.git, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
@@ -380,18 +380,18 @@ private fun ReposCard(state: GitHubManager.State, cardBg: Color, cardBorder: Bor
         if (q.isEmpty()) state.repos
         else state.repos.filter { it.fullName.contains(q, true) || it.description?.contains(q, true) == true || it.language?.contains(q, true) == true }
     }
-    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(if (state.reposLoaded) L.settings.gitHub.repositoriesCount(state.repos.size) else L.settings.gitHub.repositories, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).semantics { heading() })
                 if (state.reposLoading) CircularProgressIndicator(Modifier.padding(8.dp).size(18.dp).semantics { contentDescription = L.common.loading }, strokeWidth = 2.dp)
-                else IconButton(onClick = GitHubManager::loadRepos) { Icon(Icons.Outlined.Refresh, L.settings.gitHub.reloadRepositories, Modifier.size(20.dp)) }
+                else IconButton(onClick = GitHubManager::loadRepos) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.settings.gitHub.reloadRepositories, Modifier.size(20.dp)) }
             }
             state.reposError?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
             if (state.repos.isNotEmpty()) {
                 OutlinedTextField(
                     value = query, onValueChange = { query = it; shown = REPO_PAGE }, singleLine = true,
-                    placeholder = { Text(L.settings.gitHub.searchRepositories) }, leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                    placeholder = { Text(L.settings.gitHub.searchRepositories) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) },
                     modifier = Modifier.fillMaxWidth()
                 )
             } else if (state.reposLoaded && !state.reposLoading) {
@@ -418,9 +418,9 @@ private fun RepoRow(repo: GitHubManager.Repo, ownLogin: String?, onClone: () -> 
     var menu by remember { mutableStateOf(false) }
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
     Box {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { menu = true }.padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) { menu = true }.padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(if (repo.isPrivate) Icons.Outlined.Lock else Icons.Outlined.Book, null, tint = dim, modifier = Modifier.size(15.dp))
+                Icon(if (repo.isPrivate) ai.antigem.ui.icons.LucideIcons.Lock else ai.antigem.ui.icons.LucideIcons.Book, null, tint = dim, modifier = Modifier.size(15.dp))
                 Text(
                     if (repo.owner.equals(ownLogin, true)) repo.name else repo.fullName,
                     fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false)
@@ -434,11 +434,11 @@ private fun RepoRow(repo: GitHubManager.Repo, ownLogin: String?, onClone: () -> 
             if (meta.isNotEmpty()) Text(meta.joinToString("  ·  "), fontSize = 11.sp, color = dim)
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-            DropdownMenuItem(text = { Text(L.settings.gitHub.cloneAndOpen) }, leadingIcon = { Icon(Icons.Outlined.CloudDownload, null) },
+            DropdownMenuItem(text = { Text(L.settings.gitHub.cloneAndOpen) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.CloudDownload, null) },
                 onClick = { menu = false; onClone() })
-            DropdownMenuItem(text = { Text(L.settings.gitHub.openOnGithub) }, leadingIcon = { Icon(Icons.Outlined.OpenInBrowser, null) },
+            DropdownMenuItem(text = { Text(L.settings.gitHub.openOnGithub) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, null) },
                 onClick = { menu = false; openUrl(context, repo.htmlUrl) })
-            DropdownMenuItem(text = { Text(L.settings.gitHub.copyCloneUrl) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) },
+            DropdownMenuItem(text = { Text(L.settings.gitHub.copyCloneUrl) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null) },
                 onClick = { menu = false; SafeClipboard.copy(context, "Clone URL", repo.cloneUrl) })
         }
     }

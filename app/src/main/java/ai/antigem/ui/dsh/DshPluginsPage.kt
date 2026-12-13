@@ -749,7 +749,7 @@ fun DshPluginsPage(backend: ai.antigem.data.agent.dsh.DshChatBackend) {
                     fontSize = 12.sp, color = muted, modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = { scope.launch { reload() } }, enabled = !loading) {
-                    Icon(Icons.Outlined.Refresh, L.common.refresh)
+                    Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh)
                 }
             }
         }
@@ -922,7 +922,7 @@ private fun DpSection(title: String, hint: String? = null) {
 private fun DpBadge(text: String) {
     Text(
         text, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, color = DshAccent,
-        modifier = Modifier.padding(start = 6.dp).clip(RoundedCornerShape(6.dp))
+        modifier = Modifier.padding(start = 6.dp).clip(RoundedCornerShape(8.dp))
             .background(DshAccent.copy(alpha = 0.12f)).padding(horizontal = 6.dp, vertical = 1.dp)
     )
 }
@@ -967,7 +967,7 @@ private fun DpLoading(hasData: Boolean, slow: Boolean) {
 @Composable
 private fun DpRestartBanner(restarting: Boolean, onRestart: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
             .background(QuotaAmber.copy(alpha = 0.14f)).padding(14.dp)
     ) {
         Text(L.dsh.plugins.appliesWhenDeepseekHarnessRestartsIt, fontSize = 12.5.sp, lineHeight = 17.sp)
@@ -989,7 +989,7 @@ private fun DpLogBox(lines: List<String>, follow: Boolean) {
         }
     }
     Box(
-        Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(max = 220.dp).clip(RoundedCornerShape(8.dp))
+        Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(max = 220.dp).clip(RoundedCornerShape(10.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)).verticalScroll(scroll).padding(8.dp)
     ) {
         Text(
@@ -1079,7 +1079,7 @@ private fun DpInstallCard(
         inspect?.let { v ->
             val tint = if (v.ok) DshAccent else MaterialTheme.colorScheme.error
             Column(
-                Modifier.padding(top = 10.dp).fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                Modifier.padding(top = 10.dp).fillMaxWidth().clip(RoundedCornerShape(13.dp))
                     .background(tint.copy(alpha = 0.08f)).padding(10.dp)
             ) {
                 Text(
@@ -1122,7 +1122,7 @@ private fun DpBundleCard(
                 if (facts.isNotEmpty()) DpHint(facts.joinToString(" · "), maxLines = 2)
             }
             if (b.rows.isNotEmpty()) IconButton(onClick = onOpen) {
-                Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (open) L.common.collapse else L.common.expand)
+                Icon(if (open) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, if (open) L.common.collapse else L.common.expand)
             }
             when {
                 op != null -> DpProgress(op)

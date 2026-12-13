@@ -229,7 +229,7 @@ fun ChatAudioPlayer(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
@@ -263,7 +263,7 @@ fun ChatAudioPlayer(
                             label = "playPauseIcon"
                         ) { playing ->
                             Icon(
-                                imageVector = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                imageVector = if (playing) ai.antigem.ui.icons.LucideIcons.Pause else ai.antigem.ui.icons.LucideIcons.Play,
                                 contentDescription = if (playing) L.common.pause else L.components.chatAudioPlayer.play,
                                 tint = Color.White,
                                 modifier = Modifier.size(20.dp)
@@ -284,7 +284,7 @@ fun ChatAudioPlayer(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Rounded.Mic,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Mic,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(13.dp)
@@ -325,7 +325,7 @@ fun ChatAudioPlayer(
 
             // Audio Waveform Decorative Icon
             Icon(
-                imageVector = Icons.Rounded.GraphicEq,
+                imageVector = ai.antigem.ui.icons.LucideIcons.AudioLines,
                 contentDescription = null,
                 tint = if (isPlaying) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
                 modifier = Modifier.size(20.dp)

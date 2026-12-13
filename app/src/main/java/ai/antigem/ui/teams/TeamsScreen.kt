@@ -211,7 +211,7 @@ private fun TeamsHome(
         Column(Modifier.fillMaxSize()) {
             TeamsTopBar(title = L.teams.screen.teams, onBack = onClose) {
                 var menu by remember { mutableStateOf(false) }
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = L.teams.screen.more) }
+                IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.teams.screen.more) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(L.teams.screen.routines) }, onClick = { menu = false; onRoutines() })
                     DropdownMenuItem(text = { Text(L.teams.screen.importATeam) }, onClick = { menu = false; importer.launch(arrayOf("*/*")) })
@@ -262,7 +262,7 @@ private fun TeamsHome(
         if (newTask) NewTaskDialog(onDismiss = { newTask = false }, onCreated = onTask)
         ExtendedFloatingActionButton(
             onClick = { newMenu = true },
-            icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null) },
             text = { Text(if (members.isEmpty()) L.teams.screen.newMember else L.teams.screen.new) },
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)
         )
@@ -273,7 +273,7 @@ private fun TeamsHome(
 @Composable
 fun TeamsTopBar(title: String, onBack: () -> Unit, actions: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = L.teams.screen.back) }
+        IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.teams.screen.back) }
         Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         actions()
     }

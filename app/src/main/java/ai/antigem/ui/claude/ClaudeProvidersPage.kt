@@ -197,7 +197,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
     )
     // Claude Code speaks only Anthropic's API: other providers work better in OpenCode
     val oc = ai.antigem.ui.components.OpenCodeAccent
-    Surface(shape = RoundedCornerShape(12.dp), color = oc.copy(alpha = 0.08f), border = BorderStroke(1.dp, oc.copy(alpha = 0.35f))) {
+    Surface(shape = RoundedCornerShape(16.dp), color = oc.copy(alpha = 0.08f), border = BorderStroke(1.dp, oc.copy(alpha = 0.35f))) {
         Column(Modifier.padding(12.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(L.claude.providers.thirdPartyModelsWorkBetterIn, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = oc)
             Text(
@@ -208,7 +208,7 @@ fun ProvidersPage(deps: ClaudeSettingsDeps) {
     }
 
     settingsEndpoint?.let { endpoint ->
-        Surface(shape = RoundedCornerShape(12.dp), color = QuotaAmber.copy(alpha = 0.1f), border = BorderStroke(1.dp, QuotaAmber.copy(alpha = 0.4f))) {
+        Surface(shape = RoundedCornerShape(16.dp), color = QuotaAmber.copy(alpha = 0.1f), border = BorderStroke(1.dp, QuotaAmber.copy(alpha = 0.4f))) {
             Column(Modifier.padding(12.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(L.claude.providers.settingsJsonSendsEveryChatTo(endpoint), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                 Text(
@@ -344,8 +344,8 @@ private fun ProviderCard(
                 Text(p.name, fontWeight = FontWeight.Bold, fontSize = 14.5.sp)
                 Text(p.base_url, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            IconButton(onClick = onEdit) { Icon(Icons.Outlined.Edit, L.common.edit) }
-            IconButton(onClick = onDelete) { Icon(Icons.Outlined.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
+            IconButton(onClick = onEdit) { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, L.common.edit) }
+            IconButton(onClick = onDelete) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             p.api_key_hint?.let { Badge(L.claude.providers.keyValue(it)) }
@@ -377,7 +377,7 @@ private fun ProviderCard(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(enabled = !testing, onClick = onTest) {
-                Icon(Icons.Outlined.NetworkCheck, null, Modifier.size(16.dp), tint = ClaudeAccent)
+                Icon(ai.antigem.ui.icons.LucideIcons.Activity, null, Modifier.size(16.dp), tint = ClaudeAccent)
                 Spacer(Modifier.width(6.dp))
                 Text(L.claude.providers.testConnection, color = ClaudeAccent)
             }
@@ -391,16 +391,16 @@ private fun ProviderCard(
 private fun Badge(text: String) {
     Text(
         text, fontSize = 10.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)).padding(horizontal = 7.dp, vertical = 3.dp)
+        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)).padding(horizontal = 7.dp, vertical = 3.dp)
     )
 }
 
 @Composable
 private fun TestResultView(r: ClaudeProviderTestResult) {
     val color = if (r.ok) QuotaGreen else QuotaRed
-    Surface(shape = RoundedCornerShape(10.dp), color = color.copy(alpha = 0.1f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(13.dp), color = color.copy(alpha = 0.1f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.Top) {
-            Icon(if (r.ok) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null, tint = color, modifier = Modifier.size(18.dp))
+            Icon(if (r.ok) ai.antigem.ui.icons.LucideIcons.CircleCheck else ai.antigem.ui.icons.LucideIcons.CircleAlert, null, tint = color, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (r.ok) {
@@ -577,7 +577,7 @@ private fun ProviderEditor(
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
                     Text(if (isNew) L.claude.providers.addProvider else L.claude.providers.editName(initial.name), fontWeight = FontWeight.Bold, fontSize = 17.sp, modifier = Modifier.weight(1f))
                     TextButton(
                         enabled = !saving && name.isNotBlank() && baseUrl.isNotBlank() && (!isNew || key.isNotBlank()),
@@ -633,7 +633,7 @@ private fun ProviderEditor(
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = !testing && baseUrl.isNotBlank(), onClick = { runTest(models.firstOrNull()?.id ?: newModel.trim()) }) {
-                                Icon(Icons.Outlined.NetworkCheck, null, Modifier.size(16.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.Activity, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.claude.providers.testConnection)
                             }
@@ -664,7 +664,7 @@ private fun ProviderEditor(
                         val canFetch = openRouter || modelsUrl.isNotBlank()
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = canFetch && !fetching && baseUrl.isNotBlank(), onClick = { runFetch() }) {
-                                Icon(Icons.Outlined.CloudDownload, null, Modifier.size(16.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.CloudDownload, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.claude.providers.fetchTheProvidersList)
                             }
@@ -672,7 +672,7 @@ private fun ProviderEditor(
                             if (fetching) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = ClaudeAccent)
                             fetchRaw?.let { raw ->
                                 IconButton(onClick = { showRaw = true }) {
-                                    Icon(Icons.Outlined.Code, L.claude.providers.showTheRawResponse, tint = if (raw.status in 200..299) ClaudeAccent else QuotaAmber)
+                                    Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, L.claude.providers.showTheRawResponse, tint = if (raw.status in 200..299) ClaudeAccent else QuotaAmber)
                                 }
                             }
                         }
@@ -683,7 +683,7 @@ private fun ProviderEditor(
                             )
                         }
                         fetchError?.let { msg ->
-                            Surface(shape = RoundedCornerShape(10.dp), color = QuotaRed.copy(alpha = 0.1f), border = BorderStroke(1.dp, QuotaRed.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth()) {
+                            Surface(shape = RoundedCornerShape(13.dp), color = QuotaRed.copy(alpha = 0.1f), border = BorderStroke(1.dp, QuotaRed.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth()) {
                                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(L.claude.providers.couldNotFetchTheModels, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp)
                                     Text(msg, fontSize = 11.5.sp)
@@ -691,7 +691,7 @@ private fun ProviderEditor(
                             }
                         }
                         fetchNote?.let { msg ->
-                            Surface(shape = RoundedCornerShape(10.dp), color = QuotaAmber.copy(alpha = 0.1f), border = BorderStroke(1.dp, QuotaAmber.copy(alpha = 0.4f)), modifier = Modifier.fillMaxWidth()) {
+                            Surface(shape = RoundedCornerShape(13.dp), color = QuotaAmber.copy(alpha = 0.1f), border = BorderStroke(1.dp, QuotaAmber.copy(alpha = 0.4f)), modifier = Modifier.fillMaxWidth()) {
                                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(L.claude.providers.noModelsToAdd, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp)
                                     Text(msg, fontSize = 11.5.sp)
@@ -719,8 +719,8 @@ private fun ProviderEditor(
                                 TextButton(enabled = !testing, onClick = { runTest(m.id) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) {
                                     Text(L.claude.providers.test, color = ClaudeAccent, fontSize = 12.sp)
                                 }
-                                IconButton(onClick = { editingModel = m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(Icons.Outlined.Edit, L.claude.providers.editModel, Modifier.size(16.dp)) }
-                                IconButton(onClick = { models = models - m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(Icons.Outlined.Close, L.claude.providers.removeModel, Modifier.size(16.dp)) }
+                                IconButton(onClick = { editingModel = m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, L.claude.providers.editModel, Modifier.size(16.dp)) }
+                                IconButton(onClick = { models = models - m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.claude.providers.removeModel, Modifier.size(16.dp)) }
                             }
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -735,7 +735,7 @@ private fun ProviderEditor(
                                     models = models + ClaudeProviderModel(newModel.trim())
                                     newModel = ""
                                 }
-                            ) { Icon(Icons.Outlined.Add, L.claude.providers.addModel, tint = ClaudeAccent) }
+                            ) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, L.claude.providers.addModel, tint = ClaudeAccent) }
                         }
                     }
 
@@ -960,7 +960,7 @@ private fun FetchedModelsDialog(
                     items(shown, key = { it.id }) { m ->
                         val added = m.id in existing
                         Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
                                 .clickable(enabled = !added) { picked = if (m.id in picked) picked - m.id else picked + m.id }
                                 .semantics { role = Role.Checkbox; toggleableState = ToggleableState(added || m.id in picked) },
                             verticalAlignment = Alignment.CenterVertically
@@ -1008,7 +1008,7 @@ private fun ModelIdField(
             modifier = Modifier.fillMaxWidth(),
             trailingIcon = {
                 if (models.isNotEmpty()) {
-                    IconButton(onClick = { open = !open }) { Icon(Icons.Filled.ArrowDropDown, L.claude.providers.chooseFromTheProvidersModels) }
+                    IconButton(onClick = { open = !open }) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, L.claude.providers.chooseFromTheProvidersModels) }
                 }
             }
         )
@@ -1070,7 +1070,7 @@ private fun RawResponseDialog(raw: ClaudeFetchRaw, onDismiss: () -> Unit) {
                 }
                 if (raw.paging_error.isNotBlank()) Text(L.claude.providers.stoppedEarlyPagingError(raw.paging_error), fontSize = 11.sp, color = QuotaAmber)
                 Text(L.claude.providers.theBodyBelowIsTheFirst, fontSize = 10.5.sp, color = muted)
-                Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
+                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), modifier = Modifier.fillMaxWidth().heightIn(max = 300.dp)) {
                     Column(Modifier.verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState()).padding(8.dp)) {
                         Text(raw.body.ifBlank { L.claude.providers.emptyBody } + if (raw.truncated) "\n… (cut)" else "", fontSize = 10.5.sp, fontFamily = FontFamily.Monospace)
                     }
@@ -1080,7 +1080,7 @@ private fun RawResponseDialog(raw: ClaudeFetchRaw, onDismiss: () -> Unit) {
         confirmButton = {
             TextButton(onClick = {
                 if (SafeClipboard.copy(context, "Raw response", text)) Toast.makeText(context, L.common.copied, Toast.LENGTH_SHORT).show()
-            }) { Icon(Icons.Outlined.ContentCopy, null, Modifier.size(14.dp), tint = ClaudeAccent); Spacer(Modifier.width(6.dp)); Text(L.common.copy, color = ClaudeAccent) }
+            }) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null, Modifier.size(14.dp), tint = ClaudeAccent); Spacer(Modifier.width(6.dp)); Text(L.common.copy, color = ClaudeAccent) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(L.common.close) } }
     )
@@ -1101,7 +1101,7 @@ private fun SuggestField(
         OutlinedTextField(
             value, onValueChange, label = { Text(label) }, singleLine = true, placeholder = { Text(placeholder) },
             modifier = Modifier.fillMaxWidth(),
-            trailingIcon = { IconButton(onClick = { open = !open }) { Icon(Icons.Filled.ArrowDropDown, L.claude.providers.choose) } }
+            trailingIcon = { IconButton(onClick = { open = !open }) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, L.claude.providers.choose) } }
         )
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 320.dp)) {
             DropdownMenuItem(text = { Text(autoLabel, fontSize = 13.sp) }, onClick = { onValueChange(""); open = false })

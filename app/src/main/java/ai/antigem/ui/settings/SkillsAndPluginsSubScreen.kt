@@ -99,7 +99,7 @@ fun SkillsAndPluginsSubScreen(
             if (!errorMessage.isNullOrBlank()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.12f)),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.35f))
                 ) {
@@ -110,10 +110,10 @@ fun SkillsAndPluginsSubScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
                         Text(text = errorMessage, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
                         IconButton(onClick = onClearStatus, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = L.common.dismiss, modifier = Modifier.size(16.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.dismiss, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -122,7 +122,7 @@ fun SkillsAndPluginsSubScreen(
             if (!statusMessage.isNullOrBlank()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = QuotaGreen.copy(alpha = 0.12f)),
                     border = BorderStroke(1.dp, QuotaGreen.copy(alpha = 0.35f))
                 ) {
@@ -133,10 +133,10 @@ fun SkillsAndPluginsSubScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Default.CheckCircle, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(18.dp))
                         Text(text = statusMessage, fontSize = 12.5.sp, color = QuotaGreen, modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
                         IconButton(onClick = onClearStatus, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = L.common.dismiss, modifier = Modifier.size(16.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.dismiss, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -154,7 +154,7 @@ fun SkillsAndPluginsSubScreen(
                     onClick = { selectedTab = 0 },
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(Icons.Outlined.Psychology, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Brain, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text("Skills (${skills.size})", fontSize = 13.sp, fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal)
                         }
                     }
@@ -164,7 +164,7 @@ fun SkillsAndPluginsSubScreen(
                     onClick = { selectedTab = 1 },
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(Icons.Outlined.Extension, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Puzzle, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text("Plugins (${installedPlugins.size})", fontSize = 13.sp, fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal)
                         }
                     }
@@ -175,7 +175,7 @@ fun SkillsAndPluginsSubScreen(
                     modifier = Modifier.searchableSetting(SettingsSection.SKILLS_PLUGINS, L.settings.skillsAndPlugins.store, keywords = "google official plugins catalog marketplace"),
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(Icons.Outlined.Storefront, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Store, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text(L.settings.skillsAndPlugins.store, fontSize = 13.sp, fontWeight = if (selectedTab == 2) FontWeight.Bold else FontWeight.Normal)
                         }
                     }
@@ -317,24 +317,24 @@ private fun SkillsTabView(
                     onClick = { onSetScope("GLOBAL") },
                     label = { Text(L.settings.skillsAndPlugins.globalDefault, fontSize = 11.5.sp) },
                     leadingIcon = if (filterScope == "GLOBAL") {
-                        { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(14.dp)) }
+                        { Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, modifier = Modifier.size(14.dp)) }
                     } else null,
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 )
                 FilterChip(
                     selected = filterScope == "WORKSPACE",
                     onClick = { onSetScope("WORKSPACE") },
                     label = { Text(L.settings.skillsAndPlugins.projectWorkspace, fontSize = 11.5.sp) },
                     leadingIcon = if (filterScope == "WORKSPACE") {
-                        { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(14.dp)) }
+                        { Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, modifier = Modifier.size(14.dp)) }
                     } else null,
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 )
                 FilterChip(
                     selected = filterScope == "ALL",
                     onClick = { onSetScope("ALL") },
                     label = { Text(L.settings.skillsAndPlugins.all, fontSize = 11.5.sp) },
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 )
             }
 
@@ -342,7 +342,7 @@ private fun SkillsTabView(
                 if (isLoading) {
                     CircularProgressIndicator(modifier = Modifier.size(16.dp).semantics { contentDescription = L.common.loading }, strokeWidth = 2.dp, color = GeminiBlue)
                 } else {
-                    Icon(Icons.Default.Refresh, contentDescription = L.common.refresh, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = L.common.refresh, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -416,7 +416,7 @@ private fun SkillItemCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(role = Role.Button) { onClick() },
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
     ) {
@@ -443,7 +443,7 @@ private fun SkillItemCard(
                             modifier = Modifier.size(22.dp)
                         )
                     } else {
-                        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = categoryColor, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Sparkles, contentDescription = null, tint = categoryColor, modifier = Modifier.size(18.dp))
                     }
 
                     Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
@@ -484,7 +484,7 @@ private fun SkillItemCard(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(8.dp),
                     color = categoryColor.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, categoryColor.copy(alpha = 0.3f))
                 ) {
@@ -537,7 +537,7 @@ private fun SkillItemCard(
                 )
                 if (enabled != false) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(L.settings.skillsAndPlugins.viewSkillMd, fontSize = 11.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Medium)
-                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                 }
             }
         }
@@ -580,7 +580,7 @@ private fun InstalledPluginsTabView(
                 if (isLoading) {
                     CircularProgressIndicator(modifier = Modifier.size(16.dp).semantics { contentDescription = L.common.loading }, strokeWidth = 2.dp, color = GeminiBlue)
                 } else {
-                    Icon(Icons.Default.Refresh, contentDescription = L.common.refresh, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = L.common.refresh, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -671,7 +671,7 @@ private fun InstalledPluginCard(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
     ) {
@@ -696,11 +696,11 @@ private fun InstalledPluginCard(
                     Box(
                         modifier = Modifier
                             .size(36.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(GeminiBlue.copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Outlined.Extension, contentDescription = null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Puzzle, contentDescription = null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
                     }
                 }
 
@@ -745,7 +745,7 @@ private fun InstalledPluginCard(
 
                 if (plugin.isGlobal) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(8.dp),
                         color = GeminiBlue.copy(alpha = 0.12f)
                     ) {
                         Text(
@@ -781,7 +781,7 @@ private fun InstalledPluginCard(
                         )
                     } else {
                         Icon(
-                            Icons.Outlined.Delete,
+                            ai.antigem.ui.icons.LucideIcons.Trash2,
                             contentDescription = L.settings.skillsAndPlugins.deletePlugin2,
                             tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
                             modifier = Modifier.size(18.dp)
@@ -811,8 +811,8 @@ private fun InstalledPluginCard(
                             AssistChip(
                                 onClick = { onSkillClick(s.name) },
                                 label = { Text("/${s.name}", fontSize = 11.sp, fontFamily = FontFamily.Monospace) },
-                                leadingIcon = { Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(12.dp)) },
-                                shape = RoundedCornerShape(6.dp)
+                                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Sparkles, contentDescription = null, modifier = Modifier.size(12.dp)) },
+                                shape = RoundedCornerShape(8.dp)
                             )
                         }
                     }
@@ -853,7 +853,7 @@ private fun GooglePluginsStoreTabView(
                 if (isLoading) {
                     CircularProgressIndicator(modifier = Modifier.size(16.dp).semantics { contentDescription = L.common.loading }, strokeWidth = 2.dp, color = GeminiBlue)
                 } else {
-                    Icon(Icons.Default.Refresh, contentDescription = L.common.refresh, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = L.common.refresh, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -904,7 +904,7 @@ private fun GoogleCatalogPluginCard(
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
     ) {
@@ -935,7 +935,7 @@ private fun GoogleCatalogPluginCard(
                         )
                         if (p.trustLevel.isNotBlank()) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(8.dp),
                                 color = GeminiBlue.copy(alpha = 0.12f)
                             ) {
                                 Text(
@@ -960,7 +960,7 @@ private fun GoogleCatalogPluginCard(
 
                 if (isInstalled) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = QuotaGreen.copy(alpha = 0.15f),
                         border = BorderStroke(1.dp, QuotaGreen.copy(alpha = 0.4f))
                     ) {
@@ -969,7 +969,7 @@ private fun GoogleCatalogPluginCard(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Icon(Icons.Default.Check, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(14.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(14.dp))
                             Text(L.common.installed, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = QuotaGreen)
                         }
                     }
@@ -977,7 +977,7 @@ private fun GoogleCatalogPluginCard(
                     Button(
                         onClick = onInstall,
                         enabled = !isInstalling,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = GeminiBlue),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(32.dp)
@@ -985,7 +985,7 @@ private fun GoogleCatalogPluginCard(
                         if (isInstalling) {
                             CircularProgressIndicator(modifier = Modifier.size(14.dp).semantics { contentDescription = L.common.installing }, strokeWidth = 2.dp, color = Color.White)
                         } else {
-                            Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Download, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(L.common.install, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         }
@@ -1038,7 +1038,7 @@ fun SkillDetailMarkdownDialog(
             modifier = Modifier
                 .fillMaxWidth(0.94f)
                 .fillMaxHeight(0.85f),
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(26.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 8.dp
         ) {
@@ -1081,7 +1081,7 @@ fun SkillDetailMarkdownDialog(
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = L.common.close)
+                        Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close)
                     }
                 }
 

@@ -205,7 +205,7 @@ private fun SpaceList(
             Column(Modifier.fillMaxWidth().statusBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { if (searching) { searching = false; query = "" } else onClose() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.common.back)
+                        Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.common.back)
                     }
                     if (searching) {
                         LaunchedEffect(Unit) { runCatching { searchFocus.requestFocus() } }
@@ -223,9 +223,9 @@ private fun SpaceList(
                             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
                             modifier = Modifier.weight(1f).focusRequester(searchFocus).noAutofill()
                         )
-                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, contentDescription = L.common.clear) }
+                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.clear) }
                     } else {
-                        Icon(Icons.Outlined.Shield, null, tint = ClaudeTerracotta, modifier = Modifier.padding(start = 4.dp).size(20.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Shield, null, tint = ClaudeTerracotta, modifier = Modifier.padding(start = 4.dp).size(20.dp))
                         Text(
                             L.privateSpace.title,
                             fontSize = 20.sp,
@@ -233,12 +233,12 @@ private fun SpaceList(
                             maxLines = 1,
                             modifier = Modifier.weight(1f).padding(start = 8.dp).semantics { heading() }
                         )
-                        IconButton(onClick = { searching = true }) { Icon(Icons.Outlined.Search, contentDescription = L.common.search) }
+                        IconButton(onClick = { searching = true }) { Icon(ai.antigem.ui.icons.LucideIcons.Search, contentDescription = L.common.search) }
                         IconButton(onClick = { byName = !byName }) {
-                            Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = if (byName) L.privateSpace.list.sortRecent else L.privateSpace.list.sortName)
+                            Icon(ai.antigem.ui.icons.LucideIcons.ArrowDownWideNarrow, contentDescription = if (byName) L.privateSpace.list.sortRecent else L.privateSpace.list.sortName)
                         }
-                        IconButton(onClick = { PrivateSpace.lock() }) { Icon(Icons.Outlined.Lock, contentDescription = L.privateSpace.list.lockNow) }
-                        IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, contentDescription = L.common.settings) }
+                        IconButton(onClick = { PrivateSpace.lock() }) { Icon(ai.antigem.ui.icons.LucideIcons.Lock, contentDescription = L.privateSpace.list.lockNow) }
+                        IconButton(onClick = onSettings) { Icon(ai.antigem.ui.icons.LucideIcons.Settings, contentDescription = L.common.settings) }
                     }
                 }
                 Row(
@@ -253,8 +253,8 @@ private fun SpaceList(
                             onClick = { filter = f },
                             label = { Text(if (count > 0) "${f.label()} $count" else f.label()) },
                             leadingIcon = when (f) {
-                                SpaceFilter.FAVORITES -> ({ Icon(Icons.Outlined.StarOutline, null, Modifier.size(16.dp)) })
-                                SpaceFilter.TRASH -> ({ Icon(Icons.Outlined.DeleteOutline, null, Modifier.size(16.dp)) })
+                                SpaceFilter.FAVORITES -> ({ Icon(ai.antigem.ui.icons.LucideIcons.Star, null, Modifier.size(16.dp)) })
+                                SpaceFilter.TRASH -> ({ Icon(ai.antigem.ui.icons.LucideIcons.Trash, null, Modifier.size(16.dp)) })
                                 else -> null
                             }
                         )
@@ -271,7 +271,7 @@ private fun SpaceList(
             if (shown.isEmpty()) {
                 Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        if (filter == SpaceFilter.TRASH) Icons.Outlined.DeleteOutline else Icons.Outlined.Shield, null,
+                        if (filter == SpaceFilter.TRASH) ai.antigem.ui.icons.LucideIcons.Trash else ai.antigem.ui.icons.LucideIcons.Shield, null,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f), modifier = Modifier.size(56.dp)
                     )
                     Spacer(Modifier.height(12.dp))
@@ -316,7 +316,7 @@ private fun SpaceList(
             if (filter != SpaceFilter.TRASH) {
                 Box(Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(20.dp)) {
                     FloatingActionButton(onClick = { showNewMenu = true }, containerColor = ClaudeTerracotta, contentColor = Color.White) {
-                        Icon(Icons.Outlined.Add, contentDescription = L.privateSpace.list.add)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = L.privateSpace.list.add)
                     }
                     DropdownMenu(expanded = showNewMenu, onDismissRequest = { showNewMenu = false }) {
                         SpaceItemType.entries.forEach { t ->
@@ -379,10 +379,10 @@ private fun ItemRow(item: SpaceItem, onClick: () -> Unit, onCopy: (String) -> Un
     val subtitle = remember(item) { subtitleOf(item) }
     val secret = remember(item) { primarySecret(item) }
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = onClick)
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = onClick)
     ) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             TypeBadge(item.type)
@@ -400,7 +400,7 @@ private fun ItemRow(item: SpaceItem, onClick: () -> Unit, onCopy: (String) -> Un
                     )
                     if (item.favorite) {
                         Spacer(Modifier.width(4.dp))
-                        Icon(Icons.Outlined.Star, contentDescription = L.privateSpace.list.favorite, tint = Color(0xFFF59E0B), modifier = Modifier.size(14.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Star, contentDescription = L.privateSpace.list.favorite, tint = Color(0xFFF59E0B), modifier = Modifier.size(14.dp))
                     }
                 }
                 val line = when {
@@ -412,7 +412,7 @@ private fun ItemRow(item: SpaceItem, onClick: () -> Unit, onCopy: (String) -> Un
             }
             if (secret != null && !item.inTrash) {
                 IconButton(onClick = { onCopy(secret.value) }) {
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = L.privateSpace.common.copyField(fieldLabel(secret)), tint = muted, modifier = Modifier.size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = L.privateSpace.common.copyField(fieldLabel(secret)), tint = muted, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -441,20 +441,20 @@ private fun ItemViewer(id: String, onBack: () -> Unit, onEdit: (SpaceItemType) -
             if (!item.inTrash) {
                 IconButton(onClick = { PrivateSpace.toggleFavorite(item.id) }) {
                     Icon(
-                        if (item.favorite) Icons.Outlined.Star else Icons.Outlined.StarOutline,
+                        if (item.favorite) ai.antigem.ui.icons.LucideIcons.Star else ai.antigem.ui.icons.LucideIcons.Star,
                         contentDescription = if (item.favorite) L.privateSpace.item.unfavorite else L.privateSpace.item.makeFavorite,
                         tint = if (item.favorite) Color(0xFFF59E0B) else LocalContentColor.current
                     )
                 }
-                IconButton(onClick = { onEdit(item.type) }) { Icon(Icons.Outlined.Edit, contentDescription = L.common.edit) }
+                IconButton(onClick = { onEdit(item.type) }) { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, contentDescription = L.common.edit) }
             }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = L.common.more) }
+                IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.common.more) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     if (item.inTrash) {
                         DropdownMenuItem(
                             text = { Text(L.privateSpace.item.restore) },
-                            leadingIcon = { Icon(Icons.Outlined.RestoreFromTrash, null) },
+                            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, null) },
                             onClick = {
                                 menu = false
                                 PrivateSpace.restoreFromTrash(item.id)
@@ -463,7 +463,7 @@ private fun ItemViewer(id: String, onBack: () -> Unit, onEdit: (SpaceItemType) -
                         )
                         DropdownMenuItem(
                             text = { Text(L.privateSpace.item.deleteForever, color = MaterialTheme.colorScheme.error) },
-                            leadingIcon = { Icon(Icons.Outlined.DeleteForever, null, tint = MaterialTheme.colorScheme.error) },
+                            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, null, tint = MaterialTheme.colorScheme.error) },
                             onClick = {
                                 menu = false
                                 confirmDelete = true
@@ -472,7 +472,7 @@ private fun ItemViewer(id: String, onBack: () -> Unit, onEdit: (SpaceItemType) -
                     } else {
                         DropdownMenuItem(
                             text = { Text(L.privateSpace.item.moveToTrash) },
-                            leadingIcon = { Icon(Icons.Outlined.DeleteOutline, null) },
+                            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash, null) },
                             onClick = {
                                 menu = false
                                 PrivateSpace.moveToTrash(item.id)
@@ -496,7 +496,7 @@ private fun ItemViewer(id: String, onBack: () -> Unit, onEdit: (SpaceItemType) -
                     Text(typeLabel(item.type), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                 }
             }
-            if (item.inTrash) InfoCard(Icons.Outlined.DeleteOutline, L.privateSpace.item.inTrashNote, color = MaterialTheme.colorScheme.error)
+            if (item.inTrash) InfoCard(ai.antigem.ui.icons.LucideIcons.Trash, L.privateSpace.item.inTrashNote, color = MaterialTheme.colorScheme.error)
 
             item.fields.filter { it.value.isNotEmpty() }.forEach { f -> FieldView(f, onCopy = copy) }
 
@@ -507,7 +507,7 @@ private fun ItemViewer(id: String, onBack: () -> Unit, onEdit: (SpaceItemType) -
             }
             if (item.tags.isNotEmpty()) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    item.tags.forEach { t -> AssistChip(onClick = {}, label = { Text(t) }, leadingIcon = { Icon(Icons.Outlined.Sell, null, Modifier.size(14.dp)) }) }
+                    item.tags.forEach { t -> AssistChip(onClick = {}, label = { Text(t) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Tag, null, Modifier.size(14.dp)) }) }
                 }
             }
             if (item.history.isNotEmpty()) HistorySection(item.history, onCopy = copy)
@@ -540,7 +540,7 @@ private fun ItemViewer(id: String, onBack: () -> Unit, onEdit: (SpaceItemType) -
 @Composable
 private fun SectionCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
         modifier = Modifier.fillMaxWidth()
@@ -592,14 +592,14 @@ private fun FieldView(field: SpaceField, onCopy: (String) -> Unit) {
             if (field.kind.secret) {
                 IconButton(onClick = { revealed = !revealed }, modifier = Modifier.size(36.dp)) {
                     Icon(
-                        if (revealed) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                        if (revealed) ai.antigem.ui.icons.LucideIcons.EyeOff else ai.antigem.ui.icons.LucideIcons.Eye,
                         contentDescription = if (revealed) L.privateSpace.common.hideValue else L.privateSpace.common.showValue,
                         modifier = Modifier.size(20.dp)
                     )
                 }
             }
             IconButton(onClick = { onCopy(field.value) }, modifier = Modifier.size(36.dp)) {
-                Icon(Icons.Outlined.ContentCopy, contentDescription = L.privateSpace.common.copyField(label), modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = L.privateSpace.common.copyField(label), modifier = Modifier.size(20.dp))
             }
         }
         if (field.kind == SpaceFieldKind.SECRET && (field.key == "password" || field.key == null)) {
@@ -637,7 +637,7 @@ private fun TotpView(label: String, secret: String, onCopy: (String) -> Unit) {
                 }
                 Spacer(Modifier.width(6.dp))
                 IconButton(onClick = { onCopy(code.code) }) {
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = L.privateSpace.common.copyField(label))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = L.privateSpace.common.copyField(label))
                 }
             }
         }
@@ -649,7 +649,7 @@ private fun HistorySection(history: List<SpaceHistoryEntry>, onCopy: (String) ->
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
         modifier = Modifier.fillMaxWidth()
@@ -659,10 +659,10 @@ private fun HistorySection(history: List<SpaceHistoryEntry>, onCopy: (String) ->
                 Modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open }.padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.History, null, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.History, null, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(L.privateSpace.item.history(history.size), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = if (open) L.common.collapse else L.common.expand)
+                Icon(if (open) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, contentDescription = if (open) L.common.collapse else L.common.expand)
             }
             if (open) {
                 history.forEach { h ->
@@ -679,10 +679,10 @@ private fun HistorySection(history: List<SpaceHistoryEntry>, onCopy: (String) ->
                             Text(L.privateSpace.item.historyEntry(field = historyLabel(h.fieldLabel), date = dateTime(context, h.changedAt)), fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                         }
                         IconButton(onClick = { shown = !shown }, modifier = Modifier.size(36.dp)) {
-                            Icon(if (shown) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, contentDescription = if (shown) L.privateSpace.common.hideValue else L.privateSpace.common.showValue, modifier = Modifier.size(18.dp))
+                            Icon(if (shown) ai.antigem.ui.icons.LucideIcons.EyeOff else ai.antigem.ui.icons.LucideIcons.Eye, contentDescription = if (shown) L.privateSpace.common.hideValue else L.privateSpace.common.showValue, modifier = Modifier.size(18.dp))
                         }
                         IconButton(onClick = { onCopy(h.value) }, modifier = Modifier.size(36.dp)) {
-                            Icon(Icons.Outlined.ContentCopy, contentDescription = L.common.copy, modifier = Modifier.size(18.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Copy, contentDescription = L.common.copy, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -748,7 +748,7 @@ private fun ItemEditor(id: String?, type: SpaceItemType, onSaved: (String) -> Un
                 )
             }
             OutlinedButton(onClick = { addingField = true }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.Add, null, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.privateSpace.item.addField)
             }
@@ -765,7 +765,7 @@ private fun ItemEditor(id: String?, type: SpaceItemType, onSaved: (String) -> Un
                 label = { Text(L.privateSpace.item.tags) },
                 placeholder = { Text(L.privateSpace.item.tagsHint) },
                 singleLine = true,
-                leadingIcon = { Icon(Icons.Outlined.Sell, null) },
+                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Tag, null) },
                 modifier = Modifier.fillMaxWidth().noAutofill()
             )
         }
@@ -808,7 +808,7 @@ private fun FieldEditor(field: SpaceField, onChange: (SpaceField) -> Unit, onRem
     val custom = field.key == null
     val label = fieldLabel(field)
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.03f),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -831,7 +831,7 @@ private fun FieldEditor(field: SpaceField, onChange: (SpaceField) -> Unit, onRem
                     )
                 }
                 IconButton(onClick = onRemove) {
-                    Icon(Icons.Outlined.RemoveCircleOutline, contentDescription = L.privateSpace.item.removeField(label), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
+                    Icon(ai.antigem.ui.icons.LucideIcons.CircleMinus, contentDescription = L.privateSpace.item.removeField(label), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
                 }
             }
             Box(Modifier.padding(end = 6.dp)) {
@@ -843,7 +843,7 @@ private fun FieldEditor(field: SpaceField, onChange: (SpaceField) -> Unit, onRem
                         imeAction = ImeAction.Next,
                         monospace = true,
                         trailingExtra = {
-                            IconButton(onClick = onGenerate) { Icon(Icons.Outlined.Autorenew, contentDescription = L.privateSpace.gen.title) }
+                            IconButton(onClick = onGenerate) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = L.privateSpace.gen.title) }
                         }
                     )
                     field.kind == SpaceFieldKind.TOTP -> SecretField(
@@ -897,7 +897,7 @@ private fun MultilineSecretAware(field: SpaceField, label: String, onChange: (Sp
         textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace, fontSize = 13.sp),
         trailingIcon = if (field.kind.secret) ({
             IconButton(onClick = { shown = !shown }) {
-                Icon(if (shown) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, contentDescription = if (shown) L.privateSpace.common.hideValue else L.privateSpace.common.showValue)
+                Icon(if (shown) ai.antigem.ui.icons.LucideIcons.EyeOff else ai.antigem.ui.icons.LucideIcons.Eye, contentDescription = if (shown) L.privateSpace.common.hideValue else L.privateSpace.common.showValue)
             }
         }) else null,
         modifier = Modifier.fillMaxWidth().noAutofill()
@@ -923,7 +923,7 @@ private fun AddFieldDialog(onDismiss: () -> Unit, onAdd: (String, SpaceFieldKind
                 SpaceFieldKind.entries.forEach { k ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.RadioButton) { kind = k }.padding(vertical = 2.dp)
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(role = Role.RadioButton) { kind = k }.padding(vertical = 2.dp)
                     ) {
                         RadioButton(selected = kind == k, onClick = null)
                         Spacer(Modifier.width(8.dp))
@@ -953,10 +953,10 @@ internal fun GeneratorDialog(onDismiss: () -> Unit, onUse: ((String) -> Unit)?) 
         title = { Text(L.privateSpace.gen.title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(13.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), modifier = Modifier.fillMaxWidth()) {
                     Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(value, fontFamily = FontFamily.Monospace, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
-                        IconButton(onClick = { regen() }) { Icon(Icons.Outlined.Autorenew, contentDescription = L.privateSpace.gen.again) }
+                        IconButton(onClick = { regen() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = L.privateSpace.gen.again) }
                     }
                 }
                 StrengthBar(value)
@@ -985,7 +985,7 @@ internal fun GeneratorDialog(onDismiss: () -> Unit, onUse: ((String) -> Unit)?) 
 private fun GenToggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.Switch) { onChange(!checked) }.padding(vertical = 2.dp)
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(role = Role.Switch) { onChange(!checked) }.padding(vertical = 2.dp)
     ) {
         Text(label, fontSize = 14.sp, modifier = Modifier.weight(1f))
         Switch(checked = checked, onCheckedChange = null, modifier = Modifier.height(32.dp))

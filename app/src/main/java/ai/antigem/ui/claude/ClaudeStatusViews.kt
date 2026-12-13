@@ -120,7 +120,7 @@ fun ClaudeStatusBanner(
     }
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, state.dotColor.copy(alpha = 0.45f)),
         shadowElevation = 2.dp
@@ -147,7 +147,7 @@ fun ClaudeStatusBanner(
 fun ClaudeStartupNotice(text: String, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = ClaudeAccent.copy(alpha = 0.08f),
         border = BorderStroke(1.dp, ClaudeAccent.copy(alpha = 0.3f))
     ) {

@@ -116,10 +116,10 @@ private val QUICK get() = listOf(
 private fun toast(msg: String, ok: Boolean = true) = AppToastHelper.showToast(msg, if (ok) ChatToastType.SUCCESS else ChatToastType.ERROR)
 
 private fun methodIcon(m: OpenCodeAuth.Method): ImageVector = when {
-    m.isKey -> Icons.Outlined.Key
-    m.isExternal -> Icons.Outlined.Link
-    m.looksLikeDeviceCode -> Icons.Outlined.Devices
-    else -> Icons.Outlined.OpenInBrowser
+    m.isKey -> ai.antigem.ui.icons.LucideIcons.KeyRound
+    m.isExternal -> ai.antigem.ui.icons.LucideIcons.Link
+    m.looksLikeDeviceCode -> ai.antigem.ui.icons.LucideIcons.MonitorSmartphone
+    else -> ai.antigem.ui.icons.LucideIcons.AppWindow
 }
 
 private fun methodHint(m: OpenCodeAuth.Method, remote: Boolean): String = when {
@@ -164,7 +164,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
                 )
             }
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = OpenCodeAccent)
-            else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            else IconButton(onClick = { scope.launch { reload() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
         }
         error?.let { Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp)) }
 
@@ -184,7 +184,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
                 val cred = creds.firstOrNull { it.id == conn.id }
                 val active = cred?.active ?: (integ.connections.size == 1)
                 Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (active) Icons.Outlined.CheckCircle else Icons.AutoMirrored.Outlined.Login, null,
+                    Icon(if (active) ai.antigem.ui.icons.LucideIcons.CircleCheck else ai.antigem.ui.icons.LucideIcons.LogIn, null,
                         tint = if (active) OpenCodeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f), modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
@@ -236,7 +236,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
                     row.forEach { (id, title, hint) ->
                         val integ = byId.getValue(id)
                         ai.antigem.ui.settings.McpPresetTile(
-                            name = title, subtitle = hint, icon = Icons.AutoMirrored.Outlined.Login, accent = OpenCodeAccent,
+                            name = title, subtitle = hint, icon = ai.antigem.ui.icons.LucideIcons.LogIn, accent = OpenCodeAccent,
                             added = integ.connected, addedLabel = L.opencode.providers.connectedTapToAddAnother,
                             modifier = Modifier.weight(1f).fillMaxHeight()
                         ) { signingIn = integ }
@@ -249,11 +249,11 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
         Button(
             onClick = { showAll = true },
             enabled = integrations.isNotEmpty(),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(containerColor = OpenCodeAccent, contentColor = Color.White),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(Icons.Outlined.Search, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Search, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
             Text(L.opencode.providers.allValueProviders(integrations.size.takeIf { it > 0 } ?: ""))
         }
     }
@@ -304,11 +304,11 @@ private fun ModelsCard(backend: OpenCodeChatBackend) {
             val open = expanded[providerId] == true
             HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { expanded[providerId] = !open }.padding(vertical = 2.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { expanded[providerId] = !open }.padding(vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    if (open) Icons.Outlined.KeyboardArrowDown else Icons.AutoMirrored.Outlined.KeyboardArrowRight, null,
+                    if (open) ai.antigem.ui.icons.LucideIcons.ChevronDown else ai.antigem.ui.icons.LucideIcons.ChevronRight, null,
                     tint = dim, modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(6.dp))
@@ -330,8 +330,8 @@ private fun ModelsCard(backend: OpenCodeChatBackend) {
                     }
                     if (models.size > 12) {
                         OutlinedTextField(
-                            value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(12.dp),
-                            leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
+                            value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(16.dp),
+                            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null, Modifier.size(18.dp)) },
                             placeholder = { Text(L.opencode.providers.searchModelscountModels(models.size), fontSize = 13.sp) },
                             modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
                         )
@@ -375,8 +375,8 @@ private fun AllProvidersSheet(list: List<OpenCodeAuth.Integration>, onDismiss: (
             Text(L.opencode.providers.connectAProvider, fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp))
             OutlinedTextField(
-                value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(14.dp),
-                leadingIcon = { Icon(Icons.Outlined.Search, null) }, placeholder = { Text(L.opencode.providers.searchListcountProviders(list.size)) },
+                value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(18.dp),
+                leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) }, placeholder = { Text(L.opencode.providers.searchListcountProviders(list.size)) },
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(8.dp))
@@ -384,7 +384,7 @@ private fun AllProvidersSheet(list: List<OpenCodeAuth.Integration>, onDismiss: (
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
                 items(shown, key = { it.id }) { integ ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onPick(integ) }.padding(horizontal = 8.dp, vertical = 11.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { onPick(integ) }.padding(horizontal = 8.dp, vertical = 11.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {
@@ -481,13 +481,13 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                     methods.forEach { opt ->
                         Surface(
                             onClick = { method = opt; failed = null },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = ai.antigem.ui.claude.claudeCardColor(),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(OpenCodeAccent.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(36.dp).clip(RoundedCornerShape(13.dp)).background(OpenCodeAccent.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
                                     Icon(methodIcon(opt), null, tint = OpenCodeAccent, modifier = Modifier.size(19.dp))
                                 }
                                 Spacer(Modifier.width(12.dp))
@@ -510,7 +510,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                         Text(L.opencode.providers.enterThisCodeOnTheSign, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
                         Spacer(Modifier.height(6.dp))
                         Surface(
-                            shape = RoundedCornerShape(14.dp), color = OpenCodeAccent.copy(alpha = 0.1f),
+                            shape = RoundedCornerShape(18.dp), color = OpenCodeAccent.copy(alpha = 0.1f),
                             border = BorderStroke(1.dp, OpenCodeAccent.copy(alpha = 0.4f)), modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -519,7 +519,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                                 IconButton(onClick = {
                                     ai.antigem.data.security.SecretClipboard.copy(context, "Code", code)
                                     toast(L.opencode.providers.codeCopied)
-                                }) { Icon(Icons.Outlined.ContentCopy, L.opencode.providers.copyCode, tint = OpenCodeAccent) }
+                                }) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.opencode.providers.copyCode, tint = OpenCodeAccent) }
                             }
                         }
                         Spacer(Modifier.height(10.dp))
@@ -533,11 +533,11 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(a.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 .onFailure { toast(L.opencode.providers.noBrowserToOpenThePage, ok = false) }
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = OpenCodeAccent, contentColor = Color.White),
                         modifier = Modifier.fillMaxWidth().height(48.dp)
                     ) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.ExternalLink, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp))
                         Text(if (code != null) L.opencode.providers.copyCodeOpenSignInPage else L.opencode.providers.openSignInPage)
                     }
                     Spacer(Modifier.height(10.dp))
@@ -561,11 +561,11 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                                 backend.client.completeOAuth(integ.id, a.id, pasted.trim()).onFailure { failed = it.message }
                                 busy = false
                             }
-                        }, enabled = pasted.isNotBlank() && !busy, shape = RoundedCornerShape(12.dp)) { Text(L.opencode.providers.submitCode) }
+                        }, enabled = pasted.isNotBlank() && !busy, shape = RoundedCornerShape(16.dp)) { Text(L.opencode.providers.submitCode) }
                     } else if (a.returnsToLoopback && remote) {
                         // server mode: the browser lands on this phone's 127.0.0.1; its address goes to the server
                         Spacer(Modifier.height(12.dp))
-                        Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f), modifier = Modifier.fillMaxWidth()) {
+                        Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f), modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(12.dp)) {
                                 Text(L.opencode.providers.afterYouSignIn, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                                 Text(
@@ -585,7 +585,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                                             .onFailure { failed = it.message }
                                         busy = false
                                     }
-                                }, enabled = pasted.isNotBlank() && !busy, shape = RoundedCornerShape(12.dp)) { Text(L.opencode.providers.finishSignIn) }
+                                }, enabled = pasted.isNotBlank() && !busy, shape = RoundedCornerShape(16.dp)) { Text(L.opencode.providers.finishSignIn) }
                             }
                         }
                     }
@@ -649,7 +649,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                             }
                         },
                         enabled = !busy && missing == null && (!m.isKey || key.isNotBlank()),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = OpenCodeAccent, contentColor = Color.White),
                         modifier = Modifier.fillMaxWidth().height(48.dp)
                     ) {

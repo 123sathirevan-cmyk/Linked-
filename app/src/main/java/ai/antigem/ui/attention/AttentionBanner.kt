@@ -108,8 +108,8 @@ private fun BannerCard(b: AgentNotifier.Banner) {
         AgentNotifier.BannerKind.FAILED -> MaterialTheme.colorScheme.error
     }
     val icon = when (b.kind) {
-        AgentNotifier.BannerKind.NEEDS -> Icons.Rounded.NotificationsActive
-        AgentNotifier.BannerKind.DONE -> Icons.Rounded.Check
+        AgentNotifier.BannerKind.NEEDS -> ai.antigem.ui.icons.LucideIcons.BellRing
+        AgentNotifier.BannerKind.DONE -> ai.antigem.ui.icons.LucideIcons.Check
         AgentNotifier.BannerKind.FAILED -> Icons.Rounded.PriorityHigh
     }
 
@@ -119,7 +119,7 @@ private fun BannerCard(b: AgentNotifier.Banner) {
     val density = LocalDensity.current
     val flingPx = with(density) { 700.dp.toPx() }
     val pullDownPx = with(density) { 14.dp.toPx() }
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(26.dp)
 
     Surface(
         shape = shape,
@@ -211,7 +211,7 @@ private fun BannerCard(b: AgentNotifier.Banner) {
                         )
                     }
                     IconButton(onClick = { AgentNotifier.dismissBanner() }) {
-                        Icon(Icons.Default.Close, contentDescription = L.attention.banner.dismiss, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.attention.banner.dismiss, modifier = Modifier.size(18.dp))
                     }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {

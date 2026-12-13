@@ -149,7 +149,7 @@ internal fun SaveFlowDialog(r: NetRow, session: String = "", onDismiss: () -> Un
                 fun opt(icon: ImageVector, text: String, enabled: Boolean = true, action: suspend () -> String) {
                     if (!enabled) return
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(enabled = !busy) { run(action) }.padding(vertical = 10.dp, horizontal = 4.dp),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(enabled = !busy) { run(action) }.padding(vertical = 10.dp, horizontal = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(icon, null, tint = AppColors.primary, modifier = Modifier.size(20.dp))
@@ -157,13 +157,13 @@ internal fun SaveFlowDialog(r: NetRow, session: String = "", onDismiss: () -> Un
                         Text(text, color = AppColors.onBackground, fontSize = 14.sp)
                     }
                 }
-                opt(Icons.Outlined.Upload, L.netcap.ui.saveRequest, http) { saveFlowPart(context, r.id, "request", session) }
-                opt(Icons.Outlined.Download, L.netcap.ui.saveResponse, http && r.status > 0) { saveFlowPart(context, r.id, "response", session) }
-                opt(Icons.Outlined.Description, L.netcap.ui.saveRequestBody, http && r.reqSize > 0) { saveFlowPart(context, r.id, "request_body", session) }
-                opt(Icons.Outlined.Description, L.netcap.ui.saveResponseBody, r.resSize > 0) { saveFlowPart(context, r.id, "response_body", session) }
-                opt(Icons.Outlined.DataObject, L.netcap.ui.saveHar, http) { saveFlowPart(context, r.id, "har", session) }
-                opt(Icons.Outlined.Terminal, L.netcap.ui.saveCurlScript, http) { saveFlowCode(context, r.id, "curl", session) }
-                opt(Icons.Outlined.Code, L.netcap.ui.savePythonScript, http) { saveFlowCode(context, r.id, "python", session) }
+                opt(ai.antigem.ui.icons.LucideIcons.Upload, L.netcap.ui.saveRequest, http) { saveFlowPart(context, r.id, "request", session) }
+                opt(ai.antigem.ui.icons.LucideIcons.Download, L.netcap.ui.saveResponse, http && r.status > 0) { saveFlowPart(context, r.id, "response", session) }
+                opt(ai.antigem.ui.icons.LucideIcons.FileText, L.netcap.ui.saveRequestBody, http && r.reqSize > 0) { saveFlowPart(context, r.id, "request_body", session) }
+                opt(ai.antigem.ui.icons.LucideIcons.FileText, L.netcap.ui.saveResponseBody, r.resSize > 0) { saveFlowPart(context, r.id, "response_body", session) }
+                opt(ai.antigem.ui.icons.LucideIcons.Braces, L.netcap.ui.saveHar, http) { saveFlowPart(context, r.id, "har", session) }
+                opt(ai.antigem.ui.icons.LucideIcons.Terminal, L.netcap.ui.saveCurlScript, http) { saveFlowCode(context, r.id, "curl", session) }
+                opt(ai.antigem.ui.icons.LucideIcons.CodeXml, L.netcap.ui.savePythonScript, http) { saveFlowCode(context, r.id, "python", session) }
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp))
             }
         },
@@ -222,7 +222,7 @@ internal fun EditsCard(flowId: Long) {
                     }
                 }
             }) {
-                Icon(Icons.Outlined.Rule, null, Modifier.size(16.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.ListChecks, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.netcap.ui.saveAsRule)
             }
@@ -259,11 +259,11 @@ internal fun HostsScreen() {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Hint(L.netcap.ui.hostsHint) }
             item { NewRowButton(L.netcap.ui.addHost) { editing = -1 to HostEntry("", "", true) } }
-            if (l.isEmpty()) item { EmptyState(Icons.Outlined.Dns, L.netcap.ui.noHosts) }
+            if (l.isEmpty()) item { EmptyState(ai.antigem.ui.icons.LucideIcons.Server, L.netcap.ui.noHosts) }
             items(l.size) { i ->
                 val e = l[i]
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppColors.card).clickable { editing = i to e }
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(AppColors.card).clickable { editing = i to e }
                         .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -272,7 +272,7 @@ internal fun HostsScreen() {
                         Text("→ ${e.ip}", color = AppColors.textSecondary, fontFamily = Mono, fontSize = 12.5.sp)
                     }
                     Switch(e.on, { on -> save(l.toMutableList().also { it[i] = e.copy(on = on) }) })
-                    IconButton(onClick = { save(l.toMutableList().also { it.removeAt(i) }) }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+                    IconButton(onClick = { save(l.toMutableList().also { it.removeAt(i) }) }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = AppColors.danger) }
                 }
             }
         }
@@ -338,7 +338,7 @@ internal fun ConditionsScreen() {
             @Composable
             fun option(id: String, detail: String?, onClick: () -> Unit) {
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (active == id) AppColors.primary.copy(alpha = 0.12f) else AppColors.card)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (active == id) AppColors.primary.copy(alpha = 0.12f) else AppColors.card)
                         .clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -442,7 +442,7 @@ internal fun PrivacyScreen() {
                 }
             }
             val apps = report?.optJSONArray("apps").objects()
-            if (report != null && apps.isEmpty()) item { EmptyState(Icons.Outlined.Shield, L.netcap.ui.privacyNothing) }
+            if (report != null && apps.isEmpty()) item { EmptyState(ai.antigem.ui.icons.LucideIcons.Shield, L.netcap.ui.privacyNothing) }
             items(apps, key = { it.optString("app") }) { a -> PrivacyApp(a) }
             item { Spacer(Modifier.height(LIST_BOTTOM)) }
         }
@@ -470,7 +470,7 @@ private fun PrivacyApp(a: JSONObject) {
             val color = when (sev) { "high" -> AppColors.danger; "medium" -> AppColors.warning; else -> AppColors.textSecondary }
             val flows = f.optJSONArray("flows")
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp))
                     .clickable(enabled = (flows?.length() ?: 0) > 0) { flows?.optLong(0)?.let { host.navigate(NetDest.Detail(it)) } }
                     .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.Top
@@ -516,10 +516,10 @@ internal fun ApiFlowMenu(r: NetRow, session: String, onDismiss: () -> Unit) {
                 Text(text, color = AppColors.onBackground, fontSize = 14.5.sp)
             }
         }
-        item(Icons.Outlined.Link, L.netcap.ui.copyUrl) { copyText(context, "URL", r.url) }
-        item(Icons.Outlined.Terminal, L.netcap.ui.copyCurl) { copyFlowCode(context, r.id, "curl", session) }
-        item(Icons.Outlined.Code, L.netcap.ui.copyPython) { copyFlowCode(context, r.id, "python", session) }
-        item(Icons.Outlined.Download, L.netcap.ui.saveToDownloads, close = false) { save = true }
+        item(ai.antigem.ui.icons.LucideIcons.Link, L.netcap.ui.copyUrl) { copyText(context, "URL", r.url) }
+        item(ai.antigem.ui.icons.LucideIcons.Terminal, L.netcap.ui.copyCurl) { copyFlowCode(context, r.id, "curl", session) }
+        item(ai.antigem.ui.icons.LucideIcons.CodeXml, L.netcap.ui.copyPython) { copyFlowCode(context, r.id, "python", session) }
+        item(ai.antigem.ui.icons.LucideIcons.Download, L.netcap.ui.saveToDownloads, close = false) { save = true }
         Spacer(Modifier.height(24.dp))
     }
 }

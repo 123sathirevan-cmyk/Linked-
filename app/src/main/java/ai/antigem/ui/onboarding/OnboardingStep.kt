@@ -129,7 +129,7 @@ fun OnboardingStepScreen(
                     Button(
                         onClick = onPrimary,
                         enabled = primaryEnabled,
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(21.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White),
                         modifier = Modifier.fillMaxWidth().height(52.dp)
                     ) { Text(primaryLabel, fontSize = 15.5.sp, fontWeight = FontWeight.SemiBold) }

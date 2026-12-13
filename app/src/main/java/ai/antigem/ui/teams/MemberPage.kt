@@ -89,7 +89,7 @@ fun MemberPage(
         Column(Modifier.fillMaxSize()) {
             TeamsTopBar(title = m.name, onBack = onBack) {
                 var menu by remember { mutableStateOf(false) }
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = L.teams.member.more) }
+                IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.teams.member.more) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(L.teams.member.edit) }, onClick = { menu = false; onEdit() })
                     DropdownMenuItem(text = { Text(L.teams.member.praise) }, onClick = {
@@ -144,7 +144,7 @@ fun MemberPage(
         }
         ExtendedFloatingActionButton(
             onClick = { onNewChat(m) },
-            icon = { Icon(Icons.AutoMirrored.Outlined.Chat, contentDescription = null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.MessageCircle, contentDescription = null) },
             text = { Text(L.teams.member.message) },
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)
         )

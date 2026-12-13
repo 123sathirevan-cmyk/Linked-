@@ -69,9 +69,9 @@ private fun lastUsedText(pc: PairedPc): String {
 }
 
 private fun osIcon(os: String) = when (os) {
-    "darwin" -> Icons.Outlined.LaptopMac
-    "win32" -> Icons.Outlined.DesktopWindows
-    else -> Icons.Outlined.Computer
+    "darwin" -> ai.antigem.ui.icons.LucideIcons.Laptop
+    "win32" -> ai.antigem.ui.icons.LucideIcons.Monitor
+    else -> ai.antigem.ui.icons.LucideIcons.Monitor
 }
 
 /** Asks before switching (the app reopens) and switches. */
@@ -83,7 +83,7 @@ private fun SwitchConfirm(target: PairedPc?, onDismiss: () -> Unit) {
     val back = PcConnect.ownModeLabel()
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(if (target != null) osIcon(target.os) else Icons.Outlined.PhoneAndroid, null, tint = PcAccent) },
+        icon = { Icon(if (target != null) osIcon(target.os) else ai.antigem.ui.icons.LucideIcons.Smartphone, null, tint = PcAccent) },
         title = { Text(if (target != null) "Use ${target.name}?" else "$back?", fontWeight = FontWeight.Bold, fontSize = 17.sp) },
         text = {
             Text(
@@ -137,8 +137,8 @@ fun ConnectPcScreen(cardBg: Color, cardBorder: BorderStroke) {
                     keywords = "vscode computer desktop remote ssh"
                 ).toggleRowSemantics(enabled, onToggleEnabled)
             ) {
-                Box(Modifier.size(38.dp).background(PcAccent.copy(alpha = 0.14f), RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Computer, null, tint = PcAccent, modifier = Modifier.size(22.dp))
+                Box(Modifier.size(38.dp).background(PcAccent.copy(alpha = 0.14f), RoundedCornerShape(13.dp)), contentAlignment = Alignment.Center) {
+                    Icon(ai.antigem.ui.icons.LucideIcons.Monitor, null, tint = PcAccent, modifier = Modifier.size(22.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
@@ -189,7 +189,7 @@ fun ConnectPcScreen(cardBg: Color, cardBorder: BorderStroke) {
                     onClick = { showAdd = true },
                     modifier = Modifier.searchableSetting(SettingsSection.CONNECT_PC, L.pc.connectPc.addAPc, keywords = "pair new computer code").fillMaxWidth()
                 ) {
-                    Icon(Icons.Outlined.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.pc.connectPc.addAPc)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.pc.connectPc.addAPc)
                 }
             }
 
@@ -238,7 +238,7 @@ fun ConnectPcScreen(cardBg: Color, cardBorder: BorderStroke) {
         val inUse = pc.id == active?.id
         AlertDialog(
             onDismissRequest = { removing = null },
-            icon = { Icon(Icons.Outlined.DeleteOutline, null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash, null, tint = MaterialTheme.colorScheme.error) },
             title = { Text("Remove ${pc.name}?", fontWeight = FontWeight.Bold, fontSize = 17.sp) },
             text = {
                 Text(
@@ -262,7 +262,7 @@ fun ConnectPcScreen(cardBg: Color, cardBorder: BorderStroke) {
 private fun PcRow(pc: PairedPc, inUse: Boolean, reachable: Boolean?, onConnect: () -> Unit, onRename: () -> Unit, onRemove: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = if (inUse) QuotaGreen.copy(alpha = 0.08f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.04f),
         border = if (inUse) BorderStroke(1.dp, QuotaGreen.copy(alpha = 0.4f)) else null
     ) {
@@ -288,10 +288,10 @@ private fun PcRow(pc: PairedPc, inUse: Boolean, reachable: Boolean?, onConnect: 
             }
             if (!inUse) TextButton(onClick = onConnect) { Text(L.common.connect) }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, L.common.more, Modifier.size(20.dp)) }
+                IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, Modifier.size(20.dp)) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(L.common.rename) }, leadingIcon = { Icon(Icons.Outlined.Edit, null) }, onClick = { menu = false; onRename() })
-                    DropdownMenuItem(text = { Text(L.common.remove) }, leadingIcon = { Icon(Icons.Outlined.DeleteOutline, null) }, onClick = { menu = false; onRemove() })
+                    DropdownMenuItem(text = { Text(L.common.rename) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, null) }, onClick = { menu = false; onRename() })
+                    DropdownMenuItem(text = { Text(L.common.remove) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash, null) }, onClick = { menu = false; onRemove() })
                 }
             }
         }
@@ -317,13 +317,13 @@ fun AddPcDialog(onDismiss: () -> Unit, onConnect: (PairedPc) -> Unit) {
     var step by remember { mutableStateOf<AddStep>(AddStep.Pick) }
 
     Dialog(onDismissRequest = { if (step !is AddStep.Working) onDismiss() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth(0.94f).heightIn(max = 620.dp), tonalElevation = 6.dp) {
+        Surface(shape = RoundedCornerShape(26.dp), modifier = Modifier.fillMaxWidth(0.94f).heightIn(max = 620.dp), tonalElevation = 6.dp) {
             Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Computer, null, tint = PcAccent)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Monitor, null, tint = PcAccent)
                     Spacer(Modifier.width(10.dp))
                     Text(L.pc.connectPc.addAPc, fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
-                    if (step !is AddStep.Working) IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
+                    if (step !is AddStep.Working) IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
                 }
                 when (val s = step) {
                     AddStep.Pick -> PickPc { name, host, port -> step = AddStep.Code(name, host, port) }
@@ -348,7 +348,7 @@ fun AddPcDialog(onDismiss: () -> Unit, onConnect: (PairedPc) -> Unit) {
                     }
                     is AddStep.Done -> {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Outlined.CheckCircle, null, tint = QuotaGreen)
+                            Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, null, tint = QuotaGreen)
                             Spacer(Modifier.width(8.dp))
                             Text(L.pc.connectPc.pairedWithName(s.pc.name), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                         }
@@ -359,7 +359,7 @@ fun AddPcDialog(onDismiss: () -> Unit, onConnect: (PairedPc) -> Unit) {
                         }
                     }
                     is AddStep.Failed -> {
-                        Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.error.copy(alpha = 0.1f)) {
+                        Surface(shape = RoundedCornerShape(13.dp), color = MaterialTheme.colorScheme.error.copy(alpha = 0.1f)) {
                             Text(s.message, fontSize = 13.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(12.dp))
                         }
                         if (s.pairedPc != null) Hint(L.pc.connectPc.nameIsSavedFixTheSsh(s.pairedPc.name))
@@ -400,7 +400,7 @@ private fun PickPc(onPick: (name: String, host: String, port: Int) -> Unit) {
     }
     nearby.forEach { pc ->
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
             modifier = Modifier.fillMaxWidth().clickable { onPick(pc.name, pc.host, pc.port) }
         ) {
@@ -411,7 +411,7 @@ private fun PickPc(onPick: (name: String, host: String, port: Int) -> Unit) {
                     Text(pc.name, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     Text(pc.host, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                 }
-                Icon(Icons.Outlined.ChevronRight, null)
+                Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null)
             }
         }
     }
@@ -485,10 +485,10 @@ fun PcDrawerButton(onClick: () -> Unit) {
         ssh.connected -> QuotaGreen
         else -> ai.antigem.theme.AppColors.warning
     }
-    Surface(onClick = onClick, shape = RoundedCornerShape(8.dp), color = Color.Transparent, modifier = Modifier.padding(end = 4.dp)) {
+    Surface(onClick = onClick, shape = RoundedCornerShape(10.dp), color = Color.Transparent, modifier = Modifier.padding(end = 4.dp)) {
         Box {
             Icon(
-                Icons.Outlined.Computer,
+                ai.antigem.ui.icons.LucideIcons.Monitor,
                 contentDescription = if (!inUse) L.pc.connectPc.connectToPc else if (ssh.connected) L.pc.connectPc.pcConnected else L.pc.connectPc.pcNotReachable,
                 tint = color,
                 modifier = Modifier.padding(8.dp).size(20.dp)
@@ -598,7 +598,7 @@ fun PcQuickSheet(onDismiss: () -> Unit, onManage: () -> Unit) {
             pcs.forEach { pc ->
                 val inUse = pc.id == active?.id
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = if (inUse) QuotaGreen.copy(alpha = 0.08f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
                     modifier = Modifier.fillMaxWidth().clickable(enabled = !inUse) { switchTarget = pc }
                 ) {
@@ -625,10 +625,10 @@ fun PcQuickSheet(onDismiss: () -> Unit, onManage: () -> Unit) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = { showAdd = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Outlined.Add, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.pc.connectPc.addPc)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.pc.connectPc.addPc)
                 }
                 if (active != null) OutlinedButton(onClick = { switchBack = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Outlined.PhoneAndroid, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Smartphone, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
                     Text(PcConnect.ownModeLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -651,7 +651,7 @@ fun PcServersNotice(cardBg: Color, cardBorder: BorderStroke, onOpenConnectPc: ()
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Card(cardBg, cardBorder) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Computer, null, tint = QuotaGreen)
+                Icon(ai.antigem.ui.icons.LucideIcons.Monitor, null, tint = QuotaGreen)
                 Spacer(Modifier.width(10.dp))
                 Text(L.pc.connectPc.connectedToValue(active?.name ?: L.pc.connectPc.aPc), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             }
@@ -669,7 +669,7 @@ fun PcServersNotice(cardBg: Color, cardBorder: BorderStroke, onOpenConnectPc: ()
 
 @Composable
 private fun Card(cardBg: Color, cardBorder: BorderStroke, content: @Composable ColumnScope.() -> Unit) {
-    Surface(shape = RoundedCornerShape(16.dp), color = cardBg, border = cardBorder) {
+    Surface(shape = RoundedCornerShape(21.dp), color = cardBg, border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
     }
 }

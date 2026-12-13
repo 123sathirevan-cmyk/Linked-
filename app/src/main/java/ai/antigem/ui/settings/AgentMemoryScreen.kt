@@ -52,15 +52,15 @@ fun AgentMemoryEntryRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val enabled by AgentMemory.enabled.collectAsState()
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Outlined.Memory, null, tint = MaterialTheme.colorScheme.primary) }
+            ) { Icon(ai.antigem.ui.icons.LucideIcons.Cpu, null, tint = MaterialTheme.colorScheme.primary) }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(L.settings.agentMemory.agentMemoryHistory, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -70,7 +70,7 @@ fun AgentMemoryEntryRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -134,7 +134,7 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
 
     Column(Modifier.fillMaxSize().bouncyVerticalScroll(rememberScrollState()).padding(16.dp)) {
         // ----- master switch -----
-        Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+        Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
                 Row(Modifier.searchableSetting(
                     SettingsSection.AGENT_MEMORY, L.settings.agentMemory.agentMemory, hint = L.settings.agentMemory.sharedByEveryAgent, keywords = "remember notes enable"
@@ -168,12 +168,12 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
                 fontSize = 12.sp, lineHeight = 16.sp, color = muted
             )
             Spacer(Modifier.height(10.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 4.dp)) {
                     AgentKind.entries.forEach { agent ->
                         val on = agent in agents
                         Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { AgentMemory.setAgent(agent, !on) }.semantics { role = Role.Switch; toggleableState = ToggleableState(on) }.padding(vertical = 2.dp),
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { AgentMemory.setAgent(agent, !on) }.semantics { role = Role.Switch; toggleableState = ToggleableState(on) }.padding(vertical = 2.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(agent.label(), fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
@@ -185,7 +185,7 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
 
             // ----- how many are listed -----
             Spacer(Modifier.height(12.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.searchableSetting(SettingsSection.AGENT_MEMORY, L.settings.agentMemory.memoriesListedPerChat, hint = L.settings.agentMemory.memoriesSetToAlwaysAreAlways, keywords = "limit count number")
                     .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -196,21 +196,21 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
                         )
                     }
                     IconButton(onClick = { AgentMemory.setListLimit(listLimit - 1) }, enabled = listLimit > 0) {
-                        Icon(Icons.Outlined.Remove, L.settings.agentMemory.fewer)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Minus, L.settings.agentMemory.fewer)
                     }
                     Text(
                         "$listLimit", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
                         modifier = Modifier.widthIn(min = 26.dp)
                     )
                     IconButton(onClick = { AgentMemory.setListLimit(listLimit + 1) }, enabled = listLimit < AgentMemory.MAX_LIST_LIMIT) {
-                        Icon(Icons.Outlined.Add, L.common.more)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Plus, L.common.more)
                     }
                 }
             }
 
             // ----- chat history -----
             Spacer(Modifier.height(12.dp))
-            Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(21.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.searchableSetting(
                     SettingsSection.AGENT_MEMORY, L.settings.agentMemory.saveChatHistory, hint = L.settings.agentMemory.aCleanedCopyOfEveryChat, keywords = "history save chats"
                 ).padding(14.dp).toggleRowSemantics(saveHistory, { AgentMemory.setSaveHistory(it) }), verticalAlignment = Alignment.CenterVertically) {
@@ -229,7 +229,7 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
                 Spacer(Modifier.height(12.dp))
                 Surface(
                     onClick = onOpenHistory,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(21.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -238,7 +238,7 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
                             Text(L.settings.agentMemory.savedChats, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                             Text(L.settings.agentMemory.readEditOrRemoveTheChat, fontSize = 12.sp, lineHeight = 16.sp, color = muted)
                         }
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = muted)
+                        Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = muted)
                     }
                 }
             }
@@ -256,7 +256,7 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
             }
             if (loading || searching) CircularProgressIndicator(Modifier.padding(end = 12.dp).size(18.dp), strokeWidth = 2.dp)
             FilledTonalButton(onClick = { editing = MemoryBridgeClient.Memory() }) {
-                Icon(Icons.Outlined.Add, null, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.common.add)
             }
@@ -265,8 +265,8 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
             placeholder = { Text(L.settings.agentMemory.searchMemoriesAndPastChats) },
-            leadingIcon = { Icon(Icons.Outlined.Search, null) },
-            trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, L.common.clear) } }) else null,
+            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) },
+            trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { query = "" }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.clear) } }) else null,
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(4.dp))
@@ -381,7 +381,7 @@ private fun MemoryCard(m: MemoryBridgeClient.Memory, onClick: () -> Unit) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -411,7 +411,7 @@ private fun MemoryCard(m: MemoryBridgeClient.Memory, onClick: () -> Unit) {
 private fun HistoryCard(h: MemoryBridgeClient.HistoryHit) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -436,7 +436,7 @@ private fun MemoryChip(label: String, highlight: Boolean) {
     val c = if (highlight) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
     Text(
         label, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold, color = c, maxLines = 1, overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(c.copy(alpha = 0.13f)).padding(horizontal = 6.dp, vertical = 2.dp)
+        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(c.copy(alpha = 0.13f)).padding(horizontal = 6.dp, vertical = 2.dp)
     )
 }
 
@@ -593,7 +593,7 @@ private fun MemoryOption(title: String, subtitle: String, selected: Boolean, onS
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically

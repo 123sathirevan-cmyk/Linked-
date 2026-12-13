@@ -62,7 +62,7 @@ fun AgyTelemetryCard() {
     }
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
         modifier = Modifier.fillMaxWidth()
     ) {

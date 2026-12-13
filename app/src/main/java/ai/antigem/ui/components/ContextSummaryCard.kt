@@ -70,7 +70,7 @@ fun ActiveContextSummaryCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.25f)),
         colors = CardDefaults.cardColors(containerColor = bgColor)
     ) {
@@ -92,7 +92,7 @@ fun ActiveContextSummaryCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.PsychologyAlt,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Brain,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(15.dp)
@@ -143,7 +143,7 @@ fun ActiveContextSummaryCard(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = if (copied) Icons.Default.Check else Icons.Outlined.ContentCopy,
+                        imageVector = if (copied) ai.antigem.ui.icons.LucideIcons.Check else ai.antigem.ui.icons.LucideIcons.Copy,
                         contentDescription = L.common.copy,
                         tint = if (copied) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         modifier = Modifier.size(15.dp)
@@ -156,7 +156,7 @@ fun ActiveContextSummaryCard(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Edit,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Pencil,
                         contentDescription = L.components.contextSummaryCard.editSummary,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         modifier = Modifier.size(15.dp)
@@ -169,7 +169,7 @@ fun ActiveContextSummaryCard(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.DeleteOutline,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Trash,
                         contentDescription = L.components.contextSummaryCard.deleteSummary,
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                         modifier = Modifier.size(16.dp)
@@ -177,7 +177,7 @@ fun ActiveContextSummaryCard(
                 }
 
                 Icon(
-                    imageVector = if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                    imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                     modifier = Modifier.size(20.dp)
@@ -243,14 +243,14 @@ fun ContextSummarizeAlertBanner(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f),
         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.4f))
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Outlined.Compress,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Minimize2,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(18.dp)
@@ -328,11 +328,11 @@ fun ContextSummarizeAlertBanner(
                     onClick = onSummarizeNow,
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(32.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.AutoAwesome,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Sparkles,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp)
                     )
@@ -357,7 +357,7 @@ fun LiveSummarizingCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 6.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.8f),
         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.5f))
     ) {
@@ -417,7 +417,7 @@ fun EditSummaryDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier
                 .fillMaxWidth(0.95f)
@@ -431,7 +431,7 @@ fun EditSummaryDialog(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Outlined.EditNote,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.SquarePen,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(22.dp)
@@ -460,7 +460,7 @@ fun EditSummaryDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 18.sp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = ClaudeTerracotta,
@@ -481,7 +481,7 @@ fun EditSummaryDialog(
                     Button(
                         onClick = { onSave(editedText.trim()) },
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Text(L.components.contextSummaryCard.saveSummary)
                     }

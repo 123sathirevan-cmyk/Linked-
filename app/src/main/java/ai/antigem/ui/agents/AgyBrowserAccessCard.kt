@@ -62,7 +62,7 @@ fun AgyBrowserAccessCard(modifier: Modifier = Modifier) {
     }
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
         modifier = modifier.fillMaxWidth()
     ) {
@@ -74,7 +74,7 @@ fun AgyBrowserAccessCard(modifier: Modifier = Modifier) {
                     keywords = "web page chip proxy"
                 ).toggleRowSemantics(on, { set(it) })
             ) {
-                Icon(Icons.Outlined.Language, null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Globe, null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(L.agents.agyBrowserAccessCard.browserAccess, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 if (busy) {

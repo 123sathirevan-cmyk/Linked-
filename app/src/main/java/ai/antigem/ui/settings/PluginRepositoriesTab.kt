@@ -69,8 +69,8 @@ fun PluginRepositoriesTab(busy: Boolean, runOperation: (suspend () -> String?) -
                     Text(L.settings.pluginRepositoriesTab.hostYourOwnRepository, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
                     Text(L.settings.pluginRepositoriesTab.howToLayOutAGithub(PluginRepositories.INDEX), style = MaterialTheme.typography.bodySmall)
                 }
-                IconButton(onClick = { guide = runCatching { readBundledGuide(context) }.getOrElse { L.settings.pluginRepositoriesTab.guideNotFoundMessage(it.message) } }) { Icon(Icons.Outlined.Visibility, L.settings.pluginRepositoriesTab.viewGuide) }
-                IconButton(onClick = { scope.launch { saveToDownloads(context, "antigem-plugin-repository.md", readBundledGuide(context)) } }) { Icon(Icons.Outlined.Download, L.settings.pluginRepositoriesTab.downloadGuide) }
+                IconButton(onClick = { guide = runCatching { readBundledGuide(context) }.getOrElse { L.settings.pluginRepositoriesTab.guideNotFoundMessage(it.message) } }) { Icon(ai.antigem.ui.icons.LucideIcons.Eye, L.settings.pluginRepositoriesTab.viewGuide) }
+                IconButton(onClick = { scope.launch { saveToDownloads(context, "antigem-plugin-repository.md", readBundledGuide(context)) } }) { Icon(ai.antigem.ui.icons.LucideIcons.Download, L.settings.pluginRepositoriesTab.downloadGuide) }
             }
         }
         Card(Modifier.searchableSetting(SettingsSection.WEBVIEW_EXTENSIONS, L.settings.pluginRepositoriesTab.pluginSdkForPc, hint = L.settings.pluginRepositoriesTab.allPluginDocsAndExamplesAs, keywords = "download docs examples zip").fillMaxWidth()) {
@@ -79,7 +79,7 @@ fun PluginRepositoriesTab(busy: Boolean, runOperation: (suspend () -> String?) -
                     Text(L.settings.pluginRepositoriesTab.pluginSdkForPc, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
                     Text(L.settings.pluginRepositoriesTab.allPluginDocsAndExamplesAs, style = MaterialTheme.typography.bodySmall)
                 }
-                IconButton(onClick = { scope.launch { saveToDownloads(context, "antigem-plugin-sdk.zip", bundledSdkZip(context), "application/zip") } }) { Icon(Icons.Outlined.FolderZip, L.settings.pluginRepositoriesTab.downloadPluginSdkZip) }
+                IconButton(onClick = { scope.launch { saveToDownloads(context, "antigem-plugin-sdk.zip", bundledSdkZip(context), "application/zip") } }) { Icon(ai.antigem.ui.icons.LucideIcons.FolderArchive, L.settings.pluginRepositoriesTab.downloadPluginSdkZip) }
             }
         }
         OutlinedTextField(value = input, onValueChange = { input = it; addError = null }, label = { Text(L.settings.pluginRepositoriesTab.githubRepository) },
@@ -103,8 +103,8 @@ fun PluginRepositoriesTab(busy: Boolean, runOperation: (suspend () -> String?) -
                             if (listing?.title != null && listing.title != repo.label) Text(repo.label, style = MaterialTheme.typography.bodySmall)
                         }
                         if (repo.label in PluginRepositories.loading) CircularProgressIndicator(Modifier.size(20.dp).semantics { contentDescription = L.common.checking }, strokeWidth = 2.dp)
-                        else IconButton(onClick = { scope.launch { PluginRepositories.refresh(repo) } }) { Icon(Icons.Outlined.Refresh, L.common.checkForUpdates) }
-                        IconButton(onClick = { PluginRepositories.remove(repo) }) { Icon(Icons.Outlined.Delete, L.settings.pluginRepositoriesTab.removeRepository) }
+                        else IconButton(onClick = { scope.launch { PluginRepositories.refresh(repo) } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.checkForUpdates) }
+                        IconButton(onClick = { PluginRepositories.remove(repo) }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.settings.pluginRepositoriesTab.removeRepository) }
                     }
                     PluginRepositories.errors[repo.label]?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                     if (listing != null && listing.plugins.isEmpty()) Text(L.settings.pluginRepositoriesTab.thisRepositoryListsNoPlugins, style = MaterialTheme.typography.bodySmall)

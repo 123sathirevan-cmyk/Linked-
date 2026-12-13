@@ -52,9 +52,9 @@ fun ReaTerminalDialog(session: LocalPtySession, state: ReaManager.State, onDismi
                 }
                 when {
                     state.busy -> CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AppColors.info)
-                    message != null && state.isError -> Icon(Icons.Outlined.ErrorOutline, null, tint = AppColors.danger, modifier = Modifier.size(20.dp))
-                    message != null -> Icon(Icons.Outlined.CheckCircle, null, tint = AppColors.success, modifier = Modifier.size(20.dp))
-                    else -> Icon(Icons.Outlined.Terminal, null, tint = AppColors.editorMuted, modifier = Modifier.size(20.dp))
+                    message != null && state.isError -> Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, null, tint = AppColors.danger, modifier = Modifier.size(20.dp))
+                    message != null -> Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, null, tint = AppColors.success, modifier = Modifier.size(20.dp))
+                    else -> Icon(ai.antigem.ui.icons.LucideIcons.Terminal, null, tint = AppColors.editorMuted, modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
@@ -65,7 +65,7 @@ fun ReaTerminalDialog(session: LocalPtySession, state: ReaManager.State, onDismi
                     TextButton(onClick = ReaManager::stop) { Text(L.common.stop, color = AppColors.danger, fontWeight = FontWeight.SemiBold) }
                 }
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, L.common.close, tint = AppColors.editorText)
+                    Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close, tint = AppColors.editorText)
                 }
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {

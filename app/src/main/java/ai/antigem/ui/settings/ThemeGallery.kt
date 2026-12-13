@@ -120,7 +120,7 @@ internal fun ThemeCard(t: AppTheme, selected: Boolean, cardBg: Color, modifier: 
     val c = remember(t) { ThemeManager.resolvedColors(t).mapValues { Color(it.value.toInt()) } }
     fun col(k: String, d: Color = Color.Gray) = c[k] ?: d
     val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(18.dp)
     Column(
         modifier
             // a theme opened from Settings search
@@ -134,7 +134,7 @@ internal fun ThemeCard(t: AppTheme, selected: Boolean, cardBg: Color, modifier: 
         Box(Modifier.fillMaxWidth().height(84.dp).background(col("background")).themeCardWallpaper(t).padding(8.dp)) {
             // a card with two text lines and a button
             Column(
-                Modifier.fillMaxWidth(0.72f).clip(RoundedCornerShape(8.dp)).background(col("card", col("surface"))).padding(7.dp),
+                Modifier.fillMaxWidth(0.72f).clip(RoundedCornerShape(10.dp)).background(col("card", col("surface"))).padding(7.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Box(Modifier.fillMaxWidth(0.8f).height(5.dp).clip(RoundedCornerShape(50)).background(col("on_background")))
@@ -170,7 +170,7 @@ internal fun ThemeCard(t: AppTheme, selected: Boolean, cardBg: Color, modifier: 
                         .border(1.5.dp, col("background"), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Star, L.settings.themeGallery.defaultTheme, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(11.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Star, L.settings.themeGallery.defaultTheme, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(11.dp))
                 }
             }
             // a theme with a wallpaper (a "world"): a small landscape in the same corner (never the default and never
@@ -182,7 +182,7 @@ internal fun ThemeCard(t: AppTheme, selected: Boolean, cardBg: Color, modifier: 
                         .border(1.5.dp, col("background"), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Landscape, L.settings.chatWallpaper.withAWallpaper, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(11.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Mountain, L.settings.chatWallpaper.withAWallpaper, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(11.dp))
                 }
             }
             // a custom theme: a small brush in the same corner (a custom theme is never the default, so the two never
@@ -194,7 +194,7 @@ internal fun ThemeCard(t: AppTheme, selected: Boolean, cardBg: Color, modifier: 
                         .border(1.5.dp, col("background"), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.Brush, L.settings.themeGallery.customTheme, tint = MaterialTheme.colorScheme.onTertiary, modifier = Modifier.size(11.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Brush, L.settings.themeGallery.customTheme, tint = MaterialTheme.colorScheme.onTertiary, modifier = Modifier.size(11.dp))
                 }
             }
         }
@@ -206,12 +206,12 @@ internal fun ThemeCard(t: AppTheme, selected: Boolean, cardBg: Color, modifier: 
             if (onDelete != null) {
                 // TalkBack on: a 48dp target around the same 18dp icon
                 Box(Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(18.dp).clip(CircleShape).clickable { onDelete() }, contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Delete, L.common.delete, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                         modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.width(4.dp))
             }
-            if (selected) Icon(Icons.Filled.CheckCircle, L.common.inUse, tint = accent, modifier = Modifier.size(18.dp))
+            if (selected) Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, L.common.inUse, tint = accent, modifier = Modifier.size(18.dp))
         }
     }
 }

@@ -603,7 +603,7 @@ fun LocalTerminalContent(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)
                                 ) {
                                     Icon(
-                                        imageVector = if (isMaximized) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
+                                        imageVector = if (isMaximized) ai.antigem.ui.icons.LucideIcons.Minimize else ai.antigem.ui.icons.LucideIcons.Maximize,
                                         contentDescription = if (isMaximized) L.components.localTerminal.minimizeRestore else L.components.localTerminal.maximize,
                                         tint = ai.antigem.theme.ThemeTerminal.on(Color.LightGray, 0.7f),
                                         modifier = Modifier.size(20.dp)
@@ -618,7 +618,7 @@ fun LocalTerminalContent(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Refresh,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                         contentDescription = L.common.retry,
                                         tint = ai.antigem.theme.AppColors.success,
                                         modifier = Modifier.size(18.dp)
@@ -632,7 +632,7 @@ fun LocalTerminalContent(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Close,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                     contentDescription = L.common.close,
                                     tint = ai.antigem.theme.ThemeTerminal.on(Color.White),
                                     modifier = Modifier.size(18.dp)
@@ -990,7 +990,7 @@ fun LocalTerminalContent(
                             dragOffsetY += dragAmount.y
                         }
                     },
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(26.dp),
                 color = ai.antigem.theme.AppColors.editorPanel.copy(alpha = 0.95f),
                 border = BorderStroke(1.dp, ai.antigem.theme.AppColors.editorText.copy(alpha = 0.22f)),
                 shadowElevation = 8.dp
@@ -1004,7 +1004,7 @@ fun LocalTerminalContent(
                     val activeTitle by activeSession.title.collectAsState()
                     Row(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(16.dp))
                             .clickable { isTabsMenuExpanded = true }
                             .padding(horizontal = 4.dp, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -1016,7 +1016,7 @@ fun LocalTerminalContent(
                             color = Color.White
                         )
                         Icon(
-                            imageVector = Icons.Default.ArrowDropDown,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ChevronDown,
                             contentDescription = L.components.localTerminal.switchTab,
                             tint = Color.LightGray,
                             modifier = Modifier.size(16.dp)
@@ -1066,7 +1066,7 @@ fun LocalTerminalContent(
                                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(20.dp)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.Close,
+                                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                                 contentDescription = L.common.closeTab,
                                                 tint = Color.Gray,
                                                 modifier = Modifier.size(12.dp)
@@ -1103,7 +1103,7 @@ fun LocalTerminalContent(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    imageVector = Icons.Default.Add,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Plus,
                                     contentDescription = L.components.localTerminal.newTab,
                                     tint = if (!isSyncingTmux) ClaudeTerracotta else Color.Gray,
                                     modifier = Modifier.size(16.dp)
@@ -1145,7 +1145,7 @@ fun LocalTerminalContent(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                         contentDescription = L.common.close,
                         tint = Color.White,
                         modifier = Modifier.size(14.dp)
@@ -1186,7 +1186,7 @@ fun LocalTerminalContent(
             val sessTitle by targetSession.title.collectAsState()
             AlertDialog(
                 onDismissRequest = { sessionToClose = null },
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(23.dp),
                 containerColor = ai.antigem.theme.AppColors.editorBg,
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1198,7 +1198,7 @@ fun LocalTerminalContent(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.danger,
                                 modifier = Modifier.size(16.dp)
@@ -1229,7 +1229,7 @@ fun LocalTerminalContent(
                             LocalTerminalManager.closeSession(idToClose)
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.danger),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
                     ) {
                         Text(L.common.closeTab, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
@@ -1238,7 +1238,7 @@ fun LocalTerminalContent(
                 dismissButton = {
                     TextButton(
                         onClick = { sessionToClose = null },
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(13.dp)
                     ) {
                         Text(L.common.cancel, color = Color.Gray, fontSize = 13.sp)
                     }
@@ -1446,7 +1446,7 @@ private fun TerminalTextInputBox(
     focusRequester: androidx.compose.ui.focus.FocusRequester,
     onSend: () -> Unit
 ) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(10.dp)
     Row(
         modifier = Modifier
             .fillMaxSize()
@@ -1487,7 +1487,7 @@ private fun TerminalTextInputBox(
         }
         IconButton(onClick = onSend, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(40.dp)) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardReturn,
+                imageVector = ai.antigem.ui.icons.LucideIcons.CornerDownLeft,
                 contentDescription = L.components.localTerminal.putInTheTerminalEnter,
                 tint = ClaudeTerracotta,
                 modifier = Modifier.size(20.dp)

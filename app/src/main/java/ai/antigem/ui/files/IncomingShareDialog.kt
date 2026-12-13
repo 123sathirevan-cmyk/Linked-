@@ -113,7 +113,7 @@ fun IncomingShareDialog(
             val tooBig = item.size > MAX_EDITOR_BINARY
             AlertDialog(
                 onDismissRequest = { step = ShareStep.Choose },
-                icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
+                icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error) },
                 title = { Text(if (tooBig) L.files.incomingShare.tooLargeForTheEditor else L.files.incomingShare.thisMayNotWork, fontWeight = FontWeight.SemiBold) },
                 text = {
                     Text(
@@ -137,7 +137,7 @@ fun IncomingShareDialog(
 
         is ShareStep.Saving -> AlertDialog(
             onDismissRequest = {},
-            icon = { Icon(Icons.Outlined.Download, null, tint = MaterialTheme.colorScheme.primary) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Download, null, tint = MaterialTheme.colorScheme.primary) },
             // live region: TalkBack says "Saving 2 of 3" as each file starts
             title = { Text(if (s.total > 1) L.files.incomingShare.savingValueOfTotal(s.index + 1, s.total) else L.files.incomingShare.saving, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) },
             text = {
@@ -157,7 +157,7 @@ fun IncomingShareDialog(
                 onDismissRequest = onDismiss,
                 icon = {
                     Icon(
-                        if (s.failed.isEmpty()) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null,
+                        if (s.failed.isEmpty()) ai.antigem.ui.icons.LucideIcons.CircleCheck else ai.antigem.ui.icons.LucideIcons.CircleAlert, null,
                         tint = if (s.failed.isEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                     )
                 },
@@ -225,22 +225,22 @@ fun IncomingShareDialog(
                         when {
                             k.isTextual -> {
                                 if (single.size > MAX_EDITOR_TEXT) {
-                                    ShareOption(Icons.Outlined.Code, L.files.incomingShare.openInCodeEditor, "Too large for the editor (${FileKinds.formatSize(single.size)})", enabled = false) {}
+                                    ShareOption(ai.antigem.ui.icons.LucideIcons.CodeXml, L.files.incomingShare.openInCodeEditor, "Too large for the editor (${FileKinds.formatSize(single.size)})", enabled = false) {}
                                 } else {
-                                    ShareOption(Icons.Outlined.Code, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.editNowSaveItAnywhereLater, recommended = true) { onOpenInEditor(single); onDismiss() }
+                                    ShareOption(ai.antigem.ui.icons.LucideIcons.CodeXml, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.editNowSaveItAnywhereLater, recommended = true) { onOpenInEditor(single); onDismiss() }
                                 }
                                 if (k == FileKind.MARKDOWN && single.uri != null) {
-                                    ShareOption(Icons.Outlined.Visibility, L.common.preview, L.files.incomingShare.renderedMarkdown) { onPreviewMarkdown(single); onDismiss() }
+                                    ShareOption(ai.antigem.ui.icons.LucideIcons.Eye, L.common.preview, L.files.incomingShare.renderedMarkdown) { onPreviewMarkdown(single); onDismiss() }
                                 }
                             }
-                            k == FileKind.IMAGE -> ShareOption(Icons.Outlined.Image, L.files.incomingShare.viewInIde, L.files.incomingShare.imageViewerWithZoom) {
+                            k == FileKind.IMAGE -> ShareOption(ai.antigem.ui.icons.LucideIcons.Image, L.files.incomingShare.viewInIde, L.files.incomingShare.imageViewerWithZoom) {
                                 if (single.size > MAX_EDITOR_TEXT) step = ShareStep.ConfirmBinary else { onOpenInEditor(single); onDismiss() }
                             }
-                            else -> ShareOption(Icons.Outlined.Code, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.notATextFileMayNot, warn = true) { step = ShareStep.ConfirmBinary }
+                            else -> ShareOption(ai.antigem.ui.icons.LucideIcons.CodeXml, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.notATextFileMayNot, warn = true) { step = ShareStep.ConfirmBinary }
                         }
                     }
                     ShareOption(
-                        Icons.Outlined.DriveFolderUpload,
+                        ai.antigem.ui.icons.LucideIcons.FolderUp,
                         if (single != null) L.files.incomingShare.saveToAFolder else L.files.incomingShare.saveAllToAFolder,
                         L.files.incomingShare.pickAnyFolderLikeAProject,
                         recommended = single == null || !single.kind.isTextual
@@ -257,13 +257,13 @@ fun IncomingShareDialog(
 private fun IncomingPreview(item: IncomingItem) {
     Row(
         // one TalkBack stop per file: name, kind and size together
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(10.dp)
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(10.dp)
             .semantics(mergeDescendants = true) { },
         verticalAlignment = Alignment.CenterVertically
     ) {
         val kind = item.kind
         val tint = FileKinds.color(kind, item.name, MaterialTheme.colorScheme.primary)
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
             val icon: @Composable () -> Unit = { Icon(FileKinds.icon(kind, item.name), null, tint = tint, modifier = Modifier.size(23.dp)) }
             if (kind == FileKind.IMAGE && item.uri != null) {
                 SubcomposeAsyncImage(model = item.uri, contentDescription = null, contentScale = ContentScale.Crop, loading = { icon() }, error = { icon() }, modifier = Modifier.fillMaxSize())
@@ -287,14 +287,14 @@ private fun ShareOption(icon: ImageVector, title: String, subtitle: String, reco
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = if (recommended) MaterialTheme.colorScheme.primary.copy(alpha = 0.10f) else MaterialTheme.colorScheme.surfaceContainerLow,
         border = if (recommended) BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)) else null,
         // TalkBack: "Recommended" (the highlight alone showed it)
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics { if (recommended) stateDescription = L.common.recommended }
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
                 Icon(icon, null, tint = tint.copy(alpha = if (enabled) 1f else 0.4f), modifier = Modifier.size(21.dp))
             }
             Spacer(Modifier.width(14.dp))

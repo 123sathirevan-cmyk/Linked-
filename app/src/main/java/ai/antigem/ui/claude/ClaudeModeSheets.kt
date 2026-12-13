@@ -61,12 +61,12 @@ fun permissionModeColor(mode: String): Color = when (mode) {
 }
 
 fun permissionModeIcon(mode: String): ImageVector = when (mode) {
-    "plan" -> Icons.Outlined.Map
-    "acceptEdits" -> Icons.Outlined.EditNote
+    "plan" -> ai.antigem.ui.icons.LucideIcons.Map
+    "acceptEdits" -> ai.antigem.ui.icons.LucideIcons.SquarePen
     "auto" -> Icons.Outlined.AutoMode
-    "bypassPermissions" -> Icons.Outlined.WarningAmber
-    "dontAsk" -> Icons.Outlined.DoNotDisturbOn
-    else -> Icons.Outlined.PanTool
+    "bypassPermissions" -> ai.antigem.ui.icons.LucideIcons.TriangleAlert
+    "dontAsk" -> ai.antigem.ui.icons.LucideIcons.CircleMinus
+    else -> ai.antigem.ui.icons.LucideIcons.Hand
 }
 
 /** Bottom sheet shell shared by the chat pickers (Claude Code's, and OpenCode's with [agent]). */
@@ -104,7 +104,7 @@ internal fun PickerOption(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = if (selected) color.copy(alpha = 0.08f) else claudeCardColor(),
         border = BorderStroke(if (selected) 1.5.dp else 1.dp, if (selected) color.copy(alpha = 0.7f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)),
         // TalkBack: "Selected" / "Not selected" (the check mark alone is only visual)
@@ -112,7 +112,7 @@ internal fun PickerOption(
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.13f)),
+                Modifier.size(36.dp).clip(RoundedCornerShape(13.dp)).background(color.copy(alpha = 0.13f)),
                 contentAlignment = Alignment.Center
             ) {
                 if (leading != null) leading() else if (icon != null) Icon(icon, null, tint = color, modifier = Modifier.size(19.dp))
@@ -125,7 +125,7 @@ internal fun PickerOption(
             if (selected) {
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.size(22.dp).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(14.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = Color.White, modifier = Modifier.size(14.dp))
                 }
             }
         }
@@ -157,7 +157,7 @@ fun ClaudePermissionModeSheet(
         }
         note?.let {
             Row(Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
-                Icon(Icons.Outlined.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(it, fontSize = 11.5.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
             }

@@ -146,12 +146,12 @@ private fun UnavailableTile(name: String, height: androidx.compose.ui.unit.Dp) {
         Modifier
             .fillMaxWidth()
             .height(height)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Default.BrokenImage, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(18.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.ImageOff, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(18.dp))
         Spacer(Modifier.size(6.dp))
         Text(L.components.agentToolCallCard.pictureNotAvailable(name), fontSize = 10.5.sp, color = Color.Gray, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
@@ -164,7 +164,7 @@ private fun MoreTile(image: ChatAttachment, more: Int, onOpen: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .height(110.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .clickable(role = Role.Button, onClickLabel = L.components.agentToolCallCard.morePictures(more)) { onOpen() },
         contentAlignment = Alignment.Center
     ) {
@@ -197,13 +197,13 @@ private fun ToolPicturesViewer(images: List<ChatAttachment>, names: List<String>
                 Modifier.fillMaxWidth().statusBarsPadding().background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, L.components.agentToolCallCard.closePictures, tint = Color.White) }
+                IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.components.agentToolCallCard.closePictures, tint = Color.White) }
                 Column(Modifier.weight(1f)) {
                     Text("${pager.currentPage + 1} / ${images.size}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
                     Text(names[pager.currentPage], fontSize = 11.sp, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 IconButton(onClick = { zoom = attachmentRawUri(images[pager.currentPage]) }) {
-                    Icon(Icons.Default.ZoomIn, L.components.agentToolCallCard.zoomPicture, tint = Color.White)
+                    Icon(ai.antigem.ui.icons.LucideIcons.ZoomIn, L.components.agentToolCallCard.zoomPicture, tint = Color.White)
                 }
             }
         }

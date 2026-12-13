@@ -111,7 +111,7 @@ fun StemBlockView(kind: StemKind, code: String, modifier: Modifier = Modifier) {
 
     Surface(
         modifier = modifier.fillMaxWidth().padding(vertical = 6.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
     ) {
@@ -123,17 +123,17 @@ fun StemBlockView(kind: StemKind, code: String, modifier: Modifier = Modifier) {
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Science, null, tint = ClaudeTerracotta, modifier = Modifier.size(15.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.FlaskConical, null, tint = ClaudeTerracotta, modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(kind.label, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = ClaudeTerracotta, letterSpacing = 0.5.sp)
                 Spacer(Modifier.weight(1f))
                 StemTabs(selectedTab) { selectedTab = it }
                 Spacer(Modifier.width(4.dp))
                 if (kind == StemKind.MATTER && selectedTab == 0) {
-                    StemIconButton(Icons.Outlined.RestartAlt, L.common.restart) { restartKey++ }
+                    StemIconButton(ai.antigem.ui.icons.LucideIcons.RotateCcw, L.common.restart) { restartKey++ }
                 }
-                StemIconButton(if (isCopied) Icons.Default.Check else Icons.Outlined.ContentCopy, L.common.copy, if (isCopied) QuotaGreen else null) { copy() }
-                StemIconButton(Icons.Outlined.OpenInFull, L.components.codeBlock.fullscreen) { isFullscreen = true }
+                StemIconButton(if (isCopied) ai.antigem.ui.icons.LucideIcons.Check else ai.antigem.ui.icons.LucideIcons.Copy, L.common.copy, if (isCopied) QuotaGreen else null) { copy() }
+                StemIconButton(ai.antigem.ui.icons.LucideIcons.Maximize2, L.components.codeBlock.fullscreen) { isFullscreen = true }
             }
             HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
             if (selectedTab == 0) {
@@ -162,7 +162,7 @@ fun StemBlockView(kind: StemKind, code: String, modifier: Modifier = Modifier) {
 private fun StemTabs(selected: Int, onSelect: (Int) -> Unit) {
     Row(
         Modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(21.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .padding(2.dp)
             .selectableGroup()
@@ -170,7 +170,7 @@ private fun StemTabs(selected: Int, onSelect: (Int) -> Unit) {
         listOf(L.components.stemBlocks.diagram, L.common.code).forEachIndexed { i, label ->
             Box(
                 Modifier
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(if (selected == i) ClaudeTerracotta else Color.Transparent)
                     // selectable: TalkBack says which tab is on (same tap and ripple as clickable)
                     .selectable(selected = selected == i, role = Role.Tab) { onSelect(i) }
@@ -358,7 +358,7 @@ private fun TikzBody(code: String, isDark: Boolean, onSvg: (String) -> Unit) {
                     fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 15.sp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                         .horizontalScroll(rememberScrollState())
                         .padding(8.dp)
@@ -638,13 +638,13 @@ private fun StemFullscreenDialog(kind: StemKind, code: String, html: String?, on
                     Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) { Icon(Icons.Default.Close, L.common.close) }
+                    IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
                     Spacer(Modifier.width(6.dp))
                     Text(kind.component.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     StemTabs(selectedTab) { selectedTab = it }
                     Spacer(Modifier.width(4.dp))
-                    if (selectedTab == 0) StemIconButton(Icons.Outlined.RestartAlt, L.common.reload) { restartKey++ }
-                    StemIconButton(Icons.Outlined.ContentCopy, L.common.copy) { onCopy() }
+                    if (selectedTab == 0) StemIconButton(ai.antigem.ui.icons.LucideIcons.RotateCcw, L.common.reload) { restartKey++ }
+                    StemIconButton(ai.antigem.ui.icons.LucideIcons.Copy, L.common.copy) { onCopy() }
                 }
                 HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                 if (selectedTab == 0) {

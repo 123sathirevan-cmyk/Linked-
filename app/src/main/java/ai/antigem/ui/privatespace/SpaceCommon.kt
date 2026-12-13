@@ -238,13 +238,13 @@ internal fun isOnThisPhone(context: Context, uri: Uri): Boolean {
 }
 
 internal fun typeIcon(type: SpaceItemType): ImageVector = when (type) {
-    SpaceItemType.LOGIN -> Icons.Outlined.Password
-    SpaceItemType.API_KEY -> Icons.Outlined.VpnKey
-    SpaceItemType.NOTE -> Icons.AutoMirrored.Outlined.StickyNote2
-    SpaceItemType.SSH_KEY -> Icons.Outlined.Terminal
-    SpaceItemType.SERVER -> Icons.Outlined.Dns
-    SpaceItemType.CARD -> Icons.Outlined.CreditCard
-    SpaceItemType.WIFI -> Icons.Outlined.Wifi
+    SpaceItemType.LOGIN -> ai.antigem.ui.icons.LucideIcons.RectangleEllipsis
+    SpaceItemType.API_KEY -> ai.antigem.ui.icons.LucideIcons.KeyRound
+    SpaceItemType.NOTE -> ai.antigem.ui.icons.LucideIcons.StickyNote
+    SpaceItemType.SSH_KEY -> ai.antigem.ui.icons.LucideIcons.Terminal
+    SpaceItemType.SERVER -> ai.antigem.ui.icons.LucideIcons.Server
+    SpaceItemType.CARD -> ai.antigem.ui.icons.LucideIcons.CreditCard
+    SpaceItemType.WIFI -> ai.antigem.ui.icons.LucideIcons.Wifi
 }
 
 internal fun typeColor(type: SpaceItemType): Color = when (type) {
@@ -325,7 +325,7 @@ internal fun SpaceTopBar(title: String, onBack: () -> Unit, actions: @Composable
             Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = L.common.back) }
+            IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, contentDescription = L.common.back) }
             Text(
                 title,
                 fontSize = 20.sp,
@@ -374,7 +374,7 @@ internal fun SecretField(
                 trailingExtra?.invoke()
                 IconButton(onClick = { shown = !shown }) {
                     Icon(
-                        if (shown) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                        if (shown) ai.antigem.ui.icons.LucideIcons.EyeOff else ai.antigem.ui.icons.LucideIcons.Eye,
                         contentDescription = if (shown) L.privateSpace.common.hideValue else L.privateSpace.common.showValue
                     )
                 }
@@ -460,12 +460,12 @@ internal fun PinPad(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             when {
-                onFingerprint != null -> PinIconKey(Icons.Outlined.Fingerprint, L.privateSpace.lock.useFingerprint, enabled, pinCell(0, 3), onFingerprint)
-                onSubmit != null -> PinIconKey(Icons.Outlined.Check, L.common.done, enabled && entered >= PasswordTools.PIN_MIN, pinCell(0, 3), onSubmit)
+                onFingerprint != null -> PinIconKey(ai.antigem.ui.icons.LucideIcons.Fingerprint, L.privateSpace.lock.useFingerprint, enabled, pinCell(0, 3), onFingerprint)
+                onSubmit != null -> PinIconKey(ai.antigem.ui.icons.LucideIcons.Check, L.common.done, enabled && entered >= PasswordTools.PIN_MIN, pinCell(0, 3), onSubmit)
                 else -> Spacer(Modifier.padding(pinCell(0, 3)).size(PIN_KEY_SIZE))
             }
             PinKey("0", enabled, pinCell(1, 3)) { onDigit('0') }
-            PinIconKey(Icons.AutoMirrored.Outlined.Backspace, L.privateSpace.lock.deleteDigit, enabled && entered > 0, pinCell(2, 3), onBackspace)
+            PinIconKey(ai.antigem.ui.icons.LucideIcons.Delete, L.privateSpace.lock.deleteDigit, enabled && entered > 0, pinCell(2, 3), onBackspace)
         }
     }
 }
@@ -540,14 +540,14 @@ internal fun BusyButton(text: String, busy: Boolean, enabled: Boolean, onClick: 
 
 @Composable
 internal fun InfoCard(icon: ImageVector, text: String, color: Color = MaterialTheme.colorScheme.primary, onDismiss: (() -> Unit)? = null) {
-    Surface(shape = RoundedCornerShape(12.dp), color = color.copy(alpha = 0.1f), modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = RoundedCornerShape(16.dp), color = color.copy(alpha = 0.1f), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, tint = color, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
             Text(text, fontSize = 13.sp, modifier = Modifier.weight(1f))
             if (onDismiss != null) {
                 IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Outlined.Close, contentDescription = L.common.dismiss, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.dismiss, modifier = Modifier.size(18.dp))
                 }
             }
         }

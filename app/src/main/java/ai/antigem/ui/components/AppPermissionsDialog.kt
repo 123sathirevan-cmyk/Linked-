@@ -203,13 +203,13 @@ fun AppPermissionsCard(state: AppPermissionsState, modifier: Modifier = Modifier
     val isDark = isAppInDarkTheme() || isSystemInDarkTheme()
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(26.dp),
         color = AppColors.card,
         border = BorderStroke(1.dp, AppColors.border.copy(alpha = if (isDark) 0.35f else 0.8f))
     ) {
         Column {
             PermissionRow(
-                icon = Icons.Outlined.NotificationsActive,
+                icon = ai.antigem.ui.icons.LucideIcons.BellRing,
                 accent = ClaudeTerracotta,
                 title = L.components.appPermissions.notifications,
                 subtitle = L.components.appPermissions.keepsTheBackgroundServiceRunningAnd,
@@ -222,7 +222,7 @@ fun AppPermissionsCard(state: AppPermissionsState, modifier: Modifier = Modifier
                 color = AppColors.border.copy(alpha = if (isDark) 0.25f else 0.6f)
             )
             PermissionRow(
-                icon = Icons.Outlined.Folder,
+                icon = ai.antigem.ui.icons.LucideIcons.Folder,
                 accent = GeminiBlue,
                 title = L.common.files,
                 subtitle = L.components.appPermissions.openProjectsAndFilesOnYour,
@@ -235,7 +235,7 @@ fun AppPermissionsCard(state: AppPermissionsState, modifier: Modifier = Modifier
                 color = AppColors.border.copy(alpha = if (isDark) 0.25f else 0.6f)
             )
             PermissionRow(
-                icon = Icons.Outlined.Mic,
+                icon = ai.antigem.ui.icons.LucideIcons.Mic,
                 accent = GeminiPurple,
                 title = L.components.appPermissions.microphone,
                 subtitle = L.components.appPermissions.dictateMessagesAndVoiceNotes,
@@ -300,7 +300,7 @@ fun AppPermissionsDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Shield,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Shield,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(34.dp)
@@ -393,7 +393,7 @@ fun AppPermissionsDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(21.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = ClaudeTerracotta,
                         contentColor = Color.White,
@@ -473,7 +473,7 @@ private fun PermissionRow(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Check,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                         contentDescription = L.common.allowed,
                         tint = AppColors.success,
                         modifier = Modifier.size(18.dp)

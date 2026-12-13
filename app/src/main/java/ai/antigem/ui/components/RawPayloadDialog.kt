@@ -56,7 +56,7 @@ fun RawPayloadDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = ai.antigem.theme.AppColors.editorBg,
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
             modifier = Modifier
@@ -80,7 +80,7 @@ fun RawPayloadDialog(
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.DataObject,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Braces,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(22.dp)
@@ -101,7 +101,7 @@ fun RawPayloadDialog(
                         label = { Text(if (wrapLines) L.components.rawPayload.wrapOn else L.components.rawPayload.wrapOff, fontSize = 11.5.sp) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.WrapText,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.WrapText,
                                 contentDescription = L.components.rawPayload.toggleWrap,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -128,7 +128,7 @@ fun RawPayloadDialog(
 
                 // JSON Content Box
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = ai.antigem.theme.AppColors.terminalBg,
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
                     modifier = Modifier
@@ -173,10 +173,10 @@ fun RawPayloadDialog(
                             if (SafeClipboard.copy(context, "Raw Payload JSON", prettyJson)) Toast.makeText(context, L.components.rawPayload.formattedJsonCopiedToClipboard, Toast.LENGTH_SHORT).show()
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.editorPanel),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                             contentDescription = L.common.copy,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)
@@ -188,7 +188,7 @@ fun RawPayloadDialog(
                     Button(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Text(L.common.close, fontSize = 13.sp, color = Color.White)
                     }

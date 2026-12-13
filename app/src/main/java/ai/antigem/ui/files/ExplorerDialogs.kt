@@ -48,18 +48,18 @@ import androidx.compose.ui.state.ToggleableState
 // ---------------- places ----------------
 
 private fun rootIcon(kind: String): ImageVector = when (kind) {
-    "home" -> Icons.Outlined.Home
-    "projects" -> Icons.Outlined.FolderSpecial
-    "storage" -> Icons.Outlined.PhoneAndroid
-    "downloads" -> Icons.Outlined.Download
-    "documents" -> Icons.Outlined.Description
-    "camera" -> Icons.Outlined.PhotoCamera
-    "pictures" -> Icons.Outlined.Image
-    "movies" -> Icons.Outlined.Movie
-    "music" -> Icons.Outlined.MusicNote
-    "sdcard" -> Icons.Outlined.SdCard
-    "root" -> Icons.Outlined.Storage
-    else -> Icons.Outlined.Folder
+    "home" -> ai.antigem.ui.icons.LucideIcons.House
+    "projects" -> ai.antigem.ui.icons.LucideIcons.FolderHeart
+    "storage" -> ai.antigem.ui.icons.LucideIcons.Smartphone
+    "downloads" -> ai.antigem.ui.icons.LucideIcons.Download
+    "documents" -> ai.antigem.ui.icons.LucideIcons.FileText
+    "camera" -> ai.antigem.ui.icons.LucideIcons.Camera
+    "pictures" -> ai.antigem.ui.icons.LucideIcons.Image
+    "movies" -> ai.antigem.ui.icons.LucideIcons.Film
+    "music" -> ai.antigem.ui.icons.LucideIcons.Music
+    "sdcard" -> ai.antigem.ui.icons.LucideIcons.HardDrive
+    "root" -> ai.antigem.ui.icons.LucideIcons.Database
+    else -> ai.antigem.ui.icons.LucideIcons.Folder
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,10 +83,10 @@ internal fun PlacesSheet(
                 item { SectionLabel(L.files.explorerDialogs.favorites) }
                 items(favorites, key = { "f" + it.path }) { f ->
                     PlaceRow(
-                        if (f.isDir) Icons.Outlined.Folder else Icons.Outlined.InsertDriveFile, f.name, f.path, currentPath == f.path,
+                        if (f.isDir) ai.antigem.ui.icons.LucideIcons.Folder else ai.antigem.ui.icons.LucideIcons.File, f.name, f.path, currentPath == f.path,
                         trailing = {
                             IconButton(onClick = { onRemoveFavorite(f) }) {
-                                Icon(Icons.Outlined.Star, L.files.explorerDialogs.removeFromFavorites, tint = MaterialTheme.colorScheme.primary)
+                                Icon(ai.antigem.ui.icons.LucideIcons.Star, L.files.explorerDialogs.removeFromFavorites, tint = MaterialTheme.colorScheme.primary)
                             }
                         }
                     ) { onPickFavorite(f) }
@@ -102,14 +102,14 @@ internal fun PlacesSheet(
             if (projects.isNotEmpty()) {
                 item { SectionLabel(L.common.projects) }
                 items(projects.take(10), key = { "p" + it.path }) { p ->
-                    PlaceRow(Icons.Outlined.FolderSpecial, p.name, p.path, currentPath == p.path) { onPick(p.path) }
+                    PlaceRow(ai.antigem.ui.icons.LucideIcons.FolderHeart, p.name, p.path, currentPath == p.path) { onPick(p.path) }
                 }
             }
             val rec = recent.filter { r -> roots.none { it.path == r } && projects.none { it.path == r } }
             if (rec.isNotEmpty()) {
                 item { SectionLabel(L.files.explorerDialogs.recent) }
                 items(rec, key = { "h$it" }) { p ->
-                    PlaceRow(Icons.Outlined.History, p.trimEnd('/').substringAfterLast('/').ifBlank { p }, p, currentPath == p) { onPick(p) }
+                    PlaceRow(ai.antigem.ui.icons.LucideIcons.History, p.trimEnd('/').substringAfterLast('/').ifBlank { p }, p, currentPath == p) { onPick(p) }
                 }
             }
         }
@@ -130,14 +130,14 @@ private fun PlaceRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(if (active) MaterialTheme.colorScheme.primary.copy(alpha = 0.10f) else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+            Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
         ) { Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(21.dp)) }
         Spacer(Modifier.width(14.dp))
@@ -220,38 +220,38 @@ internal fun EntryActionsSheet(
             }
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceEvenly) {
-                QuickAction(if (entry.isDir) Icons.Outlined.FolderOpen else Icons.AutoMirrored.Outlined.OpenInNew, L.common.open, onClick = onOpen)
-                if (!entry.isDir) QuickAction(Icons.Outlined.Share, L.common.share, onClick = onShare)
-                QuickAction(Icons.Outlined.ContentCopy, L.common.copy, onClick = onCopy)
-                QuickAction(Icons.Outlined.ContentCut, L.files.explorerDialogs.cut, onClick = onCut)
-                QuickAction(Icons.Outlined.DriveFileRenameOutline, L.common.rename, onClick = onRename)
-                QuickAction(Icons.Outlined.Delete, L.common.delete, tint = MaterialTheme.colorScheme.error, onClick = onDelete)
+                QuickAction(if (entry.isDir) ai.antigem.ui.icons.LucideIcons.FolderOpen else ai.antigem.ui.icons.LucideIcons.ExternalLink, L.common.open, onClick = onOpen)
+                if (!entry.isDir) QuickAction(ai.antigem.ui.icons.LucideIcons.Share2, L.common.share, onClick = onShare)
+                QuickAction(ai.antigem.ui.icons.LucideIcons.Copy, L.common.copy, onClick = onCopy)
+                QuickAction(ai.antigem.ui.icons.LucideIcons.Scissors, L.files.explorerDialogs.cut, onClick = onCut)
+                QuickAction(ai.antigem.ui.icons.LucideIcons.PencilLine, L.common.rename, onClick = onRename)
+                QuickAction(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = MaterialTheme.colorScheme.error, onClick = onDelete)
             }
             HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             if (onToggleFavorite != null) {
                 if (isFavorite) {
-                    SheetRow(Icons.Outlined.Star, L.files.explorerDialogs.removeFromFavorites, tint = MaterialTheme.colorScheme.primary, onClick = onToggleFavorite)
+                    SheetRow(ai.antigem.ui.icons.LucideIcons.Star, L.files.explorerDialogs.removeFromFavorites, tint = MaterialTheme.colorScheme.primary, onClick = onToggleFavorite)
                 } else {
-                    SheetRow(Icons.Outlined.StarBorder, L.files.explorerDialogs.addToFavorites, onClick = onToggleFavorite)
+                    SheetRow(ai.antigem.ui.icons.LucideIcons.Star, L.files.explorerDialogs.addToFavorites, onClick = onToggleFavorite)
                 }
             }
             if (entry.isDir) {
-                if (caps.openFolderInIde) SheetRow(Icons.Outlined.Code, L.files.explorerDialogs.openFolderInIde, L.files.explorerDialogs.useItAsTheActiveProject, tint = MaterialTheme.colorScheme.primary, onClick = onOpenFolderInIde)
+                if (caps.openFolderInIde) SheetRow(ai.antigem.ui.icons.LucideIcons.CodeXml, L.files.explorerDialogs.openFolderInIde, L.files.explorerDialogs.useItAsTheActiveProject, tint = MaterialTheme.colorScheme.primary, onClick = onOpenFolderInIde)
             } else {
-                SheetRow(Icons.Outlined.Apps, L.files.explorerDialogs.openWith, L.files.explorerDialogs.chooseTheEditorOrAnotherApp, onClick = onOpenWith)
-                if (caps.ide) SheetRow(Icons.Outlined.Code, L.files.explorerDialogs.openInCodeEditor, if (entry.kind.isTextual || entry.kind == FileKind.IMAGE) null else L.files.explorerDialogs.notATextFileMayNot, onClick = onOpenInIde)
+                SheetRow(ai.antigem.ui.icons.LucideIcons.LayoutGrid, L.files.explorerDialogs.openWith, L.files.explorerDialogs.chooseTheEditorOrAnotherApp, onClick = onOpenWith)
+                if (caps.ide) SheetRow(ai.antigem.ui.icons.LucideIcons.CodeXml, L.files.explorerDialogs.openInCodeEditor, if (entry.kind.isTextual || entry.kind == FileKind.IMAGE) null else L.files.explorerDialogs.notATextFileMayNot, onClick = onOpenInIde)
             }
-            if (!entry.isDir && FileKinds.isBrowsableArchive(entry.name)) SheetRow(Icons.Outlined.Inventory2, L.files.explorerDialogs.viewContents, onClick = onViewArchive)
+            if (!entry.isDir && FileKinds.isBrowsableArchive(entry.name)) SheetRow(ai.antigem.ui.icons.LucideIcons.Package, L.files.explorerDialogs.viewContents, onClick = onViewArchive)
             if (!entry.isDir && FileKinds.isExtractable(entry.name)) {
-                SheetRow(Icons.Outlined.Unarchive, L.common.extractHere, L.files.explorerDialogs.intoANewFolderNextTo, onClick = onExtractHere)
-                SheetRow(Icons.Outlined.DriveFolderUpload, L.files.explorerDialogs.extractTo, onClick = onExtractTo)
+                SheetRow(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, L.common.extractHere, L.files.explorerDialogs.intoANewFolderNextTo, onClick = onExtractHere)
+                SheetRow(ai.antigem.ui.icons.LucideIcons.FolderUp, L.files.explorerDialogs.extractTo, onClick = onExtractTo)
             }
-            SheetRow(Icons.Outlined.FolderZip, L.files.explorerDialogs.compressToZip, onClick = onCompress)
-            SheetRow(Icons.Outlined.FileCopy, L.files.explorerDialogs.copyTo, onClick = onCopyTo)
-            SheetRow(Icons.AutoMirrored.Outlined.DriveFileMove, L.files.explorerDialogs.moveTo, onClick = onMoveTo)
-            SheetRow(Icons.Outlined.ControlPointDuplicate, L.files.explorerDialogs.duplicate, onClick = onDuplicate)
-            SheetRow(Icons.Outlined.Link, L.files.explorerDialogs.copyPath, entry.path, onClick = onCopyPath)
-            SheetRow(Icons.Outlined.Info, L.common.details, onClick = onDetails)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.FolderArchive, L.files.explorerDialogs.compressToZip, onClick = onCompress)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.Copy, L.files.explorerDialogs.copyTo, onClick = onCopyTo)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.FolderInput, L.files.explorerDialogs.moveTo, onClick = onMoveTo)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.CopyPlus, L.files.explorerDialogs.duplicate, onClick = onDuplicate)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.Link, L.files.explorerDialogs.copyPath, entry.path, onClick = onCopyPath)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.Info, L.common.details, onClick = onDetails)
         }
     }
 }
@@ -265,22 +265,22 @@ internal fun openOptionsFor(entry: ExplorerEntry, ideAvailable: Boolean, content
     val k = entry.kind
     val textual = contentIsText ?: k.isTextual
     val ide = if (!ideAvailable) null else when {
-        textual -> OpenOption(OpenChoice.IDE, Icons.Outlined.Code, L.files.explorerDialogs.codeEditor, L.files.explorerDialogs.editInTheIde, recommended = true)
+        textual -> OpenOption(OpenChoice.IDE, ai.antigem.ui.icons.LucideIcons.CodeXml, L.files.explorerDialogs.codeEditor, L.files.explorerDialogs.editInTheIde, recommended = true)
         // pictures and videos have AntiGem's own viewer and player
         k == FileKind.IMAGE || k == FileKind.VIDEO -> null
-        else -> OpenOption(OpenChoice.IDE, Icons.Outlined.Code, L.files.explorerDialogs.codeEditor, L.files.explorerDialogs.notATextFileItMay, recommended = false, warn = true)
+        else -> OpenOption(OpenChoice.IDE, ai.antigem.ui.icons.LucideIcons.CodeXml, L.files.explorerDialogs.codeEditor, L.files.explorerDialogs.notATextFileItMay, recommended = false, warn = true)
     }
     // a mini app package goes to AntiGem's own installer (FileOpener), like an .apk to Android's
     val agapp = entry.name.endsWith(".agapp", ignoreCase = true)
     val external = OpenOption(
         OpenChoice.EXTERNAL,
-        if (agapp) Icons.Outlined.InstallMobile else when (k) {
-            FileKind.VIDEO -> Icons.Outlined.PlayCircle
-            FileKind.AUDIO -> Icons.Outlined.MusicNote
-            FileKind.IMAGE -> Icons.Outlined.PhotoLibrary
-            FileKind.PDF -> Icons.Outlined.PictureAsPdf
-            FileKind.APK -> Icons.Outlined.InstallMobile
-            else -> Icons.AutoMirrored.Outlined.OpenInNew
+        if (agapp) ai.antigem.ui.icons.LucideIcons.Download else when (k) {
+            FileKind.VIDEO -> ai.antigem.ui.icons.LucideIcons.CirclePlay
+            FileKind.AUDIO -> ai.antigem.ui.icons.LucideIcons.Music
+            FileKind.IMAGE -> ai.antigem.ui.icons.LucideIcons.Images
+            FileKind.PDF -> ai.antigem.ui.icons.LucideIcons.FileText
+            FileKind.APK -> ai.antigem.ui.icons.LucideIcons.Download
+            else -> ai.antigem.ui.icons.LucideIcons.ExternalLink
         },
         if (agapp) L.files.explorerDialogs.installMiniApp else when (k) {
             FileKind.VIDEO -> L.files.explorerDialogs.playInVideoPlayer
@@ -296,14 +296,14 @@ internal fun openOptionsFor(entry: ExplorerEntry, ideAvailable: Boolean, content
     )
     val preview = when {
         !allowPreview -> null
-        k == FileKind.MARKDOWN -> OpenOption(OpenChoice.PREVIEW, Icons.Outlined.Visibility, L.common.preview, L.files.explorerDialogs.renderedMarkdown, recommended = false)
-        k == FileKind.VIDEO -> OpenOption(OpenChoice.PREVIEW, Icons.Outlined.SmartDisplay, L.files.explorerDialogs.playInAntigem, L.files.explorerDialogs.builtInPlayerFullScreenSeek, recommended = true)
-        k == FileKind.IMAGE && !textual -> OpenOption(OpenChoice.PREVIEW, Icons.Outlined.Image, L.files.explorerDialogs.viewInAntigem, L.files.explorerDialogs.builtInViewerZoomSaveShare, recommended = true)
-        FileKinds.isBrowsableArchive(entry.name) -> OpenOption(OpenChoice.PREVIEW, Icons.Outlined.Inventory2, L.files.explorerDialogs.viewContents, L.files.explorerDialogs.seeWhatIsInsideThenExtract, recommended = k == FileKind.ARCHIVE)
+        k == FileKind.MARKDOWN -> OpenOption(OpenChoice.PREVIEW, ai.antigem.ui.icons.LucideIcons.Eye, L.common.preview, L.files.explorerDialogs.renderedMarkdown, recommended = false)
+        k == FileKind.VIDEO -> OpenOption(OpenChoice.PREVIEW, ai.antigem.ui.icons.LucideIcons.MonitorPlay, L.files.explorerDialogs.playInAntigem, L.files.explorerDialogs.builtInPlayerFullScreenSeek, recommended = true)
+        k == FileKind.IMAGE && !textual -> OpenOption(OpenChoice.PREVIEW, ai.antigem.ui.icons.LucideIcons.Image, L.files.explorerDialogs.viewInAntigem, L.files.explorerDialogs.builtInViewerZoomSaveShare, recommended = true)
+        FileKinds.isBrowsableArchive(entry.name) -> OpenOption(OpenChoice.PREVIEW, ai.antigem.ui.icons.LucideIcons.Package, L.files.explorerDialogs.viewContents, L.files.explorerDialogs.seeWhatIsInsideThenExtract, recommended = k == FileKind.ARCHIVE)
         else -> null
     }
     // sending the file to another app is always offered, last
-    val share = OpenOption(OpenChoice.SHARE, Icons.Outlined.Share, L.common.share, L.files.explorerDialogs.sendItToAnotherApp, recommended = false)
+    val share = OpenOption(OpenChoice.SHARE, ai.antigem.ui.icons.LucideIcons.Share2, L.common.share, L.files.explorerDialogs.sendItToAnotherApp, recommended = false)
     val list = listOfNotNull(ide, preview, external, share)
     // exactly one recommendation, and it goes first
     val rec = list.firstOrNull { it.recommended } ?: list.first()
@@ -337,14 +337,14 @@ internal fun OpenWithSheet(
             options.forEach { o ->
                 Surface(
                     onClick = { onChoose(o.choice, remember && ext.isNotBlank() && o.choice != OpenChoice.SHARE) },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(21.dp),
                     color = if (o.recommended) MaterialTheme.colorScheme.primary.copy(alpha = 0.10f) else MaterialTheme.colorScheme.surfaceContainerLow,
                     border = if (o.recommended) BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)) else null,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                 ) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                         val tint = if (o.warn) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-                        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(tint.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
                             Icon(o.icon, null, tint = tint, modifier = Modifier.size(21.dp))
                         }
                         Spacer(Modifier.width(14.dp))
@@ -359,7 +359,7 @@ internal fun OpenWithSheet(
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(6.dp))
+                                            .clip(RoundedCornerShape(8.dp))
                                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
                                             .padding(horizontal = 6.dp, vertical = 2.dp)
                                     )
@@ -372,7 +372,7 @@ internal fun OpenWithSheet(
             }
             if (ext.isNotBlank()) {
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { remember = !remember }.semantics { role = Role.Checkbox; toggleableState = ToggleableState(remember) }.padding(vertical = 4.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { remember = !remember }.semantics { role = Role.Checkbox; toggleableState = ToggleableState(remember) }.padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(checked = remember, onCheckedChange = { remember = it }, modifier = Modifier.mergedIntoRow())
@@ -394,12 +394,12 @@ internal fun DeleteConfirmDialog(entries: List<ExplorerEntry>, onConfirm: () -> 
     val title = if (entries.size == 1) "Delete \"${entries.first().name}\"?" else L.files.explorerDialogs.deleteEntriescountItems(entries.size)
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.DeleteForever, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(30.dp)) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(30.dp)) },
         title = { Text(title, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (entries.size > 1) {
-                    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                         Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             entries.take(4).forEach { e ->
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -422,7 +422,7 @@ internal fun DeleteConfirmDialog(entries: List<ExplorerEntry>, onConfirm: () -> 
                 Text(L.files.explorerDialogs.thisIsPermanentDeletedFilesCannot, fontSize = 13.5.sp, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
                 if (needsAck) {
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { ack = !ack }.semantics { role = Role.Checkbox; toggleableState = ToggleableState(ack) },
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { ack = !ack }.semantics { role = Role.Checkbox; toggleableState = ToggleableState(ack) },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Checkbox(checked = ack, onCheckedChange = { ack = it }, colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colorScheme.error), modifier = Modifier.mergedIntoRow())
@@ -492,7 +492,7 @@ internal fun NameDialog(
                     singleLine = true,
                     isError = error != null,
                     supportingText = { Text(error ?: helper ?: "") },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
                     modifier = Modifier.fillMaxWidth().focusRequester(focus)
@@ -517,9 +517,9 @@ internal fun CreateSheet(allowProject: Boolean, onFolder: () -> Unit, onFile: ()
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = ai.antigem.ui.components.rememberSheetStateFullUnderTalkBack()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 28.dp)) {
             Text(L.common.create, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 10.dp, bottom = 8.dp))
-            SheetRow(Icons.Outlined.CreateNewFolder, L.files.explorerDialogs.folder, tint = MaterialTheme.colorScheme.primary, onClick = onFolder)
-            SheetRow(Icons.Outlined.NoteAdd, L.common.file, L.files.explorerDialogs.emptyFileAnyExtension, tint = MaterialTheme.colorScheme.primary, onClick = onFile)
-            if (allowProject) SheetRow(Icons.Outlined.RocketLaunch, L.files.explorerDialogs.projectFromTemplate, L.files.explorerDialogs.pythonNodeJsWebKotlinC, tint = MaterialTheme.colorScheme.primary, onClick = onProject)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.FolderPlus, L.files.explorerDialogs.folder, tint = MaterialTheme.colorScheme.primary, onClick = onFolder)
+            SheetRow(ai.antigem.ui.icons.LucideIcons.FilePlus, L.common.file, L.files.explorerDialogs.emptyFileAnyExtension, tint = MaterialTheme.colorScheme.primary, onClick = onFile)
+            if (allowProject) SheetRow(ai.antigem.ui.icons.LucideIcons.Rocket, L.files.explorerDialogs.projectFromTemplate, L.files.explorerDialogs.pythonNodeJsWebKotlinC, tint = MaterialTheme.colorScheme.primary, onClick = onProject)
         }
     }
 }
@@ -534,13 +534,13 @@ internal fun NewProjectDialog(onCreate: suspend (name: String, template: String)
     val templates = listOf("python" to L.files.explorerDialogs.python, "node" to "Node.js", "web" to L.files.explorerDialogs.web, "kotlin" to L.files.explorerDialogs.kotlin, "cpp" to "C++", "blank" to L.files.explorerDialogs.blank)
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.RocketLaunch, null, tint = MaterialTheme.colorScheme.primary) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Rocket, null, tint = MaterialTheme.colorScheme.primary) },
         title = { Text(L.files.explorerDialogs.newProject, fontWeight = FontWeight.SemiBold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(
                     value = name, onValueChange = { name = it; error = null }, label = { Text(L.files.explorerDialogs.projectName) }, singleLine = true,
-                    isError = error != null, supportingText = error?.let { { Text(it) } }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()
+                    isError = error != null, supportingText = error?.let { { Text(it) } }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()
                 )
                 @OptIn(ExperimentalLayoutApi::class)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -627,7 +627,7 @@ private fun DetailRow(label: String, value: String, mono: Boolean = false, onCop
         Text(label, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(104.dp))
         Text(value, fontSize = 13.5.sp, fontFamily = if (mono) FontFamily.Monospace else null, modifier = Modifier.weight(1f))
         if (onCopy != null) {
-            Icon(Icons.Outlined.ContentCopy, L.files.explorerDialogs.copyPath, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp).clickable(onClick = onCopy))
+            Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.files.explorerDialogs.copyPath, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp).clickable(onClick = onCopy))
         }
     }
 }
@@ -638,16 +638,16 @@ private fun DetailRow(label: String, value: String, mono: Boolean = false, onCop
 internal fun ConflictDialog(names: List<String>, move: Boolean, onChoose: (ConflictPolicy) -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.CopyAll, null, tint = MaterialTheme.colorScheme.primary) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null, tint = MaterialTheme.colorScheme.primary) },
         title = { Text(if (names.size == 1) L.files.explorerDialogs.firstAlreadyExists(names.first()) else L.files.explorerDialogs.namescountItemsAlreadyExistHere(names.size), fontWeight = FontWeight.SemiBold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (names.size > 1) Text(names.take(5).joinToString("\n") + if (names.size > 5) "\n…" else "", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(L.files.explorerDialogs.whatShouldHappenToTheValue(if (move) "moved" else "copied"), fontSize = 14.sp)
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ChoiceButton(Icons.Outlined.ControlPointDuplicate, L.files.explorerDialogs.keepBoth, L.files.explorerDialogs.newOnesGetANumberLike) { onChoose(ConflictPolicy.RENAME) }
-                    ChoiceButton(Icons.Outlined.SkipNext, L.common.skip, L.files.explorerDialogs.leaveTheExistingOnesAlone) { onChoose(ConflictPolicy.SKIP) }
-                    ChoiceButton(Icons.Outlined.SwapHoriz, L.common.replace, L.files.explorerDialogs.existingItemsAreDeletedFirst, danger = true) { onChoose(ConflictPolicy.OVERWRITE) }
+                    ChoiceButton(ai.antigem.ui.icons.LucideIcons.CopyPlus, L.files.explorerDialogs.keepBoth, L.files.explorerDialogs.newOnesGetANumberLike) { onChoose(ConflictPolicy.RENAME) }
+                    ChoiceButton(ai.antigem.ui.icons.LucideIcons.SkipForward, L.common.skip, L.files.explorerDialogs.leaveTheExistingOnesAlone) { onChoose(ConflictPolicy.SKIP) }
+                    ChoiceButton(ai.antigem.ui.icons.LucideIcons.ArrowLeftRight, L.common.replace, L.files.explorerDialogs.existingItemsAreDeletedFirst, danger = true) { onChoose(ConflictPolicy.OVERWRITE) }
                 }
             }
         },
@@ -659,7 +659,7 @@ internal fun ConflictDialog(names: List<String>, move: Boolean, onChoose: (Confl
 @Composable
 private fun ChoiceButton(icon: ImageVector, title: String, subtitle: String, danger: Boolean = false, onClick: () -> Unit) {
     val tint = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-    Surface(onClick = onClick, shape = RoundedCornerShape(12.dp), color = tint.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
+    Surface(onClick = onClick, shape = RoundedCornerShape(16.dp), color = tint.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, tint = tint, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(12.dp))
@@ -704,10 +704,10 @@ internal fun ArchiveSheet(entry: ExplorerEntry, onExtractHere: () -> Unit, onExt
             Spacer(Modifier.height(12.dp))
             if (FileKinds.isExtractable(entry.name)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(onClick = onExtractHere, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) {
-                        Icon(Icons.Outlined.Unarchive, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.common.extractHere)
+                    Button(onClick = onExtractHere, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp)) {
+                        Icon(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.common.extractHere)
                     }
-                    OutlinedButton(onClick = onExtractTo, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp)) { Text(L.files.explorerDialogs.extractTo) }
+                    OutlinedButton(onClick = onExtractTo, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp)) { Text(L.files.explorerDialogs.extractTo) }
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -717,7 +717,7 @@ internal fun ArchiveSheet(entry: ExplorerEntry, onExtractHere: () -> Unit, onExt
                         val depth = a.name.trimEnd('/').count { it == '/' }
                         Spacer(Modifier.width((depth * 12).coerceAtMost(72).dp))
                         Icon(
-                            if (a.isDir) Icons.Outlined.Folder else FileKinds.icon(FileKinds.of(a.name), a.name),
+                            if (a.isDir) ai.antigem.ui.icons.LucideIcons.Folder else FileKinds.icon(FileKinds.of(a.name), a.name),
                             null,
                             tint = if (a.isDir) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
@@ -752,8 +752,8 @@ internal fun ViewOptionsSheet(settings: ExplorerSettings, onChange: ((ExplorerSe
             }
             Text(L.files.explorerDialogs.layout, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                SegmentedButton(selected = !settings.grid, onClick = { onChange { it.copy(grid = false) } }, shape = SegmentedButtonDefaults.itemShape(0, 2), icon = { Icon(Icons.Outlined.ViewList, null, Modifier.size(18.dp)) }) { Text(L.common.list) }
-                SegmentedButton(selected = settings.grid, onClick = { onChange { it.copy(grid = true) } }, shape = SegmentedButtonDefaults.itemShape(1, 2), icon = { Icon(Icons.Outlined.GridView, null, Modifier.size(18.dp)) }) { Text(L.files.explorerDialogs.grid) }
+                SegmentedButton(selected = !settings.grid, onClick = { onChange { it.copy(grid = false) } }, shape = SegmentedButtonDefaults.itemShape(0, 2), icon = { Icon(ai.antigem.ui.icons.LucideIcons.List, null, Modifier.size(18.dp)) }) { Text(L.common.list) }
+                SegmentedButton(selected = settings.grid, onClick = { onChange { it.copy(grid = true) } }, shape = SegmentedButtonDefaults.itemShape(1, 2), icon = { Icon(ai.antigem.ui.icons.LucideIcons.LayoutGrid, null, Modifier.size(18.dp)) }) { Text(L.files.explorerDialogs.grid) }
             }
             SwitchRow(L.files.explorerDialogs.foldersFirst, settings.foldersFirst) { v -> onChange { it.copy(foldersFirst = v) } }
             SwitchRow(L.files.explorerDialogs.showHiddenFiles, settings.showHidden, L.files.explorerDialogs.namesStartingWithADotLike) { v -> onChange { it.copy(showHidden = v) } }
@@ -767,7 +767,7 @@ internal fun ViewOptionsSheet(settings: ExplorerSettings, onChange: ((ExplorerSe
 
 @Composable
 private fun SwitchRow(title: String, checked: Boolean, subtitle: String? = null, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onChange(!checked) }.semantics { role = Role.Switch; toggleableState = ToggleableState(checked) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { onChange(!checked) }.semantics { role = Role.Switch; toggleableState = ToggleableState(checked) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(title, fontSize = 15.sp)
             if (subtitle != null) Text(subtitle, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -782,7 +782,7 @@ private fun SwitchRow(title: String, checked: Boolean, subtitle: String? = null,
 internal fun NotTextDialog(name: String, mime: String, onOpenAnyway: () -> Unit, onOpenElsewhere: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(L.files.explorerDialogs.notATextFile, fontWeight = FontWeight.SemiBold) },
         text = {
             Text(

@@ -112,9 +112,9 @@ internal fun ChrootFoldersEditor(user: String, binds: List<ChrootBind>, onChange
     if (!adding) {
         OutlinedButton(
             onClick = { adding = true; source = ""; target = ""; targetEdited = false; readOnly = false; pickError = null },
-            shape = RoundedCornerShape(10.dp), modifier = Modifier.padding(top = 6.dp)
+            shape = RoundedCornerShape(13.dp), modifier = Modifier.padding(top = 6.dp)
         ) {
-            Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))
             Text(L.settings.chrootFoldersEditor.addAFolder)
         }
@@ -122,7 +122,7 @@ internal fun ChrootFoldersEditor(user: String, binds: List<ChrootBind>, onChange
     }
 
     val home = LocalEnvironmentManager.getHomeDir(context).absolutePath
-    Surface(shape = RoundedCornerShape(12.dp), color = AppColors.surface, border = BorderStroke(1.dp, AppColors.border.copy(alpha = 0.5f)),
+    Surface(shape = RoundedCornerShape(16.dp), color = AppColors.surface, border = BorderStroke(1.dp, AppColors.border.copy(alpha = 0.5f)),
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
         Column(Modifier.padding(12.dp)) {
             Text(L.settings.chrootFoldersEditor.n1TheFolderOnThePhone, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
@@ -133,7 +133,7 @@ internal fun ChrootFoldersEditor(user: String, binds: List<ChrootBind>, onChange
                 AssistChip(onClick = { choose("/storage/emulated/0/DCIM") }, label = { Text(L.settings.chrootFoldersEditor.dcim) })
                 AssistChip(onClick = { choose("/storage/emulated/0/Pictures") }, label = { Text(L.settings.chrootFoldersEditor.pictures) })
                 AssistChip(onClick = { picker.launch(null) }, label = { Text(L.settings.chrootFoldersEditor.browse) },
-                    leadingIcon = { Icon(Icons.Outlined.FolderOpen, null, Modifier.size(16.dp)) })
+                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.FolderOpen, null, Modifier.size(16.dp)) })
             }
             // Android's own folders, at the same place inside Ubuntu (the system ones read-only)
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -169,7 +169,7 @@ internal fun ChrootFoldersEditor(user: String, binds: List<ChrootBind>, onChange
                 Button(
                     onClick = { onChange(binds + ChrootBind(src, dst, readOnly)); adding = false },
                     enabled = problem == null,
-                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(10.dp)
+                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(13.dp)
                 ) { Text(L.common.add) }
                 TextButton(onClick = { adding = false }) { Text(L.common.cancel) }
             }

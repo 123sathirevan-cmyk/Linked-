@@ -34,7 +34,7 @@ fun claudeApprovalItems(pending: List<ClaudeTranscript.PendingPermission>, backe
             ApprovalItem(
                 key = p.toolUseId,
                 agent = AgentKind.CLAUDE,
-                icon = Icons.Outlined.Checklist,
+                icon = ai.antigem.ui.icons.LucideIcons.ListChecks,
                 title = L.claude.permission.reviewThePlan,
                 subtitle = L.claude.permission.planMode,
                 markdown = (p.input["plan"] as? JsonPrimitive)?.contentOrNull.orEmpty().ifBlank { L.claude.permission.emptyPlan },
@@ -66,15 +66,15 @@ fun claudeApprovalItems(pending: List<ClaudeTranscript.PendingPermission>, backe
     }
 
 private fun toolTitle(name: String): Pair<ImageVector, String> = when {
-    name == "Bash" -> Icons.Outlined.Terminal to L.common.runACommand
-    name == "Write" -> Icons.AutoMirrored.Outlined.NoteAdd to L.claude.permission.createAFile
-    name == "Edit" || name == "MultiEdit" -> Icons.Outlined.EditNote to L.claude.permission.editAFile
-    name == "NotebookEdit" -> Icons.Outlined.EditNote to L.claude.permission.editANotebook
-    name == "WebFetch" -> Icons.Outlined.Language to L.claude.permission.fetchAWebPage
-    name == "WebSearch" -> Icons.Outlined.TravelExplore to L.common.searchTheWeb
-    name == "Read" || name == "Glob" || name == "Grep" || name == "LS" -> Icons.Outlined.FolderOpen to L.claude.permission.readOutsideTheProject
-    name.startsWith("mcp__") -> Icons.Outlined.Extension to L.claude.permission.useName(name.substringAfterLast("__"))
-    else -> Icons.Outlined.Shield to L.claude.permission.allowName(name)
+    name == "Bash" -> ai.antigem.ui.icons.LucideIcons.Terminal to L.common.runACommand
+    name == "Write" -> ai.antigem.ui.icons.LucideIcons.FilePlus to L.claude.permission.createAFile
+    name == "Edit" || name == "MultiEdit" -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.claude.permission.editAFile
+    name == "NotebookEdit" -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.claude.permission.editANotebook
+    name == "WebFetch" -> ai.antigem.ui.icons.LucideIcons.Globe to L.claude.permission.fetchAWebPage
+    name == "WebSearch" -> ai.antigem.ui.icons.LucideIcons.Globe to L.common.searchTheWeb
+    name == "Read" || name == "Glob" || name == "Grep" || name == "LS" -> ai.antigem.ui.icons.LucideIcons.FolderOpen to L.claude.permission.readOutsideTheProject
+    name.startsWith("mcp__") -> ai.antigem.ui.icons.LucideIcons.Puzzle to L.claude.permission.useName(name.substringAfterLast("__"))
+    else -> ai.antigem.ui.icons.LucideIcons.Shield to L.claude.permission.allowName(name)
 }
 
 private fun toolTarget(name: String, input: JsonObject, blockedPath: String?): String? = when (name) {

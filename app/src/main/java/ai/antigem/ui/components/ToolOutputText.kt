@@ -130,7 +130,7 @@ internal fun ToolOutputText(
             color = ClaudeTerracotta,
             modifier = Modifier
                 .padding(top = 6.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .clickable(role = Role.Button) { ToolCallExpansionCache.togglePart(toolCall, "lines") }
                 .padding(vertical = 4.dp)
         )
@@ -140,7 +140,7 @@ internal fun ToolOutputText(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .clickable(role = Role.Button) { onOpenFullOutput() }
                 .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically

@@ -98,7 +98,7 @@ internal fun EntryIcon(entry: ExplorerEntry, size: Dp, thumbnails: Boolean, corn
     ) {
         val fallback: @Composable () -> Unit = {
             Icon(
-                imageVector = if (kind == FileKind.FOLDER && entry.childCount > 0) Icons.Outlined.Folder else FileKinds.icon(kind, entry.name),
+                imageVector = if (kind == FileKind.FOLDER && entry.childCount > 0) ai.antigem.ui.icons.LucideIcons.Folder else FileKinds.icon(kind, entry.name),
                 contentDescription = null,
                 tint = tint,
                 modifier = Modifier.size(size * 0.52f)
@@ -133,7 +133,7 @@ internal fun EntryIcon(entry: ExplorerEntry, size: Dp, thumbnails: Boolean, corn
                     .background(MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.Link, contentDescription = L.files.explorerComponents.link, tint = tint, modifier = Modifier.size(size * 0.26f))
+                Icon(ai.antigem.ui.icons.LucideIcons.Link, contentDescription = L.files.explorerComponents.link, tint = tint, modifier = Modifier.size(size * 0.26f))
             }
         }
     }
@@ -144,7 +144,7 @@ private fun SelectionMark(selected: Boolean) {
     val scale by animateFloatAsState(if (selected) 1f else 0.85f, label = "sel")
     if (selected) {
         Box(Modifier.size(24.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.Check, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp * scale))
+            Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp * scale))
         }
     } else {
         Surface(shape = CircleShape, color = Color.Transparent, border = BorderStroke(1.6.dp, MaterialTheme.colorScheme.outline), modifier = Modifier.size(22.dp)) {}
@@ -186,7 +186,7 @@ internal fun EntryRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 8.dp, vertical = 1.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .background(bg)
             .combinedClickable(
                 onClickLabel = entryClickLabel(selecting, selected),
@@ -223,7 +223,7 @@ internal fun EntryRow(
             Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { SelectionMark(selected) }
         } else {
             IconButton(onClick = onMore) {
-                Icon(Icons.Outlined.MoreVert, contentDescription = L.files.explorerComponents.moreForName(entry.name), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.files.explorerComponents.moreForName(entry.name), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -244,13 +244,13 @@ internal fun EntryTile(
     onLongClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceContainerLow,
         border = if (selected) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null,
         modifier = Modifier
             .fillMaxWidth()
             .padding(4.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(23.dp))
             .combinedClickable(
                 onClickLabel = entryClickLabel(selecting, selected),
                 onLongClickLabel = if (selected) L.files.explorerComponents.deselect else L.files.explorerComponents.select,
@@ -301,9 +301,9 @@ internal fun crumbsFor(path: String, home: String): List<Crumb> {
     val clean = path.trimEnd('/').ifBlank { "/" }
     val storage = listOf("/storage/emulated/0", "/sdcard").firstOrNull { clean == it || clean.startsWith("$it/") }
     val (root, rootPath) = when {
-        home.isNotBlank() && (clean == home || clean.startsWith("$home/")) -> Crumb(L.common.home, home, Icons.Outlined.Home) to home
-        storage != null -> Crumb(L.files.explorerComponents.internalStorage, storage, Icons.Outlined.PhoneAndroid) to storage
-        else -> Crumb(L.common.root, "/", Icons.Outlined.Storage) to "/"
+        home.isNotBlank() && (clean == home || clean.startsWith("$home/")) -> Crumb(L.common.home, home, ai.antigem.ui.icons.LucideIcons.House) to home
+        storage != null -> Crumb(L.files.explorerComponents.internalStorage, storage, ai.antigem.ui.icons.LucideIcons.Smartphone) to storage
+        else -> Crumb(L.common.root, "/", ai.antigem.ui.icons.LucideIcons.Database) to "/"
     }
     val rest = clean.removePrefix(rootPath).trim('/').split('/').filter { it.isNotBlank() }
     val crumbs = mutableListOf(root)
@@ -332,17 +332,17 @@ internal fun BreadcrumbBar(
     ) {
         Surface(
             onClick = onPlaces,
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
             modifier = Modifier.size(36.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.SdStorage, contentDescription = L.files.explorerComponents.places, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.HardDrive, contentDescription = L.files.explorerComponents.places, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
             }
         }
         Spacer(Modifier.width(8.dp))
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier
                 .weight(1f)
@@ -378,7 +378,7 @@ internal fun BreadcrumbBar(
                     }
                     if (!last) {
                         Icon(
-                            Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                            ai.antigem.ui.icons.LucideIcons.ChevronRight,
                             null,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.outline
@@ -444,7 +444,7 @@ internal fun QuickAction(icon: ImageVector, label: String, tint: Color = Materia
     Column(
         Modifier
             .width(68.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .combinedClickableCompat(onClick = onClick, onLongClick = onClick)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -468,7 +468,7 @@ internal fun SheetRow(icon: ImageVector, title: String, subtitle: String? = null
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .combinedClickableCompat(onClick = onClick, onLongClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically

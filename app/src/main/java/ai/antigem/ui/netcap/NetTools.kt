@@ -43,7 +43,7 @@ internal fun ToolsTab() {
     @Composable
     fun tool(icon: ImageVector, title: String, hint: String, onClick: () -> Unit) {
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppColors.card).clickable(onClick = onClick).padding(12.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(AppColors.card).clickable(onClick = onClick).padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(icon, null, tint = AppColors.primary, modifier = Modifier.size(22.dp))
@@ -52,32 +52,32 @@ internal fun ToolsTab() {
                 Text(title, color = AppColors.onBackground, fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
                 Text(hint, color = AppColors.textSecondary, fontSize = 12.5.sp)
             }
-            Icon(Icons.Outlined.ChevronRight, null, tint = AppColors.textSecondary)
+            Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = AppColors.textSecondary)
         }
     }
     fun runTool(title: String, name: String, args: JSONObject) {
         scope.launch { netTry { host.navigate(NetDest.Text(title, NetcapApi.tool(name, args))) } }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        tool(Icons.Outlined.Map, L.netcap.ui.endpointMap, L.netcap.ui.endpointMapHint) {
+        tool(ai.antigem.ui.icons.LucideIcons.Map, L.netcap.ui.endpointMap, L.netcap.ui.endpointMapHint) {
             runTool(L.netcap.ui.endpointMap, "net_summarize", JSONObject().put("group_by", "endpoint").put("filter", TrafficUi.filter()).put("limit", 200))
         }
-        tool(Icons.Outlined.Transform, L.netcap.ui.decoder, L.netcap.ui.decoderHint) { host.navigate(NetDest.Decoder) }
-        tool(Icons.Outlined.Compare, L.netcap.ui.compare, L.netcap.ui.compareHint) { host.navigate(NetDest.Compare(null, null)) }
-        tool(Icons.Outlined.FolderOpen, L.netcap.ui.sessions, L.netcap.ui.sessionsHint(st.sessionName.ifEmpty { st.sessionId })) { host.navigate(NetDest.Sessions) }
-        tool(Icons.Outlined.Flag, L.netcap.ui.findings, L.netcap.ui.findingsHint(st.findings)) { host.navigate(NetDest.Findings) }
-        tool(Icons.Outlined.Dns, L.netcap.ui.dnsLog, L.netcap.ui.dnsLogHint) { host.navigate(NetDest.Dns) }
-        tool(Icons.Outlined.PrivacyTip, L.netcap.ui.privacy, L.netcap.ui.privacyToolHint) { host.navigate(NetDest.Privacy) }
-        tool(Icons.Outlined.NetworkCheck, L.netcap.ui.conditions,
+        tool(ai.antigem.ui.icons.LucideIcons.Replace, L.netcap.ui.decoder, L.netcap.ui.decoderHint) { host.navigate(NetDest.Decoder) }
+        tool(ai.antigem.ui.icons.LucideIcons.GitCompare, L.netcap.ui.compare, L.netcap.ui.compareHint) { host.navigate(NetDest.Compare(null, null)) }
+        tool(ai.antigem.ui.icons.LucideIcons.FolderOpen, L.netcap.ui.sessions, L.netcap.ui.sessionsHint(st.sessionName.ifEmpty { st.sessionId })) { host.navigate(NetDest.Sessions) }
+        tool(ai.antigem.ui.icons.LucideIcons.Flag, L.netcap.ui.findings, L.netcap.ui.findingsHint(st.findings)) { host.navigate(NetDest.Findings) }
+        tool(ai.antigem.ui.icons.LucideIcons.Server, L.netcap.ui.dnsLog, L.netcap.ui.dnsLogHint) { host.navigate(NetDest.Dns) }
+        tool(ai.antigem.ui.icons.LucideIcons.ShieldQuestion, L.netcap.ui.privacy, L.netcap.ui.privacyToolHint) { host.navigate(NetDest.Privacy) }
+        tool(ai.antigem.ui.icons.LucideIcons.Activity, L.netcap.ui.conditions,
             if (st.conditions == "off") L.netcap.ui.conditionsToolHint else L.netcap.ui.conditionsNow(conditionsLabel(st.conditions))) { host.navigate(NetDest.Conditions) }
-        tool(Icons.Outlined.Lan, L.netcap.ui.hosts, L.netcap.ui.hostsToolHint) { host.navigate(NetDest.Hosts) }
-        tool(Icons.Outlined.IosShare, L.netcap.ui.exportHar, L.netcap.ui.exportHarHint) {
+        tool(ai.antigem.ui.icons.LucideIcons.Network, L.netcap.ui.hosts, L.netcap.ui.hostsToolHint) { host.navigate(NetDest.Hosts) }
+        tool(ai.antigem.ui.icons.LucideIcons.Share2, L.netcap.ui.exportHar, L.netcap.ui.exportHarHint) {
             runTool(L.netcap.ui.export, "net_export", JSONObject().put("format", "har").put("filter", TrafficUi.filter()))
         }
-        tool(Icons.Outlined.FolderZip, L.netcap.ui.exportFolder, L.netcap.ui.exportFolderHint) {
+        tool(ai.antigem.ui.icons.LucideIcons.FolderArchive, L.netcap.ui.exportFolder, L.netcap.ui.exportFolderHint) {
             runTool(L.netcap.ui.export, "net_export", JSONObject().put("format", "folder").put("filter", TrafficUi.filter()))
         }
-        tool(Icons.Outlined.Security, L.netcap.ui.certAndSettings, L.netcap.ui.certAndSettingsHint) { host.openSettings(false) }
+        tool(ai.antigem.ui.icons.LucideIcons.ShieldCheck, L.netcap.ui.certAndSettings, L.netcap.ui.certAndSettingsHint) { host.openSettings(false) }
         NetCard(L.netcap.ui.agentsTitle) { Hint(L.netcap.ui.agentsHint) }
         Spacer(Modifier.height(LIST_BOTTOM))
     }
@@ -175,7 +175,7 @@ private fun DiffText(text: String, modifier: Modifier) {
             }
         }
     }
-    SelectionContainer(modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(AppColors.codeBg)) {
+    SelectionContainer(modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(AppColors.codeBg)) {
         Text(annotated, color = AppColors.codeText, fontFamily = Mono, fontSize = 12.5.sp, lineHeight = 17.sp,
             modifier = Modifier.verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState()).padding(10.dp))
     }
@@ -209,7 +209,7 @@ internal fun SessionsScreen() {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             items(list.sortedByDescending { it.id.removePrefix("s").toIntOrNull() ?: 0 }, key = { it.id }) { s ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (s.active) AppColors.primary.copy(alpha = 0.12f) else AppColors.card)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (s.active) AppColors.primary.copy(alpha = 0.12f) else AppColors.card)
                         .clickable { if (!s.active) scope.launch { netTry { act("switch", s.id) } } }.padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -218,8 +218,8 @@ internal fun SessionsScreen() {
                         Text(L.netcap.ui.sessionInfo(s.id, s.flows, fmtSize(s.disk)), color = AppColors.textSecondary, fontSize = 12.sp)
                     }
                     if (s.active) Tag(L.netcap.ui.active, AppColors.primary)
-                    IconButton(onClick = { rename = s }) { Icon(Icons.Outlined.Edit, L.netcap.ui.rename, tint = AppColors.textSecondary) }
-                    if (!s.active) IconButton(onClick = { delete = s }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+                    IconButton(onClick = { rename = s }) { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, L.netcap.ui.rename, tint = AppColors.textSecondary) }
+                    if (!s.active) IconButton(onClick = { delete = s }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = AppColors.danger) }
                 }
             }
         }
@@ -260,8 +260,8 @@ private fun ToolTextScreen(title: String, toolName: String, args: JSONObject) {
     val context = androidx.compose.ui.platform.LocalContext.current
     Column(Modifier.fillMaxSize()) {
         NetTopBar(title, onBack = host.back) {
-            IconButton(onClick = { refresh++ }) { Icon(Icons.Outlined.Refresh, L.common.refresh, tint = AppColors.onBackground) }
-            IconButton(onClick = { copyText(context, title, text.orEmpty()) }) { Icon(Icons.Outlined.ContentCopy, L.common.copy, tint = AppColors.onBackground) }
+            IconButton(onClick = { refresh++ }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh, tint = AppColors.onBackground) }
+            IconButton(onClick = { copyText(context, title, text.orEmpty()) }) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.common.copy, tint = AppColors.onBackground) }
         }
         val t = text
         if (t == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }

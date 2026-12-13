@@ -397,7 +397,7 @@ internal fun ServersSubScreen(
     if (showRestartDialog) {
         AlertDialog(
             onDismissRequest = { showRestartDialog = false },
-            icon = { Icon(Icons.Outlined.RestartAlt, null, tint = ClaudeTerracotta, modifier = Modifier.size(28.dp)) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.RotateCcw, null, tint = ClaudeTerracotta, modifier = Modifier.size(28.dp)) },
             title = { Text(L.settings.serversSettings.reopenAntigem, fontWeight = FontWeight.Bold, fontSize = 17.sp) },
             text = {
                 Text(
@@ -417,15 +417,15 @@ internal fun ServersSubScreen(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) { Text(L.settings.serversSettings.reopenNow, fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
-                TextButton(onClick = { showRestartDialog = false }, shape = RoundedCornerShape(8.dp)) {
+                TextButton(onClick = { showRestartDialog = false }, shape = RoundedCornerShape(10.dp)) {
                     Text(L.common.later, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             containerColor = MaterialTheme.colorScheme.surface
         )
     }
@@ -462,13 +462,13 @@ internal fun ServersSubScreen(
                                 saveFeedback = L.settings.serversSettings.loadedProfileOptstringTapSaveBelow(o.optString("name"))
                                 saveIsError = false
                             },
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = cardBg,
                             border = cardBorder,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(if (r) Icons.Outlined.Dns else Icons.Outlined.Terminal, null, tint = accent, modifier = Modifier.size(22.dp))
+                                Icon(if (r) ai.antigem.ui.icons.LucideIcons.Server else ai.antigem.ui.icons.LucideIcons.Terminal, null, tint = accent, modifier = Modifier.size(22.dp))
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -502,7 +502,7 @@ internal fun ServersSubScreen(
             title = { Text(if (remote) L.settings.serversSettings.saveServerProfile else L.settings.serversSettings.saveLocalProfile, fontWeight = FontWeight.Bold, fontSize = 17.sp) },
             text = {
                 Column {
-                    OutlinedTextField(profileName, { profileName = it }, label = { Text(L.settings.serversSettings.profileName) }, singleLine = true, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(profileName, { profileName = it }, label = { Text(L.settings.serversSettings.profileName) }, singleLine = true, shape = RoundedCornerShape(13.dp), modifier = Modifier.fillMaxWidth())
                     if (remote) {
                         Spacer(Modifier.height(8.dp))
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.toggleRowSemantics(profileWithSecrets, { profileWithSecrets = it }, role = Role.Checkbox)) {
@@ -526,11 +526,11 @@ internal fun ServersSubScreen(
                         showSaveProfile = false; profileTick++
                         saveFeedback = L.settings.serversSettings.profileProfilenameSavedOnThisPhone(profileName.trim()); saveIsError = false
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(8.dp)
+                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(10.dp)
                 ) { Text(L.common.save, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { showSaveProfile = false }) { Text(L.common.cancel) } },
-            shape = RoundedCornerShape(16.dp), containerColor = MaterialTheme.colorScheme.surface
+            shape = RoundedCornerShape(21.dp), containerColor = MaterialTheme.colorScheme.surface
         )
     }
 
@@ -554,11 +554,11 @@ internal fun ServersSubScreen(
                         profileToUpdate = null; profileTick++
                         saveFeedback = L.settings.serversSettings.profileUnameUpdated(uName); saveIsError = false
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(8.dp)
+                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(10.dp)
                 ) { Text(L.common.update, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { profileToUpdate = null }) { Text(L.common.cancel) } },
-            shape = RoundedCornerShape(16.dp), containerColor = MaterialTheme.colorScheme.surface
+            shape = RoundedCornerShape(21.dp), containerColor = MaterialTheme.colorScheme.surface
         )
     }
 
@@ -570,11 +570,11 @@ internal fun ServersSubScreen(
             confirmButton = {
                 Button(
                     onClick = { authPrefs.deleteProfile(delRemote, name); profileToDelete = null; profileTick++ },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error), shape = RoundedCornerShape(8.dp)
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error), shape = RoundedCornerShape(10.dp)
                 ) { Text(L.common.delete, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { profileToDelete = null }) { Text(L.common.cancel) } },
-            shape = RoundedCornerShape(16.dp), containerColor = MaterialTheme.colorScheme.surface
+            shape = RoundedCornerShape(21.dp), containerColor = MaterialTheme.colorScheme.surface
         )
     }
 
@@ -592,11 +592,11 @@ internal fun ServersSubScreen(
                         ai.antigem.ui.browser.BrowserExtensionManager.instance.restartHost()
                         Toast.makeText(context, L.settings.serversSettings.newKeyMcpRepair, Toast.LENGTH_LONG).show()
                     },
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) { Text(L.settings.serversSettings.makeNewKey, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { confirmNewPhoneKey = false }) { Text(L.common.cancel) } },
-            shape = RoundedCornerShape(16.dp), containerColor = MaterialTheme.colorScheme.surface
+            shape = RoundedCornerShape(21.dp), containerColor = MaterialTheme.colorScheme.surface
         )
     }
 
@@ -611,10 +611,10 @@ internal fun ServersSubScreen(
         // ----- Where does the server run? -----
         Card(Modifier.searchableSetting(
             SettingsSection.SERVERS, L.settings.serversSettings.agentsRunOn, keywords = "runtime local chroot ssh tunnel mode"
-        ).fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+        ).fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
             Column(Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Dns, null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Server, null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(L.settings.serversSettings.agentsRunOn, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -652,13 +652,13 @@ internal fun ServersSubScreen(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         onClick = { profileTick++; showProfileMenu = true },
-                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
+                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)
                     ) {
                         val n = remember(profileTick) { authPrefs.listProfiles(true).size + authPrefs.listProfiles(false).size }
                         Text("Saved profiles ($n)", fontSize = 12.sp)
                     }
                     OutlinedButton(
-                        onClick = { profileName = loadedProfile?.takeIf { it.first == remote }?.second.orEmpty(); showSaveProfile = true }, shape = RoundedCornerShape(8.dp),
+                        onClick = { profileName = loadedProfile?.takeIf { it.first == remote }?.second.orEmpty(); showSaveProfile = true }, shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.saveAsProfile, hint = L.settings.serversSettings.pickingAProfileSwitchesToIts, keywords = "preset saved settings")
                     ) {
                         Text(L.settings.serversSettings.saveAsProfile, fontSize = 12.sp)
@@ -692,7 +692,7 @@ internal fun ServersSubScreen(
         FactoryResetDialogs(showFactoryReset) { showFactoryReset = false }
 
         // ----- The two addresses -----
-        Card(Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.serverAddresses, keywords = "bridge hub url ip").fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+        Card(Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.serverAddresses, keywords = "bridge hub url ip").fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
             Column(Modifier.padding(16.dp)) {
                 Text(L.settings.serversSettings.serverAddresses, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                 Text(
@@ -710,7 +710,7 @@ internal fun ServersSubScreen(
                     onValueChange = { bridgeText = it; saveFeedback = null; bridgeTestStatus = null },
                     label = { Text(L.settings.serversSettings.ideBridgeAddress) },
                     placeholder = { Text(if (remote && !tunnel) "https://bridge.example.com" else AuthPreferences.DEFAULT_BRIDGE_HTTP_URL) },
-                    modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
                 )
                 Spacer(Modifier.height(10.dp))
@@ -719,7 +719,7 @@ internal fun ServersSubScreen(
                     onValueChange = { hubText = it; saveFeedback = null; hubTestStatus = null },
                     label = { Text(L.settings.serversSettings.agyHubAddress) },
                     placeholder = { Text(if (remote && !tunnel) "https://hub.example.com" else AuthPreferences.DEFAULT_HUB_URL) },
-                    modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
                 )
                 Spacer(Modifier.height(6.dp))
@@ -742,15 +742,15 @@ internal fun ServersSubScreen(
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(listenBridge, { listenBridge = it.filter(Char::isDigit); saveFeedback = null }, label = { Text(L.settings.serversSettings.bridgeListensOn) },
-                            placeholder = { Text(BuildConfig.BRIDGE_PORT.toString()) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(10.dp),
+                            placeholder = { Text(BuildConfig.BRIDGE_PORT.toString()) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(13.dp),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                         OutlinedTextField(listenHub, { listenHub = it.filter(Char::isDigit); saveFeedback = null }, label = { Text(L.settings.serversSettings.hubListensOn) },
-                            placeholder = { Text(BuildConfig.HUB_PORT.toString()) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(10.dp),
+                            placeholder = { Text(BuildConfig.HUB_PORT.toString()) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(13.dp),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                     }
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(listenBind, { listenBind = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.bridgeBindAddress) },
-                        placeholder = { Text(L.settings.serversSettings.n127001BehindA) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(L.settings.serversSettings.n127001BehindA) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                 }
 
                 Spacer(Modifier.height(12.dp))
@@ -775,7 +775,7 @@ internal fun ServersSubScreen(
                                 hubTestStatus = if (ok) "✓ Hub reachable ($msg)" else "✗ Hub: $msg"
                             }
                         },
-                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp), enabled = !isTestingHub
+                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp), enabled = !isTestingHub
                     ) {
                         if (isTestingHub) { CircularProgressIndicator(Modifier.size(13.dp), strokeWidth = 2.dp); Spacer(Modifier.width(6.dp)) }
                         Text(L.settings.serversSettings.testHub, fontSize = 12.sp)
@@ -792,7 +792,7 @@ internal fun ServersSubScreen(
                                 bridgeTestStatus = if (ok) "✓ Bridge reachable ($msg)" else "✗ Bridge: $msg"
                             }
                         },
-                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp), enabled = !isTestingBridge
+                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp), enabled = !isTestingBridge
                     ) {
                         if (isTestingBridge) { CircularProgressIndicator(Modifier.size(13.dp), strokeWidth = 2.dp); Spacer(Modifier.width(6.dp)) }
                         Text(L.settings.serversSettings.testBridge, fontSize = 12.sp)
@@ -806,10 +806,10 @@ internal fun ServersSubScreen(
             if (!tunnel) Card(Modifier.searchableSetting(
                 SettingsSection.SERVERS, L.settings.serversSettings.proxyAccessHeaderSecondLayer, hint = L.settings.serversSettings.optionalTheAppAddsThisHeader,
                 keywords = "nginx reverse secret caddy"
-            ).fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+            ).fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.Security, null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.ShieldCheck, null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(L.settings.serversSettings.proxyAccessHeaderSecondLayer, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -822,13 +822,13 @@ internal fun ServersSubScreen(
                     Spacer(Modifier.height(12.dp))
                     OutlinedTextField(
                         value = edgeName, onValueChange = { edgeName = it.trim(); saveFeedback = null },
-                        label = { Text(L.settings.serversSettings.headerName) }, singleLine = true, shape = RoundedCornerShape(10.dp),
+                        label = { Text(L.settings.serversSettings.headerName) }, singleLine = true, shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = edgeValue, onValueChange = { edgeValue = it.trim(); saveFeedback = null },
-                        label = { Text(L.settings.serversSettings.headerValueSecret) }, singleLine = true, shape = RoundedCornerShape(10.dp),
+                        label = { Text(L.settings.serversSettings.headerValueSecret) }, singleLine = true, shape = RoundedCornerShape(13.dp),
                         placeholder = { Text(L.settings.serversSettings.emptyOff) },
                         textStyle = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp),
                         modifier = Modifier.fillMaxWidth()
@@ -837,8 +837,8 @@ internal fun ServersSubScreen(
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(
                             onClick = { edgeValue = AuthPreferences.generateEdgeHeaderValue(); saveFeedback = null },
-                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
-                        ) { Icon(Icons.Outlined.Shuffle, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.generate, fontSize = 12.sp) }
+                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)
+                        ) { Icon(ai.antigem.ui.icons.LucideIcons.Shuffle, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.generate, fontSize = 12.sp) }
                         OutlinedButton(
                             enabled = edgeValue.isNotBlank(),
                             onClick = {
@@ -847,8 +847,8 @@ internal fun ServersSubScreen(
                                 ai.antigem.data.security.SecretClipboard.copy(context, "nginx rule", snippet)
                                 Toast.makeText(context, L.settings.serversSettings.nginxRuleCopied, Toast.LENGTH_SHORT).show()
                             },
-                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
-                        ) { Icon(Icons.Outlined.ContentCopy, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.copyNginxRule, fontSize = 12.sp) }
+                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)
+                        ) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.copyNginxRule, fontSize = 12.sp) }
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
@@ -862,10 +862,10 @@ internal fun ServersSubScreen(
             // ----- SSH -----
             Card(Modifier.searchableSetting(
                 SettingsSection.SERVERS, L.settings.serversSettings.sshAccess, hint = L.settings.serversSettings.usedToInstallStartAndStop, keywords = "login key password host"
-            ).fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+            ).fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(L.settings.serversSettings.sshAccess, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -880,12 +880,12 @@ internal fun ServersSubScreen(
                         OutlinedTextField(
                             value = sshHost, onValueChange = { sshHost = it; sshTestStatus = null; saveFeedback = null },
                             label = { Text(L.settings.serversSettings.sshHost) }, placeholder = { Text(L.settings.serversSettings.serverHostOrIp) },
-                            modifier = Modifier.weight(2f), singleLine = true, shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.weight(2f), singleLine = true, shape = RoundedCornerShape(13.dp),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
                         )
                         OutlinedTextField(
                             value = sshPort, onValueChange = { sshPort = it.filter(Char::isDigit); sshTestStatus = null; saveFeedback = null },
-                            label = { Text(L.common.port) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(10.dp),
+                            label = { Text(L.common.port) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(13.dp),
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                         )
                     }
@@ -893,13 +893,13 @@ internal fun ServersSubScreen(
                     OutlinedTextField(
                         value = sshUser, onValueChange = { sshUser = it; sshTestStatus = null; saveFeedback = null },
                         label = { Text(L.common.user) }, placeholder = { Text(L.settings.serversSettings.notRootIfYouCanAvoid) },
-                        modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp)
+                        modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp)
                     )
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = sshPass, onValueChange = { sshPass = it; sshTestStatus = null; saveFeedback = null },
                         label = { Text(L.settings.serversSettings.passwordOptionalWhenAKeyIs) },
-                        modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp),
                         visualTransformation = PasswordVisualTransformation()
                     )
                     Spacer(Modifier.height(8.dp))
@@ -907,11 +907,11 @@ internal fun ServersSubScreen(
                         value = sshKey, onValueChange = { sshKey = it; sshTestStatus = null; saveFeedback = null },
                         label = { Text(L.settings.serversSettings.privateKeyRecommended) },
                         placeholder = { Text("-----BEGIN OPENSSH PRIVATE KEY-----") },
-                        modifier = Modifier.fillMaxWidth().height(110.dp), minLines = 3, maxLines = 4, shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth().height(110.dp), minLines = 3, maxLines = 4, shape = RoundedCornerShape(13.dp),
                         textStyle = androidx.compose.ui.text.TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.sp)
                     )
                     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { keyPicker.launch(arrayOf("*/*")) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)) {
+                        OutlinedButton(onClick = { keyPicker.launch(arrayOf("*/*")) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)) {
                             Text(L.settings.serversSettings.chooseKeyFile, fontSize = 12.sp)
                         }
                         OutlinedButton(
@@ -921,7 +921,7 @@ internal fun ServersSubScreen(
                                 if (SshSessionFactory.looksLikePrivateKey(text)) { sshKey = text.trim(); saveFeedback = null }
                                 else Toast.makeText(context, L.settings.serversSettings.theClipboardDoesNotHoldA, Toast.LENGTH_SHORT).show()
                             },
-                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
+                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)
                         ) { Text(L.settings.serversSettings.pasteKey, fontSize = 12.sp) }
                     }
                     if (sshKey.isNotBlank()) {
@@ -929,7 +929,7 @@ internal fun ServersSubScreen(
                         OutlinedTextField(
                             value = sshPassphrase, onValueChange = { sshPassphrase = it; saveFeedback = null },
                             label = { Text(L.settings.serversSettings.keyPassphraseIfItHasOne) },
-                            modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp),
                             visualTransformation = PasswordVisualTransformation()
                         )
                     }
@@ -960,7 +960,7 @@ internal fun ServersSubScreen(
                                     )
                                 }
                             },
-                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp), enabled = !isTestingSsh
+                            modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp), enabled = !isTestingSsh
                         ) {
                             if (isTestingSsh) { CircularProgressIndicator(Modifier.size(13.dp), strokeWidth = 2.dp); Spacer(Modifier.width(6.dp)) }
                             Text(L.settings.serversSettings.testSsh, fontSize = 12.sp)
@@ -972,7 +972,7 @@ internal fun ServersSubScreen(
                             },
                             modifier = Modifier.searchableSetting(
                                 SettingsSection.SERVERS, L.settings.serversSettings.forgetHostKey, hint = L.settings.serversSettings.theServersSshKeyIsPinned, keywords = "fingerprint known hosts reset"
-                            ).weight(1f), shape = RoundedCornerShape(8.dp)
+                            ).weight(1f), shape = RoundedCornerShape(10.dp)
                         ) { Text(L.settings.serversSettings.forgetHostKey, fontSize = 12.sp) }
                     }
                     Spacer(Modifier.height(6.dp))
@@ -986,7 +986,7 @@ internal fun ServersSubScreen(
                     Spacer(Modifier.height(10.dp))
                     Row(
                         Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.advancedServerPathsAndPorts, keywords = "binary install folder listen")
-                            .fillMaxWidth().clip(RoundedCornerShape(8.dp)).let { it },
+                            .fillMaxWidth().clip(RoundedCornerShape(10.dp)).let { it },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(L.settings.serversSettings.advancedServerPathsAndPorts, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
@@ -999,26 +999,26 @@ internal fun ServersSubScreen(
                         )
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(remoteBridgeBin, { remoteBridgeBin = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.bridgeBinaryOnTheServer) },
-                            placeholder = { Text(RemoteServerManager.defaultBridgeBin(remoteInstallDir)) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                            placeholder = { Text(RemoteServerManager.defaultBridgeBin(remoteInstallDir)) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(remoteAgyBin, { remoteAgyBin = it; saveFeedback = null }, label = { Text("agy binary on the server") },
-                            placeholder = { Text(RemoteServerManager.DEFAULT_AGY_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                            placeholder = { Text(RemoteServerManager.DEFAULT_AGY_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(remoteClaudeBin, { remoteClaudeBin = it; saveFeedback = null }, label = { Text("claude binary on the server") },
-                            placeholder = { Text(RemoteServerManager.DEFAULT_CLAUDE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                            placeholder = { Text(RemoteServerManager.DEFAULT_CLAUDE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(remoteOpenCodeBin, { remoteOpenCodeBin = it; saveFeedback = null }, label = { Text("opencode binary on the server") },
-                            placeholder = { Text(RemoteServerManager.DEFAULT_OPENCODE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                            placeholder = { Text(RemoteServerManager.DEFAULT_OPENCODE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(remoteCodexBin, { remoteCodexBin = it; saveFeedback = null }, label = { Text("codex binary on the server") },
-                            placeholder = { Text(RemoteServerManager.DEFAULT_CODEX_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                            placeholder = { Text(RemoteServerManager.DEFAULT_CODEX_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                         Spacer(Modifier.height(8.dp))
                         OutlinedTextField(remoteInstallDir, {
                             // while the bridge path is still the default of the old folder, it follows the folder
                             if (remoteBridgeBin == RemoteServerManager.defaultBridgeBin(remoteInstallDir)) remoteBridgeBin = RemoteServerManager.defaultBridgeBin(it)
                             remoteInstallDir = it; saveFeedback = null
                         }, label = { Text(L.settings.serversSettings.bridgeFolderInTheServerHome) },
-                            modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                            modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     }
                 }
             }
@@ -1044,10 +1044,10 @@ internal fun ServersSubScreen(
             Card(Modifier.searchableSetting(
                 SettingsSection.SERVERS, L.settings.serversSettings.agentPathsInTheUbuntuChroot, hint = L.settings.serversSettings.forAdvancedUseOnlyLeaveThem,
                 keywords = "binary location claude codex"
-            ).fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+            ).fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(L.settings.serversSettings.agentPathsInTheUbuntuChroot, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -1056,19 +1056,19 @@ internal fun ServersSubScreen(
                     }
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(chrootBridgeBin, { chrootBridgeBin = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.ideBridge) },
-                        placeholder = { Text(ai.antigem.data.local.chroot.ChrootManager.BRIDGE_IN_CHROOT) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(ai.antigem.data.local.chroot.ChrootManager.BRIDGE_IN_CHROOT) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(chrootAgyBin, { chrootAgyBin = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.agyHubAgy) },
-                        placeholder = { Text(RemoteServerManager.DEFAULT_AGY_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(RemoteServerManager.DEFAULT_AGY_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(chrootClaudeBin, { chrootClaudeBin = it; saveFeedback = null }, label = { Text(L.common.claudeCode) },
-                        placeholder = { Text(RemoteServerManager.DEFAULT_CLAUDE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(RemoteServerManager.DEFAULT_CLAUDE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(chrootOpenCodeBin, { chrootOpenCodeBin = it; saveFeedback = null }, label = { Text("OpenCode") },
-                        placeholder = { Text(RemoteServerManager.DEFAULT_OPENCODE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(RemoteServerManager.DEFAULT_OPENCODE_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(chrootCodexBin, { chrootCodexBin = it; saveFeedback = null }, label = { Text(L.common.codex) },
-                        placeholder = { Text(RemoteServerManager.DEFAULT_CODEX_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(RemoteServerManager.DEFAULT_CODEX_BIN) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(8.dp))
                     Text(L.settings.serversSettings.passedToTheBridgeOnLaunch,
                         fontSize = 11.sp, color = subtle)
@@ -1083,9 +1083,9 @@ internal fun ServersSubScreen(
                             saveFeedback = L.settings.serversSettings.agentPathsResetToTheDefaults
                             saveIsError = false
                         },
-                        modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)
+                        modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Outlined.RestartAlt, null, modifier = Modifier.size(15.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.RotateCcw, null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.settings.serversSettings.resetToDefaults, fontSize = 12.sp)
                     }
@@ -1096,10 +1096,10 @@ internal fun ServersSubScreen(
             Card(Modifier.searchableSetting(
                 SettingsSection.SERVERS, L.settings.serversSettings.agentPathsInAntigem, hint = L.settings.serversSettings.forAdvancedUseOnlyLeaveThem,
                 keywords = "binary location claude codex"
-            ).fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+            ).fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Terminal, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(L.settings.serversSettings.agentPathsInAntigem, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -1108,19 +1108,19 @@ internal fun ServersSubScreen(
                     }
                     Spacer(Modifier.height(14.dp))
                     OutlinedTextField(bridgeBinPath, { bridgeBinPath = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.ideBridgeBinaryPath) },
-                        placeholder = { Text(authPrefs.getDefaultBridgeBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(authPrefs.getDefaultBridgeBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(agyBinPath, { agyBinPath = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.agyHubBinaryPath) },
-                        placeholder = { Text(authPrefs.getDefaultAgyBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(authPrefs.getDefaultAgyBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(claudeBinPath, { claudeBinPath = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.claudeCodeBinaryPath) },
-                        placeholder = { Text(authPrefs.getDefaultClaudeBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(authPrefs.getDefaultClaudeBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(openCodeBinPath, { openCodeBinPath = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.opencodeBinaryPath) },
-                        placeholder = { Text(authPrefs.getDefaultOpenCodeBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(authPrefs.getDefaultOpenCodeBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(codexBinPath, { codexBinPath = it; saveFeedback = null }, label = { Text(L.settings.serversSettings.codexBinaryPath) },
-                        placeholder = { Text(authPrefs.getDefaultCodexBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp))
+                        placeholder = { Text(authPrefs.getDefaultCodexBinaryPath()) }, modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp))
                     Spacer(Modifier.height(8.dp))
                     Text(
                         L.settings.serversSettings.passedToTheBridgeOnLaunch2,
@@ -1147,9 +1147,9 @@ internal fun ServersSubScreen(
                             saveFeedback = L.settings.serversSettings.settingsResetToDefaultsClickSave
                             saveIsError = false
                         },
-                        modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)
+                        modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Outlined.RestartAlt, null, modifier = Modifier.size(15.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.RotateCcw, null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.settings.serversSettings.resetAllToDefaults, fontSize = 12.sp)
                     }
@@ -1160,10 +1160,10 @@ internal fun ServersSubScreen(
         // ----- Security token -----
         Card(Modifier.searchableSetting(
             SettingsSection.SERVERS, L.settings.serversSettings.securityTokenHeaderObfuscation, keywords = "secret auth password randomize"
-        ).fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+        ).fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
             Column(Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Security, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.ShieldCheck, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(L.settings.serversSettings.securityTokenHeaderObfuscation, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -1183,7 +1183,7 @@ internal fun ServersSubScreen(
                         saveFeedback = null
                     },
                     label = { Text(L.settings.serversSettings.n12CharacterSecretToken) },
-                    modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth(), singleLine = true, shape = RoundedCornerShape(13.dp),
                     trailingIcon = {
                         Text(
                             "${securityToken.length}/12", fontSize = 11.sp,
@@ -1199,18 +1199,18 @@ internal fun ServersSubScreen(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         onClick = { securityToken = AuthPreferences.generateRandomToken(); saveFeedback = null },
-                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
+                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Outlined.Shuffle, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.randomize, fontSize = 12.sp)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Shuffle, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.randomize, fontSize = 12.sp)
                     }
                     OutlinedButton(
                         onClick = {
                             ai.antigem.data.security.SecretClipboard.copy(context, "Framed Security Header", framedHeader)
                             Toast.makeText(context, L.settings.serversSettings.copiedFramedheaderToClipboard(framedHeader), Toast.LENGTH_SHORT).show()
                         },
-                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)
+                        modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)
                     ) {
-                        Icon(Icons.Outlined.ContentCopy, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.copyHeader, fontSize = 12.sp)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Copy, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.copyHeader, fontSize = 12.sp)
                     }
                 }
             }
@@ -1220,10 +1220,10 @@ internal fun ServersSubScreen(
         Card(Modifier.searchableSetting(
             SettingsSection.SERVERS, L.settings.serversSettings.phoneToolsKey, hint = L.settings.serversSettings.protectsThisPhonesToolsAgentsSend,
             keywords = "mcp device id rotate new"
-        ).fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+        ).fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
             Column(Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Key, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.KeyRound, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(L.settings.serversSettings.phoneToolsKey, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -1231,14 +1231,14 @@ internal fun ServersSubScreen(
                     }
                 }
                 Spacer(Modifier.height(10.dp))
-                OutlinedButton(onClick = { confirmNewPhoneKey = true }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
-                    Icon(Icons.Outlined.Shuffle, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.newKey, fontSize = 12.sp)
+                OutlinedButton(onClick = { confirmNewPhoneKey = true }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)) {
+                    Icon(ai.antigem.ui.icons.LucideIcons.Shuffle, null, modifier = Modifier.size(15.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.serversSettings.newKey, fontSize = 12.sp)
                 }
             }
         }
 
         saveFeedback?.let {
-            Surface(Modifier.fillMaxWidth(), RoundedCornerShape(8.dp), color = (if (saveIsError) Color.Red else QuotaGreen).copy(alpha = 0.12f)) {
+            Surface(Modifier.fillMaxWidth(), RoundedCornerShape(10.dp), color = (if (saveIsError) Color.Red else QuotaGreen).copy(alpha = 0.12f)) {
                 Text(it, fontSize = 12.sp, color = if (saveIsError) Color.Red else QuotaGreen, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(10.dp))
             }
         }
@@ -1354,10 +1354,10 @@ internal fun ServersSubScreen(
                 }
                 saveAll(hub, bridge)
             },
-            modifier = Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.saveServerSecuritySettings, keywords = "apply store connection").fillMaxWidth(), shape = RoundedCornerShape(10.dp),
+            modifier = Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.saveServerSecuritySettings, keywords = "apply store connection").fillMaxWidth(), shape = RoundedCornerShape(13.dp),
             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
         ) {
-            Icon(Icons.Default.Save, null, modifier = Modifier.size(16.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Save, null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
             Text(L.settings.serversSettings.saveServerSecuritySettings, fontWeight = FontWeight.Bold)
         }
@@ -1370,7 +1370,7 @@ private fun ModeOption(label: String, selected: Boolean, modifier: Modifier, onC
     Surface(
         onClick = onClick,
         modifier = modifier.height(38.dp),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(13.dp),
         color = if (selected) QuotaGreen.copy(alpha = 0.16f) else Color.Transparent,
         border = BorderStroke(1.dp, if (selected) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f))
     ) {
@@ -1407,10 +1407,10 @@ private fun PortForwardsCard(cardBg: Color, cardBorder: BorderStroke, subtle: Co
         RemoteServerManager.resyncTunnels()
     }
 
-    Card(Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.portForwardsServerThisPhone, keywords = "tunnel dev localhost ssh").fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.portForwardsServerThisPhone, keywords = "tunnel dev localhost ssh").fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Dns, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Server, null, tint = ClaudeTerracotta, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(L.settings.serversSettings.portForwardsServerThisPhone, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -1449,7 +1449,7 @@ private fun PortForwardsCard(cardBg: Color, cardBorder: BorderStroke, subtle: Co
                     }
                     androidx.compose.material3.IconButton(onClick = {
                         if (SafeClipboard.copy(context, "Forwarded address", "http://127.0.0.1:${f.localPort}")) Toast.makeText(context, "Copied http://127.0.0.1:${f.localPort}", Toast.LENGTH_SHORT).show()
-                    }) { Icon(Icons.Outlined.ContentCopy, L.settings.serversSettings.copyAddress, modifier = Modifier.size(17.dp)) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.settings.serversSettings.copyAddress, modifier = Modifier.size(17.dp)) }
                     Switch(
                         checked = f.enabled,
                         onCheckedChange = { on -> persist(list.toMutableList().also { it[index] = f.copy(enabled = on) }) },
@@ -1457,7 +1457,7 @@ private fun PortForwardsCard(cardBg: Color, cardBorder: BorderStroke, subtle: Co
                         modifier = Modifier.mergedIntoRow()
                     )
                     androidx.compose.material3.IconButton(onClick = { persist(list.filterIndexed { i, _ -> i != index }) }) {
-                        Icon(Icons.Outlined.DeleteOutline, L.common.remove, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(19.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Trash, L.common.remove, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(19.dp))
                     }
                 }
             }
@@ -1465,16 +1465,16 @@ private fun PortForwardsCard(cardBg: Color, cardBorder: BorderStroke, subtle: Co
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(serverPort, { serverPort = it.filter(Char::isDigit).take(5); error = null }, label = { Text(L.settings.serversSettings.serverPort) },
-                    placeholder = { Text("5173") }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(10.dp),
+                    placeholder = { Text("5173") }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(13.dp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                 OutlinedTextField(localPort, { localPort = it.filter(Char::isDigit).take(5); error = null }, label = { Text(L.settings.serversSettings.phonePort) },
-                    placeholder = { Text(serverPort.ifBlank { "same" }) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(10.dp),
+                    placeholder = { Text(serverPort.ifBlank { "same" }) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(13.dp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             }
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(name, { name = it.take(40); error = null }, label = { Text(L.settings.serversSettings.nameOptional) },
-                    placeholder = { Text(L.settings.serversSettings.viteDevServer) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(10.dp))
+                    placeholder = { Text(L.settings.serversSettings.viteDevServer) }, modifier = Modifier.weight(1f), singleLine = true, shape = RoundedCornerShape(13.dp))
                 Button(
                     onClick = {
                         val sp = serverPort.toIntOrNull()
@@ -1491,7 +1491,7 @@ private fun PortForwardsCard(cardBg: Color, cardBorder: BorderStroke, subtle: Co
                             serverPort = ""; localPort = ""; name = ""
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(8.dp)
+                    colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta), shape = RoundedCornerShape(10.dp)
                 ) { Text(L.common.add, fontWeight = FontWeight.Bold) }
             }
             error?.let { Text(it, fontSize = 11.5.sp, color = Color.Red, modifier = Modifier.padding(top = 6.dp)) }
@@ -1531,7 +1531,7 @@ private fun RemoteServerCard(cardBg: Color, cardBorder: BorderStroke, subtle: Co
         is LocalServerStatus.Idle -> L.settings.serversSettings.notStarted to ai.antigem.theme.AppColors.textSecondary
     }
 
-    Card(Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.serverControl, keywords = "start stop restart log remote").fillMaxWidth(), RoundedCornerShape(14.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(Modifier.searchableSetting(SettingsSection.SERVERS, L.settings.serversSettings.serverControl, keywords = "start stop restart log remote").fillMaxWidth(), RoundedCornerShape(18.dp), CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.padding(16.dp)) {
             Text(L.settings.serversSettings.serverControl, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.height(10.dp))
@@ -1555,12 +1555,12 @@ private fun RemoteServerCard(cardBg: Color, cardBorder: BorderStroke, subtle: Co
             }
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { LocalServerManager.startServer(context, forceRestart = false) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)) { Text(L.common.start, fontSize = 12.sp) }
-                OutlinedButton(onClick = { LocalServerManager.restartServer(context) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)) { Text(L.common.restart, fontSize = 12.sp) }
-                OutlinedButton(onClick = { LocalServerManager.stopServer() }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(8.dp)) { Text(L.common.stop, fontSize = 12.sp) }
+                OutlinedButton(onClick = { LocalServerManager.startServer(context, forceRestart = false) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)) { Text(L.common.start, fontSize = 12.sp) }
+                OutlinedButton(onClick = { LocalServerManager.restartServer(context) }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)) { Text(L.common.restart, fontSize = 12.sp) }
+                OutlinedButton(onClick = { LocalServerManager.stopServer() }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(10.dp)) { Text(L.common.stop, fontSize = 12.sp) }
             }
             Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = onShowLog, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) { Text(L.settings.serversSettings.serverLog, fontSize = 12.sp) }
+            OutlinedButton(onClick = onShowLog, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)) { Text(L.settings.serversSettings.serverLog, fontSize = 12.sp) }
         }
     }
 }
@@ -1581,7 +1581,7 @@ private fun ServerLogDialog(context: Context, onDismiss: () -> Unit) {
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(L.common.close) } },
         dismissButton = { TextButton(onClick = { RemoteServerManager.refreshLog(context) }) { Text(L.common.refresh) } },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         containerColor = MaterialTheme.colorScheme.surface
     )
 }

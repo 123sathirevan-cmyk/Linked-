@@ -150,45 +150,45 @@ internal fun rememberSettingsSearchState(): SettingsSearchState {
 private fun topIcon(section: SettingsSection): Pair<ImageVector, Color> {
     val c = ai.antigem.theme.AppColors
     return when (section) {
-        SettingsSection.THEMES -> Icons.Outlined.Palette to c.accentPink
-        SettingsSection.LANGUAGE -> Icons.Outlined.Translate to c.accentTeal
-        SettingsSection.APPEARANCE -> Icons.Outlined.Tune to c.accentAlt
-        SettingsSection.PETS -> Icons.Outlined.Pets to c.accentPink
-        SettingsSection.HOME_SCREEN -> Icons.Outlined.Widgets to c.accentTeal
-        SettingsSection.FILE_PICKER -> Icons.Outlined.FolderShared to c.warning
-        SettingsSection.SERVERS -> Icons.Outlined.Dns to c.info
-        SettingsSection.AGENTS -> Icons.Outlined.SmartToy to MaterialTheme.colorScheme.primary
-        SettingsSection.ANTIGRAVITY -> Icons.Outlined.RocketLaunch to ai.antigem.theme.GeminiBlue
-        SettingsSection.CLAUDE -> Icons.Outlined.AutoAwesome to ai.antigem.ui.components.ClaudeAccent
-        SettingsSection.OPENCODE -> Icons.Outlined.Code to ai.antigem.ui.components.OpenCodeAccent
-        SettingsSection.CODEX -> Icons.Outlined.Terminal to ai.antigem.ui.components.CodexAccent
-        SettingsSection.DSH -> Icons.Outlined.Terminal to ai.antigem.ui.components.DshAccent
-        SettingsSection.LOCAL -> Icons.Outlined.Memory to ai.antigem.ui.components.LocalAccent
-        SettingsSection.TEAMS -> Icons.Outlined.Groups to c.accentIndigo
-        SettingsSection.JARVIS -> Icons.Outlined.RecordVoiceOver to c.accentTeal
-        SettingsSection.WEBVIEW_EXTENSIONS -> Icons.Outlined.Extension to c.accentAlt
-        SettingsSection.SLASH_COMMANDS -> Icons.Outlined.Bolt to c.warning
-        SettingsSection.TERMINAL -> Icons.Outlined.Terminal to c.accentIndigo
-        SettingsSection.NETWORK_INTERCEPTOR -> Icons.Outlined.NetworkCheck to c.accentTeal
-        SettingsSection.BACKUPS -> Icons.Outlined.Backup to c.info
-        SettingsSection.DATA_PROTECTION -> Icons.Outlined.Security to c.success
-        SettingsSection.PROJECT_CHECKPOINTS -> Icons.Outlined.History to c.info
-        SettingsSection.CONNECT_PC -> Icons.Outlined.Computer to c.accentTeal
-        SettingsSection.STEM_RENDERING -> Icons.Outlined.Science to c.accentTeal
-        SettingsSection.DIAGNOSTICS -> Icons.Outlined.Speed to c.success
-        SettingsSection.TERMUX_SUPPORT -> Icons.Outlined.Cable to c.accentIndigo
-        SettingsSection.X11_DESKTOP -> Icons.Outlined.DesktopWindows to c.accentIndigo
-        SettingsSection.UTILITIES -> Icons.Outlined.Handyman to c.accentTeal
-        SettingsSection.GITHUB -> Icons.Outlined.AccountTree to c.accentAlt
-        SettingsSection.REA -> Icons.Outlined.BugReport to c.accentPink
-        SettingsSection.ANDROID_DEV -> Icons.Outlined.Android to c.success
-        SettingsSection.ADB_CONNECT, SettingsSection.ANDROID_AUTOMATION -> Icons.Outlined.PhoneAndroid to c.accentTeal
-        SettingsSection.UPDATES -> Icons.Outlined.SystemUpdateAlt to c.info
-        SettingsSection.TROUBLESHOOT -> Icons.Outlined.HealthAndSafety to c.warning
-        SettingsSection.ABOUT -> Icons.Outlined.Info to c.accentAlt
-        SettingsSection.DONATE -> Icons.Outlined.FavoriteBorder to c.accentPink
-        SettingsSection.DEVELOPER -> Icons.Outlined.DeveloperMode to c.accentIndigo
-        else -> Icons.Outlined.Settings to MaterialTheme.colorScheme.primary
+        SettingsSection.THEMES -> ai.antigem.ui.icons.LucideIcons.Palette to c.accentPink
+        SettingsSection.LANGUAGE -> ai.antigem.ui.icons.LucideIcons.Languages to c.accentTeal
+        SettingsSection.APPEARANCE -> ai.antigem.ui.icons.LucideIcons.SlidersHorizontal to c.accentAlt
+        SettingsSection.PETS -> ai.antigem.ui.icons.LucideIcons.PawPrint to c.accentPink
+        SettingsSection.HOME_SCREEN -> ai.antigem.ui.icons.LucideIcons.Blocks to c.accentTeal
+        SettingsSection.FILE_PICKER -> ai.antigem.ui.icons.LucideIcons.FolderSymlink to c.warning
+        SettingsSection.SERVERS -> ai.antigem.ui.icons.LucideIcons.Server to c.info
+        SettingsSection.AGENTS -> ai.antigem.ui.icons.LucideIcons.Bot to MaterialTheme.colorScheme.primary
+        SettingsSection.ANTIGRAVITY -> ai.antigem.ui.icons.LucideIcons.Rocket to ai.antigem.theme.GeminiBlue
+        SettingsSection.CLAUDE -> ai.antigem.ui.icons.LucideIcons.Sparkles to ai.antigem.ui.components.ClaudeAccent
+        SettingsSection.OPENCODE -> ai.antigem.ui.icons.LucideIcons.CodeXml to ai.antigem.ui.components.OpenCodeAccent
+        SettingsSection.CODEX -> ai.antigem.ui.icons.LucideIcons.Terminal to ai.antigem.ui.components.CodexAccent
+        SettingsSection.DSH -> ai.antigem.ui.icons.LucideIcons.Terminal to ai.antigem.ui.components.DshAccent
+        SettingsSection.LOCAL -> ai.antigem.ui.icons.LucideIcons.Cpu to ai.antigem.ui.components.LocalAccent
+        SettingsSection.TEAMS -> ai.antigem.ui.icons.LucideIcons.Users to c.accentIndigo
+        SettingsSection.JARVIS -> ai.antigem.ui.icons.LucideIcons.MicVocal to c.accentTeal
+        SettingsSection.WEBVIEW_EXTENSIONS -> ai.antigem.ui.icons.LucideIcons.Puzzle to c.accentAlt
+        SettingsSection.SLASH_COMMANDS -> ai.antigem.ui.icons.LucideIcons.Zap to c.warning
+        SettingsSection.TERMINAL -> ai.antigem.ui.icons.LucideIcons.Terminal to c.accentIndigo
+        SettingsSection.NETWORK_INTERCEPTOR -> ai.antigem.ui.icons.LucideIcons.Activity to c.accentTeal
+        SettingsSection.BACKUPS -> ai.antigem.ui.icons.LucideIcons.CloudUpload to c.info
+        SettingsSection.DATA_PROTECTION -> ai.antigem.ui.icons.LucideIcons.ShieldCheck to c.success
+        SettingsSection.PROJECT_CHECKPOINTS -> ai.antigem.ui.icons.LucideIcons.History to c.info
+        SettingsSection.CONNECT_PC -> ai.antigem.ui.icons.LucideIcons.Monitor to c.accentTeal
+        SettingsSection.STEM_RENDERING -> ai.antigem.ui.icons.LucideIcons.FlaskConical to c.accentTeal
+        SettingsSection.DIAGNOSTICS -> ai.antigem.ui.icons.LucideIcons.Gauge to c.success
+        SettingsSection.TERMUX_SUPPORT -> ai.antigem.ui.icons.LucideIcons.Cable to c.accentIndigo
+        SettingsSection.X11_DESKTOP -> ai.antigem.ui.icons.LucideIcons.Monitor to c.accentIndigo
+        SettingsSection.UTILITIES -> ai.antigem.ui.icons.LucideIcons.Hammer to c.accentTeal
+        SettingsSection.GITHUB -> ai.antigem.ui.icons.LucideIcons.FolderTree to c.accentAlt
+        SettingsSection.REA -> ai.antigem.ui.icons.LucideIcons.Bug to c.accentPink
+        SettingsSection.ANDROID_DEV -> ai.antigem.ui.icons.LucideIcons.Bot to c.success
+        SettingsSection.ADB_CONNECT, SettingsSection.ANDROID_AUTOMATION -> ai.antigem.ui.icons.LucideIcons.Smartphone to c.accentTeal
+        SettingsSection.UPDATES -> ai.antigem.ui.icons.LucideIcons.Download to c.info
+        SettingsSection.TROUBLESHOOT -> ai.antigem.ui.icons.LucideIcons.ShieldPlus to c.warning
+        SettingsSection.ABOUT -> ai.antigem.ui.icons.LucideIcons.Info to c.accentAlt
+        SettingsSection.DONATE -> ai.antigem.ui.icons.LucideIcons.Heart to c.accentPink
+        SettingsSection.DEVELOPER -> ai.antigem.ui.icons.LucideIcons.SquareTerminal to c.accentIndigo
+        else -> ai.antigem.ui.icons.LucideIcons.Settings to MaterialTheme.colorScheme.primary
     }
 }
 
@@ -206,7 +206,7 @@ fun SettingsSearchPill(onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(12.dp))
         Text(L.settings.search.searchSettings, fontSize = 15.sp, color = onSurface.copy(alpha = 0.6f))
     }
@@ -302,7 +302,7 @@ internal fun SettingsSearchScreen(
         // the field
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, L.settings.search.closeSearch, tint = onSurface)
+                Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.settings.search.closeSearch, tint = onSurface)
             }
             Row(
                 Modifier
@@ -313,7 +313,7 @@ internal fun SettingsSearchScreen(
                     .padding(start = 14.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f).heightIn(min = 46.dp), contentAlignment = Alignment.CenterStart) {
                     // TalkBack gets "Search settings" as the field's hint (read after what is typed, or alone while it is
@@ -338,7 +338,7 @@ internal fun SettingsSearchScreen(
                 }
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { setQuery(TextFieldValue()); talkBackToField() }) {
-                        Icon(Icons.Outlined.Close, L.settings.search.clearSearch, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.X, L.settings.search.clearSearch, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
                     }
                 }
             }
@@ -359,7 +359,7 @@ internal fun SettingsSearchScreen(
                                 SectionTitle(L.settings.search.recentSearches, Modifier.weight(1f))
                                 // TalkBack: "Clear recent searches, Button", 48dp tall (the word stays centred in it)
                                 Box(
-                                    Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).clip(RoundedCornerShape(8.dp))
+                                    Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).clip(RoundedCornerShape(10.dp))
                                         .clickable(role = Role.Button) {
                                             SettingsSearchRecents.clearQueries(context); recentTick++; talkBackToField()
                                         }
@@ -377,7 +377,7 @@ internal fun SettingsSearchScreen(
                                 recentQueries.forEach { q ->
                                     Row(
                                         Modifier
-                                            .clip(RoundedCornerShape(16.dp))
+                                            .clip(RoundedCornerShape(21.dp))
                                             .background(ai.antigem.theme.AppColors.card)
                                             // the cursor after the last letter, ready to type on (TalkBack: "double tap to search")
                                             .clickable(onClickLabel = L.common.search) {
@@ -393,7 +393,7 @@ internal fun SettingsSearchScreen(
                                                 .clickable { SettingsSearchRecents.removeQuery(context, q); recentTick++ },
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Icon(Icons.Outlined.Close, L.settings.search.removeQuery(q), tint = onSurface.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
+                                            Icon(ai.antigem.ui.icons.LucideIcons.X, L.settings.search.removeQuery(q), tint = onSurface.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
                                         }
                                     }
                                 }
@@ -460,7 +460,7 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 /** Results in one rounded card, like a Settings page's rows. */
 @Composable
 private fun ResultCard(hits: List<SettingsHit>, showTop: Boolean, onOpen: (SettingsIndexEntry) -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(23.dp)
     val onSurface = MaterialTheme.colorScheme.onSurface
     Column(
         Modifier.fillMaxWidth().clip(shape).background(ai.antigem.theme.AppColors.card)
@@ -538,7 +538,7 @@ private fun ResultRow(hit: SettingsHit, showTop: Boolean, onOpen: (SettingsIndex
                 shownValue(v)?.let {
                     Text(it, fontSize = 12.5.sp, color = onSurface.copy(alpha = 0.55f), maxLines = 1, modifier = Modifier.widthIn(max = 110.dp))
                 }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = onSurface.copy(alpha = 0.35f), modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = onSurface.copy(alpha = 0.35f), modifier = Modifier.size(20.dp))
             }
         }
     }

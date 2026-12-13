@@ -150,19 +150,19 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
         topBar = { Column {
             TopAppBar(
                 title = { Text(L.miniapps.activity.miniApps, modifier = Modifier.semantics { heading() }) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.back) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.back) } },
                 actions = {
                     IconButton(onClick = { context.startActivity(android.content.Intent(context, MiniAppStoreActivity::class.java)) }) {
-                        Icon(Icons.Outlined.Storefront, L.miniapps.activity.getApps)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Store, L.miniapps.activity.getApps)
                     }
                     // on / off is only its colour: TalkBack says it
                     IconButton(modifier = Modifier.semantics { stateDescription = if (devMode) L.common.on else L.common.off }, onClick = {
                         devMode = !devMode
                         prefs.edit().putBoolean("dev_mode", devMode).apply()
                         android.widget.Toast.makeText(context, if (devMode) L.miniapps.activity.developerModeOnDevelopmentAppsRun else L.miniapps.activity.developerModeOffOnlyInstalledSigned, android.widget.Toast.LENGTH_LONG).show()
-                    }) { Icon(Icons.Outlined.Code, L.miniapps.activity.developerMode, tint = if (devMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, L.miniapps.activity.developerMode, tint = if (devMode) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) }
                     Box {
-                        IconButton(onClick = { installMenu = true }) { Icon(Icons.Outlined.InstallMobile, L.miniapps.activity.installOrUpdateAnAppAgapp) }
+                        IconButton(onClick = { installMenu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.Download, L.miniapps.activity.installOrUpdateAnAppAgapp) }
                         androidx.compose.material3.DropdownMenu(expanded = installMenu, onDismissRequest = { installMenu = false }) {
                             androidx.compose.material3.DropdownMenuItem(text = { Text(L.miniapps.activity.installFromAFile) }, onClick = {
                                 installMenu = false
@@ -171,8 +171,8 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
                             androidx.compose.material3.DropdownMenuItem(text = { Text(L.miniapps.activity.installFromALink) }, onClick = { installMenu = false; askLink = true })
                         }
                     }
-                    IconButton(onClick = { keyDialog = true }) { Icon(Icons.Outlined.Key, L.miniapps.activity.developerKey) }
-                    IconButton(onClick = { refresh() }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                    IconButton(onClick = { keyDialog = true }) { Icon(ai.antigem.ui.icons.LucideIcons.KeyRound, L.miniapps.activity.developerKey) }
+                    IconButton(onClick = { refresh() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             )
@@ -200,7 +200,7 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
                 Modifier.fillMaxSize().padding(pad).padding(32.dp),
                 verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Icon(Icons.Outlined.Apps, null, Modifier.padding(bottom = 16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(ai.antigem.ui.icons.LucideIcons.LayoutGrid, null, Modifier.padding(bottom = 16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(L.miniapps.activity.noMiniAppsYet, style = MaterialTheme.typography.titleMedium)
                 FolderProblems()
                 androidx.compose.material3.Button(onClick = { context.startActivity(android.content.Intent(context, MiniAppStoreActivity::class.java)) }, modifier = Modifier.padding(top = 16.dp)) {
@@ -223,7 +223,7 @@ private fun MiniAppsScreen(activity: MiniAppsActivity, onBack: () -> Unit) {
                 }
                 items(list, key = { it.id }) { app ->
                     Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(21.dp))
                             .combinedClickable(role = Role.Button, onLongClickLabel = L.miniapps.activity.appInfo, onClick = { MiniAppActivity.launch(context, app.id) }, onLongClick = { info = app })
                             .padding(vertical = 12.dp, horizontal = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,

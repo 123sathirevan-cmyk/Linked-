@@ -39,7 +39,7 @@ fun TeamChatMenuItems(conv: Conversation, onClose: () -> Unit) {
         HorizontalDivider(modifier = Modifier, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
         DropdownMenuItem(
             text = { Text(L.teams.teamChatMenu.startFreshNow, fontSize = 13.5.sp) },
-            leadingIcon = { Icon(Icons.Outlined.Groups, contentDescription = null, modifier = Modifier.size(18.dp)) },
+            leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Users, contentDescription = null, modifier = Modifier.size(18.dp)) },
             onClick = {
                 onClose()
                 if (TeamCore.startFreshNext(conv.id)) ai.antigem.ui.components.AppToastHelper.showToast(
@@ -51,17 +51,17 @@ fun TeamChatMenuItems(conv: Conversation, onClose: () -> Unit) {
     HorizontalDivider(modifier = Modifier, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
     DropdownMenuItem(
         text = { Text(L.teams.teamChatMenu.continueWithAMember, fontSize = 13.5.sp) },
-        leadingIcon = { Icon(Icons.Outlined.Groups, contentDescription = null, modifier = Modifier.size(18.dp)) },
+        leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Users, contentDescription = null, modifier = Modifier.size(18.dp)) },
         onClick = { onClose(); TeamChatMenu.action.value = TeamChatMenu.Action(adopt = false, conv = conv) }
     )
     DropdownMenuItem(
         text = { Text(L.teams.teamChatMenu.giveAsTask, fontSize = 13.5.sp) },
-        leadingIcon = { Icon(Icons.Outlined.Groups, contentDescription = null, modifier = Modifier.size(18.dp)) },
+        leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Users, contentDescription = null, modifier = Modifier.size(18.dp)) },
         onClick = { onClose(); TeamChatMenu.action.value = TeamChatMenu.Action(adopt = false, conv = conv, task = true) }
     )
     if (members.any { it.agentKind == conv.agent }) DropdownMenuItem(
         text = { Text(L.teams.teamChatMenu.makeThisChatAMembers, fontSize = 13.5.sp) },
-        leadingIcon = { Icon(Icons.Outlined.PersonAdd, contentDescription = null, modifier = Modifier.size(18.dp)) },
+        leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.UserPlus, contentDescription = null, modifier = Modifier.size(18.dp)) },
         onClick = { onClose(); TeamChatMenu.action.value = TeamChatMenu.Action(adopt = true, conv = conv) }
     )
 }

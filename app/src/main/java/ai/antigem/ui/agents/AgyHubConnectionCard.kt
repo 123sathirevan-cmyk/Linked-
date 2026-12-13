@@ -83,19 +83,19 @@ fun AgyHubConnectionCard(modifier: Modifier = Modifier) {
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.info),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.settings.dialog.restartApp, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = { TextButton(onClick = { pending = null }) { Text(L.common.cancel) } },
             containerColor = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(14.dp)
+            shape = RoundedCornerShape(18.dp)
         )
     }
 
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
         modifier = modifier.fillMaxWidth()
     ) {
@@ -107,7 +107,7 @@ fun AgyHubConnectionCard(modifier: Modifier = Modifier) {
                     keywords = "grpc hub transport protocol"
                 ).toggleRowSemantics(on, { pending = it })
             ) {
-                Icon(Icons.Outlined.Cable, null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Cable, null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(L.agents.agyHubConnectionCard.websocketConnection, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 Switch(checked = on, onCheckedChange = { pending = it }, modifier = Modifier.mergedIntoRow())

@@ -63,7 +63,7 @@ internal fun ApiEnvsScreen() {
             item { NewRowButton(L.netcap.api.newEnvironment) { editing = "" } }
             items(e.list, key = { it.id }) { env ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppColors.card).clickable { editing = env.id }
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(AppColors.card).clickable { editing = env.id }
                         .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -72,21 +72,21 @@ internal fun ApiEnvsScreen() {
                         Text(env.name, color = AppColors.onBackground, fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
                         Hint(L.netcap.api.varsCount(env.values.size))
                     }
-                    Icon(Icons.Outlined.ChevronRight, null, tint = AppColors.textSecondary)
+                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = AppColors.textSecondary)
                 }
             }
             item {
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppColors.card).clickable { editing = "@globals" }.padding(14.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(AppColors.card).clickable { editing = "@globals" }.padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Outlined.Public, null, tint = AppColors.primary)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Globe, null, tint = AppColors.primary)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(L.netcap.api.globals, color = AppColors.onBackground, fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
                         Hint(L.netcap.api.globalsHint(e.globals.size))
                     }
-                    Icon(Icons.Outlined.ChevronRight, null, tint = AppColors.textSecondary)
+                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = AppColors.textSecondary)
                 }
             }
         }
@@ -118,7 +118,7 @@ private fun EnvEditor(id: String, envs: ApiClient.Envs?, onDone: () -> Unit) {
     androidx.activity.compose.BackHandler { save() }
     Column(Modifier.fillMaxSize()) {
         NetTopBar(if (globals) L.netcap.api.globals else name.ifEmpty { L.netcap.api.newEnvironment }, onBack = { save() }) {
-            if (!globals && id.isNotEmpty()) IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+            if (!globals && id.isNotEmpty()) IconButton(onClick = { confirmDelete = true }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = AppColors.danger) }
             TextButton(onClick = { save() }) { Text(L.common.save) }
         }
         if (!globals) OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(L.netcap.api.name) },
@@ -157,7 +157,7 @@ internal fun ApiHistoryScreen() {
         }
         val l = list
         if (l == null) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }; return@Column }
-        if (l.isEmpty()) { EmptyState(Icons.Outlined.History, L.netcap.api.noHistory); return@Column }
+        if (l.isEmpty()) { EmptyState(ai.antigem.ui.icons.LucideIcons.History, L.netcap.api.noHistory); return@Column }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
             items(l, key = { it.flow }) { h ->
                 Row(
@@ -175,7 +175,7 @@ internal fun ApiHistoryScreen() {
                     }
                     if (h.status > 0) Tag("${h.status}", statusColor(h.status)) else Tag("✗", AppColors.danger)
                     if (h.id.isNotEmpty()) IconButton(onClick = { host.navigate(NetDest.ApiRequest(h.id, null)) }) {
-                        Icon(Icons.Outlined.EditNote, L.common.open, tint = AppColors.textSecondary)
+                        Icon(ai.antigem.ui.icons.LucideIcons.SquarePen, L.common.open, tint = AppColors.textSecondary)
                     }
                 }
             }
@@ -241,11 +241,11 @@ internal fun ApiRunnerScreen(startId: String?) {
                     if (all.isEmpty()) Hint(L.netcap.api.nothingToRun)
                     all.forEach { (i, depth) ->
                         Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { target = i.id }.padding(start = (depth * 16).dp),
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { target = i.id }.padding(start = (depth * 16).dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             RadioButton(target == i.id, { target = i.id })
-                            Icon(if (i.kind == "collection") Icons.Outlined.Inventory2 else Icons.Outlined.Folder, null,
+                            Icon(if (i.kind == "collection") ai.antigem.ui.icons.LucideIcons.Package else ai.antigem.ui.icons.LucideIcons.Folder, null,
                                 tint = if (i.kind == "collection") AppColors.primary else AppColors.warning, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(i.name, color = AppColors.onBackground, fontSize = 14.sp, modifier = Modifier.weight(1f))
@@ -268,7 +268,7 @@ internal fun ApiRunnerScreen(startId: String?) {
                         Spacer(Modifier.width(8.dp))
                         Text(dataFile?.substringAfterLast('/') ?: L.netcap.api.noDataFile, color = AppColors.textSecondary, fontSize = 12.5.sp,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                        if (dataFile != null) IconButton(onClick = { dataFile = null }) { Icon(Icons.Outlined.Close, L.common.remove) }
+                        if (dataFile != null) IconButton(onClick = { dataFile = null }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.remove) }
                     }
                     Hint(L.netcap.api.dataFileHint("{{column}}"))
                     Spacer(Modifier.height(4.dp))
@@ -278,7 +278,7 @@ internal fun ApiRunnerScreen(startId: String?) {
                             runId = netTry { ApiClient.startRun(target!!, iterations.toIntOrNull()?.coerceAtLeast(1) ?: 1, delayMs.toIntOrNull() ?: 0, stopOnFail, dataFile) }
                         }
                     }) {
-                        Icon(Icons.Outlined.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.startRun)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Play, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.startRun)
                     }
                 }
             }
@@ -302,9 +302,9 @@ internal fun ApiRunnerScreen(startId: String?) {
                     val x = r.results[i]
                     val failed = x.tests.count { !it.ok } + if (x.error.isNotEmpty()) 1 else 0
                     var open by remember { mutableStateOf(false) }
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(AppColors.card).clickable { open = !open }.padding(10.dp)) {
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(AppColors.card).clickable { open = !open }.padding(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(if (failed == 0) Icons.Outlined.CheckCircle else Icons.Outlined.Cancel, null,
+                            Icon(if (failed == 0) ai.antigem.ui.icons.LucideIcons.CircleCheck else ai.antigem.ui.icons.LucideIcons.CircleX, null,
                                 tint = if (failed == 0) AppColors.success else AppColors.danger, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(x.name + if (r.results.any { it.iteration > 1 }) "  #${x.iteration}" else "", color = AppColors.onBackground, fontSize = 13.5.sp,
@@ -366,12 +366,12 @@ internal fun ApiImportScreen(into: String?) {
                     "openapi" to "OpenAPI", "curl" to "cURL", "har" to "HAR").forEach { (f, label) -> ToggleChip(label, format == f) { format = f } }
             }
             OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }) {
-                Icon(Icons.Outlined.AttachFile, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.pickFile)
+                Icon(ai.antigem.ui.icons.LucideIcons.Paperclip, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.pickFile)
             }
             file?.let { f ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(f.substringAfterLast('/'), color = AppColors.onBackground, fontFamily = Mono, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { file = null }) { Icon(Icons.Outlined.Close, L.common.remove) }
+                    IconButton(onClick = { file = null }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.remove) }
                 }
             }
             if (file == null) OutlinedTextField(
@@ -421,13 +421,13 @@ internal fun ApiWorkspacesScreen() {
             item { NewRowButton(L.netcap.api.newWorkspace) { naming = ApiClient.Workspace("", "", false) } }
             items(list.orEmpty(), key = { it.id }) { w ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppColors.card).clickable { act("select", w.id) }.padding(4.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(AppColors.card).clickable { act("select", w.id) }.padding(4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(w.selected, { act("select", w.id) })
                     Text(w.name, color = AppColors.onBackground, fontSize = 14.5.sp, modifier = Modifier.weight(1f))
-                    IconButton(onClick = { naming = w }) { Icon(Icons.Outlined.DriveFileRenameOutline, L.netcap.api.rename, tint = AppColors.textSecondary) }
-                    if (!w.selected) IconButton(onClick = { deleting = w }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+                    IconButton(onClick = { naming = w }) { Icon(ai.antigem.ui.icons.LucideIcons.PencilLine, L.netcap.api.rename, tint = AppColors.textSecondary) }
+                    if (!w.selected) IconButton(onClick = { deleting = w }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = AppColors.danger) }
                 }
             }
         }
@@ -489,7 +489,7 @@ internal fun SaveToApisDialog(r: NetRow, onDismiss: () -> Unit) {
                 OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(L.netcap.api.name) }, modifier = Modifier.fillMaxWidth())
                 Hint(L.netcap.api.saveInto)
                 lines.forEach { (i, d) ->
-                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { target = i.id }.padding(start = (d * 14).dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { target = i.id }.padding(start = (d * 14).dp), verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(target == i.id, { target = i.id })
                         Text(i.name, color = AppColors.onBackground, fontSize = 13.5.sp)
                     }

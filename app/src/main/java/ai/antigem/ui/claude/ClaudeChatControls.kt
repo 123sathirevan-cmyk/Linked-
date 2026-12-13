@@ -173,7 +173,7 @@ fun ClaudeControlsStrip(
             ControlChip(
                 // "Default" shows the level the process really runs when the CLI reported it
                 text = "Effort · ${effortLabel(effort)}" + if (effort == null && appliedEffort != null) " (${effortLabel(appliedEffort)})" else "",
-                icon = Icons.Outlined.Speed,
+                icon = ai.antigem.ui.icons.LucideIcons.Gauge,
                 color = if (effort != null) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                 highlighted = effort != null,
                 onClick = { effortMenu = true }
@@ -186,7 +186,7 @@ fun ClaudeControlsStrip(
         // thinking
         ControlChip(
             text = if (thinking) L.common.thinking else L.claude.chatControls.noThinking,
-            icon = Icons.Outlined.Lightbulb,
+            icon = ai.antigem.ui.icons.LucideIcons.Lightbulb,
             color = if (thinking) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             highlighted = thinking,
             onClick = { backend.setThinking(!thinking) }
@@ -198,7 +198,7 @@ fun ClaudeControlsStrip(
             val warm = !c.compacted && c.ttlMs > 0 && left > 0
             ControlChip(
                 text = if (warm) L.claude.chatControls.cacheValueM(((left + 59_999) / 60_000)) else L.claude.chatControls.cacheCold,
-                icon = Icons.Outlined.Timer,
+                icon = ai.antigem.ui.icons.LucideIcons.Timer,
                 color = if (warm) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                 onClick = { showCache = true }
             )
@@ -210,7 +210,7 @@ fun ClaudeControlsStrip(
             val pct = ctx.percentage
             ControlChip(
                 text = "Context ${pct.toInt()}%",
-                icon = Icons.Outlined.DataUsage,
+                icon = ai.antigem.ui.icons.LucideIcons.ChartPie,
                 color = usageColor(pct / 100.0),
                 onClick = { showContext = true }
             )
@@ -218,7 +218,7 @@ fun ClaudeControlsStrip(
 
         // plan usage (live), only for Claude's own models
         limits["five_hour"]?.takeIf { !custom }?.let { w ->
-            ControlChip(text = "5h ${(w.utilization * 100).toInt()}%", icon = Icons.Outlined.Bolt, color = usageColor(w.utilization))
+            ControlChip(text = "5h ${(w.utilization * 100).toInt()}%", icon = ai.antigem.ui.icons.LucideIcons.Zap, color = usageColor(w.utilization))
         }
 
         // the user's prompts (last: rarely used): tap for the list, long press for the arrows
@@ -417,7 +417,7 @@ fun ClaudeModelSheet(
                         onDismiss()
                     },
                     enabled = groupControl == null,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = cardColor,
                     border = BorderStroke(if (isSel) 1.5.dp else 1.dp, if (isSel) accent.copy(alpha = 0.75f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)),
                     // TalkBack: "Selected" / "Not selected"
@@ -459,7 +459,7 @@ fun ClaudeModelSheet(
                         modifier = Modifier.padding(horizontal = 4.dp)
                     )
                 } else if (rows.isEmpty()) {
-                    Surface(shape = RoundedCornerShape(14.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+                    Surface(shape = RoundedCornerShape(18.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(18.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                             if (refreshing) {
                                 androidx.compose.material3.CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = ClaudeAccent)
@@ -544,10 +544,10 @@ fun ClaudeModelSheet(
             }
 
             SheetSectionLabel(L.common.reasoning)
-            Surface(shape = RoundedCornerShape(14.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(18.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.toggleRowSemantics(thinking, { backend.setThinking(it) })) {
-                        Icon(Icons.Outlined.Lightbulb, null, tint = if (thinking) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Lightbulb, null, tint = if (thinking) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                             Text(L.common.thinking, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -558,7 +558,7 @@ fun ClaudeModelSheet(
                     if (info?.supportsFastMode == true) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                         Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Outlined.Bolt, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Zap, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(L.claude.chatControls.fastModeValue(fast.replaceFirstChar { it.uppercase() }), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -749,11 +749,11 @@ fun ClaudeProviderSwitchDialog(backend: ClaudeChatBackend) {
 fun ReadOnlySubagentNote(agentType: String?, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.AccountTree, null, tint = ClaudeAccent, modifier = Modifier.size(16.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.FolderTree, null, tint = ClaudeAccent, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
             Text(
                 text = L.claude.chatControls.valueReadOnlyItWorkedFor((agentType?.takeIf { it.isNotBlank() }?.let { "$it subagent" } ?: L.claude.chatControls.subagent)),
@@ -777,8 +777,8 @@ private fun SubagentsChip(subagents: List<ai.antigem.domain.model.Conversation>,
     var open by remember { mutableStateOf(false) }
     Box {
         Surface(
-            modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).clip(RoundedCornerShape(14.dp)).clickable { open = true },
-            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).clip(RoundedCornerShape(18.dp)).clickable { open = true },
+            shape = RoundedCornerShape(18.dp),
             color = if (running > 0) green.copy(alpha = 0.14f) else MaterialTheme.colorScheme.background,
             border = BorderStroke(1.dp, if (running > 0) green.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
         ) {
@@ -795,7 +795,7 @@ private fun SubagentsChip(subagents: List<ai.antigem.domain.model.Conversation>,
         DropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
             modifier = Modifier.widthIn(min = 270.dp, max = 340.dp)
@@ -837,7 +837,7 @@ private fun SubagentsMenuHeader(total: Int, running: Int) {
     val green = ai.antigem.theme.AppColors.success
     val muted = MaterialTheme.colorScheme.onSurface
     Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.AutoMirrored.Filled.CallSplit, null, tint = ClaudeAccent, modifier = Modifier.size(16.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.GitBranch, null, tint = ClaudeAccent, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(8.dp))
         Text(L.claude.chatControls.subagents, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.width(6.dp))
@@ -847,7 +847,7 @@ private fun SubagentsMenuHeader(total: Int, running: Int) {
         )
         Spacer(Modifier.weight(1f))
         Row(
-            Modifier.clip(RoundedCornerShape(10.dp))
+            Modifier.clip(RoundedCornerShape(13.dp))
                 .background(if (running > 0) green.copy(alpha = 0.14f) else muted.copy(alpha = 0.06f))
                 .padding(horizontal = 9.dp, vertical = 3.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -877,7 +877,7 @@ private fun SubagentTreeRow(row: SubagentTreeItem, onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = 6.dp)
             .a11yMinTouchTarget(LocalTalkBackOn.current)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .clickable(onClick = onClick)
             // the tree's guide lines: one per level above this row
             .drawBehind {
@@ -891,12 +891,12 @@ private fun SubagentTreeRow(row: SubagentTreeItem, onClick: () -> Unit) {
     ) {
         Box {
             Box(
-                Modifier.size(28.dp).clip(RoundedCornerShape(8.dp))
+                Modifier.size(28.dp).clip(RoundedCornerShape(10.dp))
                     .background(if (nested) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f) else ClaudeAccent.copy(alpha = 0.13f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    if (nested) Icons.AutoMirrored.Filled.CallSplit else Icons.Outlined.SmartToy, null,
+                    if (nested) ai.antigem.ui.icons.LucideIcons.GitBranch else ai.antigem.ui.icons.LucideIcons.Bot, null,
                     tint = if (nested) MaterialTheme.colorScheme.onSurfaceVariant else ClaudeAccent,
                     modifier = Modifier.size(16.dp)
                 )
@@ -918,7 +918,7 @@ private fun SubagentTreeRow(row: SubagentTreeItem, onClick: () -> Unit) {
                     Text(
                         type, fontSize = 10.5.sp, color = ClaudeAccent, maxLines = 1,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 120.dp).clip(RoundedCornerShape(6.dp))
+                        modifier = Modifier.widthIn(max = 120.dp).clip(RoundedCornerShape(8.dp))
                             .background(ClaudeAccent.copy(alpha = 0.12f)).padding(horizontal = 6.dp, vertical = 1.dp)
                     )
                     Spacer(Modifier.width(6.dp))
@@ -930,14 +930,14 @@ private fun SubagentTreeRow(row: SubagentTreeItem, onClick: () -> Unit) {
                 )
                 if (row.children > 0) {
                     Spacer(Modifier.width(6.dp))
-                    Icon(Icons.AutoMirrored.Filled.CallSplit, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(11.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.GitBranch, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(11.dp))
                     Text("${row.children}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
         Spacer(Modifier.width(8.dp))
         Text(subagentAge(a.updatedAt), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f))
-        Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+        Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
     }
 }
 

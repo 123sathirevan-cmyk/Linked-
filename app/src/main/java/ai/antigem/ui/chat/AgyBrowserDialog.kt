@@ -74,7 +74,7 @@ fun AgyBrowserDialog(cascadeId: String?, onDismiss: () -> Unit) {
     val l = link
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.Language, null, tint = AgyAccent) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Globe, null, tint = AgyAccent) },
         title = { Text(L.chat.agyBrowser.openInABrowser, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -125,7 +125,7 @@ fun AgyBrowserDialog(cascadeId: String?, onDismiss: () -> Unit) {
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = AgyAccent, contentColor = Color.White)
                     ) {
-                        Icon(Icons.Outlined.OpenInBrowser, null, Modifier.size(16.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, null, Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.chat.agyBrowser.inTheAppsBrowser)
                     }
@@ -140,7 +140,7 @@ fun AgyBrowserDialog(cascadeId: String?, onDismiss: () -> Unit) {
                         }
                         onDismiss()
                     }) {
-                        Icon(Icons.Outlined.ContentCopy, null, Modifier.size(15.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Copy, null, Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.chat.agyBrowser.copyTheLink)
                     }

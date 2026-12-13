@@ -90,7 +90,7 @@ internal fun ChatsBackupDialog(onDismiss: () -> Unit, onStart: (ScriptExecutionI
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.CloudUpload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.CloudUpload, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
         title = { Text(L.settings.dialog.backUpChats, fontWeight = FontWeight.SemiBold) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -134,7 +134,7 @@ internal fun ChatsBackupDialog(onDismiss: () -> Unit, onStart: (ScriptExecutionI
                     )
                 },
                 enabled = selected.isNotEmpty(),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(13.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White)
             ) {
                 Text(L.settings.dialog.startBackup, fontWeight = FontWeight.SemiBold)
@@ -213,7 +213,7 @@ internal fun ChatsRestoreDialog(onDismiss: () -> Unit, onStart: (ScriptExecution
     val close = { dropTempCopy(); onDismiss() }
     AlertDialog(
         onDismissRequest = close,
-        icon = { Icon(Icons.Outlined.SettingsBackupRestore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
         title = { Text(L.settings.dialog.restoreChats, fontWeight = FontWeight.SemiBold) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -231,7 +231,7 @@ internal fun ChatsRestoreDialog(onDismiss: () -> Unit, onStart: (ScriptExecution
                     singleLine = true,
                     trailingIcon = {
                         IconButton(onClick = { picker.launch("*/*") }, enabled = !copying) {
-                            Icon(Icons.Outlined.FolderOpen, contentDescription = L.settings.dialog.chooseFile, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(ai.antigem.ui.icons.LucideIcons.FolderOpen, contentDescription = L.settings.dialog.chooseFile, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
@@ -277,7 +277,7 @@ internal fun ChatsRestoreDialog(onDismiss: () -> Unit, onStart: (ScriptExecution
                     tempCopy = null // the run deletes it
                 },
                 enabled = !copying && !inspecting && problem == null && selected.isNotEmpty(),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(13.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White)
             ) {
                 Text(L.settings.dialog.startRestore, fontWeight = FontWeight.SemiBold)
@@ -293,7 +293,7 @@ private fun AgentCheckRow(agent: Agent, checked: Boolean, enabled: Boolean, subt
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .clickable(enabled = enabled, onClick = onToggle)
             .semantics { role = Role.Checkbox; toggleableState = ToggleableState(checked) }
             .padding(vertical = 2.dp),
@@ -326,7 +326,7 @@ private fun PasswordField(value: String, onChange: (String) -> Unit, label: Stri
         trailingIcon = {
             IconButton(onClick = onToggleVisible) {
                 Icon(
-                    imageVector = if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                    imageVector = if (visible) ai.antigem.ui.icons.LucideIcons.EyeOff else ai.antigem.ui.icons.LucideIcons.Eye,
                     contentDescription = if (visible) L.components.a11y.hidePassword else L.components.a11y.showPassword,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )

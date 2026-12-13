@@ -381,9 +381,9 @@ private fun ChoiceRow(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                         .clickable { if (!isSelected) onSelect(id) },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface,
                     border = BorderStroke(
                         1.dp,
@@ -597,7 +597,7 @@ private fun EdgeHandleSizeSlider(
                                 .background(ClaudeTerracotta.copy(alpha = 0.75f))
                         )
                         Icon(
-                            imageVector = Icons.Outlined.ChevronLeft,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ChevronLeft,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier

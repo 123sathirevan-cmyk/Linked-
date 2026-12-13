@@ -280,7 +280,7 @@ fun PromptsChip() {
     val haptics = LocalHapticFeedback.current
     ai.antigem.ui.claude.ControlChip(
         text = L.chat.promptNav.prompts,
-        icon = Icons.Filled.FormatListNumbered,
+        icon = ai.antigem.ui.icons.LucideIcons.ListOrdered,
         onClick = { PromptNav.listOpen = true },
         onLongClickLabel = L.chat.promptNav.showArrows,
         onLongClick = {
@@ -314,7 +314,7 @@ private fun PromptArrows(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
-            ArrowButton(Icons.Filled.KeyboardArrowUp, L.chat.promptNav.previousPrompt, enabled = p.previousRow >= 0) { onJump(p.previousRow) }
+            ArrowButton(ai.antigem.ui.icons.LucideIcons.ChevronUp, L.chat.promptNav.previousPrompt, enabled = p.previousRow >= 0) { onJump(p.previousRow) }
             // above the first prompt counts as the first (a date row can sit before it)
             val shown = if (p.total == 0) 0 else p.current.coerceAtLeast(1)
             val label = L.chat.promptNav.promptOf(shown, p.total)
@@ -325,13 +325,13 @@ private fun PromptArrows(
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .a11yMinTouchTarget(LocalTalkBackOn.current)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .clickable(role = Role.Button, onClickLabel = L.chat.promptNav.yourPrompts, onClick = onOpenList)
                     .semantics { contentDescription = label }
                     .padding(horizontal = 6.dp, vertical = 6.dp)
             )
-            ArrowButton(Icons.Filled.KeyboardArrowDown, L.chat.promptNav.nextPrompt, enabled = p.nextRow >= 0) { onJump(p.nextRow) }
-            ArrowButton(Icons.Filled.Close, L.chat.promptNav.closeArrows, enabled = true, iconSize = 16, onClick = onClose)
+            ArrowButton(ai.antigem.ui.icons.LucideIcons.ChevronDown, L.chat.promptNav.nextPrompt, enabled = p.nextRow >= 0) { onJump(p.nextRow) }
+            ArrowButton(ai.antigem.ui.icons.LucideIcons.X, L.chat.promptNav.closeArrows, enabled = true, iconSize = 16, onClick = onClose)
         }
     }
 }
@@ -422,7 +422,7 @@ private fun PromptListSheet(
                     verticalAlignment = Alignment.Top,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .then(if (isCurrent) Modifier.background(ClaudeTerracotta.copy(alpha = 0.10f)) else Modifier)
                         .clickable(role = Role.Button) { onPick(e.key) }
                         .padding(horizontal = 8.dp, vertical = 10.dp)

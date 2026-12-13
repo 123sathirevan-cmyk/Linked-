@@ -446,7 +446,7 @@ internal fun StatusPill(phase: Phase, steps: List<JarvisController.Step>) {
             Box(
                 Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp).clip(CircleShape).background(Danger.copy(alpha = 0.16f)).clickable(role = Role.Button) { JarvisController.stopEverything() },
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Filled.Stop, L.common.stop, tint = Danger, modifier = Modifier.size(14.dp)) }
+            ) { Icon(ai.antigem.ui.icons.LucideIcons.Square, L.common.stop, tint = Danger, modifier = Modifier.size(14.dp)) }
         }
     }
 }
@@ -457,9 +457,9 @@ internal fun NoticeChip(n: JarvisController.Notice, onAction: (String) -> Unit, 
     Row(
         modifier
             .widthIn(max = 320.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(21.dp))
             .background(Color(0xF0101827))
-            .border(1.dp, color.copy(alpha = 0.6f), RoundedCornerShape(16.dp))
+            .border(1.dp, color.copy(alpha = 0.6f), RoundedCornerShape(21.dp))
             // a notice comes by itself: TalkBack reads it out (on this node: the text below is merged into it)
             .semantics { liveRegion = LiveRegionMode.Polite }
             .clickable(role = Role.Button, onClickLabel = L.common.dismiss) { JarvisController.clearNotice() }
@@ -527,16 +527,16 @@ private fun ActionButtons(phase: Phase, holding: Boolean, auto: Boolean, quiet: 
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         when (phase) {
             Phase.LISTENING -> {
-                PillButton(L.common.cancel, Icons.Filled.Close, Danger, big) { JarvisController.cancelCapture() }
-                if (!holding && auto) PillButton(L.jarvis.overlay.wait, Icons.Filled.PauseCircle, Amber, big) { JarvisController.holdListening() }
-                PillButton(L.common.send, Icons.Filled.Send, Cyan, big, filled = true) { JarvisController.finishListening() }
+                PillButton(L.common.cancel, ai.antigem.ui.icons.LucideIcons.X, Danger, big) { JarvisController.cancelCapture() }
+                if (!holding && auto) PillButton(L.jarvis.overlay.wait, ai.antigem.ui.icons.LucideIcons.CirclePause, Amber, big) { JarvisController.holdListening() }
+                PillButton(L.common.send, ai.antigem.ui.icons.LucideIcons.Send, Cyan, big, filled = true) { JarvisController.finishListening() }
             }
             Phase.SPEAKING -> {
-                if (quiet) PillButton("OK", Icons.Filled.Check, Green, big) { JarvisController.silence() }
-                else PillButton(L.common.stop, Icons.Filled.Stop, Danger, big) { JarvisController.silence() }
-                PillButton(L.jarvis.overlay.reply, Icons.Filled.Mic, Cyan, big, filled = true) { onTap() }
+                if (quiet) PillButton("OK", ai.antigem.ui.icons.LucideIcons.Check, Green, big) { JarvisController.silence() }
+                else PillButton(L.common.stop, ai.antigem.ui.icons.LucideIcons.Square, Danger, big) { JarvisController.silence() }
+                PillButton(L.jarvis.overlay.reply, ai.antigem.ui.icons.LucideIcons.Mic, Cyan, big, filled = true) { onTap() }
             }
-            Phase.THINKING -> PillButton(L.common.stop, Icons.Filled.Stop, Danger, big) { JarvisController.stopEverything() }
+            Phase.THINKING -> PillButton(L.common.stop, ai.antigem.ui.icons.LucideIcons.Square, Danger, big) { JarvisController.stopEverything() }
             else -> {}
         }
         if (phase == Phase.LISTENING || phase == Phase.SPEAKING) {
@@ -548,7 +548,7 @@ private fun ActionButtons(phase: Phase, holding: Boolean, auto: Boolean, quiet: 
                     .background(Color.White.copy(alpha = 0.06f))
                     .clickable(role = Role.Button) { JarvisController.quickSettingsOpen.value = true },
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Filled.Tune, L.common.quickSettings, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(if (big) 20.dp else 16.dp)) }
+            ) { Icon(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, L.common.quickSettings, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(if (big) 20.dp else 16.dp)) }
         }
     }
 }

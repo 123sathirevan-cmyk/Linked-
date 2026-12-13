@@ -95,7 +95,7 @@ fun TerminalLauncherOnboardingDialog(
         step = step,
         total = total,
         accent = ClaudeTerracotta,
-        icon = { Icon(Icons.Default.Terminal, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(36.dp)) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Terminal, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(36.dp)) },
         title = L.onboarding.terminalLauncherOnboarding.terminalAppSetup,
         subtitle = L.onboarding.terminalLauncherOnboarding.chooseHowYouWantToOpen,
         primaryLabel = L.onboarding.terminalLauncherOnboarding.saveContinue,
@@ -106,7 +106,7 @@ fun TerminalLauncherOnboardingDialog(
                 // Visual Preview: Home Screen Apps Simulation
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp),
+                    shape = RoundedCornerShape(23.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
                 ) {
@@ -139,8 +139,8 @@ fun TerminalLauncherOnboardingDialog(
                                 Box(
                                     modifier = Modifier
                                         .size(54.dp)
-                                        .shadow(4.dp, RoundedCornerShape(14.dp))
-                                        .clip(RoundedCornerShape(14.dp)),
+                                        .shadow(4.dp, RoundedCornerShape(18.dp))
+                                        .clip(RoundedCornerShape(18.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     ai.antigem.ui.components.AppIconImage(
@@ -180,8 +180,8 @@ fun TerminalLauncherOnboardingDialog(
                                 Box(
                                     modifier = Modifier
                                         .size(54.dp)
-                                        .shadow(if (isEnabled) 4.dp else 0.dp, RoundedCornerShape(14.dp))
-                                        .clip(RoundedCornerShape(14.dp))
+                                        .shadow(if (isEnabled) 4.dp else 0.dp, RoundedCornerShape(18.dp))
+                                        .clip(RoundedCornerShape(18.dp))
                                         .background(
                                             if (selectedStyle == TerminalLauncherManager.STYLE_TERMUX) {
                                                 Color.Black
@@ -226,7 +226,7 @@ fun TerminalLauncherOnboardingDialog(
 
                 // Toggle Switch: Separate Terminal App Icon
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
                     modifier = Modifier.fillMaxWidth()
@@ -290,7 +290,7 @@ fun TerminalLauncherOnboardingDialog(
                         // Option 1: AntiTerm (Branded)
                         val isAntiTermSelected = selectedStyle == TerminalLauncherManager.STYLE_ANTITERM
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = if (isAntiTermSelected) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
                             border = BorderStroke(
                                 1.5.dp,
@@ -309,7 +309,7 @@ fun TerminalLauncherOnboardingDialog(
                                 Box(
                                     modifier = Modifier
                                         .size(38.dp)
-                                        .clip(RoundedCornerShape(10.dp)),
+                                        .clip(RoundedCornerShape(13.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     ai.antigem.ui.components.AppIconImage(
@@ -349,7 +349,7 @@ fun TerminalLauncherOnboardingDialog(
                         // Option 2: Termux (Classic)
                         val isTermuxSelected = selectedStyle == TerminalLauncherManager.STYLE_TERMUX
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = if (isTermuxSelected) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
                             border = BorderStroke(
                                 1.5.dp,
@@ -368,7 +368,7 @@ fun TerminalLauncherOnboardingDialog(
                                 Box(
                                     modifier = Modifier
                                         .size(38.dp)
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .clip(RoundedCornerShape(13.dp))
                                         .background(Color.Black)
                                         .padding(4.dp),
                                     contentAlignment = Alignment.Center

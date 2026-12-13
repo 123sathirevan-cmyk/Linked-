@@ -271,7 +271,7 @@ private fun StoreStatus(
 private fun RepoCard() {
     val context = LocalContext.current
     val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(18.dp)
     Row(
         Modifier
             .fillMaxWidth()
@@ -329,7 +329,7 @@ private fun StoreCard(
     onGet: () -> Unit,
     onUse: () -> Unit
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(21.dp)
     val accent = MaterialTheme.colorScheme.primary
     Column(
         Modifier
@@ -395,7 +395,7 @@ private fun StoreDetail(
         title = { Text((e.name + " " + e.emoji).trim()) },
         text = {
             Column {
-                StorePicture(e, Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(16.dp)))
+                StorePicture(e, Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(21.dp)))
                 Spacer(Modifier.height(10.dp))
                 if (e.description.isNotBlank()) Text(e.description, fontSize = 13.sp, lineHeight = 18.sp)
                 Spacer(Modifier.height(8.dp))

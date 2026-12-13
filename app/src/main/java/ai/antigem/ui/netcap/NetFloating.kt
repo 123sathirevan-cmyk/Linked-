@@ -483,7 +483,7 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Outlined.SwapVert, null, tint = ring, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.ArrowUpDown, null, tint = ring, modifier = Modifier.size(18.dp))
                     Text(if (count > 9999) "${count / 1000}k" else "$count", color = AppColors.onBackground, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
@@ -531,8 +531,8 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
         val statusColor = if (st.capture.paused) AppColors.warning else AppColors.success
         Box(Modifier.fillMaxSize().padding(4.dp)) {
             Column(
-                Modifier.fillMaxSize().shadow(12.dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp))
-                    .background(AppColors.surface).border(1.dp, AppColors.border, RoundedCornerShape(20.dp))
+                Modifier.fillMaxSize().shadow(12.dp, RoundedCornerShape(26.dp)).clip(RoundedCornerShape(26.dp))
+                    .background(AppColors.surface).border(1.dp, AppColors.border, RoundedCornerShape(26.dp))
             ) {
                 // the top: drag it to move the panel
                 Row(Modifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -561,7 +561,7 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                     }
                     // minimize: back to the dot (not closing anything)
                     IconButton(onClick = { setExpanded(false) }) {
-                        Icon(Icons.Filled.Remove, L.netcap.ui.minimize, tint = AppColors.onBackground)
+                        Icon(ai.antigem.ui.icons.LucideIcons.Minus, L.netcap.ui.minimize, tint = AppColors.onBackground)
                     }
                 }
                 Row(
@@ -569,17 +569,17 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     PanelAction(
-                        if (st.capture.paused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                        if (st.capture.paused) ai.antigem.ui.icons.LucideIcons.Play else ai.antigem.ui.icons.LucideIcons.Pause,
                         if (st.capture.paused) L.netcap.ui.resume else L.common.pause, AppColors.primary
                     ) { scope.launch { netTry { NetStore.pauseCapture(!st.capture.paused) } } }
-                    PanelAction(Icons.Filled.Stop, L.common.stop, AppColors.danger) { NetcapVpnService.stop() }
-                    PanelAction(Icons.Outlined.DeleteSweep, L.common.clear, AppColors.textSecondary) {
+                    PanelAction(ai.antigem.ui.icons.LucideIcons.Square, L.common.stop, AppColors.danger) { NetcapVpnService.stop() }
+                    PanelAction(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.clear, AppColors.textSecondary) {
                         scope.launch {
                             netTry { NetStore.clearAll() }?.let { android.widget.Toast.makeText(context, L.netcap.ui.cleared, android.widget.Toast.LENGTH_SHORT).show() }
                         }
                     }
-                    PanelAction(Icons.Outlined.OpenInNew, L.netcap.ui.openApp, AppColors.primary) { openApp(NetDest.Home) }
-                    PanelAction(Icons.Outlined.VisibilityOff, L.netcap.ui.hideShort, AppColors.textSecondary) { hiddenByUser = true; hide() }
+                    PanelAction(ai.antigem.ui.icons.LucideIcons.ExternalLink, L.netcap.ui.openApp, AppColors.primary) { openApp(NetDest.Home) }
+                    PanelAction(ai.antigem.ui.icons.LucideIcons.EyeOff, L.netcap.ui.hideShort, AppColors.textSecondary) { hiddenByUser = true; hide() }
                 }
                 Spacer(Modifier.height(4.dp))
                 HorizontalDivider(color = AppColors.border)
@@ -593,7 +593,7 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 22.dp)) {
                         items(paused, key = { "p" + it.id }) { p ->
                             Column(
-                                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).clip(RoundedCornerShape(12.dp))
+                                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).clip(RoundedCornerShape(16.dp))
                                     .background(AppColors.warningContainer.copy(alpha = 0.55f)).clickable { openApp(NetDest.PausedEdit(p.id)) }
                                     .padding(horizontal = 10.dp, vertical = 6.dp)
                             ) {

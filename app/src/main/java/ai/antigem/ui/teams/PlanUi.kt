@@ -181,7 +181,7 @@ fun TeamPlanPage(vm: ChatViewModel, imported: TeamPlan?, onBack: () -> Unit, onC
                     { ids -> onCreated(ids.firstOrNull()) },
                     { AppToastHelper.showToast(it.message ?: "", ChatToastType.ERROR) })
             },
-            icon = { Icon(Icons.Outlined.Check, contentDescription = null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null) },
             text = { Text(L.teams.planUi.create) },
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)
         )

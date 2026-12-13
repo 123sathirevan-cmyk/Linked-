@@ -88,15 +88,15 @@ fun openCodeApprovalItems(pending: List<OpenCodeTranscript.Permission>, backend:
     }
 
 private fun permissionTitle(action: String): Pair<ImageVector, String> = when (action) {
-    "shell", "bash" -> Icons.Outlined.Terminal to L.common.runACommand
-    "edit" -> Icons.Outlined.EditNote to L.opencode.chatUi.changeAFile
-    "write" -> Icons.AutoMirrored.Outlined.NoteAdd to L.opencode.chatUi.createAFile
-    "webfetch" -> Icons.Outlined.Language to L.opencode.chatUi.fetchAWebPage
-    "websearch" -> Icons.Outlined.TravelExplore to L.common.searchTheWeb
-    "read", "list", "glob", "grep" -> Icons.Outlined.FolderOpen to L.opencode.chatUi.readThis
-    "external_directory" -> Icons.Outlined.FolderOpen to L.opencode.chatUi.workOutsideTheProject
-    "skill" -> Icons.Outlined.Extension to L.opencode.chatUi.useASkill
-    else -> Icons.Outlined.Shield to L.opencode.chatUi.allowAction(action)
+    "shell", "bash" -> ai.antigem.ui.icons.LucideIcons.Terminal to L.common.runACommand
+    "edit" -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.opencode.chatUi.changeAFile
+    "write" -> ai.antigem.ui.icons.LucideIcons.FilePlus to L.opencode.chatUi.createAFile
+    "webfetch" -> ai.antigem.ui.icons.LucideIcons.Globe to L.opencode.chatUi.fetchAWebPage
+    "websearch" -> ai.antigem.ui.icons.LucideIcons.Globe to L.common.searchTheWeb
+    "read", "list", "glob", "grep" -> ai.antigem.ui.icons.LucideIcons.FolderOpen to L.opencode.chatUi.readThis
+    "external_directory" -> ai.antigem.ui.icons.LucideIcons.FolderOpen to L.opencode.chatUi.workOutsideTheProject
+    "skill" -> ai.antigem.ui.icons.LucideIcons.Puzzle to L.opencode.chatUi.useASkill
+    else -> ai.antigem.ui.icons.LucideIcons.Shield to L.opencode.chatUi.allowAction(action)
 }
 
 fun openCodeModeLabel(mode: String): String = when (mode) {
@@ -120,16 +120,16 @@ fun openCodeModeColor(mode: String): androidx.compose.ui.graphics.Color = when (
 }
 
 fun openCodeModeIcon(mode: String): ImageVector = when (mode) {
-    OpenCodePreferences.MODE_AUTO -> Icons.Outlined.WarningAmber
-    OpenCodePreferences.MODE_DEFAULT -> Icons.Outlined.Rule
-    else -> Icons.Outlined.PanTool
+    OpenCodePreferences.MODE_AUTO -> ai.antigem.ui.icons.LucideIcons.TriangleAlert
+    OpenCodePreferences.MODE_DEFAULT -> ai.antigem.ui.icons.LucideIcons.ListChecks
+    else -> ai.antigem.ui.icons.LucideIcons.Hand
 }
 
 /** Icon of an OpenCode agent (Build / Plan / the user's own). */
 fun openCodeAgentIcon(id: String): ImageVector = when (id) {
-    "plan" -> Icons.Outlined.Lightbulb
-    "build" -> Icons.Outlined.SmartToy
-    else -> Icons.Outlined.Psychology
+    "plan" -> ai.antigem.ui.icons.LucideIcons.Lightbulb
+    "build" -> ai.antigem.ui.icons.LucideIcons.Bot
+    else -> ai.antigem.ui.icons.LucideIcons.Brain
 }
 
 private fun openCodeAgentDescription(a: ai.antigem.data.agent.opencode.OpenCodeAgent): String = when (a.id) {
@@ -188,7 +188,7 @@ fun OpenCodeControlsStrip(backend: OpenCodeChatBackend) {
                 val level = variant?.takeIf { it != "none" }
                 ControlChip(
                     text = "Effort · ${ai.antigem.ui.claude.effortLabel(level)}",
-                    icon = Icons.Outlined.Speed,
+                    icon = ai.antigem.ui.icons.LucideIcons.Gauge,
                     color = if (level != null) OpenCodeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                     highlighted = level != null,
                     onClick = { effortSheet = true }
@@ -197,7 +197,7 @@ fun OpenCodeControlsStrip(backend: OpenCodeChatBackend) {
             if (variants.isNotEmpty() || model?.supportsThinking == true) {
                 ControlChip(
                     text = if (thinkingOff) L.opencode.chatUi.noThinking else L.common.thinking,
-                    icon = Icons.Outlined.Lightbulb,
+                    icon = ai.antigem.ui.icons.LucideIcons.Lightbulb,
                     color = if (thinkingOff) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f) else OpenCodeAccent,
                     highlighted = !thinkingOff,
                     onClick = {
@@ -269,7 +269,7 @@ fun OpenCodeControlsStrip(backend: OpenCodeChatBackend) {
 @Composable
 private fun SheetNote(text: String) {
     Row(Modifier.padding(top = 4.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
-        androidx.compose.material3.Icon(Icons.Outlined.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
+        androidx.compose.material3.Icon(ai.antigem.ui.icons.LucideIcons.Info, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), modifier = Modifier.size(15.dp))
         Spacer(Modifier.width(6.dp))
         Text(text, fontSize = 11.5.sp, lineHeight = 15.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
     }

@@ -101,8 +101,8 @@ fun LocalServerOutputDialog(
             modifier = Modifier
                 .fillMaxWidth(0.96f)
                 .fillMaxHeight(0.85f)
-                .clip(RoundedCornerShape(18.dp)),
-            shape = RoundedCornerShape(18.dp),
+                .clip(RoundedCornerShape(23.dp)),
+            shape = RoundedCornerShape(23.dp),
             color = dialogBg,
             border = dialogBorder,
             tonalElevation = 0.dp,
@@ -188,7 +188,7 @@ fun LocalServerOutputDialog(
                             modifier = Modifier.size(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.ContentCopy,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                                 contentDescription = L.components.localServerOutput.copyLog,
                                 tint = textPrimary,
                                 modifier = Modifier.size(18.dp)
@@ -203,7 +203,7 @@ fun LocalServerOutputDialog(
                                 modifier = Modifier.size(34.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.PlayArrow,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Play,
                                     contentDescription = L.components.localServerOutput.startServer,
                                     tint = if (status is LocalServerStatus.Stopping) Color.Gray else ClaudeTerracotta,
                                     modifier = Modifier.size(18.dp)
@@ -218,7 +218,7 @@ fun LocalServerOutputDialog(
                                 modifier = Modifier.size(34.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Stop,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Square,
                                     contentDescription = L.components.localServerOutput.stopServer,
                                     tint = ai.antigem.theme.AppColors.danger,
                                     modifier = Modifier.size(20.dp)
@@ -232,7 +232,7 @@ fun LocalServerOutputDialog(
                             modifier = Modifier.size(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                 contentDescription = L.common.close,
                                 tint = textPrimary,
                                 modifier = Modifier.size(20.dp)
@@ -248,7 +248,7 @@ fun LocalServerOutputDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .clip(RoundedCornerShape(12.dp)),
+                        .clip(RoundedCornerShape(16.dp)),
                     color = consoleBg,
                     border = BorderStroke(1.dp, ai.antigem.theme.AppColors.editorBorder)
                 ) {

@@ -218,7 +218,7 @@ fun IdeExecutionRunnerSheet(
                         modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                             contentDescription = L.common.restart,
                             tint = Color.LightGray,
                             modifier = Modifier.size(18.dp)
@@ -237,7 +237,7 @@ fun IdeExecutionRunnerSheet(
                         modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Stop,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Square,
                             contentDescription = L.common.stop,
                             tint = if (!isExited) ai.antigem.theme.AppColors.danger else Color.DarkGray,
                             modifier = Modifier.size(18.dp)
@@ -255,7 +255,7 @@ fun IdeExecutionRunnerSheet(
                         modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.ClearAll,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ListX,
                             contentDescription = L.common.clear,
                             tint = Color.LightGray,
                             modifier = Modifier.size(18.dp)
@@ -268,7 +268,7 @@ fun IdeExecutionRunnerSheet(
                         modifier = Modifier.size(32.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Close,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.X,
                             contentDescription = L.common.close,
                             tint = Color.LightGray,
                             modifier = Modifier.size(19.dp)
@@ -533,10 +533,10 @@ private fun IdeTermKey(
             // TalkBack: the key's full name, a double-tap presses it, CTRL / ALT say their state
             .terminalKeySemantics(label, isActive, isLocked, currentOnClick, currentOnLongClick)
             .height(32.dp)
-            .clip(RoundedCornerShape(6.dp)),
+            .clip(RoundedCornerShape(8.dp)),
         color = backgroundColor,
         border = border,
-        shape = RoundedCornerShape(6.dp)
+        shape = RoundedCornerShape(8.dp)
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),

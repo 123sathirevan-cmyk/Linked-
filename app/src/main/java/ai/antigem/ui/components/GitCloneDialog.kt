@@ -156,7 +156,7 @@ fun GitCloneDialog(
         )
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f)),
             modifier = Modifier
@@ -184,15 +184,15 @@ fun GitCloneDialog(
                             !started -> Box(
                                 modifier = Modifier
                                     .size(36.dp)
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(13.dp))
                                     .background(ClaudeTerracotta.copy(alpha = 0.14f)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Icon(Icons.Outlined.CloudDownload, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.CloudDownload, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
                             }
-                            isRunning -> Icon(Icons.Default.Terminal, contentDescription = null, tint = GeminiBlue, modifier = Modifier.size(22.dp))
-                            exitCode == 0 -> Icon(Icons.Default.CheckCircle, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
-                            else -> Icon(Icons.Default.Error, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
+                            isRunning -> Icon(ai.antigem.ui.icons.LucideIcons.Terminal, contentDescription = null, tint = GeminiBlue, modifier = Modifier.size(22.dp))
+                            exitCode == 0 -> Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
+                            else -> Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
                         }
                         Column {
                             Text(
@@ -221,7 +221,7 @@ fun GitCloneDialog(
                     }
                     if (!isRunning) {
                         IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -240,7 +240,7 @@ fun GitCloneDialog(
                             { Text(if (githubSignedIn) "Paste an https:// repository URL" else "Paste a public https:// repository URL") }
                         } else null,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                     if (githubSignedIn) {
@@ -272,7 +272,7 @@ fun GitCloneDialog(
                             )
                         },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(modifier = Modifier.height(14.dp))
@@ -282,17 +282,17 @@ fun GitCloneDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(46.dp),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(18.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                     ) {
-                        Icon(Icons.Outlined.CloudDownload, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.CloudDownload, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(L.components.gitClone.clone, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
                     }
                 } else {
                     // Terminal output container
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         color = ai.antigem.theme.AppColors.terminalBg,
                         border = BorderStroke(1.dp, ai.antigem.theme.AppColors.editorBorder),
                         modifier = Modifier
@@ -339,24 +339,24 @@ fun GitCloneDialog(
                                     exitCode = 130
                                     logs.add(L.components.gitClone.cloneCancelledByUser)
                                 },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.danger)
                             ) {
-                                Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(L.common.stop, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                         } else if (exitCode != 0) {
                             OutlinedButton(
                                 onClick = { started = false },
-                                shape = RoundedCornerShape(8.dp)
+                                shape = RoundedCornerShape(10.dp)
                             ) {
                                 Text(L.common.back, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                             }
                             Spacer(modifier = Modifier.width(8.dp))
                             Button(
                                 onClick = onDismiss,
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                             ) {
                                 Text(L.common.close, fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -381,7 +381,7 @@ private fun GitHubRepoPicker(github: ai.antigem.data.github.GitHubManager.State,
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
             placeholder = { Text(L.components.gitClone.searchRepositories) },
-            shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()
+            shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()
         )
         when {
             github.reposLoading && github.repos.isEmpty() -> Row(verticalAlignment = Alignment.CenterVertically) {
@@ -395,7 +395,7 @@ private fun GitHubRepoPicker(github: ai.antigem.data.github.GitHubManager.State,
         }
         if (matches.isNotEmpty()) {
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(13.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
                 modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp)
             ) {

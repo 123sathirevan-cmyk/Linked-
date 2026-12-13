@@ -104,7 +104,7 @@ fun CloudPreviewChooser(
     val port = portText.toIntOrNull()?.takeIf { it in 1..65535 }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.Cloud, null, tint = GeminiBlue) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue) },
         title = { Text(L.cloud.preview.previewTheCloudVm) },
         text = {
             Column {
@@ -179,16 +179,16 @@ fun CloudPreviewDialog(conversationId: String, suggestedPorts: List<Int>, initia
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.systemBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
-                    Icon(Icons.Outlined.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
+                    Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(L.common.preview, fontSize = 16.sp, modifier = Modifier.weight(1f))
                     // the same page in the system browser (served on this phone through the hub)
                     IconButton(onClick = {
                         val p = path.trim().ifBlank { "/" }
                         uriHandler.openUri(ai.antigem.data.agent.agy.CloudPreviewServer.urlFor(conversationId, port, p))
-                    }) { Icon(Icons.Outlined.OpenInBrowser, L.cloud.preview.openInBrowser) }
-                    IconButton(onClick = { reloadKey++; open() }) { Icon(Icons.Outlined.Refresh, L.common.reload) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.AppWindow, L.cloud.preview.openInBrowser) }
+                    IconButton(onClick = { reloadKey++; open() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.reload) }
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(

@@ -113,24 +113,24 @@ internal fun SpaceSettingsScreen(onBack: () -> Unit, showMessage: (String) -> Un
             )
 
             SettingsHeader(L.privateSpace.settings.backupSection)
-            ActionRow(Icons.Outlined.Backup, L.privateSpace.settings.createBackup, L.privateSpace.settings.createBackupHint) { exporting = true }
-            ActionRow(Icons.Outlined.SettingsBackupRestore, L.privateSpace.settings.restoreBackup, L.privateSpace.settings.restoreBackupHint) { restoring = true }
+            ActionRow(ai.antigem.ui.icons.LucideIcons.CloudUpload, L.privateSpace.settings.createBackup, L.privateSpace.settings.createBackupHint) { exporting = true }
+            ActionRow(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, L.privateSpace.settings.restoreBackup, L.privateSpace.settings.restoreBackupHint) { restoring = true }
 
             SettingsHeader(L.privateSpace.settings.passwordSection)
-            ActionRow(Icons.Outlined.Password, L.privateSpace.settings.changePassword, L.privateSpace.settings.changePasswordHint) { sub = SettingsSub.ChangePassword }
-            ActionRow(Icons.Outlined.Key, L.privateSpace.settings.newRecovery, L.privateSpace.settings.newRecoveryHint) { askRecoveryPassword = true }
-            ActionRow(Icons.Outlined.Autorenew, L.privateSpace.gen.title, L.privateSpace.settings.generatorHint) { showGenerator = true }
+            ActionRow(ai.antigem.ui.icons.LucideIcons.RectangleEllipsis, L.privateSpace.settings.changePassword, L.privateSpace.settings.changePasswordHint) { sub = SettingsSub.ChangePassword }
+            ActionRow(ai.antigem.ui.icons.LucideIcons.KeyRound, L.privateSpace.settings.newRecovery, L.privateSpace.settings.newRecoveryHint) { askRecoveryPassword = true }
+            ActionRow(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.privateSpace.gen.title, L.privateSpace.settings.generatorHint) { showGenerator = true }
 
             SettingsHeader(L.privateSpace.settings.aboutSection)
-            ActionRow(Icons.Outlined.Shield, L.privateSpace.settings.howProtected, null) { showHow = !showHow }
+            ActionRow(ai.antigem.ui.icons.LucideIcons.Shield, L.privateSpace.settings.howProtected, null) { showHow = !showHow }
             if (showHow) {
-                Surface(shape = RoundedCornerShape(12.dp), color = ClaudeTerracotta.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = RoundedCornerShape(16.dp), color = ClaudeTerracotta.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
                     Text(L.privateSpace.settings.howProtectedText, fontSize = 13.sp, modifier = Modifier.padding(14.dp))
                 }
             }
 
             SettingsHeader(L.privateSpace.settings.dangerSection)
-            ActionRow(Icons.Outlined.DeleteForever, L.privateSpace.settings.deleteSpace, L.privateSpace.settings.deleteSpaceHint, danger = true) { askDeletePassword = true }
+            ActionRow(ai.antigem.ui.icons.LucideIcons.Trash2, L.privateSpace.settings.deleteSpace, L.privateSpace.settings.deleteSpaceHint, danger = true) { askDeletePassword = true }
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -187,10 +187,10 @@ private fun SettingsHeader(text: String) {
 private fun ActionRow(icon: ImageVector, title: String, subtitle: String?, danger: Boolean = false, onClick: () -> Unit) {
     val color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = onClick)
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = onClick)
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, tint = if (danger) color else ClaudeTerracotta, modifier = Modifier.size(24.dp))
@@ -206,7 +206,7 @@ private fun ActionRow(icon: ImageVector, title: String, subtitle: String?, dange
 @Composable
 private fun ChoiceBlock(title: String, subtitle: String, choices: List<Int>, selected: Int, label: (Int) -> String, onSelect: (Int) -> Unit) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
         modifier = Modifier.fillMaxWidth()
@@ -254,7 +254,7 @@ private fun PasswordPromptDialog(
 
     SpaceAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(if (danger) Icons.Outlined.WarningAmber else Icons.Outlined.Lock, null, tint = if (danger) MaterialTheme.colorScheme.error else LocalContentColor.current) },
+        icon = { Icon(if (danger) ai.antigem.ui.icons.LucideIcons.TriangleAlert else ai.antigem.ui.icons.LucideIcons.Lock, null, tint = if (danger) MaterialTheme.colorScheme.error else LocalContentColor.current) },
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -319,7 +319,7 @@ private fun ChangePasswordScreen(onBack: () -> Unit, onDone: (newRecoveryKey: St
             MasterPasswordFields(password, { password = it }, confirm, { confirm = it }, passwordLabel = L.privateSpace.settings.newPassword, onSubmit = { save() })
             Row(
                 verticalAlignment = Alignment.Top,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.Checkbox) { replaceKeys = !replaceKeys }.padding(vertical = 4.dp)
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(role = Role.Checkbox) { replaceKeys = !replaceKeys }.padding(vertical = 4.dp)
             ) {
                 Checkbox(checked = replaceKeys, onCheckedChange = null)
                 Spacer(Modifier.width(8.dp))

@@ -145,8 +145,8 @@ fun WebViewExtensionsScreen(onChanged: () -> Unit) {
                                 }.onFailure { error = L.settings.webViewExtensions.couldNotZipFoldernameMessage(extension.folderName, it.message) }
                                 exporting = null
                             }
-                        }) { Icon(Icons.Outlined.Download, L.settings.webViewExtensions.downloadAsZip) }
-                        IconButton(enabled = !busy, onClick = { removing = extension; deleteData = false }) { Icon(Icons.Outlined.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error) }
+                        }) { Icon(ai.antigem.ui.icons.LucideIcons.Download, L.settings.webViewExtensions.downloadAsZip) }
+                        IconButton(enabled = !busy, onClick = { removing = extension; deleteData = false }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = MaterialTheme.colorScheme.error) }
                         Switch(checked = extension.isEnabled, enabled = !busy, onCheckedChange = { enabled -> runOperation { manager.setEnabled(extension.id, enabled); null } }, modifier = Modifier.mergedIntoRow())
                     }
                     if (extension.description.isNotBlank()) Text(extension.description, style = MaterialTheme.typography.bodySmall)

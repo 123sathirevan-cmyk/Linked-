@@ -77,21 +77,21 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // what it is + where the phone stands
-        Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+        Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
             Column(Modifier.searchableSetting(
                 SettingsSection.NETWORK_INTERCEPTOR, L.netcap.screen.certificate, hint = L.netcap.cert.what, keywords = "ca https ssl trust"
             ).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(L.netcap.screen.certificate, fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                 Text(C.what, fontSize = 12.5.sp, color = dim)
                 val (icon, color, text) = when (trust) {
-                    NetcapCert.Trust.SYSTEM -> Triple(Icons.Outlined.VerifiedUser, QuotaGreen, C.statusSystem)
-                    NetcapCert.Trust.ROOT_THIS_BOOT -> Triple(Icons.Outlined.VerifiedUser, QuotaGreen, C.statusRootBoot)
-                    NetcapCert.Trust.USER -> Triple(Icons.Outlined.Person, MaterialTheme.colorScheme.tertiary, C.statusUser)
-                    NetcapCert.Trust.NONE -> Triple(Icons.Outlined.GppMaybe, MaterialTheme.colorScheme.error, C.statusNone)
-                    NetcapCert.Trust.NO_CERT -> Triple(Icons.Outlined.HourglassEmpty, dim, C.statusNoCert)
-                    null -> Triple(Icons.Outlined.HourglassEmpty, dim, "…")
+                    NetcapCert.Trust.SYSTEM -> Triple(ai.antigem.ui.icons.LucideIcons.ShieldCheck, QuotaGreen, C.statusSystem)
+                    NetcapCert.Trust.ROOT_THIS_BOOT -> Triple(ai.antigem.ui.icons.LucideIcons.ShieldCheck, QuotaGreen, C.statusRootBoot)
+                    NetcapCert.Trust.USER -> Triple(ai.antigem.ui.icons.LucideIcons.User, MaterialTheme.colorScheme.tertiary, C.statusUser)
+                    NetcapCert.Trust.NONE -> Triple(ai.antigem.ui.icons.LucideIcons.ShieldAlert, MaterialTheme.colorScheme.error, C.statusNone)
+                    NetcapCert.Trust.NO_CERT -> Triple(ai.antigem.ui.icons.LucideIcons.Hourglass, dim, C.statusNoCert)
+                    null -> Triple(ai.antigem.ui.icons.LucideIcons.Hourglass, dim, "…")
                 }
-                Surface(shape = RoundedCornerShape(10.dp), color = color.copy(alpha = 0.10f)) {
+                Surface(shape = RoundedCornerShape(13.dp), color = color.copy(alpha = 0.10f)) {
                     Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(icon, null, tint = color, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(10.dp))
@@ -104,7 +104,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // way 1: root
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.rootTitle, hint = L.netcap.cert.rootWhat, keywords = "system store certificate install") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.AdminPanelSettings, C.rootTitle, C.rootBadge) {
+            WayCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.ShieldCheck, C.rootTitle, C.rootBadge) {
                 Text(C.rootWhat, fontSize = 12.5.sp)
                 Fact(C.worksFor, C.rootWorksFor, dim)
                 Fact(C.needs, C.rootNeeds, dim)
@@ -116,7 +116,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                 }
                 // the live log of the last root run
                 if (task.running || task.lines.isNotEmpty() || task.message != null) {
-                    Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)) {
+                    Surface(shape = RoundedCornerShape(13.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)) {
                         Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 if (task.running) {
@@ -203,7 +203,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // way 2: by hand, as a user certificate
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.userTitle, hint = L.netcap.cert.userWhat, keywords = "user store certificate manual") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.TouchApp, C.userTitle, C.userBadge) {
+            WayCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.Pointer, C.userTitle, C.userBadge) {
                 Text(C.userWhat, fontSize = 12.5.sp)
                 Fact(C.worksFor, C.userWorksFor, dim)
                 val direct = remember { NetcapCert.installIntent(context) != null }
@@ -214,7 +214,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                             saved = runCatching { C.savedAt(NetcapCert.saveToDownloads(context).first) }.getOrElse { C.saveFailed(it.message ?: "?") }
                         }
                     }) {
-                        Icon(Icons.Outlined.Download, null, Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.netcap.screen.saveToDownloads)
                     }
@@ -229,7 +229,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                 } else {
                     Step(2, C.step2)
                     OutlinedButton(onClick = { NetcapCert.openSecuritySettings(context) }) {
-                        Icon(Icons.Outlined.OpenInNew, null, Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.ExternalLink, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(C.openSecurity)
                     }
@@ -244,16 +244,16 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // way 3: the user's own app
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.devTitle, hint = L.netcap.cert.devWhat, keywords = "network security config debug") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.Code, C.devTitle, null) {
+            WayCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.CodeXml, C.devTitle, null) {
                 Text(C.devWhat, fontSize = 12.5.sp)
-                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)) {
+                Surface(shape = RoundedCornerShape(13.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)) {
                     Box {
                         Text(
                             DEV_SNIPPET, fontSize = 11.sp, fontFamily = FontFamily.Monospace, lineHeight = 15.sp,
                             modifier = Modifier.horizontalScroll(rememberScrollState()).padding(start = 10.dp, end = 44.dp, top = 10.dp, bottom = 10.dp)
                         )
                         IconButton(onClick = { clipboard.setText(AnnotatedString(DEV_SNIPPET)) }, modifier = Modifier.align(Alignment.TopEnd)) {
-                            Icon(Icons.Outlined.ContentCopy, L.common.copy)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.common.copy)
                         }
                     }
                 }
@@ -262,7 +262,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // other: the file for other tools
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.fileTitle, hint = L.netcap.cert.fileWhat, keywords = "share export pem certificate") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.Share, C.fileTitle, null) {
+            WayCard(cardBg, cardBorder, ai.antigem.ui.icons.LucideIcons.Share2, C.fileTitle, null) {
                 Text(C.fileWhat, fontSize = 12.5.sp, color = dim)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(enabled = hasCert, onClick = {
@@ -291,7 +291,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                     Text(C.commandsHint, fontSize = 12.5.sp, color = dim)
                     Spacer(Modifier.height(8.dp))
                     SelectionContainer(
-                        Modifier.heightIn(max = 380.dp).clip(RoundedCornerShape(8.dp))
+                        Modifier.heightIn(max = 380.dp).clip(RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                     ) {
                         Text(
@@ -314,7 +314,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
 @Composable
 private fun WayCard(cardBg: Color, cardBorder: BorderStroke, icon: ImageVector, title: String, badge: String?, content: @Composable ColumnScope.() -> Unit) {
-    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
@@ -344,7 +344,7 @@ private fun Fact(label: String, text: String, dim: Color) {
 private fun Step(n: Int, text: String) {
     Row(verticalAlignment = Alignment.Top) {
         Box(
-            Modifier.size(20.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+            Modifier.size(20.dp).clip(RoundedCornerShape(13.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center
         ) { Text("$n", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
         Spacer(Modifier.width(8.dp))

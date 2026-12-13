@@ -76,14 +76,14 @@ fun AgyVoiceCallSettingsCard(modifier: Modifier = Modifier) {
     }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Surface(
-            shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
+            shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
             modifier = Modifier.searchableSetting(
                 SettingsSection.AGY_VOICE, L.voice.agyVoiceCallSettings.callFromAnywhere, hint = L.voice.agyVoiceCallSettings.theVoiceCallTileInQuick, keywords = "quick settings tile shortcut home"
             ).fillMaxWidth()
         ) {
             Column(Modifier.padding(14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.HeadsetMic, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Headset, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(L.voice.agyVoiceCallSettings.callFromAnywhere, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
@@ -117,7 +117,7 @@ fun AgyVoiceCallSettingsCard(modifier: Modifier = Modifier) {
             }
         }
         Surface(
-            shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
+            shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
             modifier = Modifier.searchableSetting(
                 SettingsSection.AGY_VOICE, L.voice.agyVoiceCallSettings.floatingCallWindow, hint = L.voice.agyVoiceCallSettings.whileACallRunsAndAntigem, keywords = "bubble overlay pip voice"
             ).fillMaxWidth()

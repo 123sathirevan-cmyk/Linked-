@@ -206,7 +206,7 @@ internal fun ComposerScreen(fromId: Long?) {
                 modifier = Modifier.padding(end = 6.dp)
             ) {
                 if (sending) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = AppColors.onBackground)
-                else Icon(Icons.Outlined.Send, null, Modifier.size(16.dp))
+                else Icon(ai.antigem.ui.icons.LucideIcons.Send, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.common.send)
             }
@@ -253,7 +253,7 @@ private fun ResultCard(ids: List<Long>, error: String?, originId: Long?) {
     val host = LocalNetHost.current
     val rows by NetStore.rows.collectAsState()
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(AppColors.card).padding(10.dp)
+        Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp).clip(RoundedCornerShape(16.dp)).background(AppColors.card).padding(10.dp)
     ) {
         if (error != null) Text(error, color = AppColors.danger, fontSize = 13.sp)
         ids.takeLast(3).forEach { id ->
@@ -265,7 +265,7 @@ private fun ResultCard(ids: List<Long>, error: String?, originId: Long?) {
                     Text("f$id · ${fmtSize(r.resSize)} · ${fmtMs(r.ms)}", color = AppColors.onBackground, fontSize = 13.sp, modifier = Modifier.weight(1f))
                 } else Text("f$id", color = AppColors.onBackground, fontSize = 13.sp, modifier = Modifier.weight(1f))
                 if (originId != null) TextButton(onClick = { host.navigate(NetDest.Compare(originId, id)) }) { Text(L.netcap.ui.compare) }
-                Icon(Icons.Outlined.ChevronRight, null, tint = AppColors.textSecondary)
+                Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = AppColors.textSecondary)
             }
         }
         if (ids.size > 3) Hint(L.netcap.ui.sentMany(ids.size))
@@ -283,7 +283,7 @@ internal fun RequestLine(d: EditDraft, response: Boolean = false) {
         var open by remember { mutableStateOf(false) }
         Box {
             Box(
-                Modifier.clip(RoundedCornerShape(10.dp)).background(methodColor(d.method).copy(alpha = 0.15f)).clickable { open = true }
+                Modifier.clip(RoundedCornerShape(13.dp)).background(methodColor(d.method).copy(alpha = 0.15f)).clickable { open = true }
                     .padding(horizontal = 12.dp, vertical = 11.dp)
             ) { Text(d.method.ifEmpty { "GET" }, color = methodColor(d.method), fontFamily = Mono, fontWeight = FontWeight.Bold, fontSize = 13.sp) }
             DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -293,7 +293,7 @@ internal fun RequestLine(d: EditDraft, response: Boolean = false) {
             }
         }
         Spacer(Modifier.width(8.dp))
-        Box(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(AppColors.fill).padding(horizontal = 10.dp, vertical = 10.dp)) {
+        Box(Modifier.weight(1f).clip(RoundedCornerShape(13.dp)).background(AppColors.fill).padding(horizontal = 10.dp, vertical = 10.dp)) {
             BasicTextField(
                 d.url, { d.url = it.replace("\n", "") },
                 textStyle = TextStyle(color = AppColors.onBackground, fontFamily = Mono, fontSize = 13.sp),
@@ -310,7 +310,7 @@ internal fun HeadersEditor(headers: MutableList<HeaderRow>) {
         itemsIndexed(headers, key = { i, h -> System.identityHashCode(h) }) { _, h ->
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(h.on, { h.on = it })
-                Column(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(AppColors.fill).padding(horizontal = 8.dp, vertical = 6.dp)) {
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(AppColors.fill).padding(horizontal = 8.dp, vertical = 6.dp)) {
                     BasicTextField(h.key, { h.key = it.replace("\n", "") }, singleLine = true,
                         textStyle = TextStyle(color = AppColors.syntaxAttribute, fontFamily = Mono, fontSize = 12.5.sp),
                         cursorBrush = SolidColor(AppColors.primary), modifier = Modifier.fillMaxWidth())
@@ -318,12 +318,12 @@ internal fun HeadersEditor(headers: MutableList<HeaderRow>) {
                         textStyle = TextStyle(color = AppColors.onBackground, fontFamily = Mono, fontSize = 12.5.sp),
                         cursorBrush = SolidColor(AppColors.primary), modifier = Modifier.fillMaxWidth())
                 }
-                IconButton(onClick = { headers.remove(h) }) { Icon(Icons.Filled.Close, L.common.remove, tint = AppColors.textSecondary) }
+                IconButton(onClick = { headers.remove(h) }) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.remove, tint = AppColors.textSecondary) }
             }
         }
         item {
             TextButton(onClick = { headers.add(HeaderRow("", "")) }) {
-                Icon(Icons.Filled.Add, null); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.addHeader)
+                Icon(ai.antigem.ui.icons.LucideIcons.Plus, null); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.addHeader)
             }
         }
     }
@@ -374,7 +374,7 @@ internal fun BodyEditor(d: EditDraft, flowId: Long?, side: String) {
                             val p = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { prettyMaybe(t) }
                             if (p != t) { d.text = p; d.editor?.setFile(d.textName, p) }
                         }
-                    }) { Icon(Icons.Outlined.DataObject, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.netcap.ui.formatJson) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.Braces, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.netcap.ui.formatJson) }
                     TextButton(onClick = {
                         val t = d.bodyText()
                         scope.launch {
@@ -386,7 +386,7 @@ internal fun BodyEditor(d: EditDraft, flowId: Long?, side: String) {
                     }) { Text(L.netcap.ui.minify) }
                     Spacer(Modifier.weight(1f))
                     IconButton(onClick = { wrap = !wrap; d.editor?.editor?.isWordwrap = wrap }) {
-                        Icon(Icons.AutoMirrored.Outlined.WrapText, L.netcap.ui.wrap, tint = if (wrap) AppColors.primary else AppColors.onBackground)
+                        Icon(ai.antigem.ui.icons.LucideIcons.WrapText, L.netcap.ui.wrap, tint = if (wrap) AppColors.primary else AppColors.onBackground)
                     }
                 }
                 if (d.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -401,7 +401,7 @@ internal fun BodyEditor(d: EditDraft, flowId: Long?, side: String) {
                     },
                     update = { it.applyThemeColors(theme) },
                     onRelease = { v -> d.text = v.getText(); if (d.editor === v) d.editor = null },
-                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp).clip(RoundedCornerShape(10.dp))
+                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp).clip(RoundedCornerShape(13.dp))
                 )
             }
             BodySource.ORIGINAL -> Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -420,7 +420,7 @@ internal fun BodyEditor(d: EditDraft, flowId: Long?, side: String) {
                             host.openInIde(path)
                         }
                     }
-                }) { Icon(Icons.Outlined.Code, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.editInIde) }
+                }) { Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.editInIde) }
             }
             BodySource.FILE -> Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(d.filePath, { d.filePath = it.trim() }, label = { Text(L.netcap.ui.filePath) }, singleLine = true, modifier = Modifier.fillMaxWidth())

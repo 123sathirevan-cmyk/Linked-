@@ -145,15 +145,15 @@ fun OpenCodeSettingsGroup(backend: OpenCodeChatBackend, cardBg: Color, onOpen: (
     ai.antigem.ui.settings.SettingsRowList(
         cardBg = cardBg,
         groups = listOf(
-            listOf(row(OpenCodeSettingsPage.SERVER, Icons.Outlined.Dns,
+            listOf(row(OpenCodeSettingsPage.SERVER, ai.antigem.ui.icons.LucideIcons.Server,
                 if (state == OpenCodeState.READY) status?.version ?: state.label else state.label,
                 if (state == OpenCodeState.READY) OpenCodeAccent else MaterialTheme.colorScheme.error)),
             listOf(
-                row(OpenCodeSettingsPage.DEFAULTS, Icons.Outlined.Tune, openCodeModeLabel(mode)),
-                row(OpenCodeSettingsPage.PROVIDERS, Icons.Outlined.Cloud,
+                row(OpenCodeSettingsPage.DEFAULTS, ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, openCodeModeLabel(mode)),
+                row(OpenCodeSettingsPage.PROVIDERS, ai.antigem.ui.icons.LucideIcons.Cloud,
                     (connected.size + (endpoints ?: 0)).takeIf { it > 0 }?.let { "$it connected" } ?: if (models.isNotEmpty()) L.opencode.settings.freeModels else null),
-                row(OpenCodeSettingsPage.MCP, Icons.Outlined.Hub, mcp?.takeIf { it > 0 }?.let { "$it servers" }),
-                row(OpenCodeSettingsPage.SKILLS, Icons.Outlined.Psychology)
+                row(OpenCodeSettingsPage.MCP, ai.antigem.ui.icons.LucideIcons.Network, mcp?.takeIf { it > 0 }?.let { "$it servers" }),
+                row(OpenCodeSettingsPage.SKILLS, ai.antigem.ui.icons.LucideIcons.Brain)
             )
         )
     )
@@ -249,7 +249,7 @@ fun OpenCodeSettingsScreen(
                     )
                 }
                 if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                else IconButton(onClick = { scope.launch { reload() } }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
             }
             status?.binary?.let {
                 Spacer(Modifier.height(6.dp))
@@ -269,12 +269,12 @@ fun OpenCodeSettingsScreen(
                         Button(
                             onClick = { backend.startCliJob("install") },
                             enabled = !jobRunning,
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = OpenCodeAccent, contentColor = Color.White)
                         ) { Text(if (jobRunning) L.common.installing else L.opencode.settings.installOpencode) }
                     } else {
                         OutlinedButton(
-                            onClick = { backend.startCliJob("update") }, enabled = !jobRunning, shape = RoundedCornerShape(12.dp),
+                            onClick = { backend.startCliJob("update") }, enabled = !jobRunning, shape = RoundedCornerShape(16.dp),
                             modifier = Modifier.searchableSetting(
                                 SettingsSection.OPENCODE_PAGE, L.common.checkForUpdates, keywords = "upgrade version cli", page = "SERVER"
                             )
@@ -301,7 +301,7 @@ fun OpenCodeSettingsScreen(
                     Text(
                         j.log.trim().lines().takeLast(14).joinToString("\n"),
                         fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, lineHeight = 14.sp,
-                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(8.dp))
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp).clip(RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)).padding(8.dp)
                     )
                 }
@@ -329,13 +329,13 @@ fun OpenCodeSettingsScreen(
                         }
                     },
                     enabled = !restarting,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.searchableSetting(
                         SettingsSection.OPENCODE_PAGE, L.opencode.settings.restartOpencode, hint = L.opencode.settings.runningRepliesStopWhenOpencodeRestarts,
                         keywords = "server start reload", page = "SERVER"
                     )
                 ) {
-                    if (restarting) CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp) else Icon(Icons.Outlined.Refresh, null, Modifier.size(16.dp))
+                    if (restarting) CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp) else Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, null, Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(if (status?.running == true) L.opencode.settings.restartOpencode else L.opencode.settings.startOpencode)
                 }
@@ -370,7 +370,7 @@ fun OpenCodeSettingsScreen(
         )) {
             listOf(OpenCodePreferences.MODE_ASK, OpenCodePreferences.MODE_AUTO, OpenCodePreferences.MODE_DEFAULT).forEach { m ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).selectable(selected = mode == m, role = Role.RadioButton) { backend.setPermissionMode(m) }.padding(vertical = 4.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).selectable(selected = mode == m, role = Role.RadioButton) { backend.setPermissionMode(m) }.padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(selected = mode == m, onClick = { backend.setPermissionMode(m) }, modifier = Modifier.mergedIntoRow())
@@ -442,7 +442,7 @@ fun OpenCodeSettingsScreen(
             customs.forEach { p ->
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Cloud, null, tint = OpenCodeAccent, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Cloud, null, tint = OpenCodeAccent, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
                         Text(p.name, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
@@ -455,7 +455,7 @@ fun OpenCodeSettingsScreen(
                         )
                         Text(p.base_url, fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    IconButton(onClick = { editing = p }) { Icon(Icons.Outlined.Edit, L.common.edit) }
+                    IconButton(onClick = { editing = p }) { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, L.common.edit) }
                     IconButton(onClick = {
                         scope.launch {
                             backend.client.deleteCustomProvider(p.id)
@@ -463,12 +463,12 @@ fun OpenCodeSettingsScreen(
                                 .onFailure { toast(L.opencode.settings.couldNotRemoveMessage(it.message), ok = false) }
                             reload()
                         }
-                    }) { Icon(Icons.Outlined.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = MaterialTheme.colorScheme.error) }
                 }
             }
             Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = { editing = OpenCodeCustomProvider() }, shape = RoundedCornerShape(12.dp)) {
-                Icon(Icons.Outlined.Add, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.opencode.settings.addManually)
+            OutlinedButton(onClick = { editing = OpenCodeCustomProvider() }, shape = RoundedCornerShape(16.dp)) {
+                Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.opencode.settings.addManually)
             }
         }
         if (page == OpenCodeSettingsPage.MCP) OpenCodeMcpPage(backend, onOpenRea, onOpenReaGroups)
@@ -610,13 +610,13 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface,
+            shape = RoundedCornerShape(23.dp), color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(0.96f).fillMaxHeight(0.94f)
         ) {
             Column(Modifier.fillMaxSize()) {
                 // title and Save stay put while the list scrolls
                 Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 6.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
                     Text(
                         if (isNew) L.opencode.settings.addACustomProvider else L.opencode.settings.editName(initial.name),
                         fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
@@ -667,7 +667,7 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
                                 Text(L.common.models, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.weight(1f))
                                 if (fetching) CircularProgressIndicator(Modifier.size(16.dp).padding(end = 2.dp), strokeWidth = 2.dp, color = OpenCodeAccent)
                                 TextButton(onClick = { fetch() }, enabled = baseUrl.isNotBlank() && !fetching) {
-                                    Icon(Icons.Outlined.Refresh, null, Modifier.size(16.dp))
+                                    Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, null, Modifier.size(16.dp))
                                     Spacer(Modifier.width(4.dp))
                                     Text(if (fetching) L.opencode.settings.fetching else L.opencode.settings.fetchFromEndpoint)
                                 }
@@ -685,7 +685,7 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
                                     val id = newModel.trim()
                                     if (id.isNotBlank() && !models.containsKey(id)) models[id] = OpenCodeCustomModel(id)
                                     newModel = ""
-                                }) { Icon(Icons.Outlined.Add, L.opencode.settings.addModel) }
+                                }) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, L.opencode.settings.addModel) }
                             }
                         }
                     }
@@ -693,8 +693,8 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
                         Column(Modifier.padding(top = 8.dp)) {
                             if (rows.size > 8) {
                                 OutlinedTextField(
-                                    value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(12.dp),
-                                    leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
+                                    value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(16.dp),
+                                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null, Modifier.size(18.dp)) },
                                     placeholder = { Text(L.opencode.settings.searchRowscountModels(rows.size), fontSize = 13.sp) },
                                     modifier = Modifier.fillMaxWidth()
                                 )
@@ -747,7 +747,7 @@ private fun CustomProviderDialog(backend: OpenCodeChatBackend, initial: OpenCode
 private fun ProviderModelRow(model: OpenCodeCustomModel, added: OpenCodeCustomModel?, onToggle: () -> Unit, onChange: (OpenCodeCustomModel) -> Unit) {
     val dim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
     val cur = added ?: model
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(onClick = onToggle).semantics { role = Role.Checkbox; toggleableState = ToggleableState(added != null) }) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable(onClick = onToggle).semantics { role = Role.Checkbox; toggleableState = ToggleableState(added != null) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = added != null, onCheckedChange = { onToggle() }, modifier = Modifier.mergedIntoRow())
             Column(Modifier.weight(1f)) {
@@ -774,8 +774,8 @@ private fun ProviderModelRow(model: OpenCodeCustomModel, added: OpenCodeCustomMo
 private fun ModelCapabilityChips(model: OpenCodeCustomModel, onChange: (OpenCodeCustomModel) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            CapabilityChip(L.opencode.settings.images, Icons.Outlined.Image, model.images) { onChange(model.copy(images = it)) }
-            CapabilityChip(L.common.reasoning, Icons.Outlined.Psychology, model.reasoning) { on ->
+            CapabilityChip(L.opencode.settings.images, ai.antigem.ui.icons.LucideIcons.Image, model.images) { onChange(model.copy(images = it)) }
+            CapabilityChip(L.common.reasoning, ai.antigem.ui.icons.LucideIcons.Brain, model.reasoning) { on ->
                 onChange(
                     model.copy(
                         reasoning = on,
@@ -787,7 +787,7 @@ private fun ModelCapabilityChips(model: OpenCodeCustomModel, onChange: (OpenCode
                     )
                 )
             }
-            CapabilityChip(L.opencode.settings.tools, Icons.Outlined.Build, !model.no_tools) { onChange(model.copy(no_tools = !it)) }
+            CapabilityChip(L.opencode.settings.tools, ai.antigem.ui.icons.LucideIcons.Wrench, !model.no_tools) { onChange(model.copy(no_tools = !it)) }
             model.detected?.takeIf { it.isNotBlank() }?.let {
                 Text(
                     L.opencode.settings.autoValue(it), fontSize = 10.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),

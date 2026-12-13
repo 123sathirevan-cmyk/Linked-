@@ -162,7 +162,7 @@ fun TaskPage(vm: ChatViewModel, taskId: String, onBack: () -> Unit, onTask: (Str
                 if (t.result.isNotBlank()) {
                     Text(L.teams.tasksUi.nameofSOwnWordsNotChecked(TaskEngine.nameOf(t.owner)), style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
-                    Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(10.dp)) {
+                    Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp)).padding(10.dp)) {
                         ai.antigem.ui.components.MarkdownContent(content = t.result)
                     }
                 }

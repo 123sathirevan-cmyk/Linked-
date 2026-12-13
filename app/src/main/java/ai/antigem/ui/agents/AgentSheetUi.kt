@@ -78,7 +78,7 @@ fun AgentSheetHeader(
                     .animateFloat(0f, 360f, infiniteRepeatable(tween(800, easing = LinearEasing), RepeatMode.Restart), label = "sheet_refresh_angle").value
             } else 0f
             IconButton(onClick = onRefresh, enabled = !refreshing, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(38.dp)) {
-                Icon(Icons.Outlined.Refresh, L.common.refresh, tint = agent.accent(), modifier = Modifier.size(20.dp).rotate(angle))
+                Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh, tint = agent.accent(), modifier = Modifier.size(20.dp).rotate(angle))
             }
         }
     }
@@ -111,7 +111,7 @@ fun <T> SegmentedSelector(
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .padding(3.dp)
             .selectableGroup(),

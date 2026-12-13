@@ -99,7 +99,7 @@ private fun GlanceCard(
         }
     }
     val c = selected.chat
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(23.dp)
     Column(
         Modifier
             .width(296.dp)
@@ -173,7 +173,7 @@ private fun GlanceCard(
 
 @Composable
 private fun ChatChip(g: AgentNotifier.GlanceChat, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Row(
         Modifier
             .clip(shape)
@@ -197,7 +197,7 @@ private val ChipTitleMax = 92.dp
 
 @Composable
 private fun Pill(text: String, bg: Color, fg: Color, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(18.dp)
     Box(
         Modifier
             .clip(shape)

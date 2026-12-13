@@ -453,7 +453,7 @@ fun GemmyPreview(
 
 @Composable
 internal fun MascotSpeechBubble(text: String, small: Boolean = false) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(18.dp)
     Box(
         Modifier
             .shadow(6.dp, shape)
@@ -486,7 +486,7 @@ internal fun PetMenu(
     onOpenChat: (() -> Unit)? = null,
     onFloat: (() -> Unit)? = null
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(23.dp)
     Column(
         modifier = Modifier
             .shadow(8.dp, shape)
@@ -519,7 +519,7 @@ private fun MascotMenuChip(emoji: String, label: String, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .size(width = 74.dp, height = 50.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

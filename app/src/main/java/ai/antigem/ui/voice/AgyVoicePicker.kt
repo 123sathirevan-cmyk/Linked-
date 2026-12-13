@@ -128,7 +128,7 @@ private fun PickerContent(
     ) {
         Column(Modifier.fillMaxSize().systemBarsPadding().padding(vertical = 12.dp)) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, L.common.close, tint = Color.White.copy(alpha = 0.8f)) }
+                IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close, tint = Color.White.copy(alpha = 0.8f)) }
             }
             Text(
                 L.voice.agyVoicePicker.chooseAVoice, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold,
@@ -176,7 +176,7 @@ private fun PickerContent(
                         ) {
                             Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 if (loading == v.name) CircularProgressIndicator(Modifier.size(15.dp), strokeWidth = 2.dp, color = Color.White)
-                                else Icon(Icons.Rounded.Replay, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                                else Icon(ai.antigem.ui.icons.LucideIcons.RotateCcw, null, tint = Color.White, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(if (speaking) L.voice.agyVoicePicker.playing else L.voice.agyVoicePicker.playAgain, color = Color.White, fontSize = 13.sp)
                             }
@@ -188,11 +188,11 @@ private fun PickerContent(
                     IconButton(
                         onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage - 1).coerceAtLeast(0)) } },
                         enabled = pager.currentPage > 0
-                    ) { Icon(Icons.Rounded.ChevronLeft, L.voice.agyVoicePicker.previousVoice, tint = Color.White.copy(alpha = if (pager.currentPage > 0) 0.7f else 0.2f)) }
+                    ) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronLeft, L.voice.agyVoicePicker.previousVoice, tint = Color.White.copy(alpha = if (pager.currentPage > 0) 0.7f else 0.2f)) }
                     IconButton(
                         onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage + 1).coerceAtMost(voices.lastIndex)) } },
                         enabled = pager.currentPage < voices.lastIndex
-                    ) { Icon(Icons.Rounded.ChevronRight, L.voice.agyVoicePicker.nextVoice, tint = Color.White.copy(alpha = if (pager.currentPage < voices.lastIndex) 0.7f else 0.2f)) }
+                    ) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, L.voice.agyVoicePicker.nextVoice, tint = Color.White.copy(alpha = if (pager.currentPage < voices.lastIndex) 0.7f else 0.2f)) }
                 }
             }
 

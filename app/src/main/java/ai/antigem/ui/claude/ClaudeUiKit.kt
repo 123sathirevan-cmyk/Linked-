@@ -59,14 +59,14 @@ fun ClaudeNavCard(
     onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onClick() },
-        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { onClick() },
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = claudeCardColor()),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
     ) {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(40.dp).clip(RoundedCornerShape(10.dp)).background(tint.copy(alpha = 0.12f)),
+                Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(tint.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) { Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp)) }
             Spacer(Modifier.width(14.dp))
@@ -80,7 +80,7 @@ fun ClaudeNavCard(
             }
             if (badge != null) {
                 Spacer(Modifier.width(8.dp))
-                Surface(shape = RoundedCornerShape(6.dp), color = badgeColor.copy(alpha = 0.12f)) {
+                Surface(shape = RoundedCornerShape(8.dp), color = badgeColor.copy(alpha = 0.12f)) {
                     Text(
                         badge, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = badgeColor,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
@@ -88,7 +88,7 @@ fun ClaudeNavCard(
                 }
             }
             Spacer(Modifier.width(6.dp))
-            Icon(Icons.Default.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f), modifier = Modifier.size(20.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f), modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -98,7 +98,7 @@ fun ClaudeNavCard(
 fun ClaudeCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = claudeCardColor()),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
     ) { Column(Modifier.padding(14.dp)) { content() } }
@@ -151,7 +151,7 @@ fun ControlChip(
 ) {
     Surface(
         // TalkBack on: a tappable chip is at least 48dp (nothing changes otherwise)
-        modifier = modifier.a11yMinTouchTarget(LocalTalkBackOn.current && (onClick != null || onLongClick != null)).clip(RoundedCornerShape(14.dp)).then(
+        modifier = modifier.a11yMinTouchTarget(LocalTalkBackOn.current && (onClick != null || onLongClick != null)).clip(RoundedCornerShape(18.dp)).then(
             when {
                 onLongClick != null -> Modifier.combinedClickable(
                     onLongClickLabel = onLongClickLabel,
@@ -162,7 +162,7 @@ fun ControlChip(
                 else -> Modifier
             }
         ),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         // the tint mixed onto the background, solid: over a theme's wallpaper a see-through tint let the picture
         // show through and the chip's text got hard to read (OpenCode's green Thinking chip on Mountain Mist)
         color = if (highlighted) color.copy(alpha = 0.14f).compositeOver(MaterialTheme.colorScheme.background) else MaterialTheme.colorScheme.background,

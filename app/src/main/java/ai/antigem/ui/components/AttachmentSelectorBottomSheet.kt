@@ -58,7 +58,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(14.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.PhotoCamera,
+                icon = ai.antigem.ui.icons.LucideIcons.Camera,
                 iconColor = ClaudeTerracotta,
                 title = L.components.attachmentSelectorBottom.cameraPhoto,
                 subtitle = L.components.attachmentSelectorBottom.takeAPhotoWithYourCamera,
@@ -71,7 +71,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.Image,
+                icon = ai.antigem.ui.icons.LucideIcons.Image,
                 iconColor = ClaudeTerracotta,
                 title = L.components.attachmentSelectorBottom.photoImage,
                 subtitle = L.components.attachmentSelectorBottom.theModelSeesTheImageDirectly,
@@ -84,7 +84,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.Description,
+                icon = ai.antigem.ui.icons.LucideIcons.FileText,
                 iconColor = GeminiBlue,
                 title = L.components.attachmentSelectorBottom.documentFile,
                 subtitle = L.components.attachmentSelectorBottom.copiedFromYourPhoneToThe,
@@ -97,7 +97,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.Folder,
+                icon = ai.antigem.ui.icons.LucideIcons.Folder,
                 iconColor = ClaudeTerracotta,
                 title = L.components.attachmentSelectorBottom.fromFiles,
                 subtitle = L.components.attachmentSelectorBottom.attachAnyFileAnySizeNothing,
@@ -119,11 +119,11 @@ private fun AttachmentOptionRow(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
     ) {
         Row(
@@ -135,7 +135,7 @@ private fun AttachmentOptionRow(
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(13.dp))
                     .background(iconColor.copy(alpha = 0.15f)),
                 contentAlignment = Alignment.Center
             ) {

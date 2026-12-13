@@ -202,7 +202,7 @@ fun PackageInstaller(source: InstallSource, onClose: () -> Unit) {
         )
         is InstallStage.Failed -> AlertDialog(
             onDismissRequest = onClose,
-            icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error) },
             title = { Text(L.miniapps.miniAppInstallUi.cantInstall) },
             text = { Text(s.message, style = MaterialTheme.typography.bodyMedium) },
             confirmButton = { TextButton(onClick = onClose) { Text(L.common.ok) } },
@@ -216,7 +216,7 @@ fun PackageInstaller(source: InstallSource, onClose: () -> Unit) {
         }
         is InstallStage.Done -> AlertDialog(
             onDismissRequest = onClose,
-            icon = { s.icon?.let { Image(it, null, Modifier.size(56.dp).clip(RoundedCornerShape(14.dp))) } },
+            icon = { s.icon?.let { Image(it, null, Modifier.size(56.dp).clip(RoundedCornerShape(18.dp))) } },
             title = { Text(s.name) },
             text = { Text(if (s.kind == MiniAppInstaller.Kind.NEW) L.miniapps.miniAppInstallUi.appInstalled else L.miniapps.miniAppInstallUi.appUpdated, style = MaterialTheme.typography.bodyMedium) },
             confirmButton = { TextButton(onClick = { MiniAppActivity.launch(context, s.id); onClose() }) { Text(L.common.open) } },
@@ -250,12 +250,12 @@ private fun InstallDialog(p: PendingInstall, onResult: (Result<Unit>?) -> Unit) 
     }
     AlertDialog(
         onDismissRequest = { if (!busy) { p.file.delete(); onResult(null) } },
-        icon = { if (icon != null) Image(icon, null, Modifier.size(56.dp).clip(RoundedCornerShape(14.dp))) },
+        icon = { if (icon != null) Image(icon, null, Modifier.size(56.dp).clip(RoundedCornerShape(18.dp))) },
         title = { Text(headline) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (plan.blocked == null) Icons.Outlined.Verified else Icons.Outlined.WarningAmber, null,
+                    Icon(if (plan.blocked == null) ai.antigem.ui.icons.LucideIcons.BadgeCheck else ai.antigem.ui.icons.LucideIcons.TriangleAlert, null,
                         tint = if (plan.blocked == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
                     Text(L.miniapps.miniAppInstallUi.signedByDeveloper(pkg.developer), style = MaterialTheme.typography.titleSmall)
                 }

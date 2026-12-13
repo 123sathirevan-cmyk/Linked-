@@ -83,8 +83,8 @@ fun OpenCodeModelSheet(backend: OpenCodeChatBackend, onOpenSettings: () -> Unit,
             if (models.size > 8) {
                 OutlinedTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
-                    leadingIcon = { Icon(Icons.Outlined.Search, null) }, placeholder = { Text(L.opencode.model.searchModelsOrProviders) },
-                    shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()
+                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null) }, placeholder = { Text(L.opencode.model.searchModelsOrProviders) },
+                    shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(8.dp))
             }
@@ -120,11 +120,11 @@ fun OpenCodeModelSheet(backend: OpenCodeChatBackend, onOpenSettings: () -> Unit,
                     items(list, key = { it.id }) { m ->
                         val isOn = m.id == selected
                         Surface(
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = if (isOn) OpenCodeAccent.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, if (isOn) OpenCodeAccent.copy(alpha = 0.6f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                             // selectable: TalkBack says "Selected" / "Not selected" (same tap and ripple as clickable)
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(14.dp)).selectable(selected = isOn, role = Role.RadioButton) {
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(18.dp)).selectable(selected = isOn, role = Role.RadioButton) {
                                 backend.selectModel(m.id)
                                 onDismiss()
                             }
@@ -137,7 +137,7 @@ fun OpenCodeModelSheet(backend: OpenCodeChatBackend, onOpenSettings: () -> Unit,
                                         fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f), maxLines = 1, overflow = TextOverflow.Ellipsis
                                     )
                                 }
-                                if (isOn) Icon(Icons.Outlined.Check, null, tint = OpenCodeAccent, modifier = Modifier.size(20.dp))
+                                if (isOn) Icon(ai.antigem.ui.icons.LucideIcons.Check, null, tint = OpenCodeAccent, modifier = Modifier.size(20.dp))
                             }
                         }
                     }
@@ -145,7 +145,7 @@ fun OpenCodeModelSheet(backend: OpenCodeChatBackend, onOpenSettings: () -> Unit,
             }
             Spacer(Modifier.height(6.dp))
             TextButton(onClick = { onDismiss(); onOpenSettings() }) {
-                Icon(Icons.Outlined.Settings, null, Modifier.size(16.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Settings, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.opencode.model.connectProvidersOrAddAnOpenai)
             }

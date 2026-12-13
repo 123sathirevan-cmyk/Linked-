@@ -88,7 +88,7 @@ internal fun ExportBackupFlow(onDismiss: () -> Unit, onMessage: (String) -> Unit
 
     SpaceAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(Icons.Outlined.Backup, null) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.CloudUpload, null) },
         title = { Text(L.privateSpace.backup.createTitle) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -148,7 +148,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
     when {
         notABackup -> SpaceAlertDialog(
             onDismissRequest = onDismiss,
-            icon = { Icon(Icons.Outlined.ErrorOutline, null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.CircleAlert, null) },
             title = { Text(L.privateSpace.backup.notABackupTitle) },
             text = { Text(L.privateSpace.backup.notABackupText) },
             confirmButton = { TextButton(onClick = onDismiss) { Text(L.common.ok) } }
@@ -172,7 +172,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
                 PrivateSpace.discardBackup(o)
                 onDismiss()
             },
-            icon = { Icon(Icons.Outlined.SettingsBackupRestore, null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.ArchiveRestore, null) },
             title = { Text(L.privateSpace.backup.openedTitle) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -183,7 +183,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )
                     ChoiceRow(
-                        icon = Icons.AutoMirrored.Outlined.MergeType,
+                        icon = ai.antigem.ui.icons.LucideIcons.Merge,
                         title = L.privateSpace.backup.merge,
                         subtitle = L.privateSpace.backup.mergeHint,
                         onClick = {
@@ -193,7 +193,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
                         }
                     )
                     ChoiceRow(
-                        icon = Icons.Outlined.SwapHoriz,
+                        icon = ai.antigem.ui.icons.LucideIcons.ArrowLeftRight,
                         title = L.privateSpace.backup.replace,
                         subtitle = L.privateSpace.backup.replaceHint,
                         danger = true,
@@ -228,9 +228,9 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
 private fun ChoiceRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, subtitle: String, danger: Boolean = false, onClick: () -> Unit) {
     val color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f),
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onClick)
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(role = Role.Button, onClick = onClick)
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, tint = color)
@@ -272,7 +272,7 @@ private fun OpenBackupDialog(file: SpaceBackupFile, onDismiss: () -> Unit, onOpe
 
     SpaceAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(Icons.Outlined.Lock, null) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.Lock, null) },
         title = { Text(L.privateSpace.backup.openTitle) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

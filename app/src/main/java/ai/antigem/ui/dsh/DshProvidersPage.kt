@@ -341,7 +341,7 @@ fun DshProvidersPage(backend: ai.antigem.data.agent.dsh.DshChatBackend) {
                 IconButton(onClick = {
                     settings.refresh()
                     scope.launch { backend.refreshModels() }
-                }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
             }
         }
         if (restartPending) ProvNote(L.dsh.providers.savedDeepseekHarnessRestartsWithIt, DshAccent)
@@ -399,7 +399,7 @@ fun DshProvidersPage(backend: ai.antigem.data.agent.dsh.DshChatBackend) {
 @Composable
 private fun ProvNote(text: String, color: Color) {
     Surface(
-        shape = RoundedCornerShape(12.dp), color = color.copy(alpha = 0.1f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)),
+        shape = RoundedCornerShape(16.dp), color = color.copy(alpha = 0.1f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(text, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
@@ -410,7 +410,7 @@ private fun ProvNote(text: String, color: Color) {
 private fun ProvTag(text: String, color: Color = MaterialTheme.colorScheme.onSurface) {
     Text(
         text, fontSize = 10.5.sp, color = color.copy(alpha = 0.8f),
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(color.copy(alpha = 0.08f)).padding(horizontal = 7.dp, vertical = 3.dp)
+        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(color.copy(alpha = 0.08f)).padding(horizontal = 7.dp, vertical = 3.dp)
     )
 }
 
@@ -474,7 +474,7 @@ private fun ProvDefaultModelCard(cfg: DshConfig, models: List<DshModel>, setting
         )
         Spacer(Modifier.height(8.dp))
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(onClick = onChange).padding(vertical = 4.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable(onClick = onChange).padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
@@ -602,7 +602,7 @@ private fun ProvDefaultModelSheet(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(L.dsh.providers.defaultModel, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                IconButton(onClick = onRefresh) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                IconButton(onClick = onRefresh) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
             }
             if (ids.isEmpty()) Text(L.dsh.providers.addAKeyToAProvider, fontSize = 12.5.sp, color = muted)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -616,7 +616,7 @@ private fun ProvDefaultModelSheet(
             if (all.size > 8) {
                 OutlinedTextField(
                     query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Search, null, Modifier.size(18.dp)) },
                     placeholder = { Text(L.common.search) }
                 )
             }
@@ -634,7 +634,7 @@ private fun ProvDefaultModelSheet(
                     items(shown, key = { it.id }) { m ->
                         val selected = m.provider == cfg.provider && m.id == cfg.model
                         Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp))
                                 .clickable { onPick(m.provider.ifBlank { provider }, m.id, m.efforts) }
                                 .padding(horizontal = 6.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -646,7 +646,7 @@ private fun ProvDefaultModelSheet(
                                 )
                                 Text(liveModelDetails(m), fontSize = 10.5.sp, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
-                            if (selected) Icon(Icons.Outlined.CheckCircle, null, tint = DshAccent, modifier = Modifier.size(18.dp))
+                            if (selected) Icon(ai.antigem.ui.icons.LucideIcons.CircleCheck, null, tint = DshAccent, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -697,10 +697,10 @@ private fun ProvBuiltinCard(cfg: DshConfig, onOpen: (DshBuiltinProvider) -> Unit
             HorizontalDivider(Modifier.padding(vertical = 4.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
             val has = cfg.hasKey(p.id)
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onOpen(p) }.padding(horizontal = 2.dp, vertical = 6.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).clickable { onOpen(p) }.padding(horizontal = 2.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Key, null, tint = if (has) QuotaGreen else muted, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.KeyRound, null, tint = if (has) QuotaGreen else muted, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -782,7 +782,7 @@ private fun ProvKeyDialog(p: DshBuiltinProvider, cfg: DshConfig, settings: DshSe
                         },
                         contentPadding = PaddingValues(horizontal = 0.dp)
                     ) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(16.dp), tint = DshAccent)
+                        Icon(ai.antigem.ui.icons.LucideIcons.ExternalLink, null, Modifier.size(16.dp), tint = DshAccent)
                         Spacer(Modifier.width(6.dp))
                         Text(L.dsh.providers.getAKey, color = DshAccent)
                     }
@@ -830,7 +830,7 @@ private fun ProvCustomCard(
             val title = p.name.ifBlank { p.id }
             val count = p.models.size
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable { onEdit(p) }) {
+                Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable { onEdit(p) }) {
                     Text(title, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(p.base_url, fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     FlowRow(
@@ -846,13 +846,13 @@ private fun ProvCustomCard(
                         }
                     }
                 }
-                IconButton(onClick = { onEdit(p) }) { Icon(Icons.Outlined.Edit, L.common.edit) }
-                IconButton(onClick = { onDelete(p) }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = QuotaRed.copy(alpha = 0.8f)) }
+                IconButton(onClick = { onEdit(p) }) { Icon(ai.antigem.ui.icons.LucideIcons.Pencil, L.common.edit) }
+                IconButton(onClick = { onDelete(p) }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = QuotaRed.copy(alpha = 0.8f)) }
             }
         }
         Spacer(Modifier.height(10.dp))
         OutlinedButton(onClick = onAdd) {
-            Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Plus, null, Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
             Text(L.dsh.providers.addAProvider)
         }
@@ -903,11 +903,11 @@ private fun ProvTestResult(r: DshProviderTestResult) {
     val color = if (r.ok) QuotaGreen else QuotaRed
     val faint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
     Surface(
-        shape = RoundedCornerShape(10.dp), color = color.copy(alpha = 0.1f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)),
+        shape = RoundedCornerShape(13.dp), color = color.copy(alpha = 0.1f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.Top) {
-            Icon(if (r.ok) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null, tint = color, modifier = Modifier.size(18.dp))
+            Icon(if (r.ok) ai.antigem.ui.icons.LucideIcons.CircleCheck else ai.antigem.ui.icons.LucideIcons.CircleAlert, null, tint = color, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 val ms = r.latency_ms
@@ -1083,7 +1083,7 @@ private fun ProvEditor(
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close) }
                     val title = initial.name.ifBlank { initial.id }
                     Text(
                         if (isNew) L.dsh.providers.addAProvider else L.dsh.providers.editTitle(title), fontWeight = FontWeight.Bold, fontSize = 17.sp,
@@ -1119,7 +1119,7 @@ private fun ProvEditor(
                         }
                         if (api == DshCustomProvider.API_ANTHROPIC) {
                             Surface(
-                                shape = RoundedCornerShape(12.dp), color = DshAccent.copy(alpha = 0.08f),
+                                shape = RoundedCornerShape(16.dp), color = DshAccent.copy(alpha = 0.08f),
                                 border = BorderStroke(1.dp, DshAccent.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(
@@ -1187,7 +1187,7 @@ private fun ProvEditor(
                         val testTarget = models.firstOrNull()?.id ?: newModel.trim()
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = !testing && baseUrl.isNotBlank() && testTarget.isNotBlank(), onClick = { runTest(testTarget) }) {
-                                Icon(Icons.Outlined.NetworkCheck, null, Modifier.size(16.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.Activity, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.dsh.providers.test)
                             }
@@ -1209,7 +1209,7 @@ private fun ProvEditor(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = !fetching && baseUrl.isNotBlank(), onClick = { runFetch() }) {
-                                Icon(Icons.Outlined.CloudDownload, null, Modifier.size(16.dp))
+                                Icon(ai.antigem.ui.icons.LucideIcons.CloudDownload, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.dsh.providers.fetchModels)
                             }
@@ -1218,7 +1218,7 @@ private fun ProvEditor(
                         }
                         fetchError?.let { msg ->
                             Surface(
-                                shape = RoundedCornerShape(10.dp), color = QuotaRed.copy(alpha = 0.1f),
+                                shape = RoundedCornerShape(13.dp), color = QuotaRed.copy(alpha = 0.1f),
                                 border = BorderStroke(1.dp, QuotaRed.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth()
                             ) {
                                 Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1229,7 +1229,7 @@ private fun ProvEditor(
                         }
                         models.forEach { m ->
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable { editingModel = m }.padding(vertical = 4.dp)) {
+                                Column(Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).clickable { editingModel = m }.padding(vertical = 4.dp)) {
                                     Text(m.name.ifBlank { m.id }, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     Text(
                                         customModelDetails(m), fontSize = 10.5.sp, fontFamily = FontFamily.Monospace, color = muted,
@@ -1241,10 +1241,10 @@ private fun ProvEditor(
                                     contentPadding = PaddingValues(horizontal = 8.dp)
                                 ) { Text(L.dsh.providers.test, color = DshAccent, fontSize = 12.sp) }
                                 IconButton(onClick = { editingModel = m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) {
-                                    Icon(Icons.Outlined.Edit, L.common.edit, Modifier.size(16.dp))
+                                    Icon(ai.antigem.ui.icons.LucideIcons.Pencil, L.common.edit, Modifier.size(16.dp))
                                 }
                                 IconButton(onClick = { models = models.filter { it.id != m.id } }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) {
-                                    Icon(Icons.Outlined.Close, L.common.remove, Modifier.size(16.dp))
+                                    Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.remove, Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -1258,7 +1258,7 @@ private fun ProvEditor(
                             IconButton(enabled = canAdd, onClick = {
                                 models = models + DshCustomModel(id = newModel)
                                 newModel = ""
-                            }) { Icon(Icons.Outlined.Add, L.dsh.providers.addTheModel, tint = if (canAdd) DshAccent else muted) }
+                            }) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, L.dsh.providers.addTheModel, tint = if (canAdd) DshAccent else muted) }
                         }
                     }
 
@@ -1467,7 +1467,7 @@ private fun ProvFetchedDialog(
                         val added = m.id in existing
                         val checked = added || m.id in picked
                         Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
                                 .clickable(enabled = !added) { picked = if (m.id in picked) picked - m.id else picked + m.id }
                                 .semantics { role = Role.Checkbox; toggleableState = ToggleableState(checked) },
                             verticalAlignment = Alignment.CenterVertically

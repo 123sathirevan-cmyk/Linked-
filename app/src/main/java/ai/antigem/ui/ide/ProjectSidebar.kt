@@ -11,6 +11,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Html
+import androidx.compose.material.icons.outlined.Javascript
 import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.automirrored.outlined.*
 import androidx.compose.material.icons.filled.*
@@ -97,7 +99,7 @@ fun ProjectSidebar(
     ) {
         // --- 1. Project Selector Header ---
         Surface(
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(10.dp),
             color = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
@@ -111,7 +113,7 @@ fun ProjectSidebar(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.FolderSpecial,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.FolderHeart,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp)
@@ -134,7 +136,7 @@ fun ProjectSidebar(
                     )
                 }
                 Icon(
-                    imageVector = Icons.Default.ArrowDropDown,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.ChevronDown,
                     contentDescription = null
                 )
 
@@ -188,7 +190,7 @@ fun ProjectSidebar(
                                                 modifier = Modifier.size(24.dp)
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.Outlined.Close,
+                                                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                                     contentDescription = L.ide.projectSidebar.removeProject,
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                                     modifier = Modifier.size(14.dp)
@@ -209,7 +211,7 @@ fun ProjectSidebar(
                     DropdownMenuItem(
                         text = { Text(L.ide.projectSidebar.browseFileManager, color = MaterialTheme.colorScheme.primary) },
                         leadingIcon = {
-                            Icon(Icons.Default.FolderOpen, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Icon(ai.antigem.ui.icons.LucideIcons.FolderOpen, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         },
                         onClick = {
                             projectsDropdownExpanded = false
@@ -219,7 +221,7 @@ fun ProjectSidebar(
                     DropdownMenuItem(
                         text = { Text("+ New Project", color = MaterialTheme.colorScheme.primary) },
                         leadingIcon = {
-                            Icon(Icons.Default.Add, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         },
                         onClick = {
                             projectsDropdownExpanded = false
@@ -238,7 +240,7 @@ fun ProjectSidebar(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Surface(
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(8.dp),
                 color = if (selectedTab == SidebarTab.EXPLORER) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                 modifier = Modifier
                     .weight(1f)
@@ -251,7 +253,7 @@ fun ProjectSidebar(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Folder,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Folder,
                         contentDescription = null,
                         modifier = Modifier.size(13.dp),
                         tint = if (selectedTab == SidebarTab.EXPLORER) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
@@ -267,7 +269,7 @@ fun ProjectSidebar(
             }
 
             Surface(
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(8.dp),
                 color = if (selectedTab == SidebarTab.SOURCE_CONTROL) ClaudeTerracotta.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                 modifier = Modifier
                     .weight(1f)
@@ -280,7 +282,7 @@ fun ProjectSidebar(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Default.AltRoute,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Route,
                         contentDescription = null,
                         modifier = Modifier.size(13.dp),
                         tint = if (selectedTab == SidebarTab.SOURCE_CONTROL) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant
@@ -333,7 +335,7 @@ fun ProjectSidebar(
                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(26.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.NoteAdd,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.FilePlus,
                             contentDescription = L.ide.projectSidebar.newFile,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(15.dp)
@@ -350,7 +352,7 @@ fun ProjectSidebar(
                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(26.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.CreateNewFolder,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.FolderPlus,
                             contentDescription = L.ide.projectSidebar.newFolder,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(15.dp)
@@ -364,7 +366,7 @@ fun ProjectSidebar(
                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(26.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Terminal,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
                             contentDescription = L.common.terminal,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(15.dp)
@@ -375,7 +377,7 @@ fun ProjectSidebar(
                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(26.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.FolderOpen,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.FolderOpen,
                             contentDescription = L.ide.projectSidebar.fileManager,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(15.dp)
@@ -386,7 +388,7 @@ fun ProjectSidebar(
                         modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(26.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                             contentDescription = L.common.refresh,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(15.dp)
@@ -414,7 +416,7 @@ fun ProjectSidebar(
                             verticalArrangement = Arrangement.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.CloudOff,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.CloudOff,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.danger,
                                 modifier = Modifier.size(32.dp)
@@ -437,11 +439,11 @@ fun ProjectSidebar(
                             Spacer(modifier = Modifier.height(12.dp))
                             Button(
                                 onClick = onRefreshTree,
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Refresh,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                                     contentDescription = null,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -518,7 +520,7 @@ fun ProjectSidebar(
             onDismissRequest = { showCreateFileDialog = null },
             icon = {
                 Icon(
-                    imageVector = if (isNewFolderMode) Icons.Default.CreateNewFolder else Icons.Default.NoteAdd,
+                    imageVector = if (isNewFolderMode) ai.antigem.ui.icons.LucideIcons.FolderPlus else ai.antigem.ui.icons.LucideIcons.FilePlus,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(28.dp)
@@ -568,7 +570,7 @@ fun ProjectSidebar(
             onDismissRequest = { showRenameDialog = null },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.DriveFileRenameOutline,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.PencilLine,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(28.dp)
@@ -620,7 +622,7 @@ fun ProjectSidebar(
             onDismissRequest = { showDeleteDialog = null },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.DeleteForever,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Trash2,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(30.dp)
@@ -758,14 +760,14 @@ fun FileTreeNodeItem(
         ) {
             if (node.isDir) {
                 Icon(
-                    imageVector = if (isExpanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowRight,
+                    imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.ChevronDown else ai.antigem.ui.icons.LucideIcons.ChevronRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Icon(
-                    imageVector = if (isExpanded) Icons.Default.FolderOpen else Icons.Default.Folder,
+                    imageVector = if (isExpanded) ai.antigem.ui.icons.LucideIcons.FolderOpen else ai.antigem.ui.icons.LucideIcons.Folder,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.size(18.dp)
@@ -804,7 +806,7 @@ fun FileTreeNodeItem(
                     modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(24.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.EllipsisVertical,
                         contentDescription = L.common.options,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(14.dp)
@@ -814,7 +816,7 @@ fun FileTreeNodeItem(
                 DropdownMenu(
                     expanded = menuExpanded,
                     onDismissRequest = { menuExpanded = false },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
                     modifier = Modifier.widthIn(min = 175.dp)
@@ -824,7 +826,7 @@ fun FileTreeNodeItem(
                             text = { Text(L.ide.projectSidebar.newFile, fontSize = 13.5.sp) },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.NoteAdd,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.FilePlus,
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
                                     modifier = Modifier.size(18.dp)
@@ -839,7 +841,7 @@ fun FileTreeNodeItem(
                             text = { Text(L.ide.projectSidebar.newFolder, fontSize = 13.5.sp) },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.CreateNewFolder,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.FolderPlus,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.secondary,
                                     modifier = Modifier.size(18.dp)
@@ -854,7 +856,7 @@ fun FileTreeNodeItem(
                             text = { Text(L.common.terminal, fontSize = 13.5.sp) },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Terminal,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
                                     contentDescription = null,
                                     tint = ai.antigem.theme.AppColors.success,
                                     modifier = Modifier.size(18.dp)
@@ -871,7 +873,7 @@ fun FileTreeNodeItem(
                         text = { Text(L.common.rename, fontSize = 13.5.sp) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.DriveFileRenameOutline,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.PencilLine,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
@@ -887,7 +889,7 @@ fun FileTreeNodeItem(
                             text = { Text(L.common.share, fontSize = 13.5.sp) },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Outlined.Share,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Share2,
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
                                     modifier = Modifier.size(18.dp)
@@ -910,7 +912,7 @@ fun FileTreeNodeItem(
                         text = { Text(L.common.details, fontSize = 13.5.sp) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Info,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Info,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp)
@@ -926,7 +928,7 @@ fun FileTreeNodeItem(
                         text = { Text(L.common.delete, color = MaterialTheme.colorScheme.error, fontSize = 13.5.sp) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.DeleteOutline,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Trash,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(18.dp)
@@ -946,17 +948,17 @@ fun FileTreeNodeItem(
 fun getFileIcon(filename: String): ImageVector {
     val ext = filename.substringAfterLast('.', "").lowercase()
     return when (ext) {
-        "py" -> Icons.Default.Code
-        "js", "ts", "jsx", "tsx" -> Icons.Default.Javascript
-        "html", "htm" -> Icons.Default.Html
-        "css", "scss" -> Icons.Default.Style
-        "kt", "java" -> Icons.Default.IntegrationInstructions
-        "json" -> Icons.Default.DataObject
-        "md" -> Icons.Default.Description
-        "sh", "bash" -> Icons.Default.Terminal
-        "cpp", "c", "h" -> Icons.Default.Memory
-        "png", "jpg", "jpeg", "svg" -> Icons.Default.Image
-        else -> Icons.Default.InsertDriveFile
+        "py" -> ai.antigem.ui.icons.LucideIcons.CodeXml
+        "js", "ts", "jsx", "tsx" -> Icons.Outlined.Javascript
+        "html", "htm" -> Icons.Outlined.Html
+        "css", "scss" -> ai.antigem.ui.icons.LucideIcons.SwatchBook
+        "kt", "java" -> ai.antigem.ui.icons.LucideIcons.CodeXml
+        "json" -> ai.antigem.ui.icons.LucideIcons.Braces
+        "md" -> ai.antigem.ui.icons.LucideIcons.FileText
+        "sh", "bash" -> ai.antigem.ui.icons.LucideIcons.Terminal
+        "cpp", "c", "h" -> ai.antigem.ui.icons.LucideIcons.Cpu
+        "png", "jpg", "jpeg", "svg" -> ai.antigem.ui.icons.LucideIcons.Image
+        else -> ai.antigem.ui.icons.LucideIcons.File
     }
 }
 

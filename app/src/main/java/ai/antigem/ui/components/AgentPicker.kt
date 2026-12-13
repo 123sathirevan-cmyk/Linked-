@@ -179,7 +179,7 @@ private fun AgentBadge(
             .semantics { contentDescription = description }
     ) {
         if (agent == AgentKind.LOCAL) {
-            Icon(Icons.Outlined.PhoneAndroid, null, tint = if (isSelected) Color.White else accent, modifier = Modifier.size(20.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.Smartphone, null, tint = if (isSelected) Color.White else accent, modifier = Modifier.size(20.dp))
         } else {
             AgentLogo(agent, Modifier.size(28.dp), background = badgeColor)
         }
@@ -200,7 +200,7 @@ private fun ChatPickerBadge(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .width(58.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .then(modifier)
             .padding(vertical = 4.dp)
     ) {

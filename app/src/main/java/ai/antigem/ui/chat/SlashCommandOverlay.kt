@@ -57,11 +57,11 @@ import ai.antigem.ui.components.a11yMinTouchTarget
 private data class SlashGroup(val title: String, val icon: ImageVector, val color: Color)
 
 private fun groupOf(type: String): SlashGroup = when (type) {
-    "app" -> SlashGroup(L.chat.slashCommandOverlay.opensInTheApp, Icons.AutoMirrored.Outlined.OpenInNew, AgyAccent)
-    "command" -> SlashGroup(L.chat.slashCommandOverlay.commands, Icons.Outlined.Terminal, ClaudeTerracotta)
-    "custom" -> SlashGroup(L.chat.slashCommandOverlay.customCommands, Icons.Outlined.AutoAwesome, ClaudeTerracotta)
-    "plugin" -> SlashGroup(L.chat.slashCommandOverlay.customAntigemPlugins, Icons.Outlined.Extension, AgyAccent)
-    else -> SlashGroup(L.chat.slashCommandOverlay.skillsPlugins, Icons.Outlined.Extension, QuotaGreen)
+    "app" -> SlashGroup(L.chat.slashCommandOverlay.opensInTheApp, ai.antigem.ui.icons.LucideIcons.ExternalLink, AgyAccent)
+    "command" -> SlashGroup(L.chat.slashCommandOverlay.commands, ai.antigem.ui.icons.LucideIcons.Terminal, ClaudeTerracotta)
+    "custom" -> SlashGroup(L.chat.slashCommandOverlay.customCommands, ai.antigem.ui.icons.LucideIcons.Sparkles, ClaudeTerracotta)
+    "plugin" -> SlashGroup(L.chat.slashCommandOverlay.customAntigemPlugins, ai.antigem.ui.icons.LucideIcons.Puzzle, AgyAccent)
+    else -> SlashGroup(L.chat.slashCommandOverlay.skillsPlugins, ai.antigem.ui.icons.LucideIcons.Puzzle, QuotaGreen)
 }
 
 /**
@@ -85,7 +85,7 @@ fun SlashCommandOverlay(
 
     Surface(
         modifier = modifier.fillMaxWidth().semantics { paneTitle = L.chat.slashCommandOverlay.commands },
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(23.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
         shadowElevation = 10.dp,
@@ -132,7 +132,7 @@ private fun SlashRow(item: SlashCommandItem, group: SlashGroup, query: String, r
             .fillMaxWidth()
             .padding(horizontal = 6.dp)
             .a11yMinTouchTarget(LocalTalkBackOn.current)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -143,7 +143,7 @@ private fun SlashRow(item: SlashCommandItem, group: SlashGroup, query: String, r
         ) {
             // Custom AntiGem plugins carry their icon file in path
             if (item.type == "plugin" && item.path.isNotBlank()) ai.antigem.ui.settings.PluginIcon(item.path, 30.dp)
-            else Icon(if (item.type == "skill" && item.pluginName == null) Icons.Outlined.AutoAwesome else group.icon, null, tint = group.color, modifier = Modifier.size(16.dp))
+            else Icon(if (item.type == "skill" && item.pluginName == null) ai.antigem.ui.icons.LucideIcons.Sparkles else group.icon, null, tint = group.color, modifier = Modifier.size(16.dp))
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
@@ -186,7 +186,7 @@ private fun SlashRow(item: SlashCommandItem, group: SlashGroup, query: String, r
         }
         tag?.let {
             Spacer(Modifier.width(8.dp))
-            Surface(shape = RoundedCornerShape(6.dp), color = group.color.copy(alpha = 0.12f)) {
+            Surface(shape = RoundedCornerShape(8.dp), color = group.color.copy(alpha = 0.12f)) {
                 Text(
                     it,
                     fontSize = 9.5.sp,

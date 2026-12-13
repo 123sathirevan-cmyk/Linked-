@@ -97,7 +97,7 @@ fun RoutinesPage(onBack: () -> Unit, onChat: (String) -> Unit) {
         }
         ExtendedFloatingActionButton(
             onClick = { creating = true },
-            icon = { Icon(Icons.Outlined.Add, contentDescription = null) },
+            icon = { Icon(ai.antigem.ui.icons.LucideIcons.Plus, contentDescription = null) },
             text = { Text(L.teams.routinesUi.newRoutine) },
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)
         )
@@ -148,7 +148,7 @@ private fun RoutineRow(r: Routine, onEdit: () -> Unit, onDelete: () -> Unit, onC
         Switch(checked = !r.paused, onCheckedChange = { on -> Routines.setPaused(r.id, !on) },
             modifier = Modifier.mergedIntoRow())
         Box {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = L.teams.routinesUi.more) }
+            IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, contentDescription = L.teams.routinesUi.more) }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(L.teams.routinesUi.runNow) }, onClick = {
                     menu = false

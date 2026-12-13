@@ -55,7 +55,7 @@ fun ChatTelemetryDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(23.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
             modifier = Modifier
@@ -71,7 +71,7 @@ fun ChatTelemetryDialog(
                 // Title
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Outlined.Analytics,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.ChartLine,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(22.dp)
@@ -114,14 +114,14 @@ fun ChatTelemetryDialog(
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.inputTokens,
                             value = numberFormat.format(totalPromptTokens),
-                            icon = Icons.Outlined.ArrowDownward,
+                            icon = ai.antigem.ui.icons.LucideIcons.ArrowDown,
                             iconColor = inputColor,
                             modifier = Modifier.weight(1f)
                         )
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.outputTokens,
                             value = numberFormat.format(totalOutputTokens),
-                            icon = Icons.Outlined.ArrowUpward,
+                            icon = ai.antigem.ui.icons.LucideIcons.ArrowUp,
                             iconColor = outputColor,
                             modifier = Modifier.weight(1f)
                         )
@@ -134,14 +134,14 @@ fun ChatTelemetryDialog(
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.cacheReadHits,
                             value = if (totalCachedTokens > 0) "${numberFormat.format(totalCachedTokens)} ($cacheEfficiencyPct%)" else "0",
-                            icon = Icons.Outlined.FlashOn,
+                            icon = ai.antigem.ui.icons.LucideIcons.Zap,
                             iconColor = cacheColor,
                             modifier = Modifier.weight(1f)
                         )
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.totalConsumption,
                             value = numberFormat.format(totalCombinedTokens),
-                            icon = Icons.Outlined.Functions,
+                            icon = ai.antigem.ui.icons.LucideIcons.Sigma,
                             iconColor = ClaudeTerracotta,
                             modifier = Modifier.weight(1f)
                         )
@@ -151,7 +151,7 @@ fun ChatTelemetryDialog(
 
                     // Conversation Metadata
                     Card(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -177,7 +177,7 @@ fun ChatTelemetryDialog(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp)),
+                            .clip(RoundedCornerShape(13.dp)),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
                         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.3f))
                     ) {
@@ -188,7 +188,7 @@ fun ChatTelemetryDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Psychology,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Brain,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(20.dp)
@@ -227,7 +227,7 @@ fun ChatTelemetryDialog(
                     onClick = onDismiss,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.common.close, color = Color.White, fontSize = 13.sp)
                 }
@@ -245,7 +245,7 @@ private fun TelemetryMetricCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
         modifier = modifier
     ) {

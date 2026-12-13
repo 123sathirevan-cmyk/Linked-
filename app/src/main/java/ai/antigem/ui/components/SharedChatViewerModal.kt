@@ -102,7 +102,7 @@ fun SharedChatViewerModal(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.X,
                                 contentDescription = L.common.close,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                 modifier = Modifier.size(20.dp)
@@ -160,7 +160,7 @@ fun SharedChatLoadingDialog(
         )
     ) {
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(23.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
             shadowElevation = 16.dp,
@@ -183,7 +183,7 @@ fun SharedChatLoadingDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.ChatBubbleOutline,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.MessageSquare,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(26.dp)
@@ -214,7 +214,7 @@ fun SharedChatLoadingDialog(
 
                 OutlinedButton(
                     onClick = onCancel,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
                     contentPadding = PaddingValues(horizontal = 18.dp, vertical = 7.dp)
                 ) {

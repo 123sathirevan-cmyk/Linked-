@@ -69,11 +69,11 @@ fun SelectTextSheet(
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.AutoMirrored.Filled.ArrowBack, L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(ai.antigem.ui.icons.LucideIcons.ArrowLeft, L.common.close) }
                     Text(title, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     IconButton(onClick = {
                         if (SafeClipboard.copy(context, if (plainText) title else "Copied Response", content)) Toast.makeText(context, if (plainText) L.common.copied else L.components.selectText.copiedResponse, Toast.LENGTH_SHORT).show()
-                    }) { Icon(Icons.Outlined.ContentCopy, L.components.selectText.copyAll) }
+                    }) { Icon(ai.antigem.ui.icons.LucideIcons.Copy, L.components.selectText.copyAll) }
                 }
                 if (!plainText) {
                     Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -134,7 +134,7 @@ private fun SelectableBlock(block: MarkdownBlock) {
 private fun ModeChip(text: String, selected: Boolean, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
         color = if (selected) ClaudeTerracotta.copy(alpha = 0.14f) else MaterialTheme.colorScheme.background,
         border = androidx.compose.foundation.BorderStroke(
             1.dp,

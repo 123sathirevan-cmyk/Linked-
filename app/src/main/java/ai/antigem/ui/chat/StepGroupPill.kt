@@ -101,7 +101,7 @@ fun StepGroupPill(group: ChatFeedItem.StepGroup, onToggle: () -> Unit, modifier:
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(13.dp),
         color = onSurface.copy(alpha = 0.04f),
         border = BorderStroke(1.dp, onSurface.copy(alpha = 0.08f)),
         modifier = modifier
@@ -111,7 +111,7 @@ fun StepGroupPill(group: ChatFeedItem.StepGroup, onToggle: () -> Unit, modifier:
         Row(
             modifier = Modifier
                 .a11yMinTouchTarget(LocalTalkBackOn.current)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(13.dp))
                 .clickable(
                     onClickLabel = if (group.expanded) L.chat.stepGroupPill.hideSteps else L.chat.stepGroupPill.showSteps,
                     role = Role.Button,
@@ -129,8 +129,8 @@ fun StepGroupPill(group: ChatFeedItem.StepGroup, onToggle: () -> Unit, modifier:
                             .size(7.dp)
                             .background(accent, CircleShape)
                     )
-                    summary.failed > 0 -> Icon(Icons.Default.Warning, contentDescription = null, tint = danger, modifier = Modifier.size(14.dp))
-                    else -> Icon(Icons.Default.DoneAll, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(14.dp))
+                    summary.failed > 0 -> Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, contentDescription = null, tint = danger, modifier = Modifier.size(14.dp))
+                    else -> Icon(ai.antigem.ui.icons.LucideIcons.CheckCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(14.dp))
                 }
             }
             Spacer(modifier = Modifier.width(8.dp))
@@ -160,7 +160,7 @@ fun StepGroupPill(group: ChatFeedItem.StepGroup, onToggle: () -> Unit, modifier:
             }
             Spacer(modifier = Modifier.width(6.dp))
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = ai.antigem.ui.icons.LucideIcons.ChevronRight,
                 contentDescription = null,
                 tint = muted.copy(alpha = 0.7f),
                 modifier = Modifier

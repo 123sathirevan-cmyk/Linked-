@@ -77,7 +77,7 @@ fun PerfMeterOverlay() {
 
     Box(Modifier.fillMaxSize().zIndex(9998f)) {
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = AppColors.editorPanel.copy(alpha = 0.93f),
             border = BorderStroke(1.dp, cpuColor.copy(alpha = 0.45f)),
             shadowElevation = 6.dp,
@@ -108,7 +108,7 @@ fun PerfMeterOverlay() {
 private fun ProcessPanel(processes: List<PerfProcess>, app: Float, others: Float, cores: Int, onClose: () -> Unit) {
     val config = LocalConfiguration.current
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = AppColors.editorPanel.copy(alpha = 0.97f),
         border = BorderStroke(1.dp, AppColors.editorText.copy(alpha = 0.12f)),
         shadowElevation = 10.dp,

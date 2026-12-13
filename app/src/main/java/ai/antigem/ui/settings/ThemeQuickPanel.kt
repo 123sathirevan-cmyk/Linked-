@@ -66,13 +66,13 @@ fun ThemeQuickPanel(themeMode: String, onSetThemeMode: (String) -> Unit, onClose
     ) {
         Column(Modifier.padding(top = 10.dp, bottom = 12.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Palette, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Palette, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(7.dp))
                 Text(L.common.themes, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = onSurface)
                 Spacer(Modifier.weight(1f))
                 ModeToggle(themeMode, onSetThemeMode)
                 IconButton(onClick = onClose, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
-                    Icon(Icons.Outlined.Close, L.common.close, tint = onSurface.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.close, tint = onSurface.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
                 }
             }
             Text(
@@ -100,9 +100,9 @@ fun ThemeQuickPanel(themeMode: String, onSetThemeMode: (String) -> Unit, onClose
 @Composable
 private fun ModeToggle(themeMode: String, onSetThemeMode: (String) -> Unit) {
     val options = listOf(
-        Triple("LIGHT", L.settings.themeQuick.light, Icons.Outlined.LightMode),
-        Triple("DARK", L.settings.themeQuick.dark, Icons.Outlined.DarkMode),
-        Triple("SYSTEM", L.common.auto, Icons.Outlined.BrightnessAuto)
+        Triple("LIGHT", L.settings.themeQuick.light, ai.antigem.ui.icons.LucideIcons.Sun),
+        Triple("DARK", L.settings.themeQuick.dark, ai.antigem.ui.icons.LucideIcons.Moon),
+        Triple("SYSTEM", L.common.auto, ai.antigem.ui.icons.LucideIcons.SunMoon)
     )
     Row(
         Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)).padding(2.dp),

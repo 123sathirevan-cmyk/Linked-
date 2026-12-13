@@ -53,15 +53,15 @@ fun EgmEntryRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val settings by EgmManager.settings.collectAsState()
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f)),
+                Modifier.size(40.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Outlined.Psychology, null, tint = MaterialTheme.colorScheme.tertiary) }
+            ) { Icon(ai.antigem.ui.icons.LucideIcons.Brain, null, tint = MaterialTheme.colorScheme.tertiary) }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(L.settings.egm.egmElephantGoldfish, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -75,7 +75,7 @@ fun EgmEntryRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -115,10 +115,10 @@ fun EgmScreen(cardBg: Color, cardBorder: BorderStroke) {
         }
 
         state.message?.let { msg ->
-            Surface(shape = RoundedCornerShape(12.dp), color = (if (state.isError) MaterialTheme.colorScheme.error else QuotaGreen).copy(alpha = 0.1f)) {
+            Surface(shape = RoundedCornerShape(16.dp), color = (if (state.isError) MaterialTheme.colorScheme.error else QuotaGreen).copy(alpha = 0.1f)) {
                 Row(Modifier.fillMaxWidth().padding(start = 14.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(msg, fontSize = 12.5.sp, color = if (state.isError) MaterialTheme.colorScheme.error else QuotaGreen, modifier = Modifier.weight(1f))
-                    IconButton(onClick = EgmManager::clearMessage) { Icon(Icons.Default.Close, L.common.dismiss, Modifier.size(18.dp)) }
+                    IconButton(onClick = EgmManager::clearMessage) { Icon(ai.antigem.ui.icons.LucideIcons.X, L.common.dismiss, Modifier.size(18.dp)) }
                 }
             }
         }
@@ -157,14 +157,14 @@ fun EgmScreen(cardBg: Color, cardBorder: BorderStroke) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     when {
                         state.version == null -> Button(enabled = !busy, onClick = EgmManager::install) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.installEgm)
+                            Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.installEgm)
                         }
                         switching -> Button(enabled = !busy, onClick = EgmManager::install) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                             Text(if (settings.source == EgmManager.Source.MAIN) L.settings.egm.installTheDevelopmentVersion else L.settings.egm.installTheNewestRelease)
                         }
                         state.hasUpdate -> Button(enabled = !busy, onClick = EgmManager::install) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                             Text(if (state.installedSource == EgmManager.Source.MAIN) L.settings.egm.updateToMainLatestcommit(state.latestCommit) else L.settings.egm.updateToVLatest(state.latest))
                         }
                         else -> OutlinedButton(enabled = !busy, onClick = EgmManager::install) { Text(L.common.reinstall) }
@@ -306,7 +306,7 @@ fun EgmScreen(cardBg: Color, cardBorder: BorderStroke) {
                     onClick = { confirmRemove = true },
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Icon(Icons.Outlined.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.removeEgm)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Trash2, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.removeEgm)
                 }
             }
         }
@@ -339,7 +339,7 @@ private fun EgmCard(
     pill: Pair<String, Color>? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -354,13 +354,13 @@ private fun EgmCard(
 @Composable
 private fun EgmGuideCard(cardBg: Color, cardBorder: BorderStroke, artifactDir: String, liteNote: String?) {
     var open by remember { mutableStateOf(false) }
-    Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth().clickable { open = !open }, verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.AutoMirrored.Outlined.MenuBook, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                Icon(ai.antigem.ui.icons.LucideIcons.BookOpen, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(10.dp))
                 Text(L.settings.egm.howToUseEgm, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (open) L.settings.egm.hideTheGuide else L.settings.egm.showTheGuide)
+                Icon(if (open) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, if (open) L.settings.egm.hideTheGuide else L.settings.egm.showTheGuide)
             }
             if (!open) {
                 Hint(L.settings.egm.whichCommandToUseWhenWith)
@@ -444,9 +444,9 @@ private fun EgmStepper(title: String, text: String, value: Int, min: Int, max: I
             Text(title, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
             Text(text, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
         }
-        IconButton(enabled = value > min, onClick = { onChange(value - 1) }) { Icon(Icons.Outlined.Remove, L.settings.egm.less, Modifier.size(18.dp)) }
+        IconButton(enabled = value > min, onClick = { onChange(value - 1) }) { Icon(ai.antigem.ui.icons.LucideIcons.Minus, L.settings.egm.less, Modifier.size(18.dp)) }
         Text("$value", fontSize = 15.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 20.dp))
-        IconButton(enabled = value < max, onClick = { onChange(value + 1) }) { Icon(Icons.Outlined.Add, L.common.more, Modifier.size(18.dp)) }
+        IconButton(enabled = value < max, onClick = { onChange(value + 1) }) { Icon(ai.antigem.ui.icons.LucideIcons.Plus, L.common.more, Modifier.size(18.dp)) }
     }
 }
 
@@ -476,12 +476,12 @@ private fun EgmArtifactDirField(saved: String) {
 private fun EgmTemplateRow(title: String, changed: Boolean, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(13.dp),
         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.04f),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Edit, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+            Icon(ai.antigem.ui.icons.LucideIcons.Pencil, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(10.dp))
             Text(title, fontSize = 13.5.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
             Pill(if (changed) L.settings.egm.changed else L.common.default, if (changed) Amber else QuotaGreen)

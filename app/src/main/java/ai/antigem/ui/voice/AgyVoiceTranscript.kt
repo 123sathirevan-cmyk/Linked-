@@ -64,7 +64,7 @@ fun VoiceCallMarker(item: ChatFeedItem.VoiceCall, onOpen: () -> Unit) {
     }
     ai.antigem.ui.components.WaveDivider(
         label = label,
-        icon = Icons.Rounded.HeadsetMic,
+        icon = ai.antigem.ui.icons.LucideIcons.Headset,
         tint = if (item.live) GeminiBlue else null,
         onClick = onOpen
     )
@@ -86,7 +86,7 @@ fun AgyVoiceTranscriptSheet(record: VoiceChatRecord, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
         Column(Modifier.padding(horizontal = 18.dp).padding(bottom = 18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.HeadsetMic, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Headset, null, tint = GeminiBlue, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
                     Text(L.voice.agyVoiceTranscript.voiceTranscript, fontWeight = FontWeight.Bold, fontSize = 16.sp)
@@ -113,7 +113,7 @@ fun AgyVoiceTranscriptSheet(record: VoiceChatRecord, onDismiss: () -> Unit) {
                         l.isHandoff -> Row(
                             Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(Icons.Rounded.ArrowForward, null, tint = subtle, modifier = Modifier.size(13.dp))
+                            Icon(ai.antigem.ui.icons.LucideIcons.ArrowRight, null, tint = subtle, modifier = Modifier.size(13.dp))
                             Spacer(Modifier.width(5.dp))
                             Text(L.voice.agyVoiceTranscript.sentToTheAgentValue((time?.let { " · $it" } ?: "")), fontSize = 11.5.sp, color = subtle)
                         }
@@ -121,7 +121,7 @@ fun AgyVoiceTranscriptSheet(record: VoiceChatRecord, onDismiss: () -> Unit) {
                             Text(L.voice.agyVoiceTranscript.youValue((time?.let { " · $it" } ?: "")), fontSize = 10.5.sp, color = subtle)
                             Text(
                                 l.text, fontSize = 14.5.sp, lineHeight = 20.sp,
-                                modifier = Modifier.widthIn(max = 300.dp).clip(RoundedCornerShape(14.dp))
+                                modifier = Modifier.widthIn(max = 300.dp).clip(RoundedCornerShape(18.dp))
                                     .background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 12.dp, vertical = 8.dp)
                             )
                         }

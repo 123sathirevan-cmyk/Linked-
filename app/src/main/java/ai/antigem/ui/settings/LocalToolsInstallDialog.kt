@@ -148,9 +148,9 @@ fun LocalToolsInstallDialog(
                 ) {
                     Icon(
                         imageVector = when (installerState) {
-                            is LocalInstallerState.Success -> Icons.Default.CheckCircle
-                            is LocalInstallerState.Error -> Icons.Default.ErrorOutline
-                            else -> Icons.Outlined.Terminal
+                            is LocalInstallerState.Success -> ai.antigem.ui.icons.LucideIcons.CircleCheck
+                            is LocalInstallerState.Error -> ai.antigem.ui.icons.LucideIcons.CircleAlert
+                            else -> ai.antigem.ui.icons.LucideIcons.Terminal
                         },
                         contentDescription = null,
                         tint = when (installerState) {
@@ -194,7 +194,7 @@ fun LocalToolsInstallDialog(
                 // Device Hardware Capabilities Card
                 val hardwareInfo = remember { LocalEnvironmentManager.getDeviceHardwareInfo() }
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                     modifier = Modifier
@@ -210,7 +210,7 @@ fun LocalToolsInstallDialog(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Memory,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Cpu,
                                 contentDescription = null,
                                 modifier = Modifier.size(15.dp),
                                 tint = ClaudeTerracotta
@@ -232,7 +232,7 @@ fun LocalToolsInstallDialog(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
                                     .semantics(mergeDescendants = true) { }
                                     .padding(vertical = 5.dp, horizontal = 4.dp),
@@ -255,7 +255,7 @@ fun LocalToolsInstallDialog(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .background(
                                         when (hardwareInfo.vaBits) {
                                             48 -> QuotaGreen.copy(alpha = 0.12f)
@@ -291,7 +291,7 @@ fun LocalToolsInstallDialog(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .background(
                                         when (hardwareInfo.hasAtomics) {
                                             true -> QuotaGreen.copy(alpha = 0.12f)
@@ -335,7 +335,7 @@ fun LocalToolsInstallDialog(
                         ) {
                             // Option 1: Auto Download from GitHub (Recommended)
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                                 border = BorderStroke(
                                     1.dp,
@@ -387,7 +387,7 @@ fun LocalToolsInstallDialog(
 
                             // The rooted Ubuntu chroot: opens its own full-page setup
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                                 modifier = Modifier
@@ -398,7 +398,7 @@ fun LocalToolsInstallDialog(
                                     modifier = Modifier.padding(12.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Icon(Icons.Outlined.Storage, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.padding(horizontal = 12.dp).size(20.dp))
+                                    Icon(ai.antigem.ui.icons.LucideIcons.Database, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.padding(horizontal = 12.dp).size(20.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = L.common.ubuntuChrootRoot,
@@ -412,13 +412,13 @@ fun LocalToolsInstallDialog(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
-                                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
 
                             // Option 2: Local ZIP File from Storage
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                                 border = BorderStroke(
                                     1.dp,
@@ -457,9 +457,9 @@ fun LocalToolsInstallDialog(
                                         OutlinedButton(
                                             onClick = { zipPickerLauncher.launch("*/*") },
                                             modifier = Modifier.fillMaxWidth(),
-                                            shape = RoundedCornerShape(8.dp)
+                                            shape = RoundedCornerShape(10.dp)
                                         ) {
-                                            Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
+                                            Icon(imageVector = ai.antigem.ui.icons.LucideIcons.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Text(
                                                 text = if (selectedFileUri != null) L.settings.localToolsInstall.changeSelectedZip else L.settings.localToolsInstall.browseSelectZipFile,
@@ -481,7 +481,7 @@ fun LocalToolsInstallDialog(
 
                             // Option 3: Base Minimum Termux
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                                 border = BorderStroke(
                                     1.dp,
@@ -568,7 +568,7 @@ fun LocalToolsInstallDialog(
                             )
 
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                                 modifier = Modifier.fillMaxWidth()
@@ -803,13 +803,13 @@ fun LocalToolsInstallDialog(
                     is LocalInstallerState.Success -> {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = QuotaGreen.copy(alpha = 0.12f)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Default.Check,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                                         contentDescription = null,
                                         tint = QuotaGreen,
                                         modifier = Modifier.size(18.dp)
@@ -841,7 +841,7 @@ fun LocalToolsInstallDialog(
                     is LocalInstallerState.Error -> {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = Color.Red.copy(alpha = 0.12f)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
@@ -872,7 +872,7 @@ fun LocalToolsInstallDialog(
                     Spacer(modifier = Modifier.height(14.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         color = ai.antigem.theme.AppColors.terminalBg,
                         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.1f))
                     ) {
@@ -887,7 +887,7 @@ fun LocalToolsInstallDialog(
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Default.Terminal,
+                                        imageVector = ai.antigem.ui.icons.LucideIcons.Terminal,
                                         contentDescription = null,
                                         tint = ClaudeTerracotta,
                                         modifier = Modifier.size(14.dp)
@@ -902,7 +902,7 @@ fun LocalToolsInstallDialog(
                                     )
                                 }
                                 Icon(
-                                    imageVector = if (showLogs) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                    imageVector = if (showLogs) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                     contentDescription = null,
                                     tint = Color.Gray,
                                     modifier = Modifier.size(16.dp)
@@ -916,7 +916,7 @@ fun LocalToolsInstallDialog(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .heightIn(min = 60.dp, max = 150.dp)
-                                        .background(ai.antigem.theme.AppColors.terminalBg, RoundedCornerShape(6.dp))
+                                        .background(ai.antigem.theme.AppColors.terminalBg, RoundedCornerShape(8.dp))
                                         .padding(6.dp)
                                 ) {
                                     if (installerLogs.isEmpty()) {
@@ -980,11 +980,11 @@ fun LocalToolsInstallDialog(
                                     }
                                 },
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(13.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Download,
+                                    imageVector = ai.antigem.ui.icons.LucideIcons.Download,
                                     contentDescription = null,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -1002,7 +1002,7 @@ fun LocalToolsInstallDialog(
 
                             OutlinedButton(
                                 onClick = onDismiss,
-                                shape = RoundedCornerShape(10.dp)
+                                shape = RoundedCornerShape(13.dp)
                             ) {
                                 Text(L.common.cancel)
                             }
@@ -1023,10 +1023,10 @@ fun LocalToolsInstallDialog(
                                     )
                                 },
                                 modifier = Modifier.weight(1f),
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(13.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                             ) {
-                                Icon(imageVector = Icons.Default.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(L.settings.localToolsInstall.confirmDownload, color = Color.White, fontWeight = FontWeight.Bold)
                             }
@@ -1036,7 +1036,7 @@ fun LocalToolsInstallDialog(
                                     LocalEnvironmentManager.resetState()
                                 },
                                 modifier = Modifier.weight(0.6f),
-                                shape = RoundedCornerShape(10.dp)
+                                shape = RoundedCornerShape(13.dp)
                             ) {
                                 Text(L.common.change)
                             }
@@ -1047,7 +1047,7 @@ fun LocalToolsInstallDialog(
                         OutlinedButton(
                             onClick = { LocalEnvironmentManager.resetState() },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(13.dp)
                         ) {
                             Text(L.settings.localToolsInstall.cancelSearch)
                         }
@@ -1057,10 +1057,10 @@ fun LocalToolsInstallDialog(
                         Button(
                             onClick = onDismiss,
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                         ) {
-                            Icon(imageVector = Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.common.done, color = Color.White, fontWeight = FontWeight.Bold)
                         }
@@ -1084,10 +1084,10 @@ fun LocalToolsInstallDialog(
                                         }
                                     },
                                     modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = RoundedCornerShape(13.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                                 ) {
-                                    Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Icon(imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(L.common.retry, color = Color.White, fontSize = 12.5.sp)
                                 }
@@ -1097,7 +1097,7 @@ fun LocalToolsInstallDialog(
                                         LocalEnvironmentManager.resetState()
                                     },
                                     modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(10.dp)
+                                    shape = RoundedCornerShape(13.dp)
                                 ) {
                                     Text(L.settings.localToolsInstall.changeSource, fontSize = 12.sp)
                                 }
@@ -1117,11 +1117,11 @@ fun LocalToolsInstallDialog(
                                         onDismiss()
                                     },
                                     modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(10.dp),
+                                    shape = RoundedCornerShape(13.dp),
                                     border = BorderStroke(1.dp, Color.Red.copy(alpha = 0.5f)),
                                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Red)
                                 ) {
-                                    Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color.Red)
+                                    Icon(imageVector = ai.antigem.ui.icons.LucideIcons.Trash2, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color.Red)
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(L.settings.localToolsInstall.clearAll, fontSize = 12.sp, color = Color.Red)
                                 }
@@ -1129,7 +1129,7 @@ fun LocalToolsInstallDialog(
                                 OutlinedButton(
                                     onClick = onDismiss,
                                     modifier = Modifier.weight(0.7f),
-                                    shape = RoundedCornerShape(10.dp)
+                                    shape = RoundedCornerShape(13.dp)
                                 ) {
                                     Text(L.common.close)
                                 }
@@ -1141,7 +1141,7 @@ fun LocalToolsInstallDialog(
                         OutlinedButton(
                             onClick = onDismiss,
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(13.dp)
                         ) {
                             Text(L.settings.localToolsInstall.runInBackground, color = MaterialTheme.colorScheme.onSurface)
                         }

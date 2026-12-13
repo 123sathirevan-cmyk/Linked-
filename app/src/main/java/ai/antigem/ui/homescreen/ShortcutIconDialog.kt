@@ -168,7 +168,7 @@ fun ShortcutIconDialog(request: ShortcutIconPicker.Request, onDone: () -> Unit) 
                             Toast.makeText(context, L.homescreen.shortcutIcon.noAppToPickAPicture, Toast.LENGTH_SHORT).show()
                         }
                     }) {
-                        Icon(Icons.Outlined.Image, null, Modifier.size(18.dp))
+                        Icon(ai.antigem.ui.icons.LucideIcons.Image, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.homescreen.shortcutIcon.yourPicture)
                     }

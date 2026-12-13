@@ -156,10 +156,10 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
                 modifier = Modifier.semantics { contentDescription = "${L.common.language}: $currentLabel" }.staggerIn(6)
             ) {
                 Row(Modifier.padding(start = 12.dp, end = 8.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Translate, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Languages, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(currentLabel, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = AppColors.onBackground, maxLines = 1)
-                    Icon(Icons.Default.ExpandMore, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -190,18 +190,18 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
             )
             Spacer(Modifier.height(24.dp))
             SetupCard(Modifier.staggerIn(2)) {
-                FeatureRow(Icons.Outlined.SmartToy, L.onboarding.steps.featureAgentsTitle, L.onboarding.steps.featureAgentsText)
+                FeatureRow(ai.antigem.ui.icons.LucideIcons.Bot, L.onboarding.steps.featureAgentsTitle, L.onboarding.steps.featureAgentsText)
                 Spacer(Modifier.height(14.dp))
-                FeatureRow(Icons.Outlined.Terminal, L.onboarding.steps.featureLinuxTitle, L.onboarding.steps.featureLinuxText)
+                FeatureRow(ai.antigem.ui.icons.LucideIcons.Terminal, L.onboarding.steps.featureLinuxTitle, L.onboarding.steps.featureLinuxText)
                 Spacer(Modifier.height(14.dp))
-                FeatureRow(Icons.Outlined.Tune, L.onboarding.steps.featureChoiceTitle, L.onboarding.steps.featureChoiceText)
+                FeatureRow(ai.antigem.ui.icons.LucideIcons.SlidersHorizontal, L.onboarding.steps.featureChoiceTitle, L.onboarding.steps.featureChoiceText)
             }
             AnimatedVisibility(visible = suggestion != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                 val pack = suggestion
                 if (pack != null) {
                     SetupCard(Modifier.padding(top = 12.dp), tint = MaterialTheme.colorScheme.primary) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            RowIcon(Icons.Outlined.Translate)
+                            RowIcon(ai.antigem.ui.icons.LucideIcons.Languages)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(L.onboarding.steps.languageSuggest(pack.label), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
@@ -220,7 +220,7 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
             if (updateInfo != null) {
                 SetupCard(Modifier.padding(top = 12.dp).staggerIn(3), tint = AppColors.info) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        RowIcon(Icons.Outlined.SystemUpdate, AppColors.info)
+                        RowIcon(ai.antigem.ui.icons.LucideIcons.Download, AppColors.info)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(L.onboarding.steps.updateAvailable(updateInfo.versionName), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
@@ -243,7 +243,7 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
         Column(Modifier.widthIn(max = SetupMaxWidth).fillMaxWidth().padding(horizontal = 22.dp, vertical = 12.dp)) {
-            SetupPrimaryButton(L.settings.fullScreenLocalToolsInstaller.getStarted, onNext, icon = Icons.AutoMirrored.Filled.ArrowForward)
+            SetupPrimaryButton(L.settings.fullScreenLocalToolsInstaller.getStarted, onNext, icon = ai.antigem.ui.icons.LucideIcons.ArrowRight)
         }
     }
 }
@@ -289,7 +289,7 @@ private fun FeatureRow(icon: ImageVector, title: String, text: String) {
 internal fun PermissionsStep(onNext: () -> Unit) {
     val state = rememberAppPermissionsState()
     SetupPage(
-        icon = Icons.Outlined.NotificationsActive,
+        icon = ai.antigem.ui.icons.LucideIcons.BellRing,
         title = L.onboarding.steps.permsTitle,
         subtitle = L.onboarding.steps.permsSubtitle,
         bottom = {
@@ -297,7 +297,7 @@ internal fun PermissionsStep(onNext: () -> Unit) {
             SetupPrimaryButton(
                 text = if (state.notification) L.common.continueText else L.onboarding.steps.allowNotifications,
                 onClick = { if (state.notification) onNext() else state.requestNotification() },
-                icon = if (state.notification) Icons.AutoMirrored.Filled.ArrowForward else Icons.Outlined.NotificationsActive
+                icon = if (state.notification) ai.antigem.ui.icons.LucideIcons.ArrowRight else ai.antigem.ui.icons.LucideIcons.BellRing
             )
         }
     ) {
@@ -371,14 +371,14 @@ internal fun LookStep(
     onNext: () -> Unit
 ) {
     SetupPage(
-        icon = Icons.Outlined.Palette,
+        icon = ai.antigem.ui.icons.LucideIcons.Palette,
         title = L.onboarding.steps.lookTitle,
         subtitle = L.onboarding.steps.lookSubtitle,
-        bottom = { SetupPrimaryButton(L.common.continueText, onNext, icon = Icons.AutoMirrored.Filled.ArrowForward) }
+        bottom = { SetupPrimaryButton(L.common.continueText, onNext, icon = ai.antigem.ui.icons.LucideIcons.ArrowRight) }
     ) {
         // mode
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(AppColors.card).padding(4.dp).selectableGroup().staggerIn(2),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(AppColors.card).padding(4.dp).selectableGroup().staggerIn(2),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             listOf("SYSTEM" to L.common.auto, "LIGHT" to L.settings.dialog.light, "DARK" to L.settings.dialog.dark).forEach { (mode, label) ->
@@ -454,7 +454,7 @@ internal fun LookStep(
                 subtitle = L.onboarding.terminalLauncherOnboarding.placesADedicatedIconInYour,
                 checked = terminalIcon,
                 onChange = { onTerminal(it, terminalStyle) },
-                leading = { RowIcon(Icons.Outlined.Terminal) }
+                leading = { RowIcon(ai.antigem.ui.icons.LucideIcons.Terminal) }
             )
             AnimatedVisibility(visible = terminalIcon, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -464,7 +464,7 @@ internal fun LookStep(
                     ).forEach { (style, name) ->
                         val on = terminalStyle == style
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = if (on) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
                             border = BorderStroke(if (on) 1.5.dp else 1.dp, if (on) MaterialTheme.colorScheme.primary else AppColors.border.copy(alpha = 0.6f)),
                             modifier = Modifier.weight(1f).selectable(selected = on, role = Role.RadioButton) { onTerminal(true, style) }
@@ -566,14 +566,14 @@ private fun ThemeTile(t: AppTheme, selected: Boolean, onClick: () -> Unit) {
     val c = remember(t) { ThemeManager.resolvedColors(t).mapValues { Color(it.value.toInt()) } }
     fun col(k: String, d: Color = Color.Gray) = c[k] ?: d
     val accent = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(23.dp)
     val lift by animateFloatAsState(if (selected) 1f else 0.95f, spring(dampingRatio = 0.6f), label = "tileLift")
     val edge by animateDpAsState(if (selected) 2.5.dp else 1.dp, label = "tileEdge")
     Column(
         Modifier
             .width(112.dp)
             .graphicsLayer { scaleX = lift; scaleY = lift }
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(26.dp))
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(2.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -595,7 +595,7 @@ private fun ThemeTile(t: AppTheme, selected: Boolean, onClick: () -> Unit) {
                 // your message
                 Box(
                     Modifier.align(Alignment.End).width(54.dp).height(16.dp)
-                        .clip(RoundedCornerShape(8.dp)).background(col("user_bubble", col("surface_variant")))
+                        .clip(RoundedCornerShape(10.dp)).background(col("user_bubble", col("surface_variant")))
                 )
                 // the agent's reply
                 Column(
@@ -617,7 +617,7 @@ private fun ThemeTile(t: AppTheme, selected: Boolean, onClick: () -> Unit) {
                     Modifier.align(Alignment.TopEnd).size(20.dp).clip(CircleShape).background(accent),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(13.dp))
+                    Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(13.dp))
                 }
             }
         }
@@ -640,12 +640,12 @@ private fun ThemeTile(t: AppTheme, selected: Boolean, onClick: () -> Unit) {
 internal fun SafetyDoneStep(result: FirstSetup.Safety, onNext: () -> Unit, onRetake: () -> Unit) {
     val passed = result == FirstSetup.Safety.PASSED
     SetupPage(
-        icon = if (passed) Icons.Outlined.VerifiedUser else Icons.Outlined.Shield,
+        icon = if (passed) ai.antigem.ui.icons.LucideIcons.ShieldCheck else ai.antigem.ui.icons.LucideIcons.Shield,
         tint = if (passed) AppColors.success else AppColors.warning,
         title = if (passed) L.onboarding.securityReview.passedTitle else L.onboarding.steps.safetySkippedTitle,
         subtitle = L.onboarding.steps.safetyDoneText,
         bottom = {
-            SetupPrimaryButton(L.common.continueText, onNext, icon = Icons.AutoMirrored.Filled.ArrowForward)
+            SetupPrimaryButton(L.common.continueText, onNext, icon = ai.antigem.ui.icons.LucideIcons.ArrowRight)
             SetupTextButton(L.onboarding.steps.takeAgain, onRetake)
         }
     ) {}
@@ -687,7 +687,7 @@ internal fun DoneStep(
                         else -> L.onboarding.steps.startUsing
                     },
                     enabled = !finishing,
-                    icon = Icons.AutoMirrored.Filled.ArrowForward,
+                    icon = ai.antigem.ui.icons.LucideIcons.ArrowRight,
                     color = AppColors.success,
                     contentColor = Color.White,
                     onClick = onFinish
@@ -748,7 +748,7 @@ private fun SummaryRow(label: String, value: String, ok: Boolean, modifier: Modi
     val tint = if (ok) AppColors.success else AppColors.warning
     Row(modifier.fillMaxWidth().padding(vertical = 8.dp).semantics(mergeDescendants = true) { }, verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(24.dp).clip(CircleShape).background(tint.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
-            if (ok) Icon(Icons.Default.Check, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
+            if (ok) Icon(ai.antigem.ui.icons.LucideIcons.Check, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
             else Text("!", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = tint)
         }
         Spacer(Modifier.width(12.dp))

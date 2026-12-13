@@ -201,7 +201,7 @@ private fun PermissionDialog(d: NativeDialog.Permissions) {
     val missingRequired = d.names.filter { it in app.required && choice[it] != true }
     AlertDialog(
         onDismissRequest = { d.result.complete(d.names.associateWith { false }) },
-        icon = { Image(icon, null, Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))) },
+        icon = { Image(icon, null, Modifier.size(48.dp).clip(RoundedCornerShape(16.dp))) },
         title = { ai.antigem.ui.components.FilterObscuredTouches(); Text(if (d.firstLaunch) L.miniapps.miniAppUi.nameWantsTo(app.name) else L.miniapps.miniAppUi.allowNameToUseThis(app.name), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -211,7 +211,7 @@ private fun PermissionDialog(d: NativeDialog.Permissions) {
                     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (info.dangerous || name in danger) Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp).padding(end = 4.dp))
+                                if (info.dangerous || name in danger) Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp).padding(end = 4.dp))
                                 Text(info.title, style = MaterialTheme.typography.titleSmall)
                             }
                             if (info.detail.isNotBlank()) Text(info.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -254,7 +254,7 @@ private fun PermissionDialog(d: NativeDialog.Permissions) {
 private fun McpCallDialog(d: NativeDialog.McpCall) {
     AlertDialog(
         onDismissRequest = { d.result.complete(null) },
-        icon = { Icon(Icons.Outlined.WarningAmber, null, tint = if (MiniAppMcpAccess.isSensitive(d.server)) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = if (MiniAppMcpAccess.isSensitive(d.server)) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) },
         title = { ai.antigem.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.nameWantsToUseTool(d.app.name, d.tool)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -263,7 +263,7 @@ private fun McpCallDialog(d: NativeDialog.McpCall) {
                 if (d.args.isNotBlank() && d.args != "{}") {
                     Text(L.miniapps.miniAppUi.with, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
                     Text(d.args.take(2000), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace,
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(8.dp))
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(8.dp))
                 }
             }
         },
@@ -292,7 +292,7 @@ fun TypedConfirmDialog(app: MiniApp, name: String, onResult: (Boolean) -> Unit) 
     val what = if (hidden) L.miniapps.miniAppUi.loginsKeysTokensAndSettingsOf else L.miniapps.miniAppUi.photosDocumentsDownloadsOtherAppsExports
     AlertDialog(
         onDismissRequest = { onResult(false) },
-        icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
         title = { Text(L.miniapps.miniAppUi.giveNameAccessToScope(app.name, scope)) },
         text = {
             Column {
@@ -330,7 +330,7 @@ fun ConsoleSheet(appId: String, onEval: (String, (String) -> Unit) -> Unit, onDe
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(L.miniapps.miniAppUi.console, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 TextButton(onClick = onDevtools) { Text("DevTools") }
-                IconButton(onClick = { MiniAppConsole.clear(appId) }) { Icon(Icons.Outlined.DeleteSweep, L.common.clear) }
+                IconButton(onClick = { MiniAppConsole.clear(appId) }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.clear) }
             }
             HorizontalDivider()
             LazyColumn(state = list, modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp, max = 460.dp)) {
@@ -359,7 +359,7 @@ fun ConsoleSheet(appId: String, onEval: (String, (String) -> Unit) -> Unit, onDe
                     keyboardActions = KeyboardActions(onSend = { run(context, appId, input, onEval); input = "" }),
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = { run(context, appId, input, onEval); input = "" }) { Icon(Icons.AutoMirrored.Filled.Send, L.common.run) }
+                IconButton(onClick = { run(context, appId, input, onEval); input = "" }) { Icon(ai.antigem.ui.icons.LucideIcons.Send, L.common.run) }
             }
         }
     }
@@ -388,7 +388,7 @@ fun AppInfoSheet(app: MiniApp, onDismiss: () -> Unit, onClearData: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Image(icon, null, Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)))
+                Image(icon, null, Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)))
                 Column(Modifier.padding(start = 16.dp)) {
                     Text(app.name, style = MaterialTheme.typography.titleLarge)
                     Text("${app.version} · ${app.id}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -623,7 +623,7 @@ private fun McpTypedConfirmDialog(app: MiniApp, name: String, onResult: (Boolean
     val ok = typed.trim().equals(MiniAppPermissions.DANGER_PHRASE, ignoreCase = true)
     AlertDialog(
         onDismissRequest = { onResult(false) },
-        icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
+        icon = { Icon(ai.antigem.ui.icons.LucideIcons.TriangleAlert, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
         title = { ai.antigem.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.letNameUseWhat(app.name, what)) },
         text = {
             Column {

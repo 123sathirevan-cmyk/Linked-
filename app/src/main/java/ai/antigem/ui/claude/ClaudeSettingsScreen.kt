@@ -180,17 +180,17 @@ fun ClaudeSettingsGroup(deps: ClaudeSettingsDeps, cardBg: Color, onOpen: (Claude
     ai.antigem.ui.settings.SettingsRowList(
         cardBg = cardBg,
         groups = listOf(
-            listOf(row(ClaudeSettingsPage.ACCOUNT, Icons.Outlined.AccountCircle, accountBadge, accountColor)),
+            listOf(row(ClaudeSettingsPage.ACCOUNT, ai.antigem.ui.icons.LucideIcons.CircleUser, accountBadge, accountColor)),
             listOf(
-                row(ClaudeSettingsPage.DEFAULTS, Icons.Outlined.Tune),
-                row(ClaudeSettingsPage.PROVIDERS, Icons.Outlined.Cloud, providers.size.takeIf { it > 0 }?.let { "$it added" }),
-                row(ClaudeSettingsPage.PERMISSIONS, Icons.Outlined.Security, allowCount.takeIf { it > 0 }?.let { "$it allowed" }),
-                row(ClaudeSettingsPage.MCP, Icons.Outlined.Hub, mcp.size.takeIf { it > 0 }?.let { "$it servers" }),
-                row(ClaudeSettingsPage.PLUGINS, Icons.Outlined.Extension),
-                row(ClaudeSettingsPage.SKILLS, Icons.Outlined.Psychology),
-                row(ClaudeSettingsPage.MEMORY, Icons.Outlined.Description)
+                row(ClaudeSettingsPage.DEFAULTS, ai.antigem.ui.icons.LucideIcons.SlidersHorizontal),
+                row(ClaudeSettingsPage.PROVIDERS, ai.antigem.ui.icons.LucideIcons.Cloud, providers.size.takeIf { it > 0 }?.let { "$it added" }),
+                row(ClaudeSettingsPage.PERMISSIONS, ai.antigem.ui.icons.LucideIcons.ShieldCheck, allowCount.takeIf { it > 0 }?.let { "$it allowed" }),
+                row(ClaudeSettingsPage.MCP, ai.antigem.ui.icons.LucideIcons.Network, mcp.size.takeIf { it > 0 }?.let { "$it servers" }),
+                row(ClaudeSettingsPage.PLUGINS, ai.antigem.ui.icons.LucideIcons.Puzzle),
+                row(ClaudeSettingsPage.SKILLS, ai.antigem.ui.icons.LucideIcons.Brain),
+                row(ClaudeSettingsPage.MEMORY, ai.antigem.ui.icons.LucideIcons.FileText)
             ),
-            listOf(row(ClaudeSettingsPage.ADVANCED, Icons.Outlined.Code))
+            listOf(row(ClaudeSettingsPage.ADVANCED, ai.antigem.ui.icons.LucideIcons.CodeXml))
         )
     )
 }
@@ -270,7 +270,7 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
     )) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(L.claude.settings.claudeCodeCli, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            IconButton(onClick = { deps.account.refreshStatus() }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            IconButton(onClick = { deps.account.refreshStatus() }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
         }
         when (state) {
             ClaudeStatus.CHECKING -> Text(L.common.checking, fontSize = 12.5.sp)
@@ -302,7 +302,7 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
                 fontSize = 12.sp,
                 color = if (!j.running && j.exit_code != 0) QuotaRed else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
             )
-            Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
+            Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
                 Text(
                     j.log.lines().takeLast(30).joinToString("\n"),
                     fontFamily = FontFamily.Monospace, fontSize = 10.5.sp,
@@ -368,7 +368,7 @@ private fun AccountPage(deps: ClaudeSettingsDeps) {
                     )
                 }
                 if (usageRefreshing) CircularProgressIndicator(Modifier.padding(12.dp).size(20.dp), strokeWidth = 2.dp, color = ClaudeAccent)
-                else IconButton(onClick = { deps.account.refreshUsage(force = true) }) { Icon(Icons.Outlined.Refresh, L.claude.settings.refreshUsage) }
+                else IconButton(onClick = { deps.account.refreshUsage(force = true) }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.claude.settings.refreshUsage) }
             }
             usageError?.let { Text(L.claude.settings.couldNotUpdateValue(it), fontSize = 12.sp, color = QuotaRed) }
             val u = usage ?: return@ClaudeCard
@@ -479,7 +479,7 @@ private fun DefaultsPage(deps: ClaudeSettingsDeps) {
         Spacer(Modifier.height(6.dp))
         ClaudeChatBackend.PERMISSION_MODES.forEach { (value, label) ->
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).selectable(selected = value == mode, role = Role.RadioButton) { deps.config.setDefaultMode(value) }
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).selectable(selected = value == mode, role = Role.RadioButton) { deps.config.setDefaultMode(value) }
                     .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -595,7 +595,7 @@ private fun PermissionsPage(deps: ClaudeSettingsDeps) {
             rules.forEach { rule ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(rule, fontFamily = FontFamily.Monospace, fontSize = 12.sp, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    IconButton(onClick = { deps.config.removeRule(b, rule) }) { Icon(Icons.Outlined.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
+                    IconButton(onClick = { deps.config.removeRule(b, rule) }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
                 }
             }
         }
@@ -628,7 +628,7 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
             Hint(if (cwd != null) "Includes servers of the open project ($cwd)." else L.claude.settings.openAProjectToAlsoSee)
         }
         if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = ClaudeAccent)
-        else IconButton(onClick = { deps.config.loadMcp(cwd) }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+        else IconButton(onClick = { deps.config.loadMcp(cwd) }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
     }
 
     // quick presets, like the Antigravity MCP screen
@@ -640,18 +640,18 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
     // the Network Interceptor preset only while it is on (Settings → Network Interceptor)
     val netcapOn by ai.antigem.data.netcap.NetcapFeature.active.collectAsState()
     val presets = listOfNotNull(
-        ClaudeMcpPreset(L.common.pluginDeveloper, L.claude.settings.buildTestAntigemPlugins, Icons.Outlined.DeveloperMode, GeminiPurple, local(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
-        ClaudeMcpPreset(L.common.miniAppDeveloper, L.claude.settings.buildTestSignMiniApps, Icons.Outlined.Apps, GeminiBlue, local(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
-        ClaudeMcpPreset(L.common.browser, L.common.controlTheInAppBrowser, Icons.Outlined.Language, GeminiBlue, local("browser_mcp", "/browser")),
-        ClaudeMcpPreset(L.common.terminal, L.claude.settings.runCommandsInTheTerminal, Icons.Outlined.Terminal, QuotaGreen, local("terminal_mcp", "/terminal")),
-        ClaudeMcpPreset(L.claude.settings.android, L.claude.settings.tapTypeReadThisPhone, Icons.Outlined.PhoneAndroid, ai.antigem.theme.AppColors.accentTeal, local(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
-        ClaudeMcpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, Icons.Outlined.NetworkCheck, ai.antigem.theme.AppColors.accentIndigo, local(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
-        ClaudeMcpPreset(L.common.notesToDos, L.claude.settings.readEditYourNotes, Icons.Outlined.EditNote, ai.antigem.theme.AppColors.warning, local(bridge.NOTES_MCP_NAME, "/notes")),
-        ClaudeMcpPreset(L.common.jarvis, L.claude.settings.voiceControlOfThisApp, Icons.Outlined.RecordVoiceOver, ai.antigem.theme.AppColors.accentTeal, local(bridge.JARVIS_MCP_NAME, "/jarvis")),
-        ClaudeMcpPreset(L.common.theme, L.claude.settings.createSwitchAppThemes, Icons.Outlined.Palette, ai.antigem.theme.AppColors.accentAlt, local(bridge.THEME_MCP_NAME, "/theme")),
-        ClaudeMcpPreset(L.common.language, L.claude.settings.translateTheAppAddLanguages, Icons.Outlined.Translate, ai.antigem.theme.AppColors.accentTeal, local(bridge.LANGUAGE_MCP_NAME, "/language")),
-        ClaudeMcpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, Icons.Outlined.Pets, ai.antigem.theme.AppColors.accentPink, local(bridge.PET_MCP_NAME, "/pet")),
-        ClaudeMcpPreset(L.common.stitch, L.claude.settings.googleStitchUiDesignApiKey, Icons.Outlined.Palette, ai.antigem.theme.AppColors.accentPink,
+        ClaudeMcpPreset(L.common.pluginDeveloper, L.claude.settings.buildTestAntigemPlugins, ai.antigem.ui.icons.LucideIcons.SquareTerminal, GeminiPurple, local(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
+        ClaudeMcpPreset(L.common.miniAppDeveloper, L.claude.settings.buildTestSignMiniApps, ai.antigem.ui.icons.LucideIcons.LayoutGrid, GeminiBlue, local(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
+        ClaudeMcpPreset(L.common.browser, L.common.controlTheInAppBrowser, ai.antigem.ui.icons.LucideIcons.Globe, GeminiBlue, local("browser_mcp", "/browser")),
+        ClaudeMcpPreset(L.common.terminal, L.claude.settings.runCommandsInTheTerminal, ai.antigem.ui.icons.LucideIcons.Terminal, QuotaGreen, local("terminal_mcp", "/terminal")),
+        ClaudeMcpPreset(L.claude.settings.android, L.claude.settings.tapTypeReadThisPhone, ai.antigem.ui.icons.LucideIcons.Smartphone, ai.antigem.theme.AppColors.accentTeal, local(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
+        ClaudeMcpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, ai.antigem.ui.icons.LucideIcons.Activity, ai.antigem.theme.AppColors.accentIndigo, local(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
+        ClaudeMcpPreset(L.common.notesToDos, L.claude.settings.readEditYourNotes, ai.antigem.ui.icons.LucideIcons.SquarePen, ai.antigem.theme.AppColors.warning, local(bridge.NOTES_MCP_NAME, "/notes")),
+        ClaudeMcpPreset(L.common.jarvis, L.claude.settings.voiceControlOfThisApp, ai.antigem.ui.icons.LucideIcons.MicVocal, ai.antigem.theme.AppColors.accentTeal, local(bridge.JARVIS_MCP_NAME, "/jarvis")),
+        ClaudeMcpPreset(L.common.theme, L.claude.settings.createSwitchAppThemes, ai.antigem.ui.icons.LucideIcons.Palette, ai.antigem.theme.AppColors.accentAlt, local(bridge.THEME_MCP_NAME, "/theme")),
+        ClaudeMcpPreset(L.common.language, L.claude.settings.translateTheAppAddLanguages, ai.antigem.ui.icons.LucideIcons.Languages, ai.antigem.theme.AppColors.accentTeal, local(bridge.LANGUAGE_MCP_NAME, "/language")),
+        ClaudeMcpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, ai.antigem.ui.icons.LucideIcons.PawPrint, ai.antigem.theme.AppColors.accentPink, local(bridge.PET_MCP_NAME, "/pet")),
+        ClaudeMcpPreset(L.common.stitch, L.claude.settings.googleStitchUiDesignApiKey, ai.antigem.ui.icons.LucideIcons.Palette, ai.antigem.theme.AppColors.accentPink,
             ClaudeMcpAddRequest(name = "stitch", transport = "http", url = "https://stitch.googleapis.com/mcp", headers = mapOf("X-Goog-Api-Key" to "")))
     )
     var chooseWebViewExtension by remember { mutableStateOf(false) }
@@ -691,11 +691,11 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
         )
     )
     val tiles = listOf(
-        ClaudeMcpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, Icons.Outlined.Extension, ClaudeTerracotta, null),
+        ClaudeMcpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, ai.antigem.ui.icons.LucideIcons.Puzzle, ClaudeTerracotta, null),
     ) + presets +
         // REA runs in the terminal's proot-distro Ubuntu; its tile picks the tool groups
-        ClaudeMcpPreset("REA", L.claude.settings.reverseEngineeringApkNative, Icons.Outlined.BugReport, ai.antigem.theme.AppColors.accentPink, null) +
-        ClaudeMcpPreset(L.claude.settings.customServer, L.claude.settings.anyStdioHttpOrSseServer, Icons.Outlined.Add, ClaudeAccent, null)
+        ClaudeMcpPreset("REA", L.claude.settings.reverseEngineeringApkNative, ai.antigem.ui.icons.LucideIcons.Bug, ai.antigem.theme.AppColors.accentPink, null) +
+        ClaudeMcpPreset(L.claude.settings.customServer, L.claude.settings.anyStdioHttpOrSseServer, ai.antigem.ui.icons.LucideIcons.Plus, ClaudeAccent, null)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         tiles.chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -762,7 +762,7 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
         }
         servers.isEmpty() && ops.isEmpty() -> ClaudeCard {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Outlined.Hub, null, tint = ClaudeAccent.copy(alpha = 0.7f), modifier = Modifier.size(28.dp))
+                Icon(ai.antigem.ui.icons.LucideIcons.Network, null, tint = ClaudeAccent.copy(alpha = 0.7f), modifier = Modifier.size(28.dp))
                 Spacer(Modifier.height(6.dp))
                 Text(L.claude.settings.noMcpServersYet, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                 Hint(L.claude.settings.addOneFromThePresetsAbove)
@@ -794,8 +794,8 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
             (cfg?.get("args") as? kotlinx.serialization.json.JsonArray)?.joinToString(" ") { (it as? JsonPrimitive)?.content.orEmpty() }).joinToString(" ").trim()
         ClaudeCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)).background(transportColor(transport).copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Extension, null, tint = transportColor(transport), modifier = Modifier.size(18.dp))
+                Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(transportColor(transport).copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+                    Icon(ai.antigem.ui.icons.LucideIcons.Puzzle, null, tint = transportColor(transport), modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
@@ -818,14 +818,14 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
                             modifier = Modifier.semantics { contentDescription = srv.name }
                         )
                         if (srv.scope in setOf("user", "project", "local")) IconButton(onClick = { toDelete = srv }) {
-                            Icon(Icons.Outlined.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f))
+                            Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f))
                         }
                     }
                 }
             }
             if (target.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
-                Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)) {
+                Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)) {
                     Text(if (transport == "stdio") "> $target" else L.claude.settings.urlTarget(target), fontSize = 11.5.sp, fontFamily = FontFamily.Monospace,
                         maxLines = 2, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
@@ -844,8 +844,8 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
                 val open = srv.name in expandedErrors
                 Spacer(Modifier.height(8.dp))
                 Surface(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { expandedErrors = if (open) expandedErrors - srv.name else expandedErrors + srv.name },
-                    shape = RoundedCornerShape(8.dp), color = QuotaRed.copy(alpha = 0.08f)
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { expandedErrors = if (open) expandedErrors - srv.name else expandedErrors + srv.name },
+                    shape = RoundedCornerShape(10.dp), color = QuotaRed.copy(alpha = 0.08f)
                 ) {
                     Text(err, fontSize = 11.5.sp, color = QuotaRed, maxLines = if (open) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
@@ -855,7 +855,7 @@ private fun McpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOpenReaGr
                 val open = srv.name in expandedTools
                 Spacer(Modifier.height(6.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).clickable { expandedTools = if (open) expandedTools - srv.name else expandedTools + srv.name }.padding(vertical = 4.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { expandedTools = if (open) expandedTools - srv.name else expandedTools + srv.name }.padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("${srv.tools.size} tools", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ClaudeAccent, modifier = Modifier.weight(1f))
@@ -974,7 +974,7 @@ private fun AddMcpDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 error?.let {
-                    Surface(shape = RoundedCornerShape(8.dp), color = QuotaRed.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
+                    Surface(shape = RoundedCornerShape(10.dp), color = QuotaRed.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
                         Text(it, fontSize = 12.sp, color = QuotaRed, modifier = Modifier.padding(8.dp))
                     }
                 }
@@ -1236,15 +1236,15 @@ private fun PluginsPage(deps: ClaudeSettingsDeps) {
                                             Text(m.name, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
                                             Hint(listOfNotNull("${plugins.size} plugin${if (plugins.size == 1) "" else "s"}", listOfNotNull(m.repo, m.url, m.source).firstOrNull()).joinToString(" · "))
                                         }
-                                        Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (open) L.claude.settings.hidePlugins else L.claude.settings.showPlugins)
+                                        Icon(if (open) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown, if (open) L.claude.settings.hidePlugins else L.claude.settings.showPlugins)
                                     }
                                     if (op != null) PluginProgress(op)
                                     else {
                                         IconButton(onClick = { deps.config.pluginAction("marketplace-update", ClaudePluginAction(name = m.name)) }) {
-                                            Icon(Icons.Outlined.Refresh, L.claude.settings.refreshCatalog)
+                                            Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.claude.settings.refreshCatalog)
                                         }
                                         IconButton(onClick = { deps.config.pluginAction("marketplace-remove", ClaudePluginAction(name = m.name)) }) {
-                                            Icon(Icons.Outlined.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f))
+                                            Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f))
                                         }
                                     }
                                 }
@@ -1384,7 +1384,7 @@ private fun MemoryPage(deps: ClaudeSettingsDeps) {
                 SectionTitle(L.claude.settings.claudesMemoryProjectname(projectName))
                 Hint(L.claude.settings.notesClaudeSavedByItselfWhile)
             }
-            IconButton(onClick = { deps.config.loadAutoMemory(cwd) }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            IconButton(onClick = { deps.config.loadAutoMemory(cwd) }) { Icon(ai.antigem.ui.icons.LucideIcons.RefreshCw, L.common.refresh) }
         }
         val a = auto
         when {
@@ -1397,17 +1397,17 @@ private fun MemoryPage(deps: ClaudeSettingsDeps) {
                     val open = openNote == f.name
                     HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).clickable { openNote = if (open) null else f.name },
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { openNote = if (open) null else f.name },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(f.name, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
                             Hint(java.text.SimpleDateFormat("d MMM yyyy, HH:mm", java.util.Locale.getDefault()).format(java.util.Date(f.modified)))
                         }
-                        IconButton(onClick = { noteToDelete = f.name }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = QuotaRed.copy(alpha = 0.8f)) }
+                        IconButton(onClick = { noteToDelete = f.name }) { Icon(ai.antigem.ui.icons.LucideIcons.Trash2, L.common.delete, tint = QuotaRed.copy(alpha = 0.8f)) }
                     }
                     if (open) {
-                        Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
+                        Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f), modifier = Modifier.fillMaxWidth()) {
                             Text(f.content, fontFamily = FontFamily.Monospace, fontSize = 11.sp, modifier = Modifier.padding(8.dp))
                         }
                     }

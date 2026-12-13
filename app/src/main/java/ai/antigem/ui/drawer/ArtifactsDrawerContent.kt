@@ -82,7 +82,7 @@ fun ArtifactsDrawerContent(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Layers,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.Layers,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(20.dp)
@@ -104,7 +104,7 @@ fun ArtifactsDrawerContent(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         color = ClaudeTerracotta.copy(alpha = 0.18f),
                         border = BorderStroke(0.8.dp, ClaudeTerracotta.copy(alpha = 0.35f))
                     ) {
@@ -129,7 +129,7 @@ fun ArtifactsDrawerContent(
                 modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(32.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                     contentDescription = L.common.close,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp)
@@ -156,7 +156,7 @@ fun ArtifactsDrawerContent(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.FolderOpen,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.FolderOpen,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
                         modifier = Modifier.size(48.dp)
@@ -253,9 +253,9 @@ private fun ArtifactCardItem(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(role = Role.Button, onClickLabel = L.common.open) { onOpen() },
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
     ) {
@@ -275,7 +275,7 @@ private fun ArtifactCardItem(
                     Box(
                         modifier = Modifier
                             .size(46.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainerLowest),
                         contentAlignment = Alignment.Center
                     ) {
@@ -291,9 +291,9 @@ private fun ArtifactCardItem(
                     }
                 } else {
                     val (icon, bgTint, iconTint) = when {
-                        isPlan -> Triple(Icons.Outlined.AutoAwesome, ClaudeTerracotta.copy(alpha = 0.16f), ClaudeTerracotta)
-                        isWalkthrough -> Triple(Icons.Outlined.Description, GeminiBlue.copy(alpha = 0.16f), GeminiBlue)
-                        else -> Triple(Icons.AutoMirrored.Outlined.InsertDriveFile, ai.antigem.theme.AppColors.accentTeal.copy(alpha = 0.16f), ai.antigem.theme.AppColors.accentTeal)
+                        isPlan -> Triple(ai.antigem.ui.icons.LucideIcons.Sparkles, ClaudeTerracotta.copy(alpha = 0.16f), ClaudeTerracotta)
+                        isWalkthrough -> Triple(ai.antigem.ui.icons.LucideIcons.FileText, GeminiBlue.copy(alpha = 0.16f), GeminiBlue)
+                        else -> Triple(ai.antigem.ui.icons.LucideIcons.File, ai.antigem.theme.AppColors.accentTeal.copy(alpha = 0.16f), ai.antigem.theme.AppColors.accentTeal)
                     }
                     Box(
                         modifier = Modifier
@@ -345,7 +345,7 @@ private fun ArtifactCardItem(
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Download,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Download,
                         contentDescription = L.drawer.artifactsDrawer.downloadNameToDownloads(displayTitle),
                         tint = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.size(17.dp)
@@ -357,7 +357,7 @@ private fun ArtifactCardItem(
             if (artifact.summary.isNotBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = RoundedCornerShape(8.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     modifier = Modifier.fillMaxWidth()
                 ) {

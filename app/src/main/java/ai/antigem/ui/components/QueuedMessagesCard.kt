@@ -63,14 +63,14 @@ fun QueuedMessagesCard(
     ) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(23.dp),
             color = AppColors.card,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f))
         ) {
             Column(modifier = Modifier.padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Rounded.Schedule,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Clock,
                         contentDescription = null,
                         tint = AppColors.textSecondary,
                         modifier = Modifier.size(14.dp)
@@ -142,7 +142,7 @@ private fun QueuedRow(msg: QueuedMessage, talkBackOn: Boolean, onSendNow: (Strin
                 modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(36.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.ArrowUpward,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.ArrowUp,
                     contentDescription = L.components.queuedMessagesCard.sendNowValue(cleanLabel.take(60)),
                     tint = AppColors.onBackground,
                     modifier = Modifier.size(18.dp)
@@ -155,7 +155,7 @@ private fun QueuedRow(msg: QueuedMessage, talkBackOn: Boolean, onSendNow: (Strin
                 modifier = Modifier.a11yMinTouchTarget(talkBackOn).size(36.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = ai.antigem.ui.icons.LucideIcons.X,
                     contentDescription = L.components.queuedMessagesCard.deleteValue(cleanLabel.take(60)),
                     tint = AppColors.textSecondary,
                     modifier = Modifier.size(18.dp)

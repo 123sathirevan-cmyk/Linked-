@@ -92,12 +92,12 @@ fun ReadAloudSpeedChip(
 
     Box(modifier = modifier) {
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(13.dp),
             color = ClaudeTerracotta.copy(alpha = 0.12f),
             border = BorderStroke(0.5.dp, ClaudeTerracotta.copy(alpha = 0.35f)),
             modifier = Modifier
                 .a11yMinTouchTarget(LocalTalkBackOn.current)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(13.dp))
                 .semantics { contentDescription = a11yDesc }
                 .clickable(role = Role.Button) { expanded = true }
         ) {
@@ -127,7 +127,7 @@ fun ReadAloudSpeedChip(
                     trailingIcon = if (selected) {
                         {
                             Icon(
-                                imageVector = Icons.Outlined.Check,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Check,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(16.dp)
@@ -165,7 +165,7 @@ fun MessageReadAloudControls(
             modifier = modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.PlayArrow,
+                imageVector = ai.antigem.ui.icons.LucideIcons.Play,
                 contentDescription = L.components.readAloud.readAloud,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                 modifier = Modifier.size(17.dp)
@@ -174,7 +174,7 @@ fun MessageReadAloudControls(
     } else {
         Surface(
             modifier = modifier,
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = ClaudeTerracotta.copy(alpha = 0.08f),
             border = BorderStroke(0.8.dp, ClaudeTerracotta.copy(alpha = 0.28f))
         ) {
@@ -201,7 +201,7 @@ fun MessageReadAloudControls(
                         )
                     } else {
                         Icon(
-                            imageVector = if (state.isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                            imageVector = if (state.isPlaying) ai.antigem.ui.icons.LucideIcons.Pause else ai.antigem.ui.icons.LucideIcons.Play,
                             contentDescription = if (state.isPlaying) L.common.pause else L.components.readAloud.resume,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(if (state.isPlaying) 16.dp else 17.dp)
@@ -214,7 +214,7 @@ fun MessageReadAloudControls(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Stop,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Square,
                         contentDescription = L.common.stop,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                         modifier = Modifier.size(16.dp)
@@ -265,7 +265,7 @@ fun ChatReadAloudBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 14.dp, vertical = 3.dp),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.94f),
             border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.32f))
         ) {
@@ -278,7 +278,7 @@ fun ChatReadAloudBar(
                 Row(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .clickable(
                             role = Role.Button,
                             onClickLabel = L.components.readAloud.openReader
@@ -294,7 +294,7 @@ fun ChatReadAloudBar(
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Volume2,
                             contentDescription = null,
                             tint = if (state.isPaused) MaterialTheme.colorScheme.onSurfaceVariant else ClaudeTerracotta,
                             modifier = Modifier.size(16.dp)
@@ -320,7 +320,7 @@ fun ChatReadAloudBar(
                     Spacer(modifier = Modifier.width(2.dp))
 
                     Icon(
-                        imageVector = Icons.Outlined.KeyboardArrowUp,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.ChevronUp,
                         contentDescription = L.components.readAloud.openReader,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier.size(16.dp)
@@ -347,7 +347,7 @@ fun ChatReadAloudBar(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)
                 ) {
                     Icon(
-                        imageVector = if (state.isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                        imageVector = if (state.isPlaying) ai.antigem.ui.icons.LucideIcons.Pause else ai.antigem.ui.icons.LucideIcons.Play,
                         contentDescription = if (state.isPlaying) L.common.pause else L.components.readAloud.resume,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(if (state.isPlaying) 18.dp else 19.dp)
@@ -359,7 +359,7 @@ fun ChatReadAloudBar(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Stop,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Square,
                         contentDescription = L.common.stop,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
@@ -481,7 +481,7 @@ private fun ReadAloudReaderOverlay(
                 ) {
                     IconButton(onClick = onDismiss) {
                         Icon(
-                            imageVector = Icons.Outlined.KeyboardArrowDown,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.ChevronDown,
                             contentDescription = L.components.readAloud.collapseReader,
                             tint = MaterialTheme.colorScheme.onSurface
                         )
@@ -508,7 +508,7 @@ private fun ReadAloudReaderOverlay(
 
                     // Explicit Auto-scroll ON / OFF chip
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(21.dp),
                         color = if (autoScrollEnabled) ClaudeTerracotta.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
                         border = BorderStroke(
                             1.dp,
@@ -516,7 +516,7 @@ private fun ReadAloudReaderOverlay(
                         ),
                         modifier = Modifier
                             .padding(end = 6.dp)
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(21.dp))
                             .toggleable(
                                 value = autoScrollEnabled,
                                 role = Role.Switch
@@ -534,7 +534,7 @@ private fun ReadAloudReaderOverlay(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.VerticalAlignCenter,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.AlignVerticalJustifyCenter,
                                 contentDescription = null,
                                 tint = if (autoScrollEnabled) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(14.dp)
@@ -589,12 +589,12 @@ private fun ReadAloudReaderOverlay(
                                 ) {
                                     if (isCurrent) {
                                         Surface(
-                                            shape = RoundedCornerShape(12.dp),
+                                            shape = RoundedCornerShape(16.dp),
                                             color = ClaudeTerracotta.copy(alpha = 0.10f),
                                             border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.28f)),
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(RoundedCornerShape(12.dp))
+                                                .clip(RoundedCornerShape(16.dp))
                                                 .clickable {
                                                     userDetached = false
                                                     ChatReadAloud.seekTo(context, index, playIfPaused = true)
@@ -618,7 +618,7 @@ private fun ReadAloudReaderOverlay(
                                             },
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(RoundedCornerShape(10.dp))
+                                                .clip(RoundedCornerShape(13.dp))
                                                 .clickable {
                                                     userDetached = false
                                                     ChatReadAloud.seekTo(context, index, playIfPaused = true)
@@ -645,13 +645,13 @@ private fun ReadAloudReaderOverlay(
                             .padding(bottom = 14.dp)
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(20.dp),
+                            shape = RoundedCornerShape(26.dp),
                             color = MaterialTheme.colorScheme.surfaceContainerHigh,
                             tonalElevation = 4.dp,
                             shadowElevation = 6.dp,
                             border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.45f)),
                             modifier = Modifier
-                                .clip(RoundedCornerShape(20.dp))
+                                .clip(RoundedCornerShape(26.dp))
                                 .clickable(role = Role.Button) {
                                     userDetached = false
                                     scope.launch { scrollToSegment(activeIndex, animate = true) }
@@ -663,7 +663,7 @@ private fun ReadAloudReaderOverlay(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (offscreenDirection < 0) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
+                                    imageVector = if (offscreenDirection < 0) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown,
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
                                     modifier = Modifier.size(16.dp)
@@ -707,7 +707,7 @@ private fun ReadAloudReaderOverlay(
                             enabled = canPrev
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.SkipPrevious,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.SkipBack,
                                 contentDescription = L.components.readAloud.previousSentence,
                                 tint = if (canPrev) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                 modifier = Modifier.size(26.dp)
@@ -737,7 +737,7 @@ private fun ReadAloudReaderOverlay(
                                     )
                                 } else {
                                     Icon(
-                                        imageVector = if (state.isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                                        imageVector = if (state.isPlaying) ai.antigem.ui.icons.LucideIcons.Pause else ai.antigem.ui.icons.LucideIcons.Play,
                                         contentDescription = if (state.isPlaying) L.common.pause else L.components.readAloud.resume,
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp)
@@ -755,7 +755,7 @@ private fun ReadAloudReaderOverlay(
                             enabled = canNext
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.SkipNext,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.SkipForward,
                                 contentDescription = L.components.readAloud.nextSentence,
                                 tint = if (canNext) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                 modifier = Modifier.size(26.dp)
@@ -770,7 +770,7 @@ private fun ReadAloudReaderOverlay(
                         }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Stop,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Square,
                             contentDescription = L.common.stop,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(24.dp)

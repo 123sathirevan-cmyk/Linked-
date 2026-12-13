@@ -142,7 +142,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
             modifier = Modifier
@@ -162,7 +162,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Outlined.Psychology,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.Brain,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(24.dp)
@@ -184,7 +184,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.Copy,
                                 contentDescription = L.components.customSystemPromptDialog.copyPrompt,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
@@ -199,7 +199,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                     selectedTabIndex = selectedTab,
                     containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                     contentColor = ClaudeTerracotta,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp))
+                    modifier = Modifier.clip(RoundedCornerShape(10.dp))
                 ) {
                     Tab(
                         selected = selectedTab == 0,
@@ -230,7 +230,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                 if (selectedTab == 0) {
                     // Full compiled Antigravity System Prompt
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
                         modifier = Modifier
@@ -269,7 +269,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         textStyle = LocalTextStyle.current.copy(
                             fontSize = 12.5.sp,
                             lineHeight = 18.sp,
@@ -292,7 +292,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                     if (selectedTab == 1 && promptText.isNotBlank()) {
                         TextButton(onClick = { promptText = "" }) {
                             Icon(
-                                imageVector = Icons.Outlined.RestartAlt,
+                                imageVector = ai.antigem.ui.icons.LucideIcons.RotateCcw,
                                 contentDescription = L.common.clear,
                                 modifier = Modifier.size(16.dp),
                                 tint = MaterialTheme.colorScheme.error
@@ -316,7 +316,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                                     onDismiss()
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                                shape = RoundedCornerShape(8.dp)
+                                shape = RoundedCornerShape(10.dp)
                             ) {
                                 Text("Save Prompt", fontSize = 13.sp, color = Color.White)
                             }

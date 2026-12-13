@@ -109,25 +109,25 @@ object FileKinds {
     }
 
     fun icon(kind: FileKind, name: String = ""): ImageVector = when (kind) {
-        FileKind.FOLDER -> Icons.Outlined.Folder
+        FileKind.FOLDER -> ai.antigem.ui.icons.LucideIcons.Folder
         FileKind.CODE -> when (extOf(name)) {
-            "sh", "bash", "zsh", "fish", "bat", "ps1" -> Icons.Outlined.Terminal
+            "sh", "bash", "zsh", "fish", "bat", "ps1" -> ai.antigem.ui.icons.LucideIcons.Terminal
             "html", "htm", "css", "scss", "vue", "svelte" -> Icons.Outlined.Html
             "js", "mjs", "cjs", "jsx", "ts", "tsx" -> Icons.Outlined.Javascript
-            else -> Icons.Outlined.Code
+            else -> ai.antigem.ui.icons.LucideIcons.CodeXml
         }
-        FileKind.TEXT -> Icons.Outlined.Article
-        FileKind.MARKDOWN -> Icons.Outlined.Description
-        FileKind.DATA -> Icons.Outlined.DataObject
-        FileKind.IMAGE -> Icons.Outlined.Image
-        FileKind.VIDEO -> Icons.Outlined.Movie
-        FileKind.AUDIO -> Icons.Outlined.MusicNote
-        FileKind.ARCHIVE -> Icons.Outlined.FolderZip
-        FileKind.PDF -> Icons.Outlined.PictureAsPdf
-        FileKind.DOCUMENT -> Icons.Outlined.TextSnippet
-        FileKind.APK -> Icons.Outlined.Android
-        FileKind.FONT -> Icons.Outlined.FontDownload
-        FileKind.BINARY -> Icons.AutoMirrored.Outlined.InsertDriveFile
+        FileKind.TEXT -> ai.antigem.ui.icons.LucideIcons.Newspaper
+        FileKind.MARKDOWN -> ai.antigem.ui.icons.LucideIcons.FileText
+        FileKind.DATA -> ai.antigem.ui.icons.LucideIcons.Braces
+        FileKind.IMAGE -> ai.antigem.ui.icons.LucideIcons.Image
+        FileKind.VIDEO -> ai.antigem.ui.icons.LucideIcons.Film
+        FileKind.AUDIO -> ai.antigem.ui.icons.LucideIcons.Music
+        FileKind.ARCHIVE -> ai.antigem.ui.icons.LucideIcons.FolderArchive
+        FileKind.PDF -> ai.antigem.ui.icons.LucideIcons.FileText
+        FileKind.DOCUMENT -> ai.antigem.ui.icons.LucideIcons.FileText
+        FileKind.APK -> ai.antigem.ui.icons.LucideIcons.Bot
+        FileKind.FONT -> ai.antigem.ui.icons.LucideIcons.Type
+        FileKind.BINARY -> ai.antigem.ui.icons.LucideIcons.File
     }
 
     /** Accent per kind; folders follow the theme's primary color (passed in). */

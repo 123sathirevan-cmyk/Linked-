@@ -27,14 +27,14 @@ fun agyApprovalItems(
 ): List<ApprovalItem> = pending.map { approval ->
     val call = approval.toolCall
     val (icon, title) = when (call.toolType) {
-        ToolType.BASH -> Icons.Outlined.Terminal to L.common.runACommand
-        ToolType.EDIT_FILE -> Icons.Outlined.EditNote to L.agents.agyApprovals.editAFile
-        ToolType.VIEW_FILE, ToolType.LIST_DIR, ToolType.FIND, ToolType.GREP_SEARCH -> Icons.Outlined.FolderOpen to L.agents.agyApprovals.readFiles
-        ToolType.SEARCH_WEB -> Icons.Outlined.TravelExplore to L.common.searchTheWeb
-        ToolType.READ_URL -> Icons.Outlined.Language to L.agents.agyApprovals.openAWebPage
-        ToolType.GENERATE_IMAGE -> Icons.Outlined.Image to L.agents.agyApprovals.generateAnImage
-        ToolType.MCP -> Icons.Outlined.Extension to L.agents.agyApprovals.useName(call.name.substringAfterLast("__"))
-        else -> Icons.Outlined.Shield to L.agents.agyApprovals.allowName(call.name)
+        ToolType.BASH -> ai.antigem.ui.icons.LucideIcons.Terminal to L.common.runACommand
+        ToolType.EDIT_FILE -> ai.antigem.ui.icons.LucideIcons.SquarePen to L.agents.agyApprovals.editAFile
+        ToolType.VIEW_FILE, ToolType.LIST_DIR, ToolType.FIND, ToolType.GREP_SEARCH -> ai.antigem.ui.icons.LucideIcons.FolderOpen to L.agents.agyApprovals.readFiles
+        ToolType.SEARCH_WEB -> ai.antigem.ui.icons.LucideIcons.Globe to L.common.searchTheWeb
+        ToolType.READ_URL -> ai.antigem.ui.icons.LucideIcons.Globe to L.agents.agyApprovals.openAWebPage
+        ToolType.GENERATE_IMAGE -> ai.antigem.ui.icons.LucideIcons.Image to L.agents.agyApprovals.generateAnImage
+        ToolType.MCP -> ai.antigem.ui.icons.LucideIcons.Puzzle to L.agents.agyApprovals.useName(call.name.substringAfterLast("__"))
+        else -> ai.antigem.ui.icons.LucideIcons.Shield to L.agents.agyApprovals.allowName(call.name)
     }
     val body = call.command.ifBlank { call.output }
     fun scope(label: String, description: String, value: String) =

@@ -84,16 +84,16 @@ private const val ORIENTATION_HOLD_MS = 500L
 
 /** Icons the collapsed pill can show (Settings → Appearance), by saved id. The first one is the default. */
 val FloatingSwitcherHandleIcons: List<Pair<String, ImageVector>> = listOf(
-    "spark" to Icons.Outlined.AutoAwesome,
-    "grid" to Icons.Outlined.GridView,
-    "apps" to Icons.Outlined.Apps,
-    "dashboard" to Icons.Outlined.Dashboard,
-    "widgets" to Icons.Outlined.Widgets,
-    "layers" to Icons.Outlined.Layers,
-    "hub" to Icons.Outlined.Hub,
-    "drag" to Icons.Outlined.DragIndicator,
+    "spark" to ai.antigem.ui.icons.LucideIcons.Sparkles,
+    "grid" to ai.antigem.ui.icons.LucideIcons.LayoutGrid,
+    "apps" to ai.antigem.ui.icons.LucideIcons.LayoutGrid,
+    "dashboard" to ai.antigem.ui.icons.LucideIcons.LayoutDashboard,
+    "widgets" to ai.antigem.ui.icons.LucideIcons.Blocks,
+    "layers" to ai.antigem.ui.icons.LucideIcons.Layers,
+    "hub" to ai.antigem.ui.icons.LucideIcons.Network,
+    "drag" to ai.antigem.ui.icons.LucideIcons.GripVertical,
     // the first switcher's pill: an arrow toward where the bar opens (this one is only its sample in the picker)
-    FLOATING_SWITCHER_ARROW_ICON to Icons.Outlined.ChevronLeft
+    FLOATING_SWITCHER_ARROW_ICON to ai.antigem.ui.icons.LucideIcons.ChevronLeft
 )
 
 /** Handle icon id of the direction arrow, which turns with the pill's corner and the bar's orientation. */
@@ -234,17 +234,17 @@ fun FloatingSwitcherWidget(
     // The pill's icon. The "arrow" choice points toward where the bar opens (away from the anchored corner).
     val pillIcon: ImageVector = handleIconOverride ?: if (handleIcon == FLOATING_SWITCHER_ARROW_ICON) {
         if (isVertical) {
-            if (anchorBottom) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore
+            if (anchorBottom) ai.antigem.ui.icons.LucideIcons.ChevronUp else ai.antigem.ui.icons.LucideIcons.ChevronDown
         } else {
-            if (anchorRight) Icons.Outlined.ChevronLeft else Icons.Outlined.ChevronRight
+            if (anchorRight) ai.antigem.ui.icons.LucideIcons.ChevronLeft else ai.antigem.ui.icons.LucideIcons.ChevronRight
         }
     } else floatingSwitcherHandleIcon(handleIcon)
 
     // Directional arrow in the expanded panel: collapse points back to the anchor.
     val collapseArrowIcon: ImageVector = if (isVertical) {
-        if (anchorBottom) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess
+        if (anchorBottom) ai.antigem.ui.icons.LucideIcons.ChevronDown else ai.antigem.ui.icons.LucideIcons.ChevronUp
     } else {
-        if (anchorRight) Icons.Outlined.ChevronRight else Icons.Outlined.ChevronLeft
+        if (anchorRight) ai.antigem.ui.icons.LucideIcons.ChevronRight else ai.antigem.ui.icons.LucideIcons.ChevronLeft
     }
 
     // The keyboard's final height, not the animated one: the screens lay out with the final height too (the chat's
@@ -425,7 +425,7 @@ fun FloatingSwitcherWidget(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (positionLocked) Icons.Outlined.Lock else Icons.Outlined.LockOpen,
+                        imageVector = if (positionLocked) ai.antigem.ui.icons.LucideIcons.Lock else ai.antigem.ui.icons.LucideIcons.LockOpen,
                         contentDescription = label,
                         tint = if (positionLocked) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                         modifier = Modifier.size(18.dp)
@@ -451,17 +451,17 @@ fun FloatingSwitcherWidget(
                     else -> false
                 }
                 val iconVector: ImageVector = when (id) {
-                    "chat" -> Icons.Outlined.ChatBubbleOutline
-                    "ide" -> Icons.Outlined.Code
-                    "terminal" -> Icons.Outlined.Terminal
-                    "browser" -> Icons.Outlined.Language
-                    "notes" -> Icons.Outlined.EditNote
-                    "files" -> Icons.Outlined.FolderOpen
-                    "run" -> Icons.Outlined.PlayCircle
-                    "private" -> Icons.Outlined.Shield
-                    "network" -> Icons.Outlined.SwapVert
-                    "teams" -> Icons.Outlined.Groups
-                    else -> Icons.Outlined.ChatBubbleOutline
+                    "chat" -> ai.antigem.ui.icons.LucideIcons.MessageSquare
+                    "ide" -> ai.antigem.ui.icons.LucideIcons.CodeXml
+                    "terminal" -> ai.antigem.ui.icons.LucideIcons.Terminal
+                    "browser" -> ai.antigem.ui.icons.LucideIcons.Globe
+                    "notes" -> ai.antigem.ui.icons.LucideIcons.SquarePen
+                    "files" -> ai.antigem.ui.icons.LucideIcons.FolderOpen
+                    "run" -> ai.antigem.ui.icons.LucideIcons.CirclePlay
+                    "private" -> ai.antigem.ui.icons.LucideIcons.Shield
+                    "network" -> ai.antigem.ui.icons.LucideIcons.ArrowUpDown
+                    "teams" -> ai.antigem.ui.icons.LucideIcons.Users
+                    else -> ai.antigem.ui.icons.LucideIcons.MessageSquare
                 }
                 val contentDesc = when (id) {
                     "chat" -> L.common.chat
@@ -671,7 +671,7 @@ fun FloatingSwitcherWidget(
                                         verticalArrangement = Arrangement.spacedBy(2.dp * hs)
                                     ) {
                                         Icon(
-                                            imageVector = if (expanded) Icons.Outlined.ChevronRight else Icons.Outlined.ChevronLeft,
+                                            imageVector = if (expanded) ai.antigem.ui.icons.LucideIcons.ChevronRight else ai.antigem.ui.icons.LucideIcons.ChevronLeft,
                                             contentDescription = when {
                                                 expanded -> L.components.floatingSwitcherWidget.collapseSwitcher
                                                 tapOpensOverview -> L.components.floatingSwitcherWidget.openPageOverview
@@ -682,7 +682,7 @@ fun FloatingSwitcherWidget(
                                         )
                                         if (positionLocked) {
                                             Icon(
-                                                imageVector = Icons.Outlined.Lock,
+                                                imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                                                 contentDescription = null,
                                                 tint = ClaudeTerracotta,
                                                 modifier = Modifier.size(10.dp * hs)
@@ -825,7 +825,7 @@ fun FloatingSwitcherWidget(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Lock,
+                                            imageVector = ai.antigem.ui.icons.LucideIcons.Lock,
                                             contentDescription = null,
                                             tint = Color.White,
                                             modifier = Modifier.size(8.dp)

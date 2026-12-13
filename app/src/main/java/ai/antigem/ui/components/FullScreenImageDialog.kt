@@ -175,7 +175,7 @@ fun FullScreenImageDialog(
                         .background(ai.antigem.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)))
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.X,
                         contentDescription = L.common.close,
                         tint = ai.antigem.theme.AppColors.onTerminal(Color.White)
                     )
@@ -206,7 +206,7 @@ fun FullScreenImageDialog(
                             .background(ai.antigem.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.12f)))
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = ai.antigem.ui.icons.LucideIcons.RefreshCw,
                             contentDescription = L.components.fullScreenImage.resetZoom,
                             tint = ai.antigem.theme.AppColors.onTerminal(Color.White),
                             modifier = Modifier.size(18.dp)
@@ -232,7 +232,7 @@ fun FullScreenImageDialog(
                         .background(ai.antigem.theme.AppColors.onTerminal(Color.White.copy(alpha = 0.15f)))
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Download,
+                        imageVector = ai.antigem.ui.icons.LucideIcons.Download,
                         contentDescription = L.common.download,
                         tint = ai.antigem.theme.AppColors.onTerminal(Color.White),
                         modifier = Modifier.size(18.dp)

@@ -111,6 +111,7 @@ import ai.antigem.ui.settings.search.searchableSetting
 import ai.antigem.ui.components.LocalTalkBackOn
 import ai.antigem.ui.components.a11yMinTouchTarget
 import ai.antigem.ui.components.talkBackFocusMark
+import ai.antigem.ui.icons.LucideIcons
 
 /**
  * The Settings pages. A new entry is found by Settings search on its own (title and subtitle). A new ROW on any page is
@@ -518,7 +519,7 @@ fun SettingsDialog(
     pendingLeave?.let { go ->
         AlertDialog(
             onDismissRequest = { pendingLeave = null },
-            icon = { Icon(Icons.Outlined.Info, null, tint = ClaudeTerracotta, modifier = Modifier.size(28.dp)) },
+            icon = { Icon(LucideIcons.Info, null, tint = ClaudeTerracotta, modifier = Modifier.size(28.dp)) },
             title = { Text(L.settings.serversSettings.unsavedServerSettings, fontWeight = FontWeight.Bold, fontSize = 17.sp) },
             text = {
                 Text(
@@ -530,7 +531,7 @@ fun SettingsDialog(
                 Button(
                     onClick = { pendingLeave = null },
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) { Text(L.settings.serversSettings.keepEditing, fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
@@ -541,7 +542,7 @@ fun SettingsDialog(
                     go()
                 }) { Text(L.settings.serversSettings.discardChanges, color = MaterialTheme.colorScheme.error) }
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             containerColor = MaterialTheme.colorScheme.surface
         )
     }
@@ -699,7 +700,7 @@ fun SettingsDialog(
                 navigationIcon = {
                     IconButton(onClick = { goBack() }) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = LucideIcons.ArrowLeft,
                             contentDescription = L.common.back,
                             tint = MaterialTheme.colorScheme.onSurface
                         )
@@ -709,7 +710,7 @@ fun SettingsDialog(
                     // the main page has the search field itself
                     if (currentSection != SettingsSection.MAIN) {
                         IconButton(onClick = { searchOpen = true }) {
-                            Icon(Icons.Outlined.Search, L.settings.search.searchSettings, tint = MaterialTheme.colorScheme.onSurface)
+                            Icon(LucideIcons.Search, L.settings.search.searchSettings, tint = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                     TextButton(onClick = { leave(onDismiss) }) {
@@ -1297,7 +1298,7 @@ private fun MainSettingsMenu(
     // Project checkpoints: off / chosen projects / all git projects
     val checkpointSettings by ai.antigem.data.checkpoint.ProjectCheckpoints.settings.collectAsState()
     LaunchedEffect(Unit) { ai.antigem.data.checkpoint.ProjectCheckpoints.refreshSettings() }
-    val checkpointsRow = row(SettingsSection.PROJECT_CHECKPOINTS, Icons.Outlined.History, c.info,
+    val checkpointsRow = row(SettingsSection.PROJECT_CHECKPOINTS, LucideIcons.History, c.info,
         when (checkpointSettings?.mode) {
             ai.antigem.data.checkpoint.CheckpointSettings.MODE_SELECTED -> L.settings.dialog.chosenProjects
             ai.antigem.data.checkpoint.CheckpointSettings.MODE_ALL -> L.common.allProjects
@@ -1317,7 +1318,7 @@ private fun MainSettingsMenu(
     val pcList by ai.antigem.data.pc.PcConnect.pcs.collectAsState()
     val pcActiveId by ai.antigem.data.pc.PcConnect.activeId.collectAsState()
     val pcInUse = pcList.firstOrNull { it.id == pcActiveId }?.takeIf { pcEnabled }
-    val pcRow = row(SettingsSection.CONNECT_PC, Icons.Outlined.Computer, c.accentTeal,
+    val pcRow = row(SettingsSection.CONNECT_PC, LucideIcons.Monitor, c.accentTeal,
         when { !pcEnabled -> L.common.off; pcInUse != null -> pcInUse.name; else -> L.common.on },
         if (pcInUse != null) QuotaGreen else null)
 
@@ -1325,7 +1326,7 @@ private fun MainSettingsMenu(
     val stemContext = LocalContext.current
     remember { ai.antigem.data.render.RenderBundle.init(stemContext) }
     val stemInstalled by ai.antigem.data.render.RenderBundle.installed.collectAsState()
-    val stemRow = row(SettingsSection.STEM_RENDERING, Icons.Outlined.Science, c.accentTeal,
+    val stemRow = row(SettingsSection.STEM_RENDERING, LucideIcons.FlaskConical, c.accentTeal,
         if (stemInstalled) L.common.installed else null, if (stemInstalled) QuotaGreen else null)
 
     // Claude Code's row shows the account state (signed in / plan / signed out)
@@ -1357,16 +1358,16 @@ private fun MainSettingsMenu(
         header = onSearch?.let { open -> { ai.antigem.ui.settings.search.SettingsSearchPill(open) } },
         groups = listOf(
             listOf(
-                row(SettingsSection.THEMES, Icons.Outlined.Palette, c.accentPink, ai.antigem.theme.ThemeManager.current.name),
-                row(SettingsSection.LANGUAGE, Icons.Outlined.Translate, c.accentTeal,
+                row(SettingsSection.THEMES, LucideIcons.Palette, c.accentPink, ai.antigem.theme.ThemeManager.current.name),
+                row(SettingsSection.LANGUAGE, LucideIcons.Languages, c.accentTeal,
                     ai.antigem.i18n.LanguageManager.currentId.let { id -> ai.antigem.i18n.LanguageManager.languages.firstOrNull { it.id == id }?.name ?: if (id == ai.antigem.i18n.LanguageManager.ENGLISH) L.settings.dialog.english else id }),
-                row(SettingsSection.APPEARANCE, Icons.Outlined.Tune, c.accentAlt),
-                row(SettingsSection.PETS, Icons.Outlined.Pets, c.accentPink, petValue),
-                row(SettingsSection.HOME_SCREEN, Icons.Outlined.Widgets, c.accentTeal),
-                row(SettingsSection.FILE_PICKER, Icons.Outlined.FolderShared, c.warning, if (filePickerOn) L.common.on else L.common.off),
+                row(SettingsSection.APPEARANCE, LucideIcons.SlidersHorizontal, c.accentAlt),
+                row(SettingsSection.PETS, LucideIcons.PawPrint, c.accentPink, petValue),
+                row(SettingsSection.HOME_SCREEN, LucideIcons.Blocks, c.accentTeal),
+                row(SettingsSection.FILE_PICKER, LucideIcons.FolderSymlink, c.warning, if (filePickerOn) L.common.on else L.common.off),
                 stemRow,
                 // where agents run (Termux, Ubuntu chroot or a server), and whether the app reaches it
-                row(SettingsSection.SERVERS, Icons.Outlined.Dns, c.info,
+                row(SettingsSection.SERVERS, LucideIcons.Server, c.info,
                     when {
                         ai.antigem.data.preferences.AuthPreferences.currentRemoteMode -> L.common.server
                         ai.antigem.data.local.chroot.ChrootManager.isActiveNow() -> L.common.ubuntuChroot
@@ -1375,7 +1376,7 @@ private fun MainSettingsMenu(
                 pcRow
             ),
             listOfNotNull(
-                row(SettingsSection.AGENTS, Icons.Outlined.SmartToy, MaterialTheme.colorScheme.primary, when {
+                row(SettingsSection.AGENTS, LucideIcons.Bot, MaterialTheme.colorScheme.primary, when {
                     enabledAgents.size == ai.antigem.domain.model.AgentKind.entries.size -> L.settings.dialog.allAgents
                     enabledAgents.size >= 3 -> "${enabledAgents.size} agents"
                     enabledAgents.size == 2 -> ai.antigem.domain.model.AgentKind.entries.filter { it in enabledAgents }
@@ -1404,49 +1405,49 @@ private fun MainSettingsMenu(
                     if (codexState == ai.antigem.data.agent.codex.CodexState.READY) QuotaGreen else c.warning) else null,
                 if (dsh != null && dshOn) agentRow(SettingsSection.DSH, AgentKind.DSH, dshState?.label,
                     if (dshState == ai.antigem.data.agent.dsh.DshState.READY) QuotaGreen else c.warning) else null,
-                if (localOn) row(SettingsSection.LOCAL, Icons.Outlined.Memory, ai.antigem.ui.components.LocalAccent) else null,
-                row(SettingsSection.TEAMS, Icons.Outlined.Groups, c.accentIndigo),
-                row(SettingsSection.JARVIS, Icons.Outlined.RecordVoiceOver, c.accentTeal, if (jarvisOn) L.common.on else L.common.off,
+                if (localOn) row(SettingsSection.LOCAL, LucideIcons.Cpu, ai.antigem.ui.components.LocalAccent) else null,
+                row(SettingsSection.TEAMS, LucideIcons.Users, c.accentIndigo),
+                row(SettingsSection.JARVIS, LucideIcons.MicVocal, c.accentTeal, if (jarvisOn) L.common.on else L.common.off,
                     if (jarvisOn) QuotaGreen else null)
             ),
             listOf(
-                row(SettingsSection.WEBVIEW_EXTENSIONS, Icons.Outlined.Extension, c.accentAlt),
-                row(SettingsSection.SLASH_COMMANDS, Icons.Outlined.Bolt, c.warning),
+                row(SettingsSection.WEBVIEW_EXTENSIONS, LucideIcons.Puzzle, c.accentAlt),
+                row(SettingsSection.SLASH_COMMANDS, LucideIcons.Zap, c.warning),
                 checkpointsRow
             ),
             listOfNotNull(
-                row(SettingsSection.TERMINAL, Icons.Outlined.Terminal, c.accentIndigo,
+                row(SettingsSection.TERMINAL, LucideIcons.Terminal, c.accentIndigo,
                     if (useSshTerminal || ai.antigem.data.preferences.AuthPreferences.currentRemoteMode) "SSH" else L.settings.dialog.local),
                 githubRow,
                 deviceTools.adb,
                 deviceTools.automation,
-                row(SettingsSection.NETWORK_INTERCEPTOR, Icons.Outlined.NetworkCheck, c.accentTeal),
+                row(SettingsSection.NETWORK_INTERCEPTOR, LucideIcons.Activity, c.accentTeal),
                 reaRow,
                 androidDevRow,
                 // Termux:API and X11, used by the Termux packages in the terminal; with the Ubuntu chroot only X11
                 // works (Termux Support is Termux-only there), so its row takes the place of the menu
                 if (chrootRunsPhone()) rememberX11Row(onNavigate)
-                else row(SettingsSection.TERMUX_SUPPORT, Icons.Outlined.Cable, c.accentIndigo),
+                else row(SettingsSection.TERMUX_SUPPORT, LucideIcons.Cable, c.accentIndigo),
                 // Utilities only shows once it has something in it (its old items are rows of their own now)
-                if (utilityRows(onNavigate).isNotEmpty()) row(SettingsSection.UTILITIES, Icons.Outlined.Handyman, c.accentTeal) else null
+                if (utilityRows(onNavigate).isNotEmpty()) row(SettingsSection.UTILITIES, LucideIcons.Hammer, c.accentTeal) else null
             ),
             listOfNotNull(
                 // backups are of the phone's own Linux environment, so only with it installed and not in server mode
                 if (isLocalToolsInstalled && !ai.antigem.data.preferences.AuthPreferences.currentRemoteMode)
-                    row(SettingsSection.BACKUPS, Icons.Outlined.Backup, c.info) else null,
-                row(SettingsSection.DATA_PROTECTION, Icons.Outlined.Security, c.success)
+                    row(SettingsSection.BACKUPS, LucideIcons.CloudUpload, c.info) else null,
+                row(SettingsSection.DATA_PROTECTION, LucideIcons.ShieldCheck, c.success)
             ),
             listOfNotNull(
-                row(SettingsSection.UPDATES, Icons.Outlined.SystemUpdateAlt, c.info),
-                row(SettingsSection.TROUBLESHOOT, Icons.Outlined.HealthAndSafety, c.warning),
-                row(SettingsSection.ABOUT, Icons.Outlined.Info, c.accentAlt, "v${BuildConfig.VERSION_NAME}"),
+                row(SettingsSection.UPDATES, LucideIcons.Download, c.info),
+                row(SettingsSection.TROUBLESHOOT, LucideIcons.ShieldPlus, c.warning),
+                row(SettingsSection.ABOUT, LucideIcons.Info, c.accentAlt, "v${BuildConfig.VERSION_NAME}"),
                 // unlocked in About (the version, 7 taps); Diagnostics & Performance is in it
-                if (ai.antigem.data.debug.DeveloperOptions.enabled) row(SettingsSection.DEVELOPER, Icons.Outlined.DeveloperMode, c.accentIndigo,
+                if (ai.antigem.data.debug.DeveloperOptions.enabled) row(SettingsSection.DEVELOPER, LucideIcons.SquareTerminal, c.accentIndigo,
                     if (isFloatingDiagnosticsEnabled) L.settings.dialog.hudOn else null, if (isFloatingDiagnosticsEnabled) QuotaGreen else null) else null
             ),
             // only once the donate link is public (always in debug builds)
             listOfNotNull(
-                if (ai.antigem.ui.donate.Donate.enabled) row(SettingsSection.DONATE, Icons.Outlined.FavoriteBorder, c.accentPink) else null
+                if (ai.antigem.ui.donate.Donate.enabled) row(SettingsSection.DONATE, LucideIcons.Heart, c.accentPink) else null
             )
         )
     )
@@ -1488,17 +1489,17 @@ private fun AntigravitySettingsMenu(
         cardBg = cardBg,
         groups = listOf(
             listOf(
-                SettingsRowItem(Icons.Outlined.Terminal, GeminiBlue, SettingsSection.AGY_CLI.title, cliValue, cliColor) { onNavigate(SettingsSection.AGY_CLI) },
-                SettingsRowItem(Icons.Outlined.Cloud, GeminiBlue, SettingsSection.AGY_CLOUD.title,
+                SettingsRowItem(LucideIcons.Terminal, GeminiBlue, SettingsSection.AGY_CLI.title, cliValue, cliColor) { onNavigate(SettingsSection.AGY_CLI) },
+                SettingsRowItem(LucideIcons.Cloud, GeminiBlue, SettingsSection.AGY_CLOUD.title,
                     if (cloudOn) L.common.on else L.common.off, if (cloudOn) QuotaGreen else null) { onNavigate(SettingsSection.AGY_CLOUD) },
-                SettingsRowItem(Icons.Outlined.HeadsetMic, GeminiBlue, SettingsSection.AGY_VOICE.title,
+                SettingsRowItem(LucideIcons.Headset, GeminiBlue, SettingsSection.AGY_VOICE.title,
                     if (voiceBubbleOn) L.settings.dialog.floatingOn else null, if (voiceBubbleOn) QuotaGreen else null) { onNavigate(SettingsSection.AGY_VOICE) }
             ),
             listOf(
-                SettingsRowItem(Icons.Outlined.Hub, GeminiBlue, SettingsSection.MCP.title, mcpValue, mcpColor) { onNavigate(SettingsSection.MCP) },
-                SettingsRowItem(Icons.Outlined.AutoAwesome, c.accentAlt, SettingsSection.SKILLS_PLUGINS.title,
+                SettingsRowItem(LucideIcons.Network, GeminiBlue, SettingsSection.MCP.title, mcpValue, mcpColor) { onNavigate(SettingsSection.MCP) },
+                SettingsRowItem(LucideIcons.Sparkles, c.accentAlt, SettingsSection.SKILLS_PLUGINS.title,
                     L.settings.dialog.allskillscountSkills(allSkills.size, installedPlugins.size)) { onNavigate(SettingsSection.SKILLS_PLUGINS) },
-                SettingsRowItem(Icons.Outlined.Security, c.warning, SettingsSection.COMMANDS.title, policyValue, policyColor) { onNavigate(SettingsSection.COMMANDS) }
+                SettingsRowItem(LucideIcons.ShieldCheck, c.warning, SettingsSection.COMMANDS.title, policyValue, policyColor) { onNavigate(SettingsSection.COMMANDS) }
             )
         )
     )
@@ -1527,9 +1528,9 @@ private fun TermuxSupportMenu(
         cardBg = cardBg,
         groups = listOf(
             listOf(
-                SettingsRowItem(Icons.Outlined.Api, c.accentTeal, SettingsSection.TERMUX_API.title,
+                SettingsRowItem(LucideIcons.Webhook, c.accentTeal, SettingsSection.TERMUX_API.title,
                     apiMode) { onNavigate(SettingsSection.TERMUX_API) },
-                SettingsRowItem(Icons.Outlined.DesktopWindows, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
+                SettingsRowItem(LucideIcons.Monitor, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
                     x11Value, x11Color) { onNavigate(SettingsSection.X11_DESKTOP) }
             )
         )
@@ -1546,7 +1547,7 @@ private fun rememberX11Row(onNavigate: (SettingsSection) -> Unit): SettingsRowIt
     }
     val x11 by ai.antigem.data.x11.X11DesktopManager.state.collectAsState()
     val c = ai.antigem.theme.AppColors
-    return SettingsRowItem(Icons.Outlined.DesktopWindows, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
+    return SettingsRowItem(LucideIcons.Monitor, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
         if (x11.running) L.common.running else null, if (x11.running) QuotaGreen else null) {
         onNavigate(SettingsSection.X11_DESKTOP)
     }
@@ -1579,7 +1580,7 @@ private fun rememberGitHubRow(onNavigate: (SettingsSection) -> Unit): SettingsRo
         gh.ghInstalled == true -> L.settings.dialog.signedOut to null
         else -> null to null
     }
-    return SettingsRowItem(Icons.Outlined.AccountTree, c.accentAlt, SettingsSection.GITHUB.title, value, color) {
+    return SettingsRowItem(LucideIcons.FolderTree, c.accentAlt, SettingsSection.GITHUB.title, value, color) {
         onNavigate(SettingsSection.GITHUB)
     }
 }
@@ -1600,7 +1601,7 @@ private fun rememberReaRow(onNavigate: (SettingsSection) -> Unit): SettingsRowIt
         rea.installed.isNotEmpty() -> L.common.partlySetUp to c.warning
         else -> null to null
     }
-    return SettingsRowItem(Icons.Outlined.BugReport, c.accentPink, SettingsSection.REA.title, value, color) {
+    return SettingsRowItem(LucideIcons.Bug, c.accentPink, SettingsSection.REA.title, value, color) {
         onNavigate(SettingsSection.REA)
     }
 }
@@ -1628,7 +1629,7 @@ private fun rememberAndroidDevRow(onNavigate: (SettingsSection) -> Unit): Settin
         dev.installed.any { it == ai.antigem.data.androiddev.AndroidDevManager.Component.SDK || it == ai.antigem.data.androiddev.AndroidDevManager.Component.LAUNCHER } -> L.common.partlySetUp to c.warning
         else -> null to null
     }
-    return SettingsRowItem(Icons.Outlined.Android, c.success, SettingsSection.ANDROID_DEV.title, value, color) {
+    return SettingsRowItem(LucideIcons.Bot, c.success, SettingsSection.ANDROID_DEV.title, value, color) {
         onNavigate(SettingsSection.ANDROID_DEV)
     }
 }
@@ -1660,7 +1661,7 @@ private fun rememberDeviceToolRows(onNavigate: (SettingsSection) -> Unit): Devic
     val c = ai.antigem.theme.AppColors
     return DeviceToolRows(
         adb = SettingsRowItem(
-            Icons.Outlined.PhonelinkSetup, c.accentTeal, SettingsSection.ADB_CONNECT.title,
+            LucideIcons.Smartphone, c.accentTeal, SettingsSection.ADB_CONNECT.title,
             when (accessMode) {
                 ai.antigem.data.adb.DeviceAccess.Mode.ADB -> when {
                     connected != null -> L.settings.dialog.connected
@@ -1680,7 +1681,7 @@ private fun rememberDeviceToolRows(onNavigate: (SettingsSection) -> Unit): Devic
             }
         ) { onNavigate(SettingsSection.ADB_CONNECT) },
         automation = SettingsRowItem(
-            Icons.Outlined.TouchApp, c.accentAlt, SettingsSection.ANDROID_AUTOMATION.title,
+            LucideIcons.Pointer, c.accentAlt, SettingsSection.ANDROID_AUTOMATION.title,
             if (automationAllowed) L.common.allowed else L.common.off, if (automationAllowed) QuotaGreen else null
         ) { onNavigate(SettingsSection.ANDROID_AUTOMATION) }
     )
@@ -1732,7 +1733,7 @@ private fun TermuxApiSubScreen(cardBg: Color, cardBorder: BorderStroke) {
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -1777,7 +1778,7 @@ private fun TermuxApiSubScreen(cardBg: Color, cardBorder: BorderStroke) {
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -1790,7 +1791,7 @@ private fun TermuxApiSubScreen(cardBg: Color, cardBorder: BorderStroke) {
                     if (envInstalled) {
                         OutlinedButton(
                             onClick = { activeCommandExecution = L.settings.dialog.installTermuxApi to "pkg install -y termux-api" },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                         ) { Text(L.common.install, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
                     } else {
@@ -1815,7 +1816,7 @@ private fun TermuxApiSubScreen(cardBg: Color, cardBorder: BorderStroke) {
                                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/antigem/termux-api/releases")))
                             } catch (_: Exception) {}
                         },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                     ) { Text(L.settings.dialog.getTheApp, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
                 }
@@ -1849,10 +1850,10 @@ private fun TermuxApiModeOption(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .alpha(if (enabled) 1f else 0.55f)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(13.dp),
         color = if (selected) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, if (selected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
     ) {
@@ -1927,9 +1928,9 @@ private fun ThemesSubScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             val themes = listOf(
-                Triple("SYSTEM", L.settings.dialog.autoSystem, Icons.Outlined.BrightnessAuto),
-                Triple("LIGHT", L.settings.dialog.light, Icons.Outlined.LightMode),
-                Triple("DARK", L.settings.dialog.dark, Icons.Outlined.DarkMode)
+                Triple("SYSTEM", L.settings.dialog.autoSystem, LucideIcons.SunMoon),
+                Triple("LIGHT", L.settings.dialog.light, LucideIcons.Sun),
+                Triple("DARK", L.settings.dialog.dark, LucideIcons.Moon)
             )
 
             themes.forEach { (mode, label, icon) ->
@@ -1937,9 +1938,9 @@ private fun ThemesSubScreen(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .clickable { onSetThemeMode(mode) },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.12f) else cardBg,
                     border = BorderStroke(
                         1.5.dp,
@@ -2026,7 +2027,7 @@ private fun AppearanceSubScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -2112,7 +2113,7 @@ private fun AppearanceSubScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -2151,9 +2152,9 @@ private fun AppearanceSubScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .a11yMinTouchTarget(LocalTalkBackOn.current)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .selectable(selected = isSelected, role = Role.RadioButton) { onSetChatFontScale(scale) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f))
                         ) {
@@ -2184,7 +2185,7 @@ private fun AppearanceSubScreen(
 
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = cardBg,
             border = cardBorder
         ) {
@@ -2200,7 +2201,7 @@ private fun AppearanceSubScreen(
                     horizontalArrangement = Arrangement.End
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(18.dp),
                         color = ClaudeTerracotta.copy(alpha = 0.15f)
                     ) {
                         Text(
@@ -2218,7 +2219,7 @@ private fun AppearanceSubScreen(
                     horizontalArrangement = Arrangement.Start
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(18.dp),
                         color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
                     ) {
@@ -2237,7 +2238,7 @@ private fun AppearanceSubScreen(
 
         // Group Agent Steps Switch: runs of a reply's thinking and tool calls fold into one progress pill
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = cardBg,
             border = cardBorder,
             modifier = Modifier.searchableSetting(
@@ -2298,9 +2299,9 @@ private fun AppearanceSubScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .a11yMinTouchTarget(LocalTalkBackOn.current)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .selectable(selected = isSelected, role = Role.RadioButton) { onSetGroupStepsMin(n) },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 color = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.surface,
                                 border = BorderStroke(1.dp, if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f))
                             ) {
@@ -2324,7 +2325,7 @@ private fun AppearanceSubScreen(
 
         // Message Stats Switch: the token, cache and time stats under each reply
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = cardBg,
             border = cardBorder,
             modifier = Modifier.fillMaxWidth()
@@ -2429,12 +2430,12 @@ private fun AppearanceSubScreen(
 
         // Navigation Pills subsection entry (floating switcher, right-edge handle, page overview, lock & order)
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = cardBg,
             border = cardBorder,
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .clickable(role = Role.Button, onClick = onOpenFloatingPills)
         ) {
             Row(
@@ -2451,7 +2452,7 @@ private fun AppearanceSubScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Widgets,
+                        imageVector = LucideIcons.Blocks,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(18.dp)
@@ -2475,7 +2476,7 @@ private fun AppearanceSubScreen(
                     )
                 }
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    imageVector = LucideIcons.ChevronRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
                 )
@@ -2488,7 +2489,7 @@ private fun AppearanceSubScreen(
         val linkScope = rememberCoroutineScope()
         val chatLinkOpenMode by linkPrefs.chatLinkOpenMode.collectAsState(initial = linkPrefs.getChatLinkOpenModeSync())
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = cardBg,
             border = cardBorder,
             modifier = Modifier.fillMaxWidth()
@@ -2529,11 +2530,11 @@ private fun AppearanceSubScreen(
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .selectable(selected = isSel, role = Role.RadioButton) {
                                     linkScope.launch { linkPrefs.saveChatLinkOpenMode(mode) }
                                 },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSel) ClaudeTerracotta else MaterialTheme.colorScheme.surface,
                             border = BorderStroke(
                                 1.dp,
@@ -2568,7 +2569,7 @@ private fun AppearanceSubScreen(
         val coroutineScope = rememberCoroutineScope()
 
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = cardBg,
             border = cardBorder,
             modifier = Modifier.fillMaxWidth()
@@ -2650,7 +2651,7 @@ private fun AppearanceSubScreen(
                         // Option 1: AntiTerm
                         val isAntiTerm = terminalLauncherStyle == ai.antigem.data.preferences.TerminalLauncherManager.STYLE_ANTITERM
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             color = if (isAntiTerm) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
                             border = BorderStroke(
                                 1.dp,
@@ -2679,7 +2680,7 @@ private fun AppearanceSubScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(32.dp)
-                                        .clip(RoundedCornerShape(8.dp)),
+                                        .clip(RoundedCornerShape(10.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     ai.antigem.ui.components.AppIconImage(
@@ -2728,7 +2729,7 @@ private fun AppearanceSubScreen(
                         // Option 2: Termux Classic
                         val isTermux = terminalLauncherStyle == ai.antigem.data.preferences.TerminalLauncherManager.STYLE_TERMUX
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             color = if (isTermux) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
                             border = BorderStroke(
                                 1.dp,
@@ -2757,7 +2758,7 @@ private fun AppearanceSubScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(32.dp)
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .clip(RoundedCornerShape(10.dp))
                                         .background(Color.Black)
                                         .padding(3.dp),
                                     contentAlignment = Alignment.Center
@@ -2838,10 +2839,10 @@ internal fun McpPresetTile(
     onClick: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
         border = BorderStroke(1.dp, if (added) accent.copy(alpha = 0.45f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)),
-        modifier = modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = enabled, onClick = onClick)
+        modifier = modifier.clip(RoundedCornerShape(16.dp)).clickable(enabled = enabled, onClick = onClick)
     ) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -2864,7 +2865,7 @@ internal fun McpPresetTile(
                     )
                     if (added) {
                         Spacer(Modifier.width(4.dp))
-                        Icon(Icons.Filled.CheckCircle, contentDescription = L.common.added, tint = QuotaGreen, modifier = Modifier.size(13.dp))
+                        Icon(LucideIcons.CircleCheck, contentDescription = L.common.added, tint = QuotaGreen, modifier = Modifier.size(13.dp))
                     }
                 }
                 Text(
@@ -2911,7 +2912,7 @@ private fun FloatingPillsSubScreen(
                 modifier = Modifier.padding(start = 4.dp)
             )
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = cardBg,
                 border = cardBorder,
                 modifier = Modifier.fillMaxWidth()
@@ -2970,9 +2971,9 @@ private fun FloatingPillsSubScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(13.dp))
                                     .clickable { onSetFloatingSwitcherHandleIcon(iconId) },
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(13.dp),
                                 color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface,
                                 border = BorderStroke(1.dp, if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
                             ) {
@@ -3029,9 +3030,9 @@ private fun FloatingPillsSubScreen(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
                             .selectable(selected = isVert, role = Role.RadioButton) { onSetFloatingSwitcherOrientation("VERTICAL") },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         color = if (isVert) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, if (isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
                     ) {
@@ -3040,7 +3041,7 @@ private fun FloatingPillsSubScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
-                            Icon(Icons.Outlined.ExpandLess, contentDescription = null, tint = if (isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.ChevronUp, contentDescription = null, tint = if (isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.vertical, fontSize = 12.sp, fontWeight = if (isVert) FontWeight.Bold else FontWeight.Normal, color = if (isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface)
                         }
@@ -3049,9 +3050,9 @@ private fun FloatingPillsSubScreen(
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
                             .selectable(selected = !isVert, role = Role.RadioButton) { onSetFloatingSwitcherOrientation("HORIZONTAL") },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         color = if (!isVert) ClaudeTerracotta.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, if (!isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
                     ) {
@@ -3060,7 +3061,7 @@ private fun FloatingPillsSubScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
-                            Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = if (!isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.ChevronRight, contentDescription = null, tint = if (!isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.horizontal, fontSize = 12.sp, fontWeight = if (!isVert) FontWeight.Bold else FontWeight.Normal, color = if (!isVert) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface)
                         }
@@ -3099,9 +3100,9 @@ private fun FloatingPillsSubScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .a11yMinTouchTarget(LocalTalkBackOn.current)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .selectable(selected = isSelected, role = Role.RadioButton) { onSetFloatingSwitcherAutoCollapseSec(sec) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f))
                         ) {
@@ -3158,24 +3159,24 @@ private fun FloatingPillsSubScreen(
                     else -> itemId
                 }
                 val itemIcon = when (itemId) {
-                    "chat" -> Icons.Outlined.ChatBubbleOutline
-                    "ide" -> Icons.Outlined.Code
-                    "terminal" -> Icons.Outlined.Terminal
-                    "browser" -> Icons.Outlined.Language
-                    "notes" -> Icons.Outlined.EditNote
-                    "files" -> Icons.Outlined.FolderOpen
-                    "run" -> Icons.Outlined.PlayCircle
-                    "private" -> Icons.Outlined.Shield
-                    "network" -> Icons.Outlined.SwapVert
-                    "teams" -> Icons.Outlined.Groups
-                    else -> Icons.Outlined.ChatBubbleOutline
+                    "chat" -> LucideIcons.MessageSquare
+                    "ide" -> LucideIcons.CodeXml
+                    "terminal" -> LucideIcons.Terminal
+                    "browser" -> LucideIcons.Globe
+                    "notes" -> LucideIcons.SquarePen
+                    "files" -> LucideIcons.FolderOpen
+                    "run" -> LucideIcons.CirclePlay
+                    "private" -> LucideIcons.Shield
+                    "network" -> LucideIcons.ArrowUpDown
+                    "teams" -> LucideIcons.Users
+                    else -> LucideIcons.MessageSquare
                 }
 
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 3.dp),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f),
                     border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
                 ) {
@@ -3227,7 +3228,7 @@ private fun FloatingPillsSubScreen(
                                     enabled = itemOrderIndex > 0,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(Icons.Outlined.ExpandLess, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronUp, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
                                 }
                                 IconButton(
                                     onClick = {
@@ -3242,7 +3243,7 @@ private fun FloatingPillsSubScreen(
                                     enabled = itemOrderIndex < currentItems.size - 1,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(Icons.Outlined.ExpandMore, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronDown, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -3258,10 +3259,10 @@ private fun FloatingPillsSubScreen(
                 modifier = Modifier.searchableSetting(
                     SettingsSection.FLOATING_PILLS, L.settings.dialog.resetScreenPositionToRightCenter, keywords = "switcher pill move back"
                 ).fillMaxWidth(),
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(10.dp),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = ClaudeTerracotta)
             ) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(L.settings.dialog.resetScreenPositionToRightCenter, fontSize = 12.sp)
             }
@@ -3293,7 +3294,7 @@ private fun JumpButtonSettingRow(
     }
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         color = cardBg,
         border = cardBorder,
         modifier = Modifier
@@ -3304,7 +3305,7 @@ private fun JumpButtonSettingRow(
                 keywords = "scroll bottom arrow opacity fade position left right center gap height"
             )
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(16.dp))
             .clickable(role = Role.Button) { showDialog = true }
     ) {
         Row(
@@ -3321,7 +3322,7 @@ private fun JumpButtonSettingRow(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.ArrowDownward,
+                    imageVector = LucideIcons.ArrowDown,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(18.dp)
@@ -3345,7 +3346,7 @@ private fun JumpButtonSettingRow(
                 )
             }
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = LucideIcons.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                 modifier = Modifier.size(20.dp)
@@ -3390,7 +3391,7 @@ private fun JumpButtonSettingsDialog(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = 420.dp),
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(23.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 4.dp,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
@@ -3438,9 +3439,9 @@ private fun JumpButtonSettingsDialog(
                                 Surface(
                                     modifier = Modifier
                                         .alpha(if (enabled) 1f else 0.4f)
-                                        .clip(RoundedCornerShape(6.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .clickable(enabled = enabled, role = Role.RadioButton) { previewIdle = idleMode },
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(8.dp),
                                     color = if (selected) ClaudeTerracotta.copy(alpha = 0.16f) else Color.Transparent,
                                     border = BorderStroke(
                                         1.dp,
@@ -3461,7 +3462,7 @@ private fun JumpButtonSettingsDialog(
 
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
                     ) {
@@ -3527,7 +3528,7 @@ private fun JumpButtonSettingsDialog(
                                 ) {
                                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                                         Icon(
-                                            imageVector = Icons.Default.ArrowDownward,
+                                            imageVector = LucideIcons.ArrowDown,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
                                             modifier = Modifier.size(20.dp)
@@ -3578,11 +3579,11 @@ private fun JumpButtonSettingsDialog(
                                 modifier = Modifier
                                     .weight(1f)
                                     .a11yMinTouchTarget(LocalTalkBackOn.current)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .selectable(selected = selected, role = Role.RadioButton) {
                                         ai.antigem.data.preferences.JumpButtonSetting.update(config.copy(position = pos))
                                     },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 color = if (selected) ClaudeTerracotta else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                                 border = BorderStroke(
                                     1.dp,
@@ -3702,7 +3703,7 @@ private fun JumpButtonSettingsDialog(
                     }
                     Button(
                         onClick = onDismiss,
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White)
                     ) {
                         Text(L.common.done, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
@@ -3766,7 +3767,7 @@ private fun ChatHeaderIconsCard(
     onSetItems: (List<String>) -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(18.dp),
         color = cardBg,
         border = cardBorder,
         modifier = Modifier.searchableSetting(
@@ -3810,22 +3811,22 @@ private fun ChatHeaderIconsCard(
                     else -> itemId
                 }
                 val itemIcon = when (itemId) {
-                    "newchat" -> Icons.Outlined.AddComment
-                    "ide" -> Icons.Outlined.Code
-                    "terminal" -> Icons.Outlined.Terminal
-                    "browser" -> Icons.Outlined.Language
-                    "notes" -> Icons.Outlined.EditNote
-                    "files" -> Icons.Outlined.FolderOpen
-                    "run" -> Icons.Outlined.PlayCircle
-                    "more" -> Icons.Default.MoreVert
-                    else -> Icons.Outlined.AddComment
+                    "newchat" -> LucideIcons.MessageSquarePlus
+                    "ide" -> LucideIcons.CodeXml
+                    "terminal" -> LucideIcons.Terminal
+                    "browser" -> LucideIcons.Globe
+                    "notes" -> LucideIcons.SquarePen
+                    "files" -> LucideIcons.FolderOpen
+                    "run" -> LucideIcons.CirclePlay
+                    "more" -> LucideIcons.EllipsisVertical
+                    else -> LucideIcons.MessageSquarePlus
                 }
 
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 3.dp),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f),
                     border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
                 ) {
@@ -3870,7 +3871,7 @@ private fun ChatHeaderIconsCard(
                                     enabled = index > 0,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(Icons.Outlined.ExpandLess, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronUp, contentDescription = L.settings.dialog.moveUp, modifier = Modifier.size(16.dp))
                                 }
                                 IconButton(
                                     onClick = {
@@ -3883,7 +3884,7 @@ private fun ChatHeaderIconsCard(
                                     enabled = index < currentItems.size - 1,
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                                 ) {
-                                    Icon(Icons.Outlined.ExpandMore, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
+                                    Icon(LucideIcons.ChevronDown, contentDescription = L.settings.dialog.moveDown, modifier = Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -3955,7 +3956,7 @@ private fun McpSubScreen(
             if (!errorMessage.isNullOrBlank() && mcpServers.isNotEmpty()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.12f)),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.35f))
                 ) {
@@ -3967,7 +3968,7 @@ private fun McpSubScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Warning,
+                            imageVector = LucideIcons.TriangleAlert,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(18.dp)
@@ -3983,7 +3984,7 @@ private fun McpSubScreen(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = LucideIcons.X,
                                 contentDescription = L.common.dismiss,
                                 tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f),
                                 modifier = Modifier.size(16.dp)
@@ -3996,7 +3997,7 @@ private fun McpSubScreen(
         // Banner card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -4013,12 +4014,12 @@ private fun McpSubScreen(
                     Box(
                         modifier = Modifier
                             .size(36.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(ClaudeTerracotta.copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Extension,
+                            imageVector = LucideIcons.Puzzle,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)
@@ -4060,7 +4061,7 @@ private fun McpSubScreen(
                         modifier = Modifier.searchableSetting(
                             SettingsSection.MCP, L.settings.dialog.testRefresh, keywords = "reload reconnect servers tools"
                         ).weight(1f),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         enabled = !isRefreshing && !isLoading,
                         contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp)
                     ) {
@@ -4072,7 +4073,7 @@ private fun McpSubScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Default.Refresh,
+                                imageVector = LucideIcons.RefreshCw,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -4089,12 +4090,12 @@ private fun McpSubScreen(
                         modifier = Modifier.searchableSetting(
                             SettingsSection.MCP, L.settings.dialog.addServer, keywords = "new mcp stdio remote url"
                         ).weight(1f),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                         contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Add,
+                            imageVector = LucideIcons.Plus,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -4109,13 +4110,13 @@ private fun McpSubScreen(
                     modifier = Modifier.searchableSetting(
                         SettingsSection.MCP, L.settings.dialog.browseMcpCatalogMarketplace1Click, keywords = "store install servers"
                     ).fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = ClaudeTerracotta),
                     border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.5f)),
                     contentPadding = PaddingValues(vertical = 10.dp, horizontal = 12.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Storefront,
+                        imageVector = LucideIcons.Store,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                         tint = ClaudeTerracotta
@@ -4161,26 +4162,26 @@ private fun McpSubScreen(
             val netcapOn by ai.antigem.data.netcap.NetcapFeature.active.collectAsState()
             val presets = listOfNotNull(
                 // No spec: opens the picker for an installed plugin's own MCP
-                McpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, Icons.Outlined.Extension, ClaudeTerracotta, null),
-                McpPreset(L.common.pluginDeveloper, L.settings.dialog.buildTestAntigemPlugins, Icons.Outlined.DeveloperMode, GeminiPurple,
+                McpPreset(L.common.customPluginMcp, L.common.pickAnInstalledPlugin, LucideIcons.Puzzle, ClaudeTerracotta, null),
+                McpPreset(L.common.pluginDeveloper, L.settings.dialog.buildTestAntigemPlugins, LucideIcons.SquareTerminal, GeminiPurple,
                     localSpec(bridge.DEVELOPER_MCP_NAME, "/extension_developer")),
-                McpPreset(L.common.miniAppDeveloper, L.settings.dialog.buildTestSignMiniApps, androidx.compose.material.icons.Icons.Outlined.Apps, GeminiBlue,
+                McpPreset(L.common.miniAppDeveloper, L.settings.dialog.buildTestSignMiniApps, androidx.compose.material.icons.LucideIcons.LayoutGrid, GeminiBlue,
                     localSpec(bridge.MINI_APP_DEVELOPER_MCP_NAME, "/mini_app_developer")),
-                McpPreset(L.common.browser, L.common.controlTheInAppBrowser, Icons.Outlined.Language, GeminiBlue, localSpec("browser_mcp", "/browser")),
-                McpPreset(L.common.terminal, L.settings.dialog.runCommandsInTheTerminal, Icons.Outlined.Terminal, QuotaGreen, localSpec("terminal_mcp", "/terminal")),
-                McpPreset(L.settings.dialog.android, L.settings.dialog.tapTypeReadThisPhone, Icons.Outlined.PhoneAndroid, ai.antigem.theme.AppColors.accentTeal,
+                McpPreset(L.common.browser, L.common.controlTheInAppBrowser, LucideIcons.Globe, GeminiBlue, localSpec("browser_mcp", "/browser")),
+                McpPreset(L.common.terminal, L.settings.dialog.runCommandsInTheTerminal, LucideIcons.Terminal, QuotaGreen, localSpec("terminal_mcp", "/terminal")),
+                McpPreset(L.settings.dialog.android, L.settings.dialog.tapTypeReadThisPhone, LucideIcons.Smartphone, ai.antigem.theme.AppColors.accentTeal,
                     localSpec(bridge.ANDROID_AUTOMATION_MCP_NAME, "/android")),
-                McpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, Icons.Outlined.NetworkCheck, ai.antigem.theme.AppColors.accentIndigo,
+                McpPreset(L.netcap.preset.title, L.netcap.preset.subtitle, LucideIcons.Activity, ai.antigem.theme.AppColors.accentIndigo,
                     localSpec(bridge.NETWORK_MCP_NAME, "/network")).takeIf { netcapOn },
-                McpPreset(L.common.notesToDos, L.settings.dialog.readEditYourNotes, Icons.Outlined.EditNote, ai.antigem.theme.AppColors.warning, localSpec(bridge.NOTES_MCP_NAME, "/notes")),
-                McpPreset(L.common.jarvis, L.settings.dialog.voiceControlOfThisApp, Icons.Outlined.RecordVoiceOver, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.JARVIS_MCP_NAME, "/jarvis")),
-                McpPreset(L.common.theme, L.settings.dialog.createSwitchAppThemes, Icons.Outlined.Palette, ai.antigem.theme.AppColors.accentAlt, localSpec(bridge.THEME_MCP_NAME, "/theme")),
-                McpPreset(L.common.language, L.settings.dialog.translateTheAppAddLanguages, Icons.Outlined.Translate, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.LANGUAGE_MCP_NAME, "/language")),
-                McpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, Icons.Outlined.Pets, ai.antigem.theme.AppColors.accentPink, localSpec(bridge.PET_MCP_NAME, "/pet")),
-                McpPreset(L.common.stitch, L.settings.dialog.googleStitchUiDesignApiKey, Icons.Outlined.Palette, ai.antigem.theme.AppColors.accentPink,
+                McpPreset(L.common.notesToDos, L.settings.dialog.readEditYourNotes, LucideIcons.SquarePen, ai.antigem.theme.AppColors.warning, localSpec(bridge.NOTES_MCP_NAME, "/notes")),
+                McpPreset(L.common.jarvis, L.settings.dialog.voiceControlOfThisApp, LucideIcons.MicVocal, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.JARVIS_MCP_NAME, "/jarvis")),
+                McpPreset(L.common.theme, L.settings.dialog.createSwitchAppThemes, LucideIcons.Palette, ai.antigem.theme.AppColors.accentAlt, localSpec(bridge.THEME_MCP_NAME, "/theme")),
+                McpPreset(L.common.language, L.settings.dialog.translateTheAppAddLanguages, LucideIcons.Languages, ai.antigem.theme.AppColors.accentTeal, localSpec(bridge.LANGUAGE_MCP_NAME, "/language")),
+                McpPreset(L.pets.packs.mcpTitle, L.pets.packs.mcpSub, LucideIcons.PawPrint, ai.antigem.theme.AppColors.accentPink, localSpec(bridge.PET_MCP_NAME, "/pet")),
+                McpPreset(L.common.stitch, L.settings.dialog.googleStitchUiDesignApiKey, LucideIcons.Palette, ai.antigem.theme.AppColors.accentPink,
                     ai.antigem.domain.model.McpServerSpec(serverName = "stitch", serverUrl = "https://stitch.googleapis.com/mcp", headers = mapOf("X-Goog-Api-Key" to ""))),
                 // REA runs in the terminal's proot-distro Ubuntu; the tile picks its tool groups
-                McpPreset("REA", L.settings.dialog.reverseEngineeringApkNative, Icons.Outlined.BugReport, ai.antigem.theme.AppColors.accentPink, null,
+                McpPreset("REA", L.settings.dialog.reverseEngineeringApkNative, LucideIcons.Bug, ai.antigem.theme.AppColors.accentPink, null,
                     onClick = { showReaDialog = true },
                     added = mcpServers.any { it.spec?.serverUrl.isNullOrBlank() && ai.antigem.data.rea.ReaManager.isReaCommand(it.spec?.command) })
             ).filterNotNull()
@@ -4234,7 +4235,7 @@ private fun McpSubScreen(
             if (isLoading) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = cardBg),
                     border = cardBorder
                 ) {
@@ -4261,7 +4262,7 @@ private fun McpSubScreen(
             } else if (!errorMessage.isNullOrBlank()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.08f)),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.35f))
                 ) {
@@ -4273,7 +4274,7 @@ private fun McpSubScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.CloudOff,
+                            imageVector = LucideIcons.CloudOff,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(42.dp)
@@ -4300,12 +4301,12 @@ private fun McpSubScreen(
                         Spacer(modifier = Modifier.height(4.dp))
                         OutlinedButton(
                             onClick = onRefreshAll,
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = ClaudeTerracotta),
                             border = BorderStroke(1.dp, ClaudeTerracotta)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Refresh,
+                                imageVector = LucideIcons.RefreshCw,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -4317,7 +4318,7 @@ private fun McpSubScreen(
             } else {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = cardBg),
                     border = cardBorder
                 ) {
@@ -4329,7 +4330,7 @@ private fun McpSubScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Extension,
+                            imageVector = LucideIcons.Puzzle,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                             modifier = Modifier.size(44.dp)
@@ -4378,7 +4379,7 @@ private fun McpSubScreen(
             Card(
                 // a server opened from Settings search
                 modifier = Modifier.searchTarget(SettingsSection.MCP, server.name).fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = cardBg),
                 border = cardBorder
             ) {
@@ -4396,12 +4397,12 @@ private fun McpSubScreen(
                         Box(
                             modifier = Modifier
                                 .size(32.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(if (isSse) ai.antigem.theme.AppColors.info.copy(alpha = 0.12f) else ai.antigem.theme.AppColors.accentAlt.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Extension,
+                                imageVector = LucideIcons.Puzzle,
                                 contentDescription = null,
                                 tint = if (isSse) ai.antigem.theme.AppColors.info else ai.antigem.theme.AppColors.accentAlt,
                                 modifier = Modifier.size(18.dp)
@@ -4470,7 +4471,7 @@ private fun McpSubScreen(
                     if (cmdText.isNotBlank()) {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
                         ) {
                             Text(
@@ -4488,7 +4489,7 @@ private fun McpSubScreen(
                     if (isSse && !server.spec?.headers.isNullOrEmpty()) {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(8.dp),
                             color = ai.antigem.theme.AppColors.info.copy(alpha = 0.08f)
                         ) {
                             Row(
@@ -4497,7 +4498,7 @@ private fun McpSubScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Key,
+                                    imageVector = LucideIcons.KeyRound,
                                     contentDescription = null,
                                     modifier = Modifier.size(12.dp),
                                     tint = ai.antigem.theme.AppColors.info
@@ -4513,7 +4514,7 @@ private fun McpSubScreen(
                     } else if (!isSse && !server.spec?.cwd.isNullOrBlank()) {
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(8.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f)
                         ) {
                             Row(
@@ -4522,7 +4523,7 @@ private fun McpSubScreen(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Default.Folder,
+                                    imageVector = LucideIcons.Folder,
                                     contentDescription = null,
                                     modifier = Modifier.size(12.dp),
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
@@ -4544,11 +4545,11 @@ private fun McpSubScreen(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable {
                                     expandedErrors = if (isErrorExpanded) expandedErrors - server.name else expandedErrors + server.name
                                 },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = Color.Red.copy(alpha = 0.1f),
                             border = BorderStroke(1.dp, Color.Red.copy(alpha = 0.3f))
                         ) {
@@ -4559,11 +4560,11 @@ private fun McpSubScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Icon(imageVector = Icons.Default.Warning, contentDescription = null, tint = Color.Red, modifier = Modifier.size(14.dp))
+                                        Icon(imageVector = LucideIcons.TriangleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(14.dp))
                                         Text(L.settings.dialog.connectionIssue, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.Red)
                                     }
                                     Icon(
-                                        imageVector = if (isErrorExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                        imageVector = if (isErrorExpanded) LucideIcons.ChevronUp else LucideIcons.ChevronDown,
                                         contentDescription = null,
                                         tint = Color.Red,
                                         modifier = Modifier.size(16.dp)
@@ -4587,11 +4588,11 @@ private fun McpSubScreen(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable {
                                     expandedTools = if (isExpanded) expandedTools - server.name else expandedTools + server.name
                                 },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
                         ) {
@@ -4602,7 +4603,7 @@ private fun McpSubScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        Icon(imageVector = Icons.Default.Build, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(14.dp))
+                                        Icon(imageVector = LucideIcons.Wrench, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(14.dp))
                                         Text(
                                             text = L.settings.dialog.discoveredTools(server.tools.size),
                                             fontSize = 12.sp,
@@ -4611,7 +4612,7 @@ private fun McpSubScreen(
                                         )
                                     }
                                     Icon(
-                                        imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                        imageVector = if (isExpanded) LucideIcons.ChevronUp else LucideIcons.ChevronDown,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                                         modifier = Modifier.size(16.dp)
@@ -4664,7 +4665,7 @@ private fun McpSubScreen(
                                     color = ClaudeTerracotta
                                 )
                             } else {
-                                Icon(imageVector = Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
+                                Icon(imageVector = LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(14.dp))
                             }
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(if (isThisRefreshing) L.settings.dialog.testing else L.common.refresh, fontSize = 12.sp)
@@ -4679,7 +4680,7 @@ private fun McpSubScreen(
                             },
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Icon(imageVector = Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Icon(imageVector = LucideIcons.Pencil, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(L.common.edit, fontSize = 12.sp)
                         }
@@ -4691,7 +4692,7 @@ private fun McpSubScreen(
                             colors = ButtonDefaults.textButtonColors(contentColor = Color.Red),
                             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
                         ) {
-                            Icon(imageVector = Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Icon(imageVector = LucideIcons.Trash2, contentDescription = null, modifier = Modifier.size(14.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(L.common.remove, fontSize = 12.sp)
                         }
@@ -4711,7 +4712,7 @@ private fun McpSubScreen(
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surfaceColorAtElevation(8.dp),
             tonalElevation = 6.dp,
             shadowElevation = 8.dp,
@@ -4723,7 +4724,7 @@ private fun McpSubScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = LucideIcons.CircleCheck,
                     contentDescription = null,
                     tint = QuotaGreen,
                     modifier = Modifier.size(18.dp)
@@ -4742,7 +4743,7 @@ private fun McpSubScreen(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(22.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = LucideIcons.X,
                         contentDescription = L.common.dismiss,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                         modifier = Modifier.size(14.dp)
@@ -5053,7 +5054,7 @@ private fun AddEditMcpServerDialog(
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable {
                                     if (mode != m) {
                                         if (m == McpEditMode.RAW) {
@@ -5065,7 +5066,7 @@ private fun AddEditMcpServerDialog(
                                         validationError = null
                                     }
                                 },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.surfaceVariant,
                             border = BorderStroke(1.dp, if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
                         ) {
@@ -5406,7 +5407,7 @@ private fun TerminalSubScreen(
         // Mode Selector Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -5417,7 +5418,7 @@ private fun TerminalSubScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Terminal,
+                        imageVector = LucideIcons.Terminal,
                         contentDescription = null,
                         tint = if (useSshTerminal) QuotaGreen else ClaudeTerracotta,
                         modifier = Modifier.size(22.dp)
@@ -5467,7 +5468,7 @@ private fun TerminalSubScreen(
                             label = { Text(L.settings.dialog.sshHost) },
                             modifier = Modifier.weight(2f),
                             singleLine = true,
-                            shape = RoundedCornerShape(8.dp)
+                            shape = RoundedCornerShape(10.dp)
                         )
                         OutlinedTextField(
                             value = portState,
@@ -5479,7 +5480,7 @@ private fun TerminalSubScreen(
                             label = { Text(L.common.port) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
-                            shape = RoundedCornerShape(8.dp)
+                            shape = RoundedCornerShape(10.dp)
                         )
                     }
 
@@ -5496,7 +5497,7 @@ private fun TerminalSubScreen(
                             label = { Text(L.common.user) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
-                            shape = RoundedCornerShape(8.dp)
+                            shape = RoundedCornerShape(10.dp)
                         )
                         OutlinedTextField(
                             value = passState,
@@ -5508,7 +5509,7 @@ private fun TerminalSubScreen(
                             label = { Text(L.settings.dialog.password) },
                             modifier = Modifier.weight(1f),
                             singleLine = true,
-                            shape = RoundedCornerShape(8.dp)
+                            shape = RoundedCornerShape(10.dp)
                         )
                     }
 
@@ -5540,7 +5541,7 @@ private fun TerminalSubScreen(
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         enabled = !isTestingSsh
                     ) {
                         if (isTestingSsh) {
@@ -5554,7 +5555,7 @@ private fun TerminalSubScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = QuotaGreen.copy(alpha = 0.12f)
                         ) {
                             Text(
@@ -5576,10 +5577,10 @@ private fun TerminalSubScreen(
                             sshSaveFeedback = L.settings.dialog.sshSettingsSavedSuccessfully
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                     ) {
-                        Icon(imageVector = Icons.Default.Save, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(imageVector = LucideIcons.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(L.settings.dialog.saveSshSettings, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     }
@@ -5606,7 +5607,7 @@ private fun TerminalSubScreen(
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -5643,12 +5644,12 @@ private fun TerminalSubScreen(
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable {
                                     cursorStyleState = style
                                     onSaveTerminalPreferences(fontSizeState, style, bufferSizeState, themeState)
                                 },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSel) ClaudeTerracotta else MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, if (isSel) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
                         ) {
@@ -5680,12 +5681,12 @@ private fun TerminalSubScreen(
                         val isSel = bufferSizeState == buf || (buf == 100000 && bufferSizeState >= 100000)
                         Surface(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .clickable {
                                     bufferSizeState = buf
                                     onSaveTerminalPreferences(fontSizeState, cursorStyleState, buf, themeState)
                                 },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSel) ClaudeTerracotta else MaterialTheme.colorScheme.surface,
                             border = BorderStroke(1.dp, if (isSel) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
                         ) {
@@ -5809,9 +5810,9 @@ private fun TerminalSubScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .clickable { coroutineScope.launch { terminalPrefs.saveTerminalDrawerSwipeArea(area) } },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(10.dp),
                                 color = if (isSel) ClaudeTerracotta else MaterialTheme.colorScheme.surface,
                                 border = BorderStroke(1.dp, if (isSel) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
                             ) {
@@ -5861,7 +5862,7 @@ private fun TerminalSubScreen(
                             keywords = "keyboard ctrl esc toolbar"
                         )
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(10.dp))
                         .clickable { showExtraKeysEditor = true }
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -5875,7 +5876,7 @@ private fun TerminalSubScreen(
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                         )
                     }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                    Icon(LucideIcons.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                 }
                 if (showExtraKeysEditor) ExtraKeysEditorDialog(onDismiss = { showExtraKeysEditor = false })
 
@@ -5914,10 +5915,10 @@ private fun TerminalSubScreen(
         Button(
             onClick = onOpenLocalTerminal,
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(13.dp),
             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
         ) {
-            Icon(imageVector = Icons.Default.Terminal, contentDescription = null, modifier = Modifier.size(16.dp))
+            Icon(imageVector = LucideIcons.Terminal, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text(L.settings.dialog.launchTerminalNow, fontWeight = FontWeight.Bold)
         }
@@ -5948,7 +5949,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
             onDismissRequest = { showResetWarningDialog = false },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.Warning,
+                    imageVector = LucideIcons.TriangleAlert,
                     contentDescription = null,
                     tint = Color.Red,
                     modifier = Modifier.size(28.dp)
@@ -5977,7 +5978,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
                         showResetPasswordDialog = true
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.settings.dialog.yesContinue, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -5985,12 +5986,12 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
             dismissButton = {
                 OutlinedButton(
                     onClick = { showResetWarningDialog = false },
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.common.cancel)
                 }
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             containerColor = MaterialTheme.colorScheme.surface
         )
     }
@@ -6001,7 +6002,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
             onDismissRequest = { showResetPasswordDialog = false },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.Lock,
+                    imageVector = LucideIcons.Lock,
                     contentDescription = null,
                     tint = Color.Red,
                     modifier = Modifier.size(28.dp)
@@ -6024,7 +6025,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
                     )
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                        shape = RoundedCornerShape(6.dp)
+                        shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
                             text = "iknowwhatiamdoing", // typed back and compared: never translated  // i18n: keep (compared with what the user types)
@@ -6040,7 +6041,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
                         onValueChange = { resetPasswordInput = it },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         isError = resetPasswordInput.isNotEmpty() && !isMatch
                     )
                 }
@@ -6059,7 +6060,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
                         containerColor = Color.Red,
                         disabledContainerColor = Color.Red.copy(alpha = 0.3f)
                     ),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.settings.dialog.deleteAllData, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -6067,12 +6068,12 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
             dismissButton = {
                 OutlinedButton(
                     onClick = { showResetPasswordDialog = false },
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.common.cancel)
                 }
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             containerColor = MaterialTheme.colorScheme.surface
         )
     }
@@ -6093,7 +6094,7 @@ internal fun FactoryResetDialogs(show: Boolean, onShown: () -> Unit) {
             properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
         ) {
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(26.dp),
                 color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 10.dp,
                 border = BorderStroke(1.dp, Color.Red.copy(alpha = 0.35f)),
@@ -6246,7 +6247,7 @@ private fun BackupsSubScreen(
         // Server running: backups and restores need it stopped first
         if (isAnyServerRunning) {
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = ai.antigem.theme.AppColors.warning.copy(alpha = 0.08f),
                 border = BorderStroke(1.dp, ai.antigem.theme.AppColors.warning.copy(alpha = 0.25f)),
                 modifier = Modifier.fillMaxWidth()
@@ -6257,7 +6258,7 @@ private fun BackupsSubScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Info,
+                        imageVector = LucideIcons.Info,
                         contentDescription = null,
                         tint = ai.antigem.theme.AppColors.warning,
                         modifier = Modifier.size(20.dp)
@@ -6279,13 +6280,13 @@ private fun BackupsSubScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         OutlinedButton(
                             onClick = onStopServer,
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(36.dp)
                         ) {
-                            Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.stopServer, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                         }
@@ -6301,7 +6302,7 @@ private fun BackupsSubScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.Info,
+                imageVector = LucideIcons.Info,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 modifier = Modifier.size(16.dp).padding(top = 1.dp)
@@ -6321,7 +6322,7 @@ private fun BackupsSubScreen(
             keywords = "linux rootfs packages zip save"
         ) {
             BackupActionCard(
-                icon = Icons.Outlined.Inventory2,
+                icon = LucideIcons.Package,
                 title = L.settings.dialog.linuxEnvironment,
                 subtitle = L.settings.dialog.installedPackagesBinariesAndYourHome,
                 description = L.settings.dialog.aFullPortableCopyOfThe,
@@ -6331,7 +6332,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupPrimaryButton(
                     text = L.settings.dialog.backUpEnvironment,
-                    icon = Icons.Outlined.Archive,
+                    icon = LucideIcons.Archive,
                     onClick = {
                         if (isAnyServerRunning) {
                             showServerRunningAlert = L.settings.dialog.backupRootfs
@@ -6349,7 +6350,7 @@ private fun BackupsSubScreen(
             keywords = "agent history export save zip"
         ) {
             BackupActionCard(
-                icon = Icons.Outlined.Chat,
+                icon = LucideIcons.MessageCircle,
                 title = L.settings.dialog.agentChats,
                 subtitle = L.settings.dialog.antigravityClaudeCodeCodexAndOpencode,
                 description = L.settings.dialog.chatsSettingsSkillsPluginsAndSign,
@@ -6360,7 +6361,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupPrimaryButton(
                     text = L.settings.dialog.backUpChats,
-                    icon = Icons.Outlined.CloudUpload,
+                    icon = LucideIcons.CloudUpload,
                     onClick = {
                         if (isAnyServerRunning) {
                             showServerRunningAlert = L.settings.dialog.backupChats
@@ -6380,7 +6381,7 @@ private fun BackupsSubScreen(
             keywords = "agent history import zip"
         ) {
             BackupActionCard(
-                icon = Icons.Outlined.SettingsBackupRestore,
+                icon = LucideIcons.ArchiveRestore,
                 title = L.settings.dialog.agentChats,
                 subtitle = L.settings.dialog.fromAChatsBackupZip,
                 description = L.settings.dialog.restoresTheAgentsYouPickFrom,
@@ -6389,7 +6390,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupSecondaryButton(
                     text = L.settings.dialog.restoreChats,
-                    icon = Icons.Outlined.SettingsBackupRestore,
+                    icon = LucideIcons.ArchiveRestore,
                     onClick = {
                         if (isAnyServerRunning) {
                             showServerRunningAlert = L.settings.dialog.restoreChats2
@@ -6409,7 +6410,7 @@ private fun BackupsSubScreen(
             keywords = "ide agy workspace backup restore"
         ) {
             BackupActionCard(
-                icon = Icons.Outlined.Workspaces,
+                icon = LucideIcons.Blocks,
                 title = "IDE & AGY projects",
                 subtitle = L.settings.dialog.backUpOrRestoreSelectedProjects,
                 description = L.settings.dialog.pickProjectsFromTheIdeAnd,
@@ -6418,7 +6419,7 @@ private fun BackupsSubScreen(
             ) {
                 BackupSecondaryButton(
                     text = L.settings.dialog.manageProjects,
-                    icon = Icons.Outlined.FolderZip,
+                    icon = LucideIcons.FolderArchive,
                     onClick = { showProjectsBackupRestoreDialog = true }
                 )
             }
@@ -6429,7 +6430,7 @@ private fun BackupsSubScreen(
     showServerRunningAlert?.let { actionName ->
         AlertDialog(
             onDismissRequest = { showServerRunningAlert = null },
-            icon = { Icon(Icons.Outlined.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+            icon = { Icon(LucideIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
             title = { Text(L.settings.dialog.stopTheServerFirst, fontWeight = FontWeight.SemiBold) },
             text = {
                 Text(
@@ -6444,7 +6445,7 @@ private fun BackupsSubScreen(
                         showServerRunningAlert = null
                         Toast.makeText(context, L.settings.dialog.stoppingServerPleaseReRunActionname(actionName), Toast.LENGTH_SHORT).show()
                     },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White)
                 ) {
                     Text(L.settings.dialog.stopServer, fontWeight = FontWeight.SemiBold)
@@ -6472,7 +6473,7 @@ private fun BackupsSubScreen(
     if (showEnvBackupDialog) {
         AlertDialog(
             onDismissRequest = { showEnvBackupDialog = false },
-            icon = { Icon(Icons.Outlined.Archive, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+            icon = { Icon(LucideIcons.Archive, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
             title = { Text(L.settings.dialog.backUpEnvironment, fontWeight = FontWeight.SemiBold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -6482,17 +6483,17 @@ private fun BackupsSubScreen(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
                     )
                     // what it holds and what it doesn't: people expect "backup" to mean the whole app
-                    BackupNote(L.settings.dialog.thisSavesOnlyTheLinuxSide, icon = Icons.Outlined.Info)
+                    BackupNote(L.settings.dialog.thisSavesOnlyTheLinuxSide, icon = LucideIcons.Info)
                     // the folder it is saved in: any folder of the phone's storage or SD card
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f))
                             .padding(start = 12.dp, top = 6.dp, bottom = 6.dp, end = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Outlined.Folder, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
+                        Icon(LucideIcons.Folder, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                         Spacer(modifier = Modifier.width(8.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(L.settings.dialog.saveTo, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
@@ -6513,7 +6514,7 @@ private fun BackupsSubScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(RoundedCornerShape(13.dp))
                             .clickable { envBackupIncludeSecrets = !envBackupIncludeSecrets }
                             .semantics { role = Role.Checkbox; toggleableState = ToggleableState(envBackupIncludeSecrets) }
                             .padding(vertical = 4.dp),
@@ -6551,7 +6552,7 @@ private fun BackupsSubScreen(
                             )
                         }
                     },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White)
                 ) {
                     Text(L.settings.dialog.startBackup, fontWeight = FontWeight.SemiBold)
@@ -6608,11 +6609,11 @@ private fun BackupSectionLabel(text: String) {
 
 /** Small neutral note row (icon + text): the "keep this file private" hint (lock) or what a backup leaves out (info). */
 @Composable
-internal fun BackupNote(text: String, icon: ImageVector = Icons.Outlined.Lock) {
+internal fun BackupNote(text: String, icon: ImageVector = LucideIcons.Lock) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(13.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f))
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.Top,
@@ -6648,7 +6649,7 @@ private fun BackupActionCard(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(21.dp),
         color = cardBg,
         border = cardBorder
     ) {
@@ -6660,7 +6661,7 @@ private fun BackupActionCard(
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(16.dp))
                         .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -6698,7 +6699,7 @@ private fun BackupActionCard(
                 Spacer(modifier = Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        Icons.Outlined.Folder,
+                        LucideIcons.Folder,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
@@ -6730,7 +6731,7 @@ private fun BackupActionCard(
 private fun BackupPrimaryButton(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
     Button(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta, contentColor = Color.White),
         elevation = null,
         modifier = Modifier.fillMaxWidth().height(44.dp)
@@ -6745,7 +6746,7 @@ private fun BackupPrimaryButton(text: String, icon: androidx.compose.ui.graphics
 private fun BackupSecondaryButton(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
         modifier = Modifier.fillMaxWidth().height(44.dp)
@@ -6980,7 +6981,7 @@ private fun ProjectsBackupRestoreDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f)),
             modifier = Modifier
@@ -7009,7 +7010,7 @@ private fun ProjectsBackupRestoreDialog(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Workspaces,
+                                    imageVector = LucideIcons.Blocks,
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
                                     modifier = Modifier.size(20.dp)
@@ -7031,7 +7032,7 @@ private fun ProjectsBackupRestoreDialog(
                         }
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = L.common.close, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(LucideIcons.X, contentDescription = L.common.close, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
 
@@ -7044,19 +7045,19 @@ private fun ProjectsBackupRestoreDialog(
                     contentColor = ClaudeTerracotta,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                 ) {
                     Tab(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
                         text = { Text(L.settings.dialog.backupProjects, fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal) },
-                        icon = { Icon(Icons.Outlined.Archive, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                        icon = { Icon(LucideIcons.Archive, contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                     Tab(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
                         text = { Text(L.settings.dialog.restoreProjects, fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal) },
-                        icon = { Icon(Icons.Outlined.SettingsBackupRestore, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                        icon = { Icon(LucideIcons.ArchiveRestore, contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                 }
 
@@ -7074,7 +7075,7 @@ private fun ProjectsBackupRestoreDialog(
                     ) {
                         // Backup Mode Selection Card
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                             border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
                             modifier = Modifier.fillMaxWidth()
@@ -7092,7 +7093,7 @@ private fun ProjectsBackupRestoreDialog(
                                 ) {
                                     // Git-Aware (Clean)
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         color = if (backupMode == "git") ClaudeTerracotta.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface,
                                         border = BorderStroke(1.dp, if (backupMode == "git") ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
                                         modifier = Modifier
@@ -7105,7 +7106,7 @@ private fun ProjectsBackupRestoreDialog(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
                                             Icon(
-                                                imageVector = if (backupMode == "git") Icons.Filled.RadioButtonChecked else Icons.Filled.RadioButtonUnchecked,
+                                                imageVector = if (backupMode == "git") LucideIcons.CircleDot else LucideIcons.Circle,
                                                 contentDescription = null,
                                                 tint = if (backupMode == "git") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
@@ -7119,7 +7120,7 @@ private fun ProjectsBackupRestoreDialog(
 
                                     // Full Raw Archive
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         color = if (backupMode == "full") ClaudeTerracotta.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface,
                                         border = BorderStroke(1.dp, if (backupMode == "full") ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
                                         modifier = Modifier
@@ -7132,7 +7133,7 @@ private fun ProjectsBackupRestoreDialog(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
                                             Icon(
-                                                imageVector = if (backupMode == "full") Icons.Filled.RadioButtonChecked else Icons.Filled.RadioButtonUnchecked,
+                                                imageVector = if (backupMode == "full") LucideIcons.CircleDot else LucideIcons.Circle,
                                                 contentDescription = null,
                                                 tint = if (backupMode == "full") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                                 modifier = Modifier.size(16.dp)
@@ -7257,7 +7258,7 @@ private fun ProjectsBackupRestoreDialog(
                                         }
 
                                         Surface(
-                                            shape = RoundedCornerShape(10.dp),
+                                            shape = RoundedCornerShape(13.dp),
                                             color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.08f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                                             border = BorderStroke(
                                                 1.dp,
@@ -7370,11 +7371,11 @@ private fun ProjectsBackupRestoreDialog(
                                 }
                             },
                             enabled = selectedCount > 0,
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(Icons.Outlined.Archive, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.Archive, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = if (effectiveBackupPaths.size == selectedCount) L.settings.dialog.backupSelectedcountSelectedProjects(selectedCount)
@@ -7413,7 +7414,7 @@ private fun ProjectsBackupRestoreDialog(
                             singleLine = true,
                             trailingIcon = {
                                 IconButton(onClick = { filePickerLauncher.launch("*/*") }) {
-                                    Icon(Icons.Outlined.FolderOpen, contentDescription = L.settings.dialog.chooseFile, tint = ClaudeTerracotta)
+                                    Icon(LucideIcons.FolderOpen, contentDescription = L.settings.dialog.chooseFile, tint = ClaudeTerracotta)
                                 }
                             },
                             modifier = Modifier.fillMaxWidth()
@@ -7437,7 +7438,7 @@ private fun ProjectsBackupRestoreDialog(
 
                         if (manifestProjects.isNotEmpty()) {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(13.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                                 border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
                                 modifier = Modifier.fillMaxWidth()
@@ -7465,7 +7466,7 @@ private fun ProjectsBackupRestoreDialog(
                                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                                             modifier = Modifier.padding(vertical = 2.dp)
                                         ) {
-                                            Icon(Icons.Outlined.Folder, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(16.dp))
+                                            Icon(LucideIcons.Folder, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.size(16.dp))
                                             Column {
                                                 Text(item.name, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                                                 if (item.originalPath.isNotBlank()) {
@@ -7485,7 +7486,7 @@ private fun ProjectsBackupRestoreDialog(
 
                         // Conflict Strategy Option
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                             border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)),
                             modifier = Modifier.fillMaxWidth()
@@ -7502,14 +7503,14 @@ private fun ProjectsBackupRestoreDialog(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(6.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .selectable(selected = conflictStrategy == "bak", role = Role.RadioButton) { conflictStrategy = "bak" }
                                         .padding(4.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Icon(
-                                        imageVector = if (conflictStrategy == "bak") Icons.Filled.RadioButtonChecked else Icons.Filled.RadioButtonUnchecked,
+                                        imageVector = if (conflictStrategy == "bak") LucideIcons.CircleDot else LucideIcons.Circle,
                                         contentDescription = null,
                                         tint = if (conflictStrategy == "bak") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp)
@@ -7524,14 +7525,14 @@ private fun ProjectsBackupRestoreDialog(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(6.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .selectable(selected = conflictStrategy == "overwrite", role = Role.RadioButton) { conflictStrategy = "overwrite" }
                                         .padding(4.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Icon(
-                                        imageVector = if (conflictStrategy == "overwrite") Icons.Filled.RadioButtonChecked else Icons.Filled.RadioButtonUnchecked,
+                                        imageVector = if (conflictStrategy == "overwrite") LucideIcons.CircleDot else LucideIcons.Circle,
                                         contentDescription = null,
                                         tint = if (conflictStrategy == "overwrite") ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(16.dp)
@@ -7594,11 +7595,11 @@ private fun ProjectsBackupRestoreDialog(
                                 }
                             },
                             enabled = restoreZipPath.isNotBlank(),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Icon(Icons.Outlined.SettingsBackupRestore, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.ArchiveRestore, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(L.settings.dialog.startRestoreRestoreProjects, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
@@ -7680,7 +7681,7 @@ private fun ScriptExecutionDialog(
         )
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f)),
             modifier = Modifier
@@ -7704,15 +7705,15 @@ private fun ScriptExecutionDialog(
                     ) {
                         if (isRunning) {
                             Icon(
-                                imageVector = Icons.Default.Terminal,
+                                imageVector = LucideIcons.Terminal,
                                 contentDescription = null,
                                 tint = GeminiBlue,
                                 modifier = Modifier.size(22.dp)
                             )
                         } else if (exitCode == 0) {
-                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
                         } else {
-                            Icon(Icons.Default.Error, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
                         }
 
                         Column {
@@ -7732,7 +7733,7 @@ private fun ScriptExecutionDialog(
 
                     if (!isRunning) {
                         IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -7741,7 +7742,7 @@ private fun ScriptExecutionDialog(
 
                 // Terminal output container
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = ai.antigem.theme.AppColors.terminalBg,
                     border = BorderStroke(1.dp, ai.antigem.theme.AppColors.editorBorder),
                     modifier = Modifier
@@ -7789,17 +7790,17 @@ private fun ScriptExecutionDialog(
                                 exitCode = 130
                                 logs.add(L.settings.dialog.executionCancelledByUser)
                             },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.danger)
                         ) {
-                            Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.stopExecution, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     } else {
                         Button(
                             onClick = onDismiss,
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (exitCode == 0) QuotaGreen else MaterialTheme.colorScheme.primary
                             )
@@ -7883,7 +7884,7 @@ private fun CommandExecutionDialog(
         )
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             color = MaterialTheme.colorScheme.surface,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f)),
             modifier = Modifier
@@ -7907,15 +7908,15 @@ private fun CommandExecutionDialog(
                     ) {
                         if (isRunning) {
                             Icon(
-                                imageVector = Icons.Default.Terminal,
+                                imageVector = LucideIcons.Terminal,
                                 contentDescription = null,
                                 tint = GeminiBlue,
                                 modifier = Modifier.size(22.dp)
                             )
                         } else if (exitCode == 0) {
-                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleCheck, contentDescription = null, tint = QuotaGreen, modifier = Modifier.size(22.dp))
                         } else {
-                            Icon(Icons.Default.Error, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
+                            Icon(LucideIcons.CircleAlert, contentDescription = null, tint = Color.Red, modifier = Modifier.size(22.dp))
                         }
 
                         Column {
@@ -7935,7 +7936,7 @@ private fun CommandExecutionDialog(
 
                     if (!isRunning) {
                         IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
+                            Icon(LucideIcons.X, contentDescription = L.common.close, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -7944,7 +7945,7 @@ private fun CommandExecutionDialog(
 
                 // Terminal output container
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = ai.antigem.theme.AppColors.terminalBg,
                     border = BorderStroke(1.dp, ai.antigem.theme.AppColors.editorBorder),
                     modifier = Modifier
@@ -7991,17 +7992,17 @@ private fun CommandExecutionDialog(
                                 exitCode = 130
                                 logs.add(L.settings.dialog.executionCancelledByUser)
                             },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.danger)
                         ) {
-                            Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.Square, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(L.settings.dialog.stopExecution, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     } else {
                         Button(
                             onClick = onDismiss,
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = if (exitCode == 0) QuotaGreen else MaterialTheme.colorScheme.primary
                             )
@@ -8058,7 +8059,7 @@ private fun DataProtectionSubScreen(
     ) {
         // Banner info
         Surface(
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             color = ai.antigem.theme.AppColors.success.copy(alpha = 0.1f),
             border = BorderStroke(1.dp, ai.antigem.theme.AppColors.success.copy(alpha = 0.3f)),
             modifier = Modifier.fillMaxWidth()
@@ -8069,7 +8070,7 @@ private fun DataProtectionSubScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Security,
+                    imageVector = LucideIcons.ShieldCheck,
                     contentDescription = null,
                     tint = ai.antigem.theme.AppColors.success,
                     modifier = Modifier.size(26.dp)
@@ -8096,7 +8097,7 @@ private fun DataProtectionSubScreen(
             modifier = Modifier.searchableSetting(
                 SettingsSection.DATA_PROTECTION, L.settings.dialog.accidentalUninstallProtection, keywords = "device admin remove app lock"
             ).fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -8112,7 +8113,7 @@ private fun DataProtectionSubScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = if (isAdminActive) Icons.Outlined.Lock else Icons.Outlined.LockOpen,
+                                imageVector = if (isAdminActive) LucideIcons.Lock else LucideIcons.LockOpen,
                                 contentDescription = null,
                                 tint = if (isAdminActive) QuotaGreen else Color.Gray,
                                 modifier = Modifier.size(20.dp)
@@ -8147,11 +8148,11 @@ private fun DataProtectionSubScreen(
                 if (isAdminActive) {
                     OutlinedButton(
                         onClick = { showDeactivateAdminDialog = true },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
                     ) {
-                        Icon(Icons.Outlined.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(LucideIcons.LockOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.settings.dialog.deactivateUninstallProtection, fontSize = 13.sp)
                     }
@@ -8170,11 +8171,11 @@ private fun DataProtectionSubScreen(
                                 }
                             }
                         },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = QuotaGreen)
                     ) {
-                        Icon(Icons.Outlined.Security, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(LucideIcons.ShieldCheck, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.settings.dialog.activateUninstallProtection, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     }
@@ -8188,10 +8189,10 @@ private fun DataProtectionSubScreen(
                                 Toast.makeText(context, L.settings.dialog.couldNotOpenSettingsMessage(e.message), Toast.LENGTH_SHORT).show()
                             }
                         },
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Icon(Icons.Outlined.Settings, contentDescription = null, modifier = Modifier.size(15.dp))
+                        Icon(LucideIcons.Settings, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(L.settings.dialog.openSystemDeviceAdminAppsList, fontSize = 12.5.sp)
                     }
@@ -8199,7 +8200,7 @@ private fun DataProtectionSubScreen(
                     if (Build.VERSION.SDK_INT >= 33) {
                         Spacer(modifier = Modifier.height(10.dp))
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -8238,7 +8239,7 @@ private fun DataProtectionSubScreen(
                 SettingsSection.DATA_PROTECTION, L.settings.dialog.appInfoClearDataShield, hint = L.settings.dialog.replacesClearDataWithTheSpace,
                 keywords = "wipe storage manage space"
             ).fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -8259,7 +8260,7 @@ private fun DataProtectionSubScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Outlined.CleaningServices,
+                                imageVector = LucideIcons.Brush,
                                 contentDescription = null,
                                 tint = if (isShieldEnabled) GeminiBlue else Color.Gray,
                                 modifier = Modifier.size(20.dp)
@@ -8303,10 +8304,10 @@ private fun DataProtectionSubScreen(
                             Toast.makeText(context, L.settings.dialog.couldNotOpenSpaceManagerMessage(e.message), Toast.LENGTH_SHORT).show()
                         }
                     },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Outlined.Storage, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(LucideIcons.Database, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(L.settings.dialog.openSpaceManagerPreview, fontSize = 13.sp)
                 }
@@ -8317,7 +8318,7 @@ private fun DataProtectionSubScreen(
     if (showDeactivateAdminDialog) {
         AlertDialog(
             onDismissRequest = { showDeactivateAdminDialog = false },
-            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(LucideIcons.TriangleAlert, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
             title = { Text(L.settings.dialog.disableUninstallProtection) },
             text = {
                 Text(
@@ -8420,7 +8421,7 @@ private fun CommandsSubScreen(
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = LucideIcons.RefreshCw,
                             contentDescription = L.common.refresh,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)
@@ -8455,7 +8456,7 @@ private fun CommandsSubScreen(
             } else {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(21.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.2f)),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.4f))
                 ) {
@@ -8465,7 +8466,7 @@ private fun CommandsSubScreen(
                         verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.CloudOff,
+                            imageVector = LucideIcons.CloudOff,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(48.dp)
@@ -8487,10 +8488,10 @@ private fun CommandsSubScreen(
                         Spacer(modifier = Modifier.height(4.dp))
                         Button(
                             onClick = onRefreshSecurityAndProjects,
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                         ) {
-                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(LucideIcons.RefreshCw, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(L.settings.dialog.retryConnection, fontWeight = FontWeight.Bold)
                         }
@@ -8550,7 +8551,7 @@ private fun CommandsSubScreen(
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Default.Refresh,
+                        imageVector = LucideIcons.RefreshCw,
                         contentDescription = L.common.refresh,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(20.dp)
@@ -8593,9 +8594,9 @@ private fun CommandsSubScreen(
             Card(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .selectable(selected = isAutoReview, role = Role.RadioButton) { onSetGlobalArtifactReviewMode("ARTIFACT_REVIEW_MODE_TURBO") },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isAutoReview) ClaudeTerracotta.copy(alpha = 0.08f) else cardBg
                 ),
@@ -8637,9 +8638,9 @@ private fun CommandsSubScreen(
             Card(
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .selectable(selected = isAlwaysReview, role = Role.RadioButton) { onSetGlobalArtifactReviewMode("ARTIFACT_REVIEW_MODE_ALWAYS") },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isAlwaysReview) ClaudeTerracotta.copy(alpha = 0.08f) else cardBg
                 ),
@@ -8740,7 +8741,7 @@ private fun CommandsSubScreen(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .selectable(selected = isSelected, role = Role.RadioButton) {
                         when (presetKey) {
                             "DEFAULT" -> {
@@ -8760,7 +8761,7 @@ private fun CommandsSubScreen(
                             }
                         }
                     },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isSelected) ClaudeTerracotta.copy(alpha = 0.08f) else cardBg
                 ),
@@ -8807,7 +8808,7 @@ private fun CommandsSubScreen(
                             modifier = Modifier.weight(1f)
                         )
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = RoundedCornerShape(8.dp),
                             color = badgeColor.copy(alpha = 0.15f)
                         ) {
                             Text(
@@ -8913,7 +8914,7 @@ private fun CommandsSubScreen(
         // ==========================================
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -9043,11 +9044,11 @@ private fun CommandsSubScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
                     onClick = { showAddRuleDialog = true },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(LucideIcons.Plus, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(L.settings.dialog.addRule, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
@@ -9083,7 +9084,7 @@ private fun CommandsSubScreen(
 
         if (filteredRules.isEmpty()) {
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)),
                 modifier = Modifier.fillMaxWidth()
@@ -9113,7 +9114,7 @@ private fun CommandsSubScreen(
                 filteredRules.forEach { rule ->
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = cardBg),
                         border = cardBorder
                     ) {
@@ -9128,7 +9129,7 @@ private fun CommandsSubScreen(
                                     modifier = Modifier.weight(1f)
                                 ) {
                                     Surface(
-                                        shape = RoundedCornerShape(6.dp),
+                                        shape = RoundedCornerShape(8.dp),
                                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
                                     ) {
                                         Text(
@@ -9157,7 +9158,7 @@ private fun CommandsSubScreen(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.DeleteOutline,
+                                        imageVector = LucideIcons.Trash,
                                         contentDescription = L.settings.dialog.deleteRule,
                                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                                         modifier = Modifier.size(18.dp)
@@ -9184,13 +9185,13 @@ private fun CommandsSubScreen(
                                         modifier = Modifier
                                             .weight(1f)
                                             .a11yMinTouchTarget(LocalTalkBackOn.current)
-                                            .clip(RoundedCornerShape(8.dp))
+                                            .clip(RoundedCornerShape(10.dp))
                                             .selectable(selected = isSelected, role = Role.RadioButton) {
                                                 if (!isSelected) {
                                                     onChangePermissionRuleDecision(rule.rawString, decKey)
                                                 }
                                             },
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         color = if (isSelected) decColor.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                                         border = BorderStroke(
                                             if (isSelected) 1.5.dp else 0.5.dp,
@@ -9278,7 +9279,7 @@ private fun CommandsSubScreen(
             }
         } else if (projectsList.isEmpty()) {
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(13.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -9297,9 +9298,9 @@ private fun CommandsSubScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(16.dp))
                             .clickable { projectExpanded = !projectExpanded },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = cardBg),
                         border = cardBorder
                     ) {
@@ -9324,7 +9325,7 @@ private fun CommandsSubScreen(
                                 }
 
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(8.dp),
                                     color = if (project.isInheritingGlobal) QuotaGreen.copy(alpha = 0.15f) else ai.antigem.theme.AppColors.warning.copy(alpha = 0.15f)
                                 ) {
                                     Text(
@@ -9350,7 +9351,7 @@ private fun CommandsSubScreen(
                                             projectExpanded = false
                                         },
                                         modifier = Modifier.fillMaxWidth(),
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         colors = ButtonDefaults.buttonColors(containerColor = QuotaGreen)
                                     ) {
                                         Text(L.settings.dialog.setToInheritGlobalSettings, fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -9376,7 +9377,7 @@ private fun CommandsSubScreen(
                                             projectExpanded = false
                                         },
                                         modifier = Modifier.weight(1f),
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                                     ) {
                                         Text("🛡️ Default", fontSize = 10.5.sp)
@@ -9387,7 +9388,7 @@ private fun CommandsSubScreen(
                                             projectExpanded = false
                                         },
                                         modifier = Modifier.weight(1f),
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                                     ) {
                                         Text("💻 Machine", fontSize = 10.5.sp)
@@ -9398,7 +9399,7 @@ private fun CommandsSubScreen(
                                             projectExpanded = false
                                         },
                                         modifier = Modifier.weight(1f),
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(10.dp),
                                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
                                     ) {
                                         Text("⚡ Turbo", fontSize = 10.5.sp)
@@ -9451,9 +9452,9 @@ private fun CommandsSubScreen(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(13.dp))
                         .clickable { onSetDefaultApprovalScope(scopeKey) },
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     color = if (isSelected) ClaudeTerracotta.copy(alpha = 0.12f) else cardBg,
                     border = BorderStroke(
                         1.5.dp,
@@ -9482,7 +9483,7 @@ private fun CommandsSubScreen(
         }
 
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(13.dp),
             color = QuotaGreen.copy(alpha = 0.08f),
             border = BorderStroke(1.dp, QuotaGreen.copy(alpha = 0.25f)),
             modifier = Modifier.fillMaxWidth()
@@ -9492,7 +9493,7 @@ private fun CommandsSubScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    imageVector = LucideIcons.CircleCheck,
                     contentDescription = null,
                     tint = QuotaGreen,
                     modifier = Modifier.size(18.dp)
@@ -9594,14 +9595,14 @@ private fun AddPermissionRuleDialog(
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .selectable(selected = isSel, role = Role.RadioButton) {
                                     selectedAction = key
                                     if (patternText.isBlank() || patternText == "*") {
                                         patternText = if (key == "mcp" || key == "command") "*" else ""
                                     }
                                 },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSel) ClaudeTerracotta.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                             border = BorderStroke(
                                 if (isSel) 1.5.dp else 1.dp,
@@ -9648,7 +9649,7 @@ private fun AddPermissionRuleDialog(
                     },
                     singleLine = true,
                     textStyle = androidx.compose.ui.text.TextStyle(fontSize = 12.sp, fontFamily = FontFamily.Monospace),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(13.dp)
                 )
 
                 // Quick Templates
@@ -9682,9 +9683,9 @@ private fun AddPermissionRuleDialog(
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .selectable(selected = isSel, role = Role.RadioButton) { selectedDecision = key },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = if (isSel) col.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                             border = BorderStroke(
                                 if (isSel) 1.5.dp else 0.5.dp,
@@ -9701,7 +9702,7 @@ private fun AddPermissionRuleDialog(
                 // Preview
                 if (patternText.isNotBlank()) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -9720,7 +9721,7 @@ private fun AddPermissionRuleDialog(
             Button(
                 onClick = { onAdd(selectedAction, patternText.trim(), selectedDecision) },
                 enabled = patternText.isNotBlank(),
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(10.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
             ) {
                 Text(L.settings.dialog.saveRule, fontWeight = FontWeight.Bold)
@@ -9801,7 +9802,7 @@ private fun DiagnosticsSubScreen(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.info),
-                    shape = RoundedCornerShape(8.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(L.settings.dialog.restartApp, fontWeight = FontWeight.Bold)
                 }
@@ -9814,7 +9815,7 @@ private fun DiagnosticsSubScreen(
                 }
             },
             containerColor = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(14.dp)
+            shape = RoundedCornerShape(18.dp)
         )
     }
 
@@ -9828,7 +9829,7 @@ private fun DiagnosticsSubScreen(
         // Section 1: Network Inspector Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -9850,13 +9851,13 @@ private fun DiagnosticsSubScreen(
                         modifier = Modifier.weight(1f)
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = (if (isNetworkInspectorEnabled) ai.antigem.theme.AppColors.info else Color.Gray).copy(alpha = 0.12f),
                             modifier = Modifier.size(36.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Default.Language,
+                                    imageVector = LucideIcons.Globe,
                                     contentDescription = null,
                                     tint = if (isNetworkInspectorEnabled) ai.antigem.theme.AppColors.info else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(20.dp)
@@ -9940,13 +9941,13 @@ private fun DiagnosticsSubScreen(
                     Button(
                         onClick = onOpenNetworkInspector,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ai.antigem.theme.AppColors.info
                         )
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = LucideIcons.Search,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                             tint = Color.White
@@ -9965,7 +9966,7 @@ private fun DiagnosticsSubScreen(
         // Toggle Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -9984,13 +9985,13 @@ private fun DiagnosticsSubScreen(
                         modifier = Modifier.weight(1f)
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             color = (if (isFloatingDiagnosticsEnabled) QuotaGreen else Color.Gray).copy(alpha = 0.12f),
                             modifier = Modifier.size(36.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Speed,
+                                    imageVector = LucideIcons.Gauge,
                                     contentDescription = null,
                                     tint = if (isFloatingDiagnosticsEnabled) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(20.dp)
@@ -10035,7 +10036,7 @@ private fun DiagnosticsSubScreen(
         // Live Snapshot Metric Preview Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -10151,7 +10152,7 @@ private fun DiagnosticsSubScreen(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                     )
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -10170,7 +10171,7 @@ private fun DiagnosticsSubScreen(
         // Crash this app: a real crash on purpose, to see the crash screen and its report (release builds too)
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -10197,7 +10198,7 @@ private fun DiagnosticsSubScreen(
                     // thrown on the main thread, so it goes to CrashHandler like any real crash
                     onClick = { throw RuntimeException("Test crash from Settings > Diagnostics & Performance > Crash this app") },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.danger)
                 ) {
                     Text(
@@ -10296,7 +10297,7 @@ private fun AboutSubScreen(
         // 1. App Header & Branding Card
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(21.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -10311,7 +10312,7 @@ private fun AboutSubScreen(
                     modifier = Modifier
                         .size(64.dp)
                         .graphicsLayer { rotationZ = iconSpin.value }
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(21.dp))
                         // plain taps, not a button: the easter egg stays hidden (also from TalkBack)
                         .pointerInput(Unit) {
                             detectTapGestures {
@@ -10349,7 +10350,7 @@ private fun AboutSubScreen(
                     onClick = { onVersionTap() },
                     // 48dp to tap (the chip itself stays small)
                     modifier = Modifier.minimumInteractiveComponentSize(),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(26.dp),
                     color = variantColor.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, variantColor.copy(alpha = 0.3f))
                 ) {
@@ -10373,7 +10374,7 @@ private fun AboutSubScreen(
             modifier = Modifier.searchableSetting(
                 SettingsSection.ABOUT, L.settings.dialog.buildPackageInformation, keywords = "version application id architecture variant"
             ).fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -10508,7 +10509,7 @@ private fun AboutSubScreen(
                 SettingsSection.ABOUT, L.settings.dialog.softwareUpdates, hint = L.settings.dialog.checksGithubReleasesForNewVersions,
                 keywords = "check new version upgrade"
             ).fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -10523,7 +10524,7 @@ private fun AboutSubScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.SystemUpdateAlt,
+                            imageVector = LucideIcons.Download,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(20.dp)
@@ -10546,7 +10547,7 @@ private fun AboutSubScreen(
 
                 if (updateCheckResultText != null) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = if (isUpdateCheckError) ai.antigem.theme.AppColors.danger.copy(alpha = 0.12f) else QuotaGreen.copy(alpha = 0.12f),
                         border = BorderStroke(1.dp, if (isUpdateCheckError) ai.antigem.theme.AppColors.danger.copy(alpha = 0.3f) else QuotaGreen.copy(alpha = 0.3f)),
                         modifier = Modifier.fillMaxWidth()
@@ -10557,7 +10558,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = if (isUpdateCheckError) Icons.Default.Warning else Icons.Default.CheckCircle,
+                                imageVector = if (isUpdateCheckError) LucideIcons.TriangleAlert else LucideIcons.CircleCheck,
                                 contentDescription = null,
                                 tint = if (isUpdateCheckError) ai.antigem.theme.AppColors.danger else QuotaGreen,
                                 modifier = Modifier.size(18.dp)
@@ -10601,7 +10602,7 @@ private fun AboutSubScreen(
                     },
                     enabled = !isCheckingUpdate,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(13.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                 ) {
                     if (isCheckingUpdate) {
@@ -10614,7 +10615,7 @@ private fun AboutSubScreen(
                         Text(L.settings.dialog.checkingGithub)
                     } else {
                         Icon(
-                            imageVector = Icons.Default.Refresh,
+                            imageVector = LucideIcons.RefreshCw,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
@@ -10631,7 +10632,7 @@ private fun AboutSubScreen(
                 SettingsSection.ABOUT, L.settings.dialog.agyIdeBridgeBinary, hint = L.settings.dialog.exportTheCompiledAgyIdeBridge,
                 keywords = "export downloads save file"
             ).fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -10647,7 +10648,7 @@ private fun AboutSubScreen(
                         modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.FolderZip,
+                            imageVector = LucideIcons.FolderArchive,
                             contentDescription = null,
                             tint = ai.antigem.theme.AppColors.accentTeal,
                             modifier = Modifier.size(20.dp)
@@ -10681,7 +10682,7 @@ private fun AboutSubScreen(
                 )
 
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -10727,7 +10728,7 @@ private fun AboutSubScreen(
                         },
                         enabled = !isExportingBridge,
                         modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(13.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = ai.antigem.theme.AppColors.accentTeal)
                     ) {
                         if (isExportingBridge) {
@@ -10738,7 +10739,7 @@ private fun AboutSubScreen(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Default.FileDownload,
+                                imageVector = LucideIcons.FileDown,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -10760,11 +10761,11 @@ private fun AboutSubScreen(
                                 }
                             },
                             modifier = Modifier.weight(0.7f),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(13.dp),
                             border = BorderStroke(1.dp, ai.antigem.theme.AppColors.accentTeal.copy(alpha = 0.5f))
                         ) {
                             Icon(
-                                imageVector = Icons.Default.OpenInNew,
+                                imageVector = LucideIcons.ExternalLink,
                                 contentDescription = null,
                                 tint = ai.antigem.theme.AppColors.accentTeal,
                                 modifier = Modifier.size(16.dp)
@@ -10782,7 +10783,7 @@ private fun AboutSubScreen(
             modifier = Modifier.searchableSetting(
                 SettingsSection.ABOUT, L.settings.dialog.resourcesRepository, keywords = "discord github community links help"
             ).fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(18.dp),
             colors = CardDefaults.cardColors(containerColor = cardBg),
             border = cardBorder
         ) {
@@ -10795,7 +10796,7 @@ private fun AboutSubScreen(
                 )
 
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -10814,7 +10815,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Forum,
+                                imageVector = LucideIcons.MessagesSquare,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
@@ -10834,7 +10835,7 @@ private fun AboutSubScreen(
                             }
                         }
                         Icon(
-                            imageVector = Icons.Default.ChevronRight,
+                            imageVector = LucideIcons.ChevronRight,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
@@ -10843,7 +10844,7 @@ private fun AboutSubScreen(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -10862,7 +10863,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Code,
+                                imageVector = LucideIcons.CodeXml,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
@@ -10882,7 +10883,7 @@ private fun AboutSubScreen(
                             }
                         }
                         Icon(
-                            imageVector = Icons.Default.ChevronRight,
+                            imageVector = LucideIcons.ChevronRight,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)
@@ -10891,7 +10892,7 @@ private fun AboutSubScreen(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -10910,7 +10911,7 @@ private fun AboutSubScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.History,
+                                imageVector = LucideIcons.History,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(20.dp)
@@ -10930,7 +10931,7 @@ private fun AboutSubScreen(
                             }
                         }
                         Icon(
-                            imageVector = Icons.Default.ChevronRight,
+                            imageVector = LucideIcons.ChevronRight,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(16.dp)

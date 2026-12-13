@@ -69,7 +69,7 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     if (!info.present) {
-        Box(modifier.fillMaxSize()) { EmptyState(Icons.Outlined.Inbox, L.netcap.ui.noBody) }
+        Box(modifier.fillMaxSize()) { EmptyState(ai.antigem.ui.icons.LucideIcons.Inbox, L.netcap.ui.noBody) }
         return
     }
     val modes = buildList {
@@ -108,10 +108,10 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
             }
             if (mode == BodyMode.PRETTY || mode == BodyMode.TEXT) {
                 IconButton(onClick = { findOpen = !findOpen; if (!findOpen) { find = ""; matches = emptyList() } }) {
-                    Icon(Icons.Outlined.Search, L.common.search, tint = if (findOpen) AppColors.primary else AppColors.onBackground)
+                    Icon(ai.antigem.ui.icons.LucideIcons.Search, L.common.search, tint = if (findOpen) AppColors.primary else AppColors.onBackground)
                 }
                 IconButton(onClick = { DetailUi.wrap = !DetailUi.wrap }) {
-                    Icon(Icons.AutoMirrored.Outlined.WrapText, L.netcap.ui.wrap, tint = if (wrap) AppColors.primary else AppColors.onBackground)
+                    Icon(ai.antigem.ui.icons.LucideIcons.WrapText, L.netcap.ui.wrap, tint = if (wrap) AppColors.primary else AppColors.onBackground)
                 }
                 IconButton(onClick = {
                     DetailUi.select = !DetailUi.select
@@ -122,9 +122,9 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
             }
             var menu by remember { mutableStateOf(false) }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, L.common.more, tint = AppColors.onBackground) }
+                IconButton(onClick = { menu = true }) { Icon(ai.antigem.ui.icons.LucideIcons.EllipsisVertical, L.common.more, tint = AppColors.onBackground) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(L.netcap.ui.openInIde) }, leadingIcon = { Icon(Icons.Outlined.Code, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.openInIde) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.CodeXml, null) }, onClick = {
                         menu = false
                         scope.launch {
                             netTry {
@@ -133,7 +133,7 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
                             }
                         }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.copyBody) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, enabled = info.text, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.copyBody) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Copy, null) }, enabled = info.text, onClick = {
                         menu = false
                         scope.launch {
                             netTry {
@@ -148,7 +148,7 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
                             }
                         }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.saveBody) }, leadingIcon = { Icon(Icons.Outlined.Download, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.saveBody) }, leadingIcon = { Icon(ai.antigem.ui.icons.LucideIcons.Download, null) }, onClick = {
                         menu = false
                         scope.launch {
                             netTry {
@@ -185,13 +185,13 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
                 Text(if (matches.isEmpty()) "0" else "${matchIndex + 1}/${matches.size}", color = AppColors.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 6.dp))
                 IconButton(onClick = {
                     if (matches.isNotEmpty()) { matchIndex = (matchIndex - 1 + matches.size) % matches.size; scope.launch { lineList.scrollToItem(matches[matchIndex].first) } }
-                }) { Icon(Icons.Filled.KeyboardArrowUp, null, tint = AppColors.onBackground) }
+                }) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronUp, null, tint = AppColors.onBackground) }
                 IconButton(onClick = {
                     if (matches.isNotEmpty()) { matchIndex = (matchIndex + 1) % matches.size; scope.launch { lineList.scrollToItem(matches[matchIndex].first) } }
-                }) { Icon(Icons.Filled.KeyboardArrowDown, null, tint = AppColors.onBackground) }
+                }) { Icon(ai.antigem.ui.icons.LucideIcons.ChevronDown, null, tint = AppColors.onBackground) }
             }
         }
-        Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.codeBg)) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp).clip(RoundedCornerShape(13.dp)).background(AppColors.codeBg)) {
             when (mode) {
                 BodyMode.PRETTY, BodyMode.TEXT -> LinesView(
                     flowId, side, pretty = mode == BodyMode.PRETTY,
@@ -392,7 +392,7 @@ private fun TreeView(flowId: Long, side: String) {
                     .padding(start = (8 + n.depth * 14).dp, end = 8.dp, top = 3.dp, bottom = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (container) Icon(if (n.path in open) Icons.Filled.KeyboardArrowDown else Icons.Filled.KeyboardArrowRight, null, tint = AppColors.textSecondary, modifier = Modifier.size(16.dp))
+                if (container) Icon(if (n.path in open) ai.antigem.ui.icons.LucideIcons.ChevronDown else ai.antigem.ui.icons.LucideIcons.ChevronRight, null, tint = AppColors.textSecondary, modifier = Modifier.size(16.dp))
                 else Spacer(Modifier.width(16.dp))
                 Text(n.key, color = c.key, fontFamily = Mono, fontSize = 12.5.sp)
                 Text(": ", color = c.punct, fontFamily = Mono, fontSize = 12.5.sp)
@@ -523,7 +523,7 @@ internal fun HeadersView(headers: List<Pair<String, String>>, emptyText: String,
         if (headers.size > 8) {
             NetSearchField(q, { q = it }, L.netcap.ui.findHeader, Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp))
         }
-        if (headers.isEmpty()) { EmptyState(Icons.Outlined.Notes, emptyText); return@Column }
+        if (headers.isEmpty()) { EmptyState(ai.antigem.ui.icons.LucideIcons.AlignLeft, emptyText); return@Column }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -549,7 +549,7 @@ internal fun HeadersView(headers: List<Pair<String, String>>, emptyText: String,
 @Composable
 internal fun PairsView(pairs: List<Pair<String, String>>, emptyText: String) {
     val context = LocalContext.current
-    if (pairs.isEmpty()) { EmptyState(Icons.Outlined.Notes, emptyText); return }
+    if (pairs.isEmpty()) { EmptyState(ai.antigem.ui.icons.LucideIcons.AlignLeft, emptyText); return }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 6.dp)) {
         items(pairs.size) { i ->
             val (k, v) = pairs[i]

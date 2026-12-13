@@ -58,7 +58,7 @@ internal fun ChatHistoryFilters(
             accent = ClaudeTerracotta,
             onClick = { onSelectAgent(null) }
         ) {
-            Icon(Icons.Outlined.Forum, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+            Icon(ai.antigem.ui.icons.LucideIcons.MessagesSquare, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
         }
         agents.forEach { agent ->
             ChatFilterIcon(
@@ -91,7 +91,7 @@ private fun ChatFilterIcon(
     onClick: () -> Unit,
     icon: @Composable (background: Color) -> Unit
 ) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = RoundedCornerShape(13.dp)
     val fill = if (selected) accent.copy(alpha = 0.16f) else Color.Transparent
     Box(
         modifier = Modifier
