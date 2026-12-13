@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-debug:
@@ -41,7 +41,25 @@ jobs:
       - name: Build Debug APK
         run: |
           chmod +x gradlew scripts/build_all_apks.sh
-          ./scripts/build_all_apks.sh
+          set -o pipefail
+          ./scripts/build_all_apks.sh 2>&1 | tee build.log
+
+      # Keeps the error lines and the end of the build log on the ci-logs branch so a failure can be read quickly.
+      - name: Publish build log summary
+        if: always()
+        run: |
+          mkdir -p /tmp/logs
+          grep -nE "^e: |^w: .*Icons|error:|FAILED|What went wrong|Execution failed|Could not|Caused by|BUILD " build.log | head -300 > /tmp/logs/errors.txt || true
+          tail -n 400 build.log > /tmp/logs/tail.txt || true
+          echo "run ${{ github.run_id }} sha ${{ github.sha }}" > /tmp/logs/run.txt
+          cd /tmp/logs
+          git init -q
+          git checkout -q -b ci-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "build log for run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
