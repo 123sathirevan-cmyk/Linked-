@@ -12,7 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -355,7 +355,7 @@ fun GitSourceControlView(
                     },
                     modifier = Modifier.size(28.dp)
                 ) {
-                    Icon(imageVector = Icons.Outlined.Settings, contentDescription = L.ide.gitSourceControlView.gitConfig, modifier = Modifier.size(16.dp))
+                    Icon(imageVector = Icons.Rounded.Settings, contentDescription = L.ide.gitSourceControlView.gitConfig, modifier = Modifier.size(16.dp))
                 }
 
                 // Refresh Button

@@ -29,18 +29,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.NetworkCheck
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.NetworkCheck
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -341,7 +341,7 @@ fun DshProvidersPage(backend: ai.antigem.data.agent.dsh.DshChatBackend) {
                 IconButton(onClick = {
                     settings.refresh()
                     scope.launch { backend.refreshModels() }
-                }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
             }
         }
         if (restartPending) ProvNote(L.dsh.providers.savedDeepseekHarnessRestartsWithIt, DshAccent)
@@ -602,7 +602,7 @@ private fun ProvDefaultModelSheet(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(L.dsh.providers.defaultModel, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                IconButton(onClick = onRefresh) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                IconButton(onClick = onRefresh) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
             }
             if (ids.isEmpty()) Text(L.dsh.providers.addAKeyToAProvider, fontSize = 12.5.sp, color = muted)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -616,7 +616,7 @@ private fun ProvDefaultModelSheet(
             if (all.size > 8) {
                 OutlinedTextField(
                     query, { query = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(Icons.Rounded.Search, null, Modifier.size(18.dp)) },
                     placeholder = { Text(L.common.search) }
                 )
             }
@@ -646,7 +646,7 @@ private fun ProvDefaultModelSheet(
                                 )
                                 Text(liveModelDetails(m), fontSize = 10.5.sp, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
-                            if (selected) Icon(Icons.Outlined.CheckCircle, null, tint = DshAccent, modifier = Modifier.size(18.dp))
+                            if (selected) Icon(Icons.Rounded.CheckCircle, null, tint = DshAccent, modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -700,7 +700,7 @@ private fun ProvBuiltinCard(cfg: DshConfig, onOpen: (DshBuiltinProvider) -> Unit
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { onOpen(p) }.padding(horizontal = 2.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Key, null, tint = if (has) QuotaGreen else muted, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Key, null, tint = if (has) QuotaGreen else muted, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -782,7 +782,7 @@ private fun ProvKeyDialog(p: DshBuiltinProvider, cfg: DshConfig, settings: DshSe
                         },
                         contentPadding = PaddingValues(horizontal = 0.dp)
                     ) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(16.dp), tint = DshAccent)
+                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(16.dp), tint = DshAccent)
                         Spacer(Modifier.width(6.dp))
                         Text(L.dsh.providers.getAKey, color = DshAccent)
                     }
@@ -846,13 +846,13 @@ private fun ProvCustomCard(
                         }
                     }
                 }
-                IconButton(onClick = { onEdit(p) }) { Icon(Icons.Outlined.Edit, L.common.edit) }
-                IconButton(onClick = { onDelete(p) }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = QuotaRed.copy(alpha = 0.8f)) }
+                IconButton(onClick = { onEdit(p) }) { Icon(Icons.Rounded.Edit, L.common.edit) }
+                IconButton(onClick = { onDelete(p) }) { Icon(Icons.Rounded.Delete, L.common.delete, tint = QuotaRed.copy(alpha = 0.8f)) }
             }
         }
         Spacer(Modifier.height(10.dp))
         OutlinedButton(onClick = onAdd) {
-            Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
+            Icon(Icons.Rounded.Add, null, Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
             Text(L.dsh.providers.addAProvider)
         }
@@ -907,7 +907,7 @@ private fun ProvTestResult(r: DshProviderTestResult) {
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.Top) {
-            Icon(if (r.ok) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null, tint = color, modifier = Modifier.size(18.dp))
+            Icon(if (r.ok) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline, null, tint = color, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 val ms = r.latency_ms
@@ -1083,7 +1083,7 @@ private fun ProvEditor(
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, L.common.close) }
                     val title = initial.name.ifBlank { initial.id }
                     Text(
                         if (isNew) L.dsh.providers.addAProvider else L.dsh.providers.editTitle(title), fontWeight = FontWeight.Bold, fontSize = 17.sp,
@@ -1187,7 +1187,7 @@ private fun ProvEditor(
                         val testTarget = models.firstOrNull()?.id ?: newModel.trim()
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = !testing && baseUrl.isNotBlank() && testTarget.isNotBlank(), onClick = { runTest(testTarget) }) {
-                                Icon(Icons.Outlined.NetworkCheck, null, Modifier.size(16.dp))
+                                Icon(Icons.Rounded.NetworkCheck, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.dsh.providers.test)
                             }
@@ -1209,7 +1209,7 @@ private fun ProvEditor(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = !fetching && baseUrl.isNotBlank(), onClick = { runFetch() }) {
-                                Icon(Icons.Outlined.CloudDownload, null, Modifier.size(16.dp))
+                                Icon(Icons.Rounded.CloudDownload, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.dsh.providers.fetchModels)
                             }
@@ -1241,10 +1241,10 @@ private fun ProvEditor(
                                     contentPadding = PaddingValues(horizontal = 8.dp)
                                 ) { Text(L.dsh.providers.test, color = DshAccent, fontSize = 12.sp) }
                                 IconButton(onClick = { editingModel = m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) {
-                                    Icon(Icons.Outlined.Edit, L.common.edit, Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.Edit, L.common.edit, Modifier.size(16.dp))
                                 }
                                 IconButton(onClick = { models = models.filter { it.id != m.id } }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) {
-                                    Icon(Icons.Outlined.Close, L.common.remove, Modifier.size(16.dp))
+                                    Icon(Icons.Rounded.Close, L.common.remove, Modifier.size(16.dp))
                                 }
                             }
                         }
@@ -1258,7 +1258,7 @@ private fun ProvEditor(
                             IconButton(enabled = canAdd, onClick = {
                                 models = models + DshCustomModel(id = newModel)
                                 newModel = ""
-                            }) { Icon(Icons.Outlined.Add, L.dsh.providers.addTheModel, tint = if (canAdd) DshAccent else muted) }
+                            }) { Icon(Icons.Rounded.Add, L.dsh.providers.addTheModel, tint = if (canAdd) DshAccent else muted) }
                         }
                     }
 

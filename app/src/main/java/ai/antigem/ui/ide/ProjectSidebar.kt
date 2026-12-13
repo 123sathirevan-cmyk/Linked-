@@ -12,9 +12,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.*
-import androidx.compose.material.icons.automirrored.outlined.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -188,7 +188,7 @@ fun ProjectSidebar(
                                                 modifier = Modifier.size(24.dp)
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.Outlined.Close,
+                                                    imageVector = Icons.Rounded.Close,
                                                     contentDescription = L.ide.projectSidebar.removeProject,
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                                     modifier = Modifier.size(14.dp)
@@ -887,7 +887,7 @@ fun FileTreeNodeItem(
                             text = { Text(L.common.share, fontSize = 13.5.sp) },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Outlined.Share,
+                                    imageVector = Icons.Rounded.Share,
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
                                     modifier = Modifier.size(18.dp)

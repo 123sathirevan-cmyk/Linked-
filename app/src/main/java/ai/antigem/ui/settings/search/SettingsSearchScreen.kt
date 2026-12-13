@@ -37,7 +37,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -150,45 +150,45 @@ internal fun rememberSettingsSearchState(): SettingsSearchState {
 private fun topIcon(section: SettingsSection): Pair<ImageVector, Color> {
     val c = ai.antigem.theme.AppColors
     return when (section) {
-        SettingsSection.THEMES -> Icons.Outlined.Palette to c.accentPink
-        SettingsSection.LANGUAGE -> Icons.Outlined.Translate to c.accentTeal
-        SettingsSection.APPEARANCE -> Icons.Outlined.Tune to c.accentAlt
-        SettingsSection.PETS -> Icons.Outlined.Pets to c.accentPink
-        SettingsSection.HOME_SCREEN -> Icons.Outlined.Widgets to c.accentTeal
-        SettingsSection.FILE_PICKER -> Icons.Outlined.FolderShared to c.warning
-        SettingsSection.SERVERS -> Icons.Outlined.Dns to c.info
-        SettingsSection.AGENTS -> Icons.Outlined.SmartToy to MaterialTheme.colorScheme.primary
-        SettingsSection.ANTIGRAVITY -> Icons.Outlined.RocketLaunch to ai.antigem.theme.GeminiBlue
-        SettingsSection.CLAUDE -> Icons.Outlined.AutoAwesome to ai.antigem.ui.components.ClaudeAccent
-        SettingsSection.OPENCODE -> Icons.Outlined.Code to ai.antigem.ui.components.OpenCodeAccent
-        SettingsSection.CODEX -> Icons.Outlined.Terminal to ai.antigem.ui.components.CodexAccent
-        SettingsSection.DSH -> Icons.Outlined.Terminal to ai.antigem.ui.components.DshAccent
-        SettingsSection.LOCAL -> Icons.Outlined.Memory to ai.antigem.ui.components.LocalAccent
-        SettingsSection.TEAMS -> Icons.Outlined.Groups to c.accentIndigo
-        SettingsSection.JARVIS -> Icons.Outlined.RecordVoiceOver to c.accentTeal
-        SettingsSection.WEBVIEW_EXTENSIONS -> Icons.Outlined.Extension to c.accentAlt
-        SettingsSection.SLASH_COMMANDS -> Icons.Outlined.Bolt to c.warning
-        SettingsSection.TERMINAL -> Icons.Outlined.Terminal to c.accentIndigo
-        SettingsSection.NETWORK_INTERCEPTOR -> Icons.Outlined.NetworkCheck to c.accentTeal
-        SettingsSection.BACKUPS -> Icons.Outlined.Backup to c.info
-        SettingsSection.DATA_PROTECTION -> Icons.Outlined.Security to c.success
-        SettingsSection.PROJECT_CHECKPOINTS -> Icons.Outlined.History to c.info
-        SettingsSection.CONNECT_PC -> Icons.Outlined.Computer to c.accentTeal
-        SettingsSection.STEM_RENDERING -> Icons.Outlined.Science to c.accentTeal
-        SettingsSection.DIAGNOSTICS -> Icons.Outlined.Speed to c.success
-        SettingsSection.TERMUX_SUPPORT -> Icons.Outlined.Cable to c.accentIndigo
-        SettingsSection.X11_DESKTOP -> Icons.Outlined.DesktopWindows to c.accentIndigo
-        SettingsSection.UTILITIES -> Icons.Outlined.Handyman to c.accentTeal
-        SettingsSection.GITHUB -> Icons.Outlined.AccountTree to c.accentAlt
-        SettingsSection.REA -> Icons.Outlined.BugReport to c.accentPink
-        SettingsSection.ANDROID_DEV -> Icons.Outlined.Android to c.success
-        SettingsSection.ADB_CONNECT, SettingsSection.ANDROID_AUTOMATION -> Icons.Outlined.PhoneAndroid to c.accentTeal
-        SettingsSection.UPDATES -> Icons.Outlined.SystemUpdateAlt to c.info
-        SettingsSection.TROUBLESHOOT -> Icons.Outlined.HealthAndSafety to c.warning
-        SettingsSection.ABOUT -> Icons.Outlined.Info to c.accentAlt
-        SettingsSection.DONATE -> Icons.Outlined.FavoriteBorder to c.accentPink
-        SettingsSection.DEVELOPER -> Icons.Outlined.DeveloperMode to c.accentIndigo
-        else -> Icons.Outlined.Settings to MaterialTheme.colorScheme.primary
+        SettingsSection.THEMES -> Icons.Rounded.Palette to c.accentPink
+        SettingsSection.LANGUAGE -> Icons.Rounded.Translate to c.accentTeal
+        SettingsSection.APPEARANCE -> Icons.Rounded.Tune to c.accentAlt
+        SettingsSection.PETS -> Icons.Rounded.Pets to c.accentPink
+        SettingsSection.HOME_SCREEN -> Icons.Rounded.Widgets to c.accentTeal
+        SettingsSection.FILE_PICKER -> Icons.Rounded.FolderShared to c.warning
+        SettingsSection.SERVERS -> Icons.Rounded.Dns to c.info
+        SettingsSection.AGENTS -> Icons.Rounded.SmartToy to MaterialTheme.colorScheme.primary
+        SettingsSection.ANTIGRAVITY -> Icons.Rounded.RocketLaunch to ai.antigem.theme.GeminiBlue
+        SettingsSection.CLAUDE -> Icons.Rounded.AutoAwesome to ai.antigem.ui.components.ClaudeAccent
+        SettingsSection.OPENCODE -> Icons.Rounded.Code to ai.antigem.ui.components.OpenCodeAccent
+        SettingsSection.CODEX -> Icons.Rounded.Terminal to ai.antigem.ui.components.CodexAccent
+        SettingsSection.DSH -> Icons.Rounded.Terminal to ai.antigem.ui.components.DshAccent
+        SettingsSection.LOCAL -> Icons.Rounded.Memory to ai.antigem.ui.components.LocalAccent
+        SettingsSection.TEAMS -> Icons.Rounded.Groups to c.accentIndigo
+        SettingsSection.JARVIS -> Icons.Rounded.RecordVoiceOver to c.accentTeal
+        SettingsSection.WEBVIEW_EXTENSIONS -> Icons.Rounded.Extension to c.accentAlt
+        SettingsSection.SLASH_COMMANDS -> Icons.Rounded.Bolt to c.warning
+        SettingsSection.TERMINAL -> Icons.Rounded.Terminal to c.accentIndigo
+        SettingsSection.NETWORK_INTERCEPTOR -> Icons.Rounded.NetworkCheck to c.accentTeal
+        SettingsSection.BACKUPS -> Icons.Rounded.Backup to c.info
+        SettingsSection.DATA_PROTECTION -> Icons.Rounded.Security to c.success
+        SettingsSection.PROJECT_CHECKPOINTS -> Icons.Rounded.History to c.info
+        SettingsSection.CONNECT_PC -> Icons.Rounded.Computer to c.accentTeal
+        SettingsSection.STEM_RENDERING -> Icons.Rounded.Science to c.accentTeal
+        SettingsSection.DIAGNOSTICS -> Icons.Rounded.Speed to c.success
+        SettingsSection.TERMUX_SUPPORT -> Icons.Rounded.Cable to c.accentIndigo
+        SettingsSection.X11_DESKTOP -> Icons.Rounded.DesktopWindows to c.accentIndigo
+        SettingsSection.UTILITIES -> Icons.Rounded.Handyman to c.accentTeal
+        SettingsSection.GITHUB -> Icons.Rounded.AccountTree to c.accentAlt
+        SettingsSection.REA -> Icons.Rounded.BugReport to c.accentPink
+        SettingsSection.ANDROID_DEV -> Icons.Rounded.Android to c.success
+        SettingsSection.ADB_CONNECT, SettingsSection.ANDROID_AUTOMATION -> Icons.Rounded.PhoneAndroid to c.accentTeal
+        SettingsSection.UPDATES -> Icons.Rounded.SystemUpdateAlt to c.info
+        SettingsSection.TROUBLESHOOT -> Icons.Rounded.HealthAndSafety to c.warning
+        SettingsSection.ABOUT -> Icons.Rounded.Info to c.accentAlt
+        SettingsSection.DONATE -> Icons.Rounded.FavoriteBorder to c.accentPink
+        SettingsSection.DEVELOPER -> Icons.Rounded.DeveloperMode to c.accentIndigo
+        else -> Icons.Rounded.Settings to MaterialTheme.colorScheme.primary
     }
 }
 
@@ -206,7 +206,7 @@ fun SettingsSearchPill(onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
+        Icon(Icons.Rounded.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(12.dp))
         Text(L.settings.search.searchSettings, fontSize = 15.sp, color = onSurface.copy(alpha = 0.6f))
     }
@@ -313,7 +313,7 @@ internal fun SettingsSearchScreen(
                     .padding(start = 14.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
+                Icon(Icons.Rounded.Search, null, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f).heightIn(min = 46.dp), contentAlignment = Alignment.CenterStart) {
                     // TalkBack gets "Search settings" as the field's hint (read after what is typed, or alone while it is
@@ -338,7 +338,7 @@ internal fun SettingsSearchScreen(
                 }
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { setQuery(TextFieldValue()); talkBackToField() }) {
-                        Icon(Icons.Outlined.Close, L.settings.search.clearSearch, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
+                        Icon(Icons.Rounded.Close, L.settings.search.clearSearch, tint = onSurface.copy(alpha = 0.6f), modifier = Modifier.size(19.dp))
                     }
                 }
             }
@@ -393,7 +393,7 @@ internal fun SettingsSearchScreen(
                                                 .clickable { SettingsSearchRecents.removeQuery(context, q); recentTick++ },
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Icon(Icons.Outlined.Close, L.settings.search.removeQuery(q), tint = onSurface.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
+                                            Icon(Icons.Rounded.Close, L.settings.search.removeQuery(q), tint = onSurface.copy(alpha = 0.5f), modifier = Modifier.size(14.dp))
                                         }
                                     }
                                 }

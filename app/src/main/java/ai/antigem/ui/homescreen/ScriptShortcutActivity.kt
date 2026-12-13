@@ -25,9 +25,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -114,7 +114,7 @@ class ScriptShortcutActivity : SafeComponentActivity() {
                         HomeScripts.refresh(ctx)
                         reading = false
                     }
-                }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
             }
             Spacer(Modifier.height(12.dp))
             when {
@@ -134,7 +134,7 @@ class ScriptShortcutActivity : SafeComponentActivity() {
                     ) {
                         Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                if (s.background) Icons.Outlined.Schedule else Icons.Outlined.Terminal, null,
+                                if (s.background) Icons.Rounded.Schedule else Icons.Rounded.Terminal, null,
                                 tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp)
                             )
                             Spacer(Modifier.width(12.dp))

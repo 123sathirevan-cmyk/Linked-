@@ -17,8 +17,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
@@ -80,7 +80,7 @@ fun TeamsSettingsContent(vm: ChatViewModel, modifier: Modifier = Modifier, onOpe
             onOpenTeams?.let { open ->
                 Card(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).clickable(onClick = open)) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.Groups, contentDescription = null,
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Groups, contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
@@ -88,7 +88,7 @@ fun TeamsSettingsContent(vm: ChatViewModel, modifier: Modifier = Modifier, onOpe
                             Text(L.teams.settings.addMembersAndTeamsSeeTheir, style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                             contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

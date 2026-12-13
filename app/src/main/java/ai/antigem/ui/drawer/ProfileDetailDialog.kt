@@ -9,14 +9,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Email
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Token
-import androidx.compose.material.icons.outlined.VerifiedUser
-import androidx.compose.material.icons.outlined.WorkspacePremium
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Token
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -109,7 +109,7 @@ fun ProfileDetailDialog(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Close,
+                            imageVector = Icons.Rounded.Close,
                             contentDescription = L.common.close,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                         )
@@ -199,7 +199,7 @@ fun ProfileDetailDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.WorkspacePremium,
+                                imageVector = Icons.Rounded.WorkspacePremium,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(16.dp)
@@ -244,7 +244,7 @@ fun ProfileDetailDialog(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Token,
+                                            imageVector = Icons.Rounded.Token,
                                             contentDescription = null,
                                             tint = QuotaGreen,
                                             modifier = Modifier.size(14.dp)
@@ -279,7 +279,7 @@ fun ProfileDetailDialog(
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Speed,
+                                            imageVector = Icons.Rounded.Speed,
                                             contentDescription = null,
                                             tint = ClaudeTerracotta,
                                             modifier = Modifier.size(14.dp)
@@ -317,7 +317,7 @@ fun ProfileDetailDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Email,
+                            imageVector = Icons.Rounded.Email,
                             contentDescription = L.drawer.profileDetail.email,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                             modifier = Modifier.size(18.dp)
@@ -349,7 +349,7 @@ fun ProfileDetailDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.VerifiedUser,
+                        imageVector = Icons.Rounded.VerifiedUser,
                         contentDescription = L.drawer.profileDetail.status,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(18.dp)
@@ -387,7 +387,7 @@ fun ProfileDetailDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
                             contentDescription = L.drawer.profileDetail.upgrade,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(18.dp)
@@ -423,7 +423,7 @@ fun ProfileDetailDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.Logout,
+                        imageVector = Icons.AutoMirrored.Rounded.Logout,
                         contentDescription = L.drawer.profileDetail.signOut,
                         modifier = Modifier.size(18.dp)
                     )

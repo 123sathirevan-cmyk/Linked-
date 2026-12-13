@@ -45,13 +45,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.outlined.GppBad
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.VerifiedUser
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.rounded.GppBad
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -384,7 +384,7 @@ fun SecurityReviewFlow(
                             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f))
                     )
                     Spacer(Modifier.height(16.dp))
-                    Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = QuotaRed, modifier = Modifier.size(30.dp))
+                    Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = QuotaRed, modifier = Modifier.size(30.dp))
                     Spacer(Modifier.height(10.dp))
                     Text(
                         text = L.onboarding.securityReview.skipConfirmTitle,
@@ -464,7 +464,7 @@ private fun SecurityIntroContent(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Shield,
+                    imageVector = Icons.Rounded.Shield,
                     contentDescription = null,
                     tint = accent,
                     modifier = Modifier.size(42.dp)
@@ -772,7 +772,7 @@ private fun SecurityResultContent(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = if (passed) Icons.Outlined.VerifiedUser else Icons.Outlined.GppBad,
+                    imageVector = if (passed) Icons.Rounded.VerifiedUser else Icons.Rounded.GppBad,
                     contentDescription = null,
                     tint = accent,
                     modifier = Modifier.size(44.dp)
@@ -864,7 +864,7 @@ private fun SecurityResultContent(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.MenuBook,
+                        imageVector = Icons.AutoMirrored.Rounded.MenuBook,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
@@ -884,7 +884,7 @@ private fun SecurityResultContent(
                         .heightIn(min = 52.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.MenuBook,
+                        imageVector = Icons.AutoMirrored.Rounded.MenuBook,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -906,7 +906,7 @@ private fun SecurityResultContent(
                         .heightIn(min = 48.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Refresh,
+                        imageVector = Icons.Rounded.Refresh,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )

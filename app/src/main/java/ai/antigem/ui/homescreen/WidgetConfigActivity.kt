@@ -31,8 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.RemoveCircleOutline
+import androidx.compose.material.icons.rounded.AddCircleOutline
+import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -239,7 +239,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
                         IconButton(onClick = { if (i > 0) { chosen.removeAt(i); chosen.add(i - 1, a) } }, enabled = i > 0) { Icon(Icons.Default.KeyboardArrowUp, L.homescreen.widgetConfigActivity.moveUp) }
                         IconButton(onClick = { if (i < chosen.size - 1) { chosen.removeAt(i); chosen.add(i + 1, a) } }, enabled = i < chosen.size - 1) { Icon(Icons.Default.KeyboardArrowDown, L.homescreen.widgetConfigActivity.moveDown) }
                         IconButton(onClick = { if (chosen.size > 1) chosen.remove(a) }, enabled = chosen.size > 1) {
-                            Icon(Icons.Outlined.RemoveCircleOutline, L.common.remove, tint = MaterialTheme.colorScheme.error)
+                            Icon(Icons.Rounded.RemoveCircleOutline, L.common.remove, tint = MaterialTheme.colorScheme.error)
                         }
                     }
                 }
@@ -247,7 +247,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
                 if (rest.isNotEmpty()) item { SectionLabel(L.common.add) }
                 items(rest, key = { "off_" + it.id }) { a ->
                     ActionRow(a, onClick = { chosen.add(a) }) {
-                        IconButton(onClick = { chosen.add(a) }) { Icon(Icons.Outlined.AddCircleOutline, L.common.add, tint = MaterialTheme.colorScheme.primary) }
+                        IconButton(onClick = { chosen.add(a) }) { Icon(Icons.Rounded.AddCircleOutline, L.common.add, tint = MaterialTheme.colorScheme.primary) }
                     }
                 }
             }

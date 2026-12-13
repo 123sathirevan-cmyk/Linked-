@@ -23,11 +23,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Login
-import androidx.compose.material.icons.automirrored.outlined.Logout
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.SwitchAccount
+import androidx.compose.material.icons.automirrored.rounded.Login
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SwitchAccount
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -108,7 +108,7 @@ private fun AccountAvatar(
         when {
             !entry.isReady -> Box(ring.background(accent.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
                 if (entry.isSignedOut) {
-                    Icon(Icons.AutoMirrored.Outlined.Login, null, tint = accent, modifier = Modifier.size(size * 0.5f))
+                    Icon(Icons.AutoMirrored.Rounded.Login, null, tint = accent, modifier = Modifier.size(size * 0.5f))
                 } else {
                     AgentMark(agent, size = size)
                 }
@@ -253,7 +253,7 @@ fun AccountsDialog(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(L.agents.accountsUi.accounts, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)) {
-                        Icon(Icons.Outlined.Close, L.common.close, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        Icon(Icons.Rounded.Close, L.common.close, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                     }
                 }
                 Spacer(Modifier.height(14.dp))
@@ -271,7 +271,7 @@ fun AccountsDialog(
                     ) {
                         when {
                             entry.isReady -> {
-                                SectionButton(L.common.signOut, Icons.AutoMirrored.Outlined.Logout, danger = true) {
+                                SectionButton(L.common.signOut, Icons.AutoMirrored.Rounded.Logout, danger = true) {
                                     confirmSignOut = AgentKind.AGY
                                 }
                             }
@@ -286,11 +286,11 @@ fun AccountsDialog(
                                 }
                             }
                         }
-                        SectionButton(L.common.settings, Icons.Outlined.Settings) {
+                        SectionButton(L.common.settings, Icons.Rounded.Settings) {
                             onAgySettings()
                             onDismiss()
                         }
-                        SectionButton(L.agents.agyAccountsUi.switch, Icons.Outlined.SwitchAccount) {
+                        SectionButton(L.agents.agyAccountsUi.switch, Icons.Rounded.SwitchAccount) {
                             showAgyAccounts = true
                         }
                     }
@@ -311,7 +311,7 @@ fun AccountsDialog(
                         ) else listOfNotNull(claudeStatus?.version?.substringBefore(" ")?.let { "CLI $it" })
                     ) {
                         if (entry.isReady) {
-                            SectionButton(L.common.signOut, Icons.AutoMirrored.Outlined.Logout, danger = true) { confirmSignOut = AgentKind.CLAUDE }
+                            SectionButton(L.common.signOut, Icons.AutoMirrored.Rounded.Logout, danger = true) { confirmSignOut = AgentKind.CLAUDE }
                         } else {
                             entry.action?.let {
                                 SectionButton(it.label, primary = AgentKind.CLAUDE.accent()) {
@@ -320,7 +320,7 @@ fun AccountsDialog(
                                 }
                             }
                         }
-                        SectionButton(L.common.settings, Icons.Outlined.Settings) {
+                        SectionButton(L.common.settings, Icons.Rounded.Settings) {
                             onClaudeSettings()
                             onDismiss()
                         }
@@ -399,7 +399,7 @@ private fun CodexAccountSection(
         facts = facts
     ) {
         if (entry.isReady) {
-            SectionButton(L.common.signOut, Icons.AutoMirrored.Outlined.Logout, danger = true) { onSignOut() }
+            SectionButton(L.common.signOut, Icons.AutoMirrored.Rounded.Logout, danger = true) { onSignOut() }
         } else {
             entry.action?.let {
                 SectionButton(it.label, primary = AgentKind.CODEX.accent()) {
@@ -408,7 +408,7 @@ private fun CodexAccountSection(
                 }
             }
         }
-        SectionButton(L.common.settings, Icons.Outlined.Settings) {
+        SectionButton(L.common.settings, Icons.Rounded.Settings) {
             onSettings()
             onDismiss()
         }
@@ -430,7 +430,7 @@ private fun DshAccountSection(entry: AgentStatusEntry, facts: List<String>, onSe
                 onDismiss()
             }
         }
-        SectionButton(L.common.settings, Icons.Outlined.Settings) {
+        SectionButton(L.common.settings, Icons.Rounded.Settings) {
             onSettings()
             onDismiss()
         }
@@ -452,7 +452,7 @@ private fun OpenCodeAccountSection(entry: AgentStatusEntry, facts: List<String>,
                 onDismiss()
             }
         }
-        SectionButton(L.common.settings, Icons.Outlined.Settings) {
+        SectionButton(L.common.settings, Icons.Rounded.Settings) {
             onSettings()
             onDismiss()
         }

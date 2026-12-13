@@ -66,15 +66,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.SmartToy
-import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SmartToy
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -156,7 +156,7 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
                 modifier = Modifier.semantics { contentDescription = "${L.common.language}: $currentLabel" }.staggerIn(6)
             ) {
                 Row(Modifier.padding(start = 12.dp, end = 8.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Translate, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.Translate, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(currentLabel, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = AppColors.onBackground, maxLines = 1)
                     Icon(Icons.Default.ExpandMore, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
@@ -190,18 +190,18 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
             )
             Spacer(Modifier.height(24.dp))
             SetupCard(Modifier.staggerIn(2)) {
-                FeatureRow(Icons.Outlined.SmartToy, L.onboarding.steps.featureAgentsTitle, L.onboarding.steps.featureAgentsText)
+                FeatureRow(Icons.Rounded.SmartToy, L.onboarding.steps.featureAgentsTitle, L.onboarding.steps.featureAgentsText)
                 Spacer(Modifier.height(14.dp))
-                FeatureRow(Icons.Outlined.Terminal, L.onboarding.steps.featureLinuxTitle, L.onboarding.steps.featureLinuxText)
+                FeatureRow(Icons.Rounded.Terminal, L.onboarding.steps.featureLinuxTitle, L.onboarding.steps.featureLinuxText)
                 Spacer(Modifier.height(14.dp))
-                FeatureRow(Icons.Outlined.Tune, L.onboarding.steps.featureChoiceTitle, L.onboarding.steps.featureChoiceText)
+                FeatureRow(Icons.Rounded.Tune, L.onboarding.steps.featureChoiceTitle, L.onboarding.steps.featureChoiceText)
             }
             AnimatedVisibility(visible = suggestion != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                 val pack = suggestion
                 if (pack != null) {
                     SetupCard(Modifier.padding(top = 12.dp), tint = MaterialTheme.colorScheme.primary) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            RowIcon(Icons.Outlined.Translate)
+                            RowIcon(Icons.Rounded.Translate)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(L.onboarding.steps.languageSuggest(pack.label), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
@@ -220,7 +220,7 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
             if (updateInfo != null) {
                 SetupCard(Modifier.padding(top = 12.dp).staggerIn(3), tint = AppColors.info) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        RowIcon(Icons.Outlined.SystemUpdate, AppColors.info)
+                        RowIcon(Icons.Rounded.SystemUpdate, AppColors.info)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(L.onboarding.steps.updateAvailable(updateInfo.versionName), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
@@ -289,7 +289,7 @@ private fun FeatureRow(icon: ImageVector, title: String, text: String) {
 internal fun PermissionsStep(onNext: () -> Unit) {
     val state = rememberAppPermissionsState()
     SetupPage(
-        icon = Icons.Outlined.NotificationsActive,
+        icon = Icons.Rounded.NotificationsActive,
         title = L.onboarding.steps.permsTitle,
         subtitle = L.onboarding.steps.permsSubtitle,
         bottom = {
@@ -297,7 +297,7 @@ internal fun PermissionsStep(onNext: () -> Unit) {
             SetupPrimaryButton(
                 text = if (state.notification) L.common.continueText else L.onboarding.steps.allowNotifications,
                 onClick = { if (state.notification) onNext() else state.requestNotification() },
-                icon = if (state.notification) Icons.AutoMirrored.Filled.ArrowForward else Icons.Outlined.NotificationsActive
+                icon = if (state.notification) Icons.AutoMirrored.Filled.ArrowForward else Icons.Rounded.NotificationsActive
             )
         }
     ) {
@@ -371,7 +371,7 @@ internal fun LookStep(
     onNext: () -> Unit
 ) {
     SetupPage(
-        icon = Icons.Outlined.Palette,
+        icon = Icons.Rounded.Palette,
         title = L.onboarding.steps.lookTitle,
         subtitle = L.onboarding.steps.lookSubtitle,
         bottom = { SetupPrimaryButton(L.common.continueText, onNext, icon = Icons.AutoMirrored.Filled.ArrowForward) }
@@ -454,7 +454,7 @@ internal fun LookStep(
                 subtitle = L.onboarding.terminalLauncherOnboarding.placesADedicatedIconInYour,
                 checked = terminalIcon,
                 onChange = { onTerminal(it, terminalStyle) },
-                leading = { RowIcon(Icons.Outlined.Terminal) }
+                leading = { RowIcon(Icons.Rounded.Terminal) }
             )
             AnimatedVisibility(visible = terminalIcon, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -640,7 +640,7 @@ private fun ThemeTile(t: AppTheme, selected: Boolean, onClick: () -> Unit) {
 internal fun SafetyDoneStep(result: FirstSetup.Safety, onNext: () -> Unit, onRetake: () -> Unit) {
     val passed = result == FirstSetup.Safety.PASSED
     SetupPage(
-        icon = if (passed) Icons.Outlined.VerifiedUser else Icons.Outlined.Shield,
+        icon = if (passed) Icons.Rounded.VerifiedUser else Icons.Rounded.Shield,
         tint = if (passed) AppColors.success else AppColors.warning,
         title = if (passed) L.onboarding.securityReview.passedTitle else L.onboarding.steps.safetySkippedTitle,
         subtitle = L.onboarding.steps.safetyDoneText,

@@ -39,9 +39,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -749,7 +749,7 @@ fun DshPluginsPage(backend: ai.antigem.data.agent.dsh.DshChatBackend) {
                     fontSize = 12.sp, color = muted, modifier = Modifier.weight(1f)
                 )
                 IconButton(onClick = { scope.launch { reload() } }, enabled = !loading) {
-                    Icon(Icons.Outlined.Refresh, L.common.refresh)
+                    Icon(Icons.Rounded.Refresh, L.common.refresh)
                 }
             }
         }
@@ -1122,7 +1122,7 @@ private fun DpBundleCard(
                 if (facts.isNotEmpty()) DpHint(facts.joinToString(" · "), maxLines = 2)
             }
             if (b.rows.isNotEmpty()) IconButton(onClick = onOpen) {
-                Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (open) L.common.collapse else L.common.expand)
+                Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, if (open) L.common.collapse else L.common.expand)
             }
             when {
                 op != null -> DpProgress(op)

@@ -23,10 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -209,7 +209,7 @@ fun AppPermissionsCard(state: AppPermissionsState, modifier: Modifier = Modifier
     ) {
         Column {
             PermissionRow(
-                icon = Icons.Outlined.NotificationsActive,
+                icon = Icons.Rounded.NotificationsActive,
                 accent = ClaudeTerracotta,
                 title = L.components.appPermissions.notifications,
                 subtitle = L.components.appPermissions.keepsTheBackgroundServiceRunningAnd,
@@ -222,7 +222,7 @@ fun AppPermissionsCard(state: AppPermissionsState, modifier: Modifier = Modifier
                 color = AppColors.border.copy(alpha = if (isDark) 0.25f else 0.6f)
             )
             PermissionRow(
-                icon = Icons.Outlined.Folder,
+                icon = Icons.Rounded.Folder,
                 accent = GeminiBlue,
                 title = L.common.files,
                 subtitle = L.components.appPermissions.openProjectsAndFilesOnYour,
@@ -235,7 +235,7 @@ fun AppPermissionsCard(state: AppPermissionsState, modifier: Modifier = Modifier
                 color = AppColors.border.copy(alpha = if (isDark) 0.25f else 0.6f)
             )
             PermissionRow(
-                icon = Icons.Outlined.Mic,
+                icon = Icons.Rounded.Mic,
                 accent = GeminiPurple,
                 title = L.components.appPermissions.microphone,
                 subtitle = L.components.appPermissions.dictateMessagesAndVoiceNotes,
@@ -300,7 +300,7 @@ fun AppPermissionsDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Shield,
+                        imageVector = Icons.Rounded.Shield,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(34.dp)

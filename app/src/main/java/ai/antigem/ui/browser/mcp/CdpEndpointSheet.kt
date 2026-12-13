@@ -19,7 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -157,7 +157,7 @@ private fun CopyRow(text: String, secret: Boolean = true) {
                 modifier = Modifier.weight(1f).padding(vertical = 8.dp)
             )
             IconButton(onClick = { SafeClipboard.copy(context, "Text", text, sensitive = secret) }) {
-                Icon(Icons.Outlined.ContentCopy, L.common.copy, Modifier.size(18.dp))
+                Icon(Icons.Rounded.ContentCopy, L.common.copy, Modifier.size(18.dp))
             }
         }
     }

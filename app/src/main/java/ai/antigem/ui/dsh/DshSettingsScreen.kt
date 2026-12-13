@@ -15,14 +15,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.Hub
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Psychology
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.Hub
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -98,19 +98,19 @@ fun DshSettingsGroup(backend: DshChatBackend, cardBg: Color, onOpen: (DshSetting
         cardBg = cardBg,
         groups = listOf(
             listOf(
-                row(DshSettingsPage.SERVER, Icons.Outlined.Dns,
+                row(DshSettingsPage.SERVER, Icons.Rounded.Dns,
                     if (state == DshState.READY) listOfNotNull(status?.version?.ifBlank { null }, if (status?.running == true) L.dsh.settings.stateRunning else null).joinToString(" · ").ifBlank { state.label }
                     else state.label,
                     if (state == DshState.READY) DshAccent else MaterialTheme.colorScheme.error),
-                row(DshSettingsPage.PROVIDERS, Icons.Outlined.Cloud, if (keys > 0) "$keys set up" else L.dsh.settings.noKeyYet,
+                row(DshSettingsPage.PROVIDERS, Icons.Rounded.Cloud, if (keys > 0) "$keys set up" else L.dsh.settings.noKeyYet,
                     if (keys > 0) null else ai.antigem.theme.AppColors.warning)
             ),
             listOf(
-                row(DshSettingsPage.MCP, Icons.Outlined.Hub, c?.mcp?.count { !it.disabled }?.takeIf { it > 0 }?.let { "$it on" }),
-                row(DshSettingsPage.PLUGINS, Icons.Outlined.Extension),
-                row(DshSettingsPage.SKILLS, Icons.Outlined.Psychology),
-                row(DshSettingsPage.BROWSER, Icons.Outlined.Language, if (c?.web == true) L.dsh.settings.on else L.common.off),
-                row(DshSettingsPage.PERMISSIONS, Icons.Outlined.WarningAmber, ai.antigem.ui.dsh.dshApprovalLabel(approvals.default),
+                row(DshSettingsPage.MCP, Icons.Rounded.Hub, c?.mcp?.count { !it.disabled }?.takeIf { it > 0 }?.let { "$it on" }),
+                row(DshSettingsPage.PLUGINS, Icons.Rounded.Extension),
+                row(DshSettingsPage.SKILLS, Icons.Rounded.Psychology),
+                row(DshSettingsPage.BROWSER, Icons.Rounded.Language, if (c?.web == true) L.dsh.settings.on else L.common.off),
+                row(DshSettingsPage.PERMISSIONS, Icons.Rounded.WarningAmber, ai.antigem.ui.dsh.dshApprovalLabel(approvals.default),
                     if (approvals.default == ai.antigem.data.agent.dsh.DshApprovals.FULL) ai.antigem.theme.AppColors.warning else null)
             )
         )
@@ -207,7 +207,7 @@ private fun DshServerPage(backend: DshChatBackend) {
                     )
                 }
                 if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.dsh.settings.refresh) }
+                else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Rounded.Refresh, L.dsh.settings.refresh) }
             }
             st?.custom_bin?.takeIf { it.isNotBlank() }?.let {
                 Spacer(Modifier.height(4.dp))

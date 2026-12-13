@@ -14,7 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -40,17 +40,17 @@ import org.json.JSONObject
 internal data class RuleType(val id: String, val label: String, val hint: String, val icon: ImageVector)
 
 internal fun ruleTypes() = listOf(
-    RuleType("rewrite", L.netcap.ui.rtRewrite, L.netcap.ui.rtRewriteHint, Icons.Outlined.AutoFixHigh),
-    RuleType("mock", L.netcap.ui.rtMock, L.netcap.ui.rtMockHint, Icons.Outlined.TheaterComedy),
-    RuleType("map_local", L.netcap.ui.rtMapLocal, L.netcap.ui.rtMapLocalHint, Icons.Outlined.DriveFileMove),
-    RuleType("map_remote", L.netcap.ui.rtMapRemote, L.netcap.ui.rtMapRemoteHint, Icons.Outlined.AltRoute),
-    RuleType("block", L.netcap.ui.rtBlock, L.netcap.ui.rtBlockHint, Icons.Outlined.Block),
-    RuleType("delay", L.netcap.ui.rtDelay, L.netcap.ui.rtDelayHint, Icons.Outlined.Speed),
-    RuleType("breakpoint", L.netcap.ui.rtBreakpoint, L.netcap.ui.rtBreakpointHint, Icons.Outlined.PauseCircle),
-    RuleType("tag", L.netcap.ui.rtTag, L.netcap.ui.rtTagHint, Icons.Outlined.Sell),
-    RuleType("set_var", L.netcap.ui.rtSetVar, L.netcap.ui.rtSetVarHint, Icons.Outlined.DataObject),
-    RuleType("passthrough", L.netcap.ui.rtPassthrough, L.netcap.ui.rtPassthroughHint, Icons.Outlined.LockOpen),
-    RuleType("ignore", L.netcap.ui.rtIgnore, L.netcap.ui.rtIgnoreHint, Icons.Outlined.VisibilityOff),
+    RuleType("rewrite", L.netcap.ui.rtRewrite, L.netcap.ui.rtRewriteHint, Icons.Rounded.AutoFixHigh),
+    RuleType("mock", L.netcap.ui.rtMock, L.netcap.ui.rtMockHint, Icons.Rounded.TheaterComedy),
+    RuleType("map_local", L.netcap.ui.rtMapLocal, L.netcap.ui.rtMapLocalHint, Icons.Rounded.DriveFileMove),
+    RuleType("map_remote", L.netcap.ui.rtMapRemote, L.netcap.ui.rtMapRemoteHint, Icons.Rounded.AltRoute),
+    RuleType("block", L.netcap.ui.rtBlock, L.netcap.ui.rtBlockHint, Icons.Rounded.Block),
+    RuleType("delay", L.netcap.ui.rtDelay, L.netcap.ui.rtDelayHint, Icons.Rounded.Speed),
+    RuleType("breakpoint", L.netcap.ui.rtBreakpoint, L.netcap.ui.rtBreakpointHint, Icons.Rounded.PauseCircle),
+    RuleType("tag", L.netcap.ui.rtTag, L.netcap.ui.rtTagHint, Icons.Rounded.Sell),
+    RuleType("set_var", L.netcap.ui.rtSetVar, L.netcap.ui.rtSetVarHint, Icons.Rounded.DataObject),
+    RuleType("passthrough", L.netcap.ui.rtPassthrough, L.netcap.ui.rtPassthroughHint, Icons.Rounded.LockOpen),
+    RuleType("ignore", L.netcap.ui.rtIgnore, L.netcap.ui.rtIgnoreHint, Icons.Rounded.VisibilityOff),
 )
 
 /** All rules (made here, by an agent, or by a file in the rules folder) and the variables. */
@@ -76,7 +76,7 @@ internal fun RulesTab() {
         if (list == null) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }; return@Box }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp, 6.dp, 12.dp, LIST_BOTTOM), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item { NewRowButton(L.netcap.ui.newRule) { pickType = true } }
-            if (list.isEmpty()) item { EmptyState(Icons.Outlined.Rule, L.netcap.ui.noRules, L.netcap.ui.noRulesHint) }
+            if (list.isEmpty()) item { EmptyState(Icons.Rounded.Rule, L.netcap.ui.noRules, L.netcap.ui.noRulesHint) }
             items(list, key = { it.id }) { r -> RuleRow(r) { on -> rules = rules?.map { x -> if (x.id == r.id) x.copy(enabled = on) else x } } }
             item {
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -152,7 +152,7 @@ internal fun RuleRow(r: NetRule, onToggled: (Boolean) -> Unit) {
             .clickable { host.navigate(NetDest.RuleEdit(JSONObject(r.raw.toString()))) }.padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(type?.icon ?: Icons.Outlined.Rule, null, tint = if (r.enabled) AppColors.primary else AppColors.textSecondary, modifier = Modifier.size(20.dp))
+        Icon(type?.icon ?: Icons.Rounded.Rule, null, tint = if (r.enabled) AppColors.primary else AppColors.textSecondary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(r.name.ifEmpty { type?.label ?: r.type }, color = AppColors.onBackground, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -310,7 +310,7 @@ internal fun RuleEditScreen(rule: JSONObject) {
 
     Column(Modifier.fillMaxSize()) {
         NetTopBar(if (id.isEmpty()) L.netcap.ui.newRule else L.netcap.ui.editRule, subtitle = id.ifEmpty { null }, onBack = host.back) {
-            if (id.isNotEmpty()) IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+            if (id.isNotEmpty()) IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Rounded.Delete, L.common.delete, tint = AppColors.danger) }
             Button(enabled = !saving, onClick = {
                 saving = true
                 scope.launch {
@@ -411,7 +411,7 @@ internal fun RuleEditScreen(rule: JSONObject) {
                         host.navigate(NetDest.Text(L.netcap.ui.testRule, r.optString("text")))
                     }
                 }
-            }) { Icon(Icons.Outlined.Science, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.testRule) }
+            }) { Icon(Icons.Rounded.Science, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.ui.testRule) }
             Spacer(Modifier.height(30.dp))
         }
     }

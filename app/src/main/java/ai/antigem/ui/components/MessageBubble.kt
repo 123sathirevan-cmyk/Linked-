@@ -21,17 +21,17 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.ArrowUpward
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.DataObject
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DataObject
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -55,7 +55,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
+import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import coil.compose.AsyncImage
@@ -215,7 +215,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = Icons.Rounded.ContentCopy,
                                 contentDescription = L.common.copy,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                                 modifier = Modifier.size(15.dp)
@@ -233,7 +233,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Edit,
+                                imageVector = Icons.Rounded.Edit,
                                 contentDescription = L.components.messageBubble.editPrompt,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(15.dp)
@@ -251,7 +251,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Refresh,
+                                imageVector = Icons.Rounded.Refresh,
                                 contentDescription = L.components.messageBubble.retryPrompt,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                                 modifier = Modifier.size(16.dp)
@@ -269,7 +269,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.DataObject,
+                                    imageVector = Icons.Rounded.DataObject,
                                     contentDescription = L.components.messageBubble.viewRawRequestPayload,
                                     tint = ai.antigem.theme.AppColors.accentTeal,
                                     modifier = Modifier.size(16.dp)
@@ -331,7 +331,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.ContentCopy,
+                                    imageVector = Icons.Rounded.ContentCopy,
                                     contentDescription = L.components.messageBubble.copyMessage,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(15.dp)
@@ -352,7 +352,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Refresh,
+                                    imageVector = Icons.Rounded.Refresh,
                                     contentDescription = L.components.messageBubble.regenerateResponse,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(16.dp)
@@ -367,7 +367,7 @@ fun MessageBubble(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.DataObject,
+                                        imageVector = Icons.Rounded.DataObject,
                                         contentDescription = L.components.messageBubble.viewRawRequestPayload,
                                         tint = ai.antigem.theme.AppColors.accentTeal,
                                         modifier = Modifier.size(16.dp)
@@ -382,7 +382,7 @@ fun MessageBubble(
                                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Layers,
+                                        imageVector = Icons.Rounded.Layers,
                                         contentDescription = L.components.a11y.viewArtifacts(artifactsCount),
                                         tint = ClaudeTerracotta,
                                         modifier = Modifier.size(16.dp)
@@ -643,7 +643,7 @@ fun UserMessageBubble(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.History,
+                    imageVector = Icons.Rounded.History,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                     modifier = Modifier.size(12.dp)
@@ -677,7 +677,7 @@ fun UserMessageBubble(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.ContentCopy,
+                        imageVector = Icons.Rounded.ContentCopy,
                         contentDescription = L.common.copy,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                         modifier = Modifier.size(15.dp)
@@ -694,7 +694,7 @@ fun UserMessageBubble(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Visibility,
+                        imageVector = Icons.Rounded.Visibility,
                         contentDescription = L.components.messageBubble.viewFullPrompt,
                         // coloured when AntiGem added context to this prompt
                         tint = if (contextBlocks > 0) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
@@ -727,7 +727,7 @@ fun UserMessageBubble(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Edit,
+                        imageVector = Icons.Rounded.Edit,
                         contentDescription = L.components.messageBubble.undoAndEditPrompt,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(15.dp)
@@ -745,7 +745,7 @@ fun UserMessageBubble(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.History,
+                            imageVector = Icons.Rounded.History,
                             contentDescription = L.components.messageBubble.restoreToBeforeThisMessage,
                             tint = ai.antigem.theme.AppColors.info,
                             modifier = Modifier.size(16.dp)
@@ -764,7 +764,7 @@ fun UserMessageBubble(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.DataObject,
+                            imageVector = Icons.Rounded.DataObject,
                             contentDescription = L.components.messageBubble.viewRawRequestPayload,
                             tint = ai.antigem.theme.AppColors.accentTeal,
                             modifier = Modifier.size(16.dp)
@@ -820,7 +820,7 @@ fun AssistantMessageFooter(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.ContentCopy,
+                    imageVector = Icons.Rounded.ContentCopy,
                     contentDescription = L.components.messageBubble.copyMessage,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                     modifier = Modifier.size(15.dp)
@@ -843,7 +843,7 @@ fun AssistantMessageFooter(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Refresh,
+                    imageVector = Icons.Rounded.Refresh,
                     contentDescription = L.components.messageBubble.regenerateResponse,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                     modifier = Modifier.size(16.dp)
@@ -877,7 +877,7 @@ fun AssistantMessageFooter(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.DataObject,
+                        imageVector = Icons.Rounded.DataObject,
                         contentDescription = L.components.messageBubble.viewRawRequestPayload,
                         tint = ai.antigem.theme.AppColors.accentTeal,
                         modifier = Modifier.size(16.dp)
@@ -892,7 +892,7 @@ fun AssistantMessageFooter(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Layers,
+                        imageVector = Icons.Rounded.Layers,
                         contentDescription = L.components.a11y.viewArtifacts(artifactsCount),
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(16.dp)
@@ -1035,13 +1035,13 @@ fun TokenUsageTelemetryPill(
         ) {
             TokenUsageMetric(
                 value = formatCompactTokens(usage.promptTokens),
-                icon = Icons.Outlined.ArrowDownward,
+                icon = Icons.Rounded.ArrowDownward,
                 iconTint = lerp(metadataColor, AppColors.info, 0.22f),
                 color = valueColor
             )
             TokenUsageMetric(
                 value = formatCompactTokens(usage.outputTokens),
-                icon = Icons.Outlined.ArrowUpward,
+                icon = Icons.Rounded.ArrowUpward,
                 iconTint = lerp(metadataColor, AppColors.success, 0.22f),
                 color = valueColor
             )
@@ -1051,7 +1051,7 @@ fun TokenUsageTelemetryPill(
                 }
                 TokenUsageMetric(
                     value = "$cacheCount ($cachePct%)",
-                    icon = Icons.Outlined.Storage,
+                    icon = Icons.Rounded.Storage,
                     iconTint = lerp(metadataColor, AppColors.warning, 0.22f),
                     color = valueColor,
                     fontWeight = FontWeight.Bold
@@ -1060,7 +1060,7 @@ fun TokenUsageTelemetryPill(
             if (usage.durationMs > 0) {
                 TokenUsageMetric(
                     value = formatDuration(usage.durationMs),
-                    icon = Icons.Outlined.Schedule,
+                    icon = Icons.Rounded.Schedule,
                     iconTint = metadataColor,
                     color = metadataColor,
                     fontWeight = FontWeight.Normal
@@ -1489,7 +1489,7 @@ private fun UserMessageDocumentItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Outlined.InsertDriveFile,
+                imageVector = Icons.AutoMirrored.Rounded.InsertDriveFile,
                 contentDescription = null,
                 tint = ClaudeTerracotta,
                 modifier = Modifier.size(24.dp)

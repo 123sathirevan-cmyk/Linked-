@@ -10,7 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -69,9 +69,9 @@ private fun lastUsedText(pc: PairedPc): String {
 }
 
 private fun osIcon(os: String) = when (os) {
-    "darwin" -> Icons.Outlined.LaptopMac
-    "win32" -> Icons.Outlined.DesktopWindows
-    else -> Icons.Outlined.Computer
+    "darwin" -> Icons.Rounded.LaptopMac
+    "win32" -> Icons.Rounded.DesktopWindows
+    else -> Icons.Rounded.Computer
 }
 
 /** Asks before switching (the app reopens) and switches. */
@@ -83,7 +83,7 @@ private fun SwitchConfirm(target: PairedPc?, onDismiss: () -> Unit) {
     val back = PcConnect.ownModeLabel()
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(if (target != null) osIcon(target.os) else Icons.Outlined.PhoneAndroid, null, tint = PcAccent) },
+        icon = { Icon(if (target != null) osIcon(target.os) else Icons.Rounded.PhoneAndroid, null, tint = PcAccent) },
         title = { Text(if (target != null) "Use ${target.name}?" else "$back?", fontWeight = FontWeight.Bold, fontSize = 17.sp) },
         text = {
             Text(
@@ -138,7 +138,7 @@ fun ConnectPcScreen(cardBg: Color, cardBorder: BorderStroke) {
                 ).toggleRowSemantics(enabled, onToggleEnabled)
             ) {
                 Box(Modifier.size(38.dp).background(PcAccent.copy(alpha = 0.14f), RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Computer, null, tint = PcAccent, modifier = Modifier.size(22.dp))
+                    Icon(Icons.Rounded.Computer, null, tint = PcAccent, modifier = Modifier.size(22.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
@@ -189,7 +189,7 @@ fun ConnectPcScreen(cardBg: Color, cardBorder: BorderStroke) {
                     onClick = { showAdd = true },
                     modifier = Modifier.searchableSetting(SettingsSection.CONNECT_PC, L.pc.connectPc.addAPc, keywords = "pair new computer code").fillMaxWidth()
                 ) {
-                    Icon(Icons.Outlined.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.pc.connectPc.addAPc)
+                    Icon(Icons.Rounded.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.pc.connectPc.addAPc)
                 }
             }
 
@@ -238,7 +238,7 @@ fun ConnectPcScreen(cardBg: Color, cardBorder: BorderStroke) {
         val inUse = pc.id == active?.id
         AlertDialog(
             onDismissRequest = { removing = null },
-            icon = { Icon(Icons.Outlined.DeleteOutline, null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(Icons.Rounded.DeleteOutline, null, tint = MaterialTheme.colorScheme.error) },
             title = { Text("Remove ${pc.name}?", fontWeight = FontWeight.Bold, fontSize = 17.sp) },
             text = {
                 Text(
@@ -288,10 +288,10 @@ private fun PcRow(pc: PairedPc, inUse: Boolean, reachable: Boolean?, onConnect: 
             }
             if (!inUse) TextButton(onClick = onConnect) { Text(L.common.connect) }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, L.common.more, Modifier.size(20.dp)) }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, L.common.more, Modifier.size(20.dp)) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(L.common.rename) }, leadingIcon = { Icon(Icons.Outlined.Edit, null) }, onClick = { menu = false; onRename() })
-                    DropdownMenuItem(text = { Text(L.common.remove) }, leadingIcon = { Icon(Icons.Outlined.DeleteOutline, null) }, onClick = { menu = false; onRemove() })
+                    DropdownMenuItem(text = { Text(L.common.rename) }, leadingIcon = { Icon(Icons.Rounded.Edit, null) }, onClick = { menu = false; onRename() })
+                    DropdownMenuItem(text = { Text(L.common.remove) }, leadingIcon = { Icon(Icons.Rounded.DeleteOutline, null) }, onClick = { menu = false; onRemove() })
                 }
             }
         }
@@ -320,10 +320,10 @@ fun AddPcDialog(onDismiss: () -> Unit, onConnect: (PairedPc) -> Unit) {
         Surface(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth(0.94f).heightIn(max = 620.dp), tonalElevation = 6.dp) {
             Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Computer, null, tint = PcAccent)
+                    Icon(Icons.Rounded.Computer, null, tint = PcAccent)
                     Spacer(Modifier.width(10.dp))
                     Text(L.pc.connectPc.addAPc, fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.weight(1f))
-                    if (step !is AddStep.Working) IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
+                    if (step !is AddStep.Working) IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, L.common.close) }
                 }
                 when (val s = step) {
                     AddStep.Pick -> PickPc { name, host, port -> step = AddStep.Code(name, host, port) }
@@ -348,7 +348,7 @@ fun AddPcDialog(onDismiss: () -> Unit, onConnect: (PairedPc) -> Unit) {
                     }
                     is AddStep.Done -> {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Outlined.CheckCircle, null, tint = QuotaGreen)
+                            Icon(Icons.Rounded.CheckCircle, null, tint = QuotaGreen)
                             Spacer(Modifier.width(8.dp))
                             Text(L.pc.connectPc.pairedWithName(s.pc.name), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                         }
@@ -411,7 +411,7 @@ private fun PickPc(onPick: (name: String, host: String, port: Int) -> Unit) {
                     Text(pc.name, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     Text(pc.host, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                 }
-                Icon(Icons.Outlined.ChevronRight, null)
+                Icon(Icons.Rounded.ChevronRight, null)
             }
         }
     }
@@ -488,7 +488,7 @@ fun PcDrawerButton(onClick: () -> Unit) {
     Surface(onClick = onClick, shape = RoundedCornerShape(8.dp), color = Color.Transparent, modifier = Modifier.padding(end = 4.dp)) {
         Box {
             Icon(
-                Icons.Outlined.Computer,
+                Icons.Rounded.Computer,
                 contentDescription = if (!inUse) L.pc.connectPc.connectToPc else if (ssh.connected) L.pc.connectPc.pcConnected else L.pc.connectPc.pcNotReachable,
                 tint = color,
                 modifier = Modifier.padding(8.dp).size(20.dp)
@@ -625,10 +625,10 @@ fun PcQuickSheet(onDismiss: () -> Unit, onManage: () -> Unit) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = { showAdd = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Outlined.Add, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.pc.connectPc.addPc)
+                    Icon(Icons.Rounded.Add, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.pc.connectPc.addPc)
                 }
                 if (active != null) OutlinedButton(onClick = { switchBack = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Outlined.PhoneAndroid, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
+                    Icon(Icons.Rounded.PhoneAndroid, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
                     Text(PcConnect.ownModeLabel(), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -651,7 +651,7 @@ fun PcServersNotice(cardBg: Color, cardBorder: BorderStroke, onOpenConnectPc: ()
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Card(cardBg, cardBorder) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Computer, null, tint = QuotaGreen)
+                Icon(Icons.Rounded.Computer, null, tint = QuotaGreen)
                 Spacer(Modifier.width(10.dp))
                 Text(L.pc.connectPc.connectedToValue(active?.name ?: L.pc.connectPc.aPc), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
             }

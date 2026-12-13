@@ -18,8 +18,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -91,7 +91,7 @@ fun FullPromptDialog(prompt: String, attachmentCount: Int = 0, onDismiss: () -> 
                         Text("Full prompt", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
                         Text(stats, fontSize = 12.sp, color = muted)
                     }
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, contentDescription = L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, contentDescription = L.common.close) }
                 }
                 Text(
                     "Exactly what was sent to the agent, including the parts the chat hides." +
@@ -123,7 +123,7 @@ fun FullPromptDialog(prompt: String, attachmentCount: Int = 0, onDismiss: () -> 
                     TextButton(onClick = {
                         if (SafeClipboard.copy(context, "Full prompt", prompt)) Toast.makeText(context, "Copied the full prompt", Toast.LENGTH_SHORT).show()
                     }) {
-                        Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                         Text("Copy all", modifier = Modifier.padding(start = 6.dp))
                     }
                     TextButton(onClick = onDismiss) { Text("Close") }

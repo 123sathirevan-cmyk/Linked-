@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -150,7 +150,7 @@ fun LocalToolsInstallDialog(
                         imageVector = when (installerState) {
                             is LocalInstallerState.Success -> Icons.Default.CheckCircle
                             is LocalInstallerState.Error -> Icons.Default.ErrorOutline
-                            else -> Icons.Outlined.Terminal
+                            else -> Icons.Rounded.Terminal
                         },
                         contentDescription = null,
                         tint = when (installerState) {
@@ -210,7 +210,7 @@ fun LocalToolsInstallDialog(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Memory,
+                                imageVector = Icons.Rounded.Memory,
                                 contentDescription = null,
                                 modifier = Modifier.size(15.dp),
                                 tint = ClaudeTerracotta
@@ -398,7 +398,7 @@ fun LocalToolsInstallDialog(
                                     modifier = Modifier.padding(12.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Icon(Icons.Outlined.Storage, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.padding(horizontal = 12.dp).size(20.dp))
+                                    Icon(Icons.Rounded.Storage, contentDescription = null, tint = ClaudeTerracotta, modifier = Modifier.padding(horizontal = 12.dp).size(20.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = L.common.ubuntuChrootRoot,
@@ -459,7 +459,7 @@ fun LocalToolsInstallDialog(
                                             modifier = Modifier.fillMaxWidth(),
                                             shape = RoundedCornerShape(8.dp)
                                         ) {
-                                            Icon(imageVector = Icons.Outlined.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
+                                            Icon(imageVector = Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Text(
                                                 text = if (selectedFileUri != null) L.settings.localToolsInstall.changeSelectedZip else L.settings.localToolsInstall.browseSelectZipFile,
@@ -1121,7 +1121,7 @@ fun LocalToolsInstallDialog(
                                     border = BorderStroke(1.dp, Color.Red.copy(alpha = 0.5f)),
                                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Red)
                                 ) {
-                                    Icon(imageVector = Icons.Outlined.Delete, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color.Red)
+                                    Icon(imageVector = Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color.Red)
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(L.settings.localToolsInstall.clearAll, fontSize = 12.sp, color = Color.Red)
                                 }

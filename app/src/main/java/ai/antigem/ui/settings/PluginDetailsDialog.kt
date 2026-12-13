@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -34,16 +34,16 @@ import java.io.File
 private data class PermissionInfo(val icon: ImageVector, val title: String, val text: String, val sensitive: Boolean)
 
 private fun permissionInfo(name: String): PermissionInfo = when (name) {
-    "antigemFiles" -> PermissionInfo(Icons.Outlined.Folder, L.settings.pluginDetails.permFilesTitle, L.settings.pluginDetails.permFilesText, true)
-    "storage", "unlimitedStorage" -> PermissionInfo(Icons.Outlined.Storage, L.settings.pluginDetails.permStorageTitle, L.settings.pluginDetails.permStorageText, false)
-    "alarms" -> PermissionInfo(Icons.Outlined.Schedule, L.settings.pluginDetails.permAlarmsTitle, L.settings.pluginDetails.permAlarmsText, false)
-    "downloads" -> PermissionInfo(Icons.Outlined.Download, L.settings.pluginDetails.permDownloadsTitle, L.settings.pluginDetails.permDownloadsText, false)
-    "scripting" -> PermissionInfo(Icons.Outlined.Code, L.settings.pluginDetails.permScriptingTitle, L.settings.pluginDetails.permScriptingText, true)
-    "debugger" -> PermissionInfo(Icons.Outlined.BugReport, L.settings.pluginDetails.permDebuggerTitle, L.settings.pluginDetails.permDebuggerText, true)
-    "cookies" -> PermissionInfo(Icons.Outlined.Cookie, L.settings.pluginDetails.permCookiesTitle, L.settings.pluginDetails.permCookiesText, true)
-    "tabs" -> PermissionInfo(Icons.Outlined.Tab, L.settings.pluginDetails.permTabsTitle, L.settings.pluginDetails.permTabsText, false)
-    "activeTab" -> PermissionInfo(Icons.Outlined.Tab, L.settings.pluginDetails.permActiveTabTitle, L.settings.pluginDetails.permActiveTabText, false)
-    else -> PermissionInfo(Icons.Outlined.Extension, name, L.settings.pluginDetails.unknownPermission, false)
+    "antigemFiles" -> PermissionInfo(Icons.Rounded.Folder, L.settings.pluginDetails.permFilesTitle, L.settings.pluginDetails.permFilesText, true)
+    "storage", "unlimitedStorage" -> PermissionInfo(Icons.Rounded.Storage, L.settings.pluginDetails.permStorageTitle, L.settings.pluginDetails.permStorageText, false)
+    "alarms" -> PermissionInfo(Icons.Rounded.Schedule, L.settings.pluginDetails.permAlarmsTitle, L.settings.pluginDetails.permAlarmsText, false)
+    "downloads" -> PermissionInfo(Icons.Rounded.Download, L.settings.pluginDetails.permDownloadsTitle, L.settings.pluginDetails.permDownloadsText, false)
+    "scripting" -> PermissionInfo(Icons.Rounded.Code, L.settings.pluginDetails.permScriptingTitle, L.settings.pluginDetails.permScriptingText, true)
+    "debugger" -> PermissionInfo(Icons.Rounded.BugReport, L.settings.pluginDetails.permDebuggerTitle, L.settings.pluginDetails.permDebuggerText, true)
+    "cookies" -> PermissionInfo(Icons.Rounded.Cookie, L.settings.pluginDetails.permCookiesTitle, L.settings.pluginDetails.permCookiesText, true)
+    "tabs" -> PermissionInfo(Icons.Rounded.Tab, L.settings.pluginDetails.permTabsTitle, L.settings.pluginDetails.permTabsText, false)
+    "activeTab" -> PermissionInfo(Icons.Rounded.Tab, L.settings.pluginDetails.permActiveTabTitle, L.settings.pluginDetails.permActiveTabText, false)
+    else -> PermissionInfo(Icons.Rounded.Extension, name, L.settings.pluginDetails.unknownPermission, false)
 }
 
 /** Site patterns that mean every website. */
@@ -123,27 +123,27 @@ fun PluginDetailsDialog(repo: PluginRepo, plugin: RepoPlugin, installed: Browser
                     }
                     else -> {
                         if (d.description.isNotBlank()) Text(d.description, style = MaterialTheme.typography.bodySmall)
-                        InfoLine(Icons.Outlined.Person, L.settings.pluginDetails.madeBy, d.author.ifBlank { L.settings.pluginDetails.notStated })
-                        if (d.owner.isNotBlank()) InfoLine(Icons.Outlined.Shield, L.settings.pluginDetails.listedBy, L.settings.pluginDetails.communityListedBy(d.owner, repo.slug))
+                        InfoLine(Icons.Rounded.Person, L.settings.pluginDetails.madeBy, d.author.ifBlank { L.settings.pluginDetails.notStated })
+                        if (d.owner.isNotBlank()) InfoLine(Icons.Rounded.Shield, L.settings.pluginDetails.listedBy, L.settings.pluginDetails.communityListedBy(d.owner, repo.slug))
                         val source = if (d.upstream.isNotBlank()) d.upstream.substringBefore('@') + " @ " + d.upstream.substringAfter('@').take(12)
                                      else repo.label + "/" + plugin.path
-                        InfoLine(Icons.Outlined.Code, L.settings.pluginDetails.source, source)
-                        if (d.license.isNotBlank()) InfoLine(Icons.Outlined.Info, L.settings.pluginDetails.license, d.license)
-                        if (d.files > 0) InfoLine(Icons.Outlined.FolderZip, L.settings.pluginDetails.size,
+                        InfoLine(Icons.Rounded.Code, L.settings.pluginDetails.source, source)
+                        if (d.license.isNotBlank()) InfoLine(Icons.Rounded.Info, L.settings.pluginDetails.license, d.license)
+                        if (d.files > 0) InfoLine(Icons.Rounded.FolderZip, L.settings.pluginDetails.size,
                             L.settings.pluginDetails.filesCount(d.files) + " · " + android.text.format.Formatter.formatShortFileSize(context, d.bytes))
                         PluginLinks(d)
                         HorizontalDivider()
                         PermissionsSection(d, installed, before)
                         HorizontalDivider()
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Outlined.Build, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(Icons.Rounded.Build, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(Modifier.width(10.dp))
                             Text(L.settings.pluginDetails.tools(d.tools.size), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                             if (d.tools.isNotEmpty()) TextButton(onClick = { showTools = !showTools }) { Text(if (showTools) L.common.hide else L.common.show) }
                         }
                         if (showTools) Text(d.tools.joinToString(", "), style = MaterialTheme.typography.bodySmall)
                         d.skills?.takeIf { it.isNotEmpty() }?.let { skills ->
-                            InfoLine(Icons.Outlined.Description, L.settings.pluginDetails.skills(skills.size), skills.joinToString(", "))
+                            InfoLine(Icons.Rounded.Description, L.settings.pluginDetails.skills(skills.size), skills.joinToString(", "))
                         }
                         Text(L.settings.pluginDetails.everyPluginNote, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -183,12 +183,12 @@ private fun PermissionsSection(d: RepoPluginDetails, installed: BrowserExtension
     }
     if (hosts.isNotEmpty()) {
         val all = hosts.any { it in ALL_SITES }
-        PermissionRow(Icons.Outlined.Public, L.settings.pluginDetails.websites,
+        PermissionRow(Icons.Rounded.Public, L.settings.pluginDetails.websites,
             if (all) L.settings.pluginDetails.allWebsites else hosts.joinToString(", "), sensitive = all)
     }
     if (d.sites.isNotEmpty()) {
         val all = d.sites.any { it in ALL_SITES }
-        PermissionRow(Icons.Outlined.Language, L.settings.pluginDetails.runsOnPages,
+        PermissionRow(Icons.Rounded.Language, L.settings.pluginDetails.runsOnPages,
             if (all) L.settings.pluginDetails.allWebsites else d.sites.joinToString(", "), sensitive = all)
     }
 }
@@ -202,10 +202,10 @@ private fun PluginLinks(d: RepoPluginDetails) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
     val links = listOfNotNull(
-        d.sourceUrl.takeIf { it.isNotBlank() }?.let { Triple(Icons.Outlined.Code, L.settings.pluginDetails.codeOnGithub, it) },
-        d.issuesUrl.takeIf { it.isNotBlank() }?.let { Triple(Icons.Outlined.BugReport, L.settings.pluginDetails.reportAnIssue, it) },
-        d.authorUrl.takeIf { it.isNotBlank() }?.let { Triple(Icons.Outlined.Person, L.settings.pluginDetails.authorsPage, it) },
-        d.homepage.takeIf { it.isNotBlank() && it != d.sourceUrl }?.let { Triple(Icons.Outlined.Public, L.settings.pluginDetails.homepage, it) }
+        d.sourceUrl.takeIf { it.isNotBlank() }?.let { Triple(Icons.Rounded.Code, L.settings.pluginDetails.codeOnGithub, it) },
+        d.issuesUrl.takeIf { it.isNotBlank() }?.let { Triple(Icons.Rounded.BugReport, L.settings.pluginDetails.reportAnIssue, it) },
+        d.authorUrl.takeIf { it.isNotBlank() }?.let { Triple(Icons.Rounded.Person, L.settings.pluginDetails.authorsPage, it) },
+        d.homepage.takeIf { it.isNotBlank() && it != d.sourceUrl }?.let { Triple(Icons.Rounded.Public, L.settings.pluginDetails.homepage, it) }
     )
     if (links.isEmpty()) return
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -219,7 +219,7 @@ private fun PluginLinks(d: RepoPluginDetails) {
 private fun PermissionRow(icon: ImageVector, title: String, text: String, sensitive: Boolean) {
     val tint = if (sensitive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
     Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.Top) {
-        Icon(if (sensitive) Icons.Outlined.WarningAmber else icon, null, Modifier.size(18.dp), tint = tint)
+        Icon(if (sensitive) Icons.Rounded.WarningAmber else icon, null, Modifier.size(18.dp), tint = tint)
         Spacer(Modifier.width(10.dp))
         Column {
             Text(title, style = MaterialTheme.typography.bodyMedium, color = if (sensitive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)

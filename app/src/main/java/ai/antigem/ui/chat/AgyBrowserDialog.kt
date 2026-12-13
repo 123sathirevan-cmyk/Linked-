@@ -18,9 +18,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.OpenInBrowser
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -74,7 +74,7 @@ fun AgyBrowserDialog(cascadeId: String?, onDismiss: () -> Unit) {
     val l = link
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.Language, null, tint = AgyAccent) },
+        icon = { Icon(Icons.Rounded.Language, null, tint = AgyAccent) },
         title = { Text(L.chat.agyBrowser.openInABrowser, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -125,7 +125,7 @@ fun AgyBrowserDialog(cascadeId: String?, onDismiss: () -> Unit) {
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = AgyAccent, contentColor = Color.White)
                     ) {
-                        Icon(Icons.Outlined.OpenInBrowser, null, Modifier.size(16.dp))
+                        Icon(Icons.Rounded.OpenInBrowser, null, Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.chat.agyBrowser.inTheAppsBrowser)
                     }
@@ -140,7 +140,7 @@ fun AgyBrowserDialog(cascadeId: String?, onDismiss: () -> Unit) {
                         }
                         onDismiss()
                     }) {
-                        Icon(Icons.Outlined.ContentCopy, null, Modifier.size(15.dp))
+                        Icon(Icons.Rounded.ContentCopy, null, Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.chat.agyBrowser.copyTheLink)
                     }

@@ -10,9 +10,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Psychology
-import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -66,7 +66,7 @@ fun ThinkingSelectorBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Psychology,
+                    imageVector = Icons.Rounded.Psychology,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(24.dp)
@@ -153,7 +153,7 @@ fun ThinkingSelectorBottomSheet(
 
                             if (isSelected) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Check,
+                                    imageVector = Icons.Rounded.Check,
                                     // the card already says "Selected"
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,

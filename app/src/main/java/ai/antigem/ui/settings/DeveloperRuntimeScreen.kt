@@ -19,11 +19,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.Lan
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.Lan
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -89,14 +89,14 @@ internal fun DeveloperRuntimeScreen(cardBg: Color, cardBorder: BorderStroke) {
         if (s == null) {
             CircularProgressIndicator(Modifier.size(28.dp).align(Alignment.CenterHorizontally), strokeWidth = 2.5.dp)
         } else {
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Info, L.settings.developer.runtime.app, s.app)
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Memory, L.settings.developer.runtime.memory, s.memory)
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Settings, L.settings.developer.runtime.process, s.process)
-            InfoCard(cardBg, cardBorder, Icons.Outlined.Lan, L.settings.developer.runtime.ports,
+            InfoCard(cardBg, cardBorder, Icons.Rounded.Info, L.settings.developer.runtime.app, s.app)
+            InfoCard(cardBg, cardBorder, Icons.Rounded.Memory, L.settings.developer.runtime.memory, s.memory)
+            InfoCard(cardBg, cardBorder, Icons.Rounded.Settings, L.settings.developer.runtime.process, s.process)
+            InfoCard(cardBg, cardBorder, Icons.Rounded.Lan, L.settings.developer.runtime.ports,
                 listOf("127.0.0.1" to if (s.ports.isEmpty()) L.settings.developer.runtime.none else s.ports.joinToString(", ")))
         }
         DevCard(cardBg, cardBorder) {
-            DevCardTitle(Icons.Outlined.Folder, L.settings.developer.runtime.folders)
+            DevCardTitle(Icons.Rounded.Folder, L.settings.developer.runtime.folders)
             val f = folders
             if (f == null) {
                 Text(L.settings.developer.runtime.foldersHint, fontSize = 11.5.sp, lineHeight = 15.sp,

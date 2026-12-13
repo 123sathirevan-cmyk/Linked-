@@ -15,8 +15,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Verified
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.rounded.Verified
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -202,7 +202,7 @@ fun PackageInstaller(source: InstallSource, onClose: () -> Unit) {
         )
         is InstallStage.Failed -> AlertDialog(
             onDismissRequest = onClose,
-            icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
+            icon = { Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
             title = { Text(L.miniapps.miniAppInstallUi.cantInstall) },
             text = { Text(s.message, style = MaterialTheme.typography.bodyMedium) },
             confirmButton = { TextButton(onClick = onClose) { Text(L.common.ok) } },
@@ -255,7 +255,7 @@ private fun InstallDialog(p: PendingInstall, onResult: (Result<Unit>?) -> Unit) 
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (plan.blocked == null) Icons.Outlined.Verified else Icons.Outlined.WarningAmber, null,
+                    Icon(if (plan.blocked == null) Icons.Rounded.Verified else Icons.Rounded.WarningAmber, null,
                         tint = if (plan.blocked == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
                     Text(L.miniapps.miniAppInstallUi.signedByDeveloper(pkg.developer), style = MaterialTheme.typography.titleSmall)
                 }

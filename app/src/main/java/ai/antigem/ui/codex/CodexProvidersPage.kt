@@ -25,15 +25,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.NetworkCheck
-import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.NetworkCheck
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -162,7 +162,7 @@ fun CodexProvidersPage(backend: CodexChatBackend) {
                 Text(L.codex.providers.pageSubtitle, fontSize = 11.5.sp, lineHeight = 15.sp, color = muted)
             }
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = CodexAccent)
-            else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
         }
 
         ai.antigem.ui.agents.AgentTimeoutCard(
@@ -342,8 +342,8 @@ private fun ProviderCard(
                 Text(p.name, fontWeight = FontWeight.Bold, fontSize = 14.5.sp)
                 Text(p.base_url, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            IconButton(onClick = onEdit) { Icon(Icons.Outlined.Edit, L.common.edit) }
-            IconButton(onClick = onDelete) { Icon(Icons.Outlined.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
+            IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, L.common.edit) }
+            IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, L.common.remove, tint = QuotaRed.copy(alpha = 0.8f)) }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             when {
@@ -376,7 +376,7 @@ private fun ProviderCard(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(enabled = !testing && p.models.isNotEmpty(), onClick = onTest) {
-                Icon(Icons.Outlined.NetworkCheck, null, Modifier.size(16.dp), tint = CodexAccent)
+                Icon(Icons.Rounded.NetworkCheck, null, Modifier.size(16.dp), tint = CodexAccent)
                 Spacer(Modifier.width(6.dp))
                 Text(L.codex.providers.testConnection, color = CodexAccent)
             }
@@ -399,7 +399,7 @@ private fun TestResultView(r: CodexProviderTestResult) {
     val color = if (r.ok) QuotaGreen else QuotaRed
     Surface(shape = RoundedCornerShape(10.dp), color = color.copy(alpha = 0.1f), border = BorderStroke(1.dp, color.copy(alpha = 0.35f)), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.Top) {
-            Icon(if (r.ok) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null, tint = color, modifier = Modifier.size(18.dp))
+            Icon(if (r.ok) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline, null, tint = color, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (r.ok) {
@@ -532,7 +532,7 @@ private fun ProviderEditor(
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { Icon(Icons.Outlined.Close, L.common.close) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Rounded.Close, L.common.close) }
                     Text(if (isNew) L.codex.providers.addProvider else L.codex.providers.editName(initial.name), fontWeight = FontWeight.Bold, fontSize = 17.sp, modifier = Modifier.weight(1f))
                     TextButton(
                         enabled = !saving && name.isNotBlank() && baseUrl.isNotBlank(),
@@ -576,7 +576,7 @@ private fun ProviderEditor(
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = !testing && baseUrl.isNotBlank(), onClick = { runTest(models.firstOrNull()?.id ?: newModel.trim()) }) {
-                                Icon(Icons.Outlined.NetworkCheck, null, Modifier.size(16.dp))
+                                Icon(Icons.Rounded.NetworkCheck, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.codex.providers.testConnection)
                             }
@@ -591,7 +591,7 @@ private fun ProviderEditor(
                     EditorSection(L.codex.providers.modelsCount(models.size), L.codex.providers.modelsSectionSubtitle) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             OutlinedButton(enabled = !fetching && baseUrl.isNotBlank(), onClick = { runFetch() }) {
-                                Icon(Icons.Outlined.CloudDownload, null, Modifier.size(16.dp))
+                                Icon(Icons.Rounded.CloudDownload, null, Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(L.codex.providers.fetchFromTheEndpoint)
                             }
@@ -621,8 +621,8 @@ private fun ProviderEditor(
                                 TextButton(enabled = !testing, onClick = { runTest(m.id) }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                                     Text(L.codex.providers.test, color = CodexAccent, fontSize = 12.sp)
                                 }
-                                IconButton(onClick = { editingModel = m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(Icons.Outlined.Edit, L.codex.providers.editModel, Modifier.size(16.dp)) }
-                                IconButton(onClick = { models = models - m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(Icons.Outlined.Close, L.codex.providers.removeModel, Modifier.size(16.dp)) }
+                                IconButton(onClick = { editingModel = m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(Icons.Rounded.Edit, L.codex.providers.editModel, Modifier.size(16.dp)) }
+                                IconButton(onClick = { models = models - m }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)) { Icon(Icons.Rounded.Close, L.codex.providers.removeModel, Modifier.size(16.dp)) }
                             }
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -637,7 +637,7 @@ private fun ProviderEditor(
                                     models = models + CodexProviderModel(newModel.trim())
                                     newModel = ""
                                 }
-                            ) { Icon(Icons.Outlined.Add, L.codex.providers.addModel, tint = CodexAccent) }
+                            ) { Icon(Icons.Rounded.Add, L.codex.providers.addModel, tint = CodexAccent) }
                         }
                     }
 

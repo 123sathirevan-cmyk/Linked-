@@ -17,14 +17,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Functions
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Functions
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -257,10 +257,10 @@ fun AgentToolCallCard(
 
             val isTimer = toolCall.command.contains("timer", ignoreCase = true) || toolCall.command.contains("schedule", ignoreCase = true)
             val toolIcon = when {
-                isSystemNotice -> if (isTimer) Icons.Outlined.Schedule else Icons.Outlined.Notifications
-                isSearch -> Icons.Outlined.Search
-                isReader -> Icons.Outlined.Language
-                isMath -> Icons.Outlined.Functions
+                isSystemNotice -> if (isTimer) Icons.Rounded.Schedule else Icons.Rounded.Notifications
+                isSearch -> Icons.Rounded.Search
+                isReader -> Icons.Rounded.Language
+                isMath -> Icons.Rounded.Functions
                 isViewFile -> Icons.Default.Description
                 isEditFile -> Icons.Default.Edit
                 isListDir -> Icons.Default.Folder
@@ -686,7 +686,7 @@ fun AgentToolCallCard(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
                                     contentDescription = L.components.agentToolCallCard.openFile,
                                     tint = Color.Gray,
                                     modifier = Modifier.size(13.dp)
@@ -702,7 +702,7 @@ fun AgentToolCallCard(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = Icons.Rounded.ContentCopy,
                                 contentDescription = L.components.agentToolCallCard.copyOutput,
                                 tint = Color.Gray,
                                 modifier = Modifier.size(13.dp)

@@ -11,13 +11,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -90,7 +90,7 @@ fun LocalModelsPage(onModelsChanged: () -> Unit = {}) {
     if (!LocalLlm.availableHere(context)) {
         ClaudeCard {
             Row(verticalAlignment = Alignment.Top) {
-                Icon(Icons.Outlined.Info, null, tint = LocalAccent, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Info, null, tint = LocalAccent, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     L.local.modelsPage.onDeviceModelsRunInsideThis,
@@ -151,7 +151,7 @@ fun LocalModelsPage(onModelsChanged: () -> Unit = {}) {
                 !s.runtime.supported -> Text(L.local.modelsPage.thisPhonesProcessorIsNotSupported, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
                 dl?.running == true -> Progress(dl.fraction, L.local.modelsPage.downloadingTheRuntime) { act({ client.removeRuntime() }) }
                 s.runtime.installed -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.CheckCircle, null, tint = LocalAccent, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.CheckCircle, null, tint = LocalAccent, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(L.local.modelsPage.installedSize(gb(s.runtime.size)), fontSize = 12.5.sp, modifier = Modifier.weight(1f))
                     TextButton(onClick = { LocalLlmEngine.unload(); act({ client.removeRuntime() }, L.local.modelsPage.runtimeRemoved) }) { Text(L.local.modelsPage.remove) }
@@ -160,7 +160,7 @@ fun LocalModelsPage(onModelsChanged: () -> Unit = {}) {
                     dl?.error?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 11.5.sp) }
                     Button(onClick = { act({ client.installRuntime() }) }, shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = LocalAccent)) {
-                        Icon(Icons.Outlined.Download, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.local.modelsPage.downloadRuntime)
+                        Icon(Icons.Rounded.Download, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.local.modelsPage.downloadRuntime)
                     }
                 }
             }
@@ -224,7 +224,7 @@ fun LocalModelsPage(onModelsChanged: () -> Unit = {}) {
         ClaudeCard {
             var token by remember { mutableStateOf("") }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Lock, null, tint = LocalAccent, modifier = Modifier.size(16.dp))
+                Icon(Icons.Rounded.Lock, null, tint = LocalAccent, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.local.modelsPage.huggingFaceToken, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 Text(if (s.hf_token) L.local.modelsPage.set else L.local.modelsPage.notSet, fontSize = 12.sp, color = if (s.hf_token) LocalAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f))
@@ -284,7 +284,7 @@ private fun ModelRow(
                     Text(md.name, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
                     if (md.installed) {
                         Spacer(Modifier.width(6.dp))
-                        Icon(Icons.Outlined.CheckCircle, null, tint = LocalAccent, modifier = Modifier.size(14.dp))
+                        Icon(Icons.Rounded.CheckCircle, null, tint = LocalAccent, modifier = Modifier.size(14.dp))
                     }
                 }
                 val facts = listOfNotNull(
@@ -301,9 +301,9 @@ private fun ModelRow(
             val dl = md.download
             when {
                 dl?.running == true -> {}
-                md.installed -> IconButton(onClick = onDelete) { Icon(Icons.Outlined.Delete, L.local.modelsPage.delete, tint = MaterialTheme.colorScheme.error) }
+                md.installed -> IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, L.local.modelsPage.delete, tint = MaterialTheme.colorScheme.error) }
                 else -> OutlinedButton(onClick = onDownload, enabled = runtimeReady, shape = RoundedCornerShape(12.dp)) {
-                    Icon(Icons.Outlined.Download, null, Modifier.size(15.dp)); Spacer(Modifier.width(4.dp)); Text(L.local.modelsPage.get, fontSize = 12.5.sp)
+                    Icon(Icons.Rounded.Download, null, Modifier.size(15.dp)); Spacer(Modifier.width(4.dp)); Text(L.local.modelsPage.get, fontSize = 12.5.sp)
                 }
             }
         }
@@ -316,7 +316,7 @@ private fun ModelRow(
             val inMemory = engine.loadedModel == md.name
             val loading = engine.loading == md.name
             if (inMemory || loading) Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Memory, null, tint = LocalAccent, modifier = Modifier.size(14.dp))
+                Icon(Icons.Rounded.Memory, null, tint = LocalAccent, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(
                     if (loading) L.local.models.loadingIntoMemory else L.local.models.inMemoryBackend(engine.backend?.uppercase()),
@@ -345,7 +345,7 @@ private fun Progress(fraction: Float?, label: String, onCancel: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, fontSize = 11.5.sp, modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
-            IconButton(onClick = onCancel, modifier = Modifier.size(28.dp)) { Icon(Icons.Outlined.Close, L.local.modelsPage.stop, modifier = Modifier.size(16.dp)) }
+            IconButton(onClick = onCancel, modifier = Modifier.size(28.dp)) { Icon(Icons.Rounded.Close, L.local.modelsPage.stop, modifier = Modifier.size(16.dp)) }
         }
         if (fraction != null) LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = LocalAccent)
         else LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), color = LocalAccent)

@@ -17,7 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -84,12 +84,12 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                 Text(L.netcap.screen.certificate, fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                 Text(C.what, fontSize = 12.5.sp, color = dim)
                 val (icon, color, text) = when (trust) {
-                    NetcapCert.Trust.SYSTEM -> Triple(Icons.Outlined.VerifiedUser, QuotaGreen, C.statusSystem)
-                    NetcapCert.Trust.ROOT_THIS_BOOT -> Triple(Icons.Outlined.VerifiedUser, QuotaGreen, C.statusRootBoot)
-                    NetcapCert.Trust.USER -> Triple(Icons.Outlined.Person, MaterialTheme.colorScheme.tertiary, C.statusUser)
-                    NetcapCert.Trust.NONE -> Triple(Icons.Outlined.GppMaybe, MaterialTheme.colorScheme.error, C.statusNone)
-                    NetcapCert.Trust.NO_CERT -> Triple(Icons.Outlined.HourglassEmpty, dim, C.statusNoCert)
-                    null -> Triple(Icons.Outlined.HourglassEmpty, dim, "…")
+                    NetcapCert.Trust.SYSTEM -> Triple(Icons.Rounded.VerifiedUser, QuotaGreen, C.statusSystem)
+                    NetcapCert.Trust.ROOT_THIS_BOOT -> Triple(Icons.Rounded.VerifiedUser, QuotaGreen, C.statusRootBoot)
+                    NetcapCert.Trust.USER -> Triple(Icons.Rounded.Person, MaterialTheme.colorScheme.tertiary, C.statusUser)
+                    NetcapCert.Trust.NONE -> Triple(Icons.Rounded.GppMaybe, MaterialTheme.colorScheme.error, C.statusNone)
+                    NetcapCert.Trust.NO_CERT -> Triple(Icons.Rounded.HourglassEmpty, dim, C.statusNoCert)
+                    null -> Triple(Icons.Rounded.HourglassEmpty, dim, "…")
                 }
                 Surface(shape = RoundedCornerShape(10.dp), color = color.copy(alpha = 0.10f)) {
                     Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -104,7 +104,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // way 1: root
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.rootTitle, hint = L.netcap.cert.rootWhat, keywords = "system store certificate install") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.AdminPanelSettings, C.rootTitle, C.rootBadge) {
+            WayCard(cardBg, cardBorder, Icons.Rounded.AdminPanelSettings, C.rootTitle, C.rootBadge) {
                 Text(C.rootWhat, fontSize = 12.5.sp)
                 Fact(C.worksFor, C.rootWorksFor, dim)
                 Fact(C.needs, C.rootNeeds, dim)
@@ -203,7 +203,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // way 2: by hand, as a user certificate
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.userTitle, hint = L.netcap.cert.userWhat, keywords = "user store certificate manual") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.TouchApp, C.userTitle, C.userBadge) {
+            WayCard(cardBg, cardBorder, Icons.Rounded.TouchApp, C.userTitle, C.userBadge) {
                 Text(C.userWhat, fontSize = 12.5.sp)
                 Fact(C.worksFor, C.userWorksFor, dim)
                 val direct = remember { NetcapCert.installIntent(context) != null }
@@ -214,7 +214,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                             saved = runCatching { C.savedAt(NetcapCert.saveToDownloads(context).first) }.getOrElse { C.saveFailed(it.message ?: "?") }
                         }
                     }) {
-                        Icon(Icons.Outlined.Download, null, Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Download, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.netcap.screen.saveToDownloads)
                     }
@@ -229,7 +229,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                 } else {
                     Step(2, C.step2)
                     OutlinedButton(onClick = { NetcapCert.openSecuritySettings(context) }) {
-                        Icon(Icons.Outlined.OpenInNew, null, Modifier.size(18.dp))
+                        Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(C.openSecurity)
                     }
@@ -244,7 +244,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // way 3: the user's own app
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.devTitle, hint = L.netcap.cert.devWhat, keywords = "network security config debug") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.Code, C.devTitle, null) {
+            WayCard(cardBg, cardBorder, Icons.Rounded.Code, C.devTitle, null) {
                 Text(C.devWhat, fontSize = 12.5.sp)
                 Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)) {
                     Box {
@@ -253,7 +253,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
                             modifier = Modifier.horizontalScroll(rememberScrollState()).padding(start = 10.dp, end = 44.dp, top = 10.dp, bottom = 10.dp)
                         )
                         IconButton(onClick = { clipboard.setText(AnnotatedString(DEV_SNIPPET)) }, modifier = Modifier.align(Alignment.TopEnd)) {
-                            Icon(Icons.Outlined.ContentCopy, L.common.copy)
+                            Icon(Icons.Rounded.ContentCopy, L.common.copy)
                         }
                     }
                 }
@@ -262,7 +262,7 @@ internal fun NetcapCertSection(cardBg: Color, cardBorder: BorderStroke, refreshK
 
         // other: the file for other tools
         SearchableSetting(SettingsSection.NETWORK_INTERCEPTOR, L.netcap.cert.fileTitle, hint = L.netcap.cert.fileWhat, keywords = "share export pem certificate") {
-            WayCard(cardBg, cardBorder, Icons.Outlined.Share, C.fileTitle, null) {
+            WayCard(cardBg, cardBorder, Icons.Rounded.Share, C.fileTitle, null) {
                 Text(C.fileWhat, fontSize = 12.5.sp, color = dim)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(enabled = hasCert, onClick = {

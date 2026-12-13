@@ -13,7 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -132,10 +132,10 @@ fun ReaScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     when {
                         state.filesVersion == null -> Button(enabled = !busy, onClick = ReaManager::downloadSetupFiles) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.getSetupFiles)
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.getSetupFiles)
                         }
                         state.filesUpdate != null -> Button(enabled = !busy, onClick = ReaManager::downloadSetupFiles) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.updateToVFilesupdate(state.filesUpdate))
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.updateToVFilesupdate(state.filesUpdate))
                         }
                         else -> OutlinedButton(enabled = !busy, onClick = ReaManager::downloadSetupFiles) { Text(L.settings.rea.downloadAgain) }
                     }
@@ -170,7 +170,7 @@ fun ReaScreen(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(enabled = state.groups.isNotEmpty() || state.filesReady, onClick = onOpenGroups) {
-                        Icon(Icons.Outlined.Category, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.editToolGroups)
+                        Icon(Icons.Rounded.Category, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.editToolGroups)
                     }
                     OutlinedButton(enabled = !busy && state.usable, onClick = ReaManager::refreshTools) { Text(L.settings.rea.refreshToolList) }
                 }
@@ -190,7 +190,7 @@ fun ReaScreen(
             StepCard(5, L.settings.rea.checkItWorks, null, cardBg, cardBorder) {
                 Hint(L.settings.rea.runsReaDoctorInUbuntuIt)
                 OutlinedButton(enabled = !busy && state.usable, onClick = ReaManager::runDoctor) {
-                    Icon(Icons.Outlined.HealthAndSafety, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.runHealthCheck)
+                    Icon(Icons.Rounded.HealthAndSafety, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.runHealthCheck)
                 }
                 ReaTaskOutput(state, "doctor")
                 Text(L.settings.rea.tryInChat, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
@@ -264,7 +264,7 @@ private fun ReaIntroCard(state: ReaManager.State, cardBg: Color, cardBorder: Bor
     Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.BugReport, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.BugReport, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(L.settings.rea.reverseEngineeringWithRea, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 when {
@@ -365,7 +365,7 @@ private fun InstallStep(state: ReaManager.State, cardBg: Color, cardBorder: Bord
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Button(enabled = plan.isNotEmpty(), onClick = { ReaManager.installAll(plan) }) {
-                    Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                    Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                     Text(if (plan.isEmpty()) L.settings.rea.nothingToInstall else "Install selected (${plan.size})")
                 }
                 TextButton(onClick = {
@@ -377,7 +377,7 @@ private fun InstallStep(state: ReaManager.State, cardBg: Color, cardBorder: Bord
         } else {
             Hint(L.settings.rea.keepAntigemOpenTheScreenStays)
             OutlinedButton(onClick = ReaManager::stop, colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
-                Icon(Icons.Outlined.StopCircle, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.common.stop)
+                Icon(Icons.Rounded.StopCircle, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.common.stop)
             }
         }
     }
@@ -392,7 +392,7 @@ private fun ComponentRow(c: Component, state: ReaManager.State, checked: Boolean
         Column(Modifier.fillMaxWidth().clickable { expanded = !expanded }.padding(horizontal = 6.dp, vertical = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (installed) {
-                    Icon(Icons.Outlined.CheckCircle, L.common.installed, tint = QuotaGreen, modifier = Modifier.padding(12.dp).size(22.dp))
+                    Icon(Icons.Rounded.CheckCircle, L.common.installed, tint = QuotaGreen, modifier = Modifier.padding(12.dp).size(22.dp))
                 } else {
                     Checkbox(checked = checked, enabled = !busy, onCheckedChange = onCheck)
                 }
@@ -452,7 +452,7 @@ private fun TaskLog(state: ReaManager.State) {
     val terminal by ReaManager.terminal.collectAsState()
     if (terminal != null && (isInstallTask(state.logTask) || state.logTask in TERMINAL_TASKS)) {
         OutlinedButton(onClick = { ReaManager.showTerminal(true) }) {
-            Icon(Icons.Outlined.Terminal, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.showTerminal)
+            Icon(Icons.Rounded.Terminal, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.rea.showTerminal)
         }
     } else if (state.log.isNotEmpty()) {
         LogBox(state.log)
@@ -513,7 +513,7 @@ private fun SkillPluginCard(
         Hint(L.settings.rea.aSkillsOnlyPluginFromThe)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(enabled = !busy, onClick = ReaManager::installSkillPlugin) {
-                Icon(Icons.Outlined.Extension, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                Icon(Icons.Rounded.Extension, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                 Text(if (state.pluginInstalled) L.settings.rea.updateSkill else L.settings.rea.installSkill)
             }
             TextButton(onClick = onOpenPlugins) { Text(L.common.plugins) }
@@ -877,7 +877,7 @@ internal fun ReaServerDialog(
                     onClick = { scrollScope.launch { dialogScroll.animateScrollTo(dialogScroll.maxValue) } },
                     contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)
                 ) {
-                    Icon(Icons.Outlined.KeyboardDoubleArrowDown, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                    Icon(Icons.Rounded.KeyboardDoubleArrowDown, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                     Text(L.settings.rea.moreOptionsBelow, fontSize = 12.5.sp)
                 }
             }
@@ -979,7 +979,7 @@ private fun CopyLine(text: String, mono: Boolean = false) {
         Box(Modifier.weight(1f)) {
             if (mono) Mono(text) else Text(text, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f))
         }
-        IconButton(onClick = { SafeClipboard.copy(context, "Text", text) }) { Icon(Icons.Outlined.ContentCopy, L.common.copy, Modifier.size(18.dp)) }
+        IconButton(onClick = { SafeClipboard.copy(context, "Text", text) }) { Icon(Icons.Rounded.ContentCopy, L.common.copy, Modifier.size(18.dp)) }
     }
 }
 

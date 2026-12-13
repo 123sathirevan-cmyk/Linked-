@@ -6,8 +6,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -112,8 +112,8 @@ fun AgentHistoryScreen() {
         OutlinedTextField(
             value = filter, onValueChange = { filter = it }, singleLine = true,
             placeholder = { Text(L.settings.agentHistory.filterByTitleProjectOrAgent) },
-            leadingIcon = { Icon(Icons.Outlined.Search, null) },
-            trailingIcon = if (filter.isNotEmpty()) ({ IconButton(onClick = { filter = "" }) { Icon(Icons.Outlined.Close, L.common.clear) } }) else null,
+            leadingIcon = { Icon(Icons.Rounded.Search, null) },
+            trailingIcon = if (filter.isNotEmpty()) ({ IconButton(onClick = { filter = "" }) { Icon(Icons.Rounded.Close, L.common.clear) } }) else null,
             modifier = Modifier.fillMaxWidth()
         )
 

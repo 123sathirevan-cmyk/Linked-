@@ -21,8 +21,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Chat
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -89,7 +89,7 @@ fun MemberPage(
         Column(Modifier.fillMaxSize()) {
             TeamsTopBar(title = m.name, onBack = onBack) {
                 var menu by remember { mutableStateOf(false) }
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = L.teams.member.more) }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.teams.member.more) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(L.teams.member.edit) }, onClick = { menu = false; onEdit() })
                     DropdownMenuItem(text = { Text(L.teams.member.praise) }, onClick = {
@@ -144,7 +144,7 @@ fun MemberPage(
         }
         ExtendedFloatingActionButton(
             onClick = { onNewChat(m) },
-            icon = { Icon(Icons.AutoMirrored.Outlined.Chat, contentDescription = null) },
+            icon = { Icon(Icons.AutoMirrored.Rounded.Chat, contentDescription = null) },
             text = { Text(L.teams.member.message) },
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp)
         )

@@ -11,7 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -52,32 +52,32 @@ internal fun ToolsTab() {
                 Text(title, color = AppColors.onBackground, fontSize = 14.5.sp, fontWeight = FontWeight.Medium)
                 Text(hint, color = AppColors.textSecondary, fontSize = 12.5.sp)
             }
-            Icon(Icons.Outlined.ChevronRight, null, tint = AppColors.textSecondary)
+            Icon(Icons.Rounded.ChevronRight, null, tint = AppColors.textSecondary)
         }
     }
     fun runTool(title: String, name: String, args: JSONObject) {
         scope.launch { netTry { host.navigate(NetDest.Text(title, NetcapApi.tool(name, args))) } }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        tool(Icons.Outlined.Map, L.netcap.ui.endpointMap, L.netcap.ui.endpointMapHint) {
+        tool(Icons.Rounded.Map, L.netcap.ui.endpointMap, L.netcap.ui.endpointMapHint) {
             runTool(L.netcap.ui.endpointMap, "net_summarize", JSONObject().put("group_by", "endpoint").put("filter", TrafficUi.filter()).put("limit", 200))
         }
-        tool(Icons.Outlined.Transform, L.netcap.ui.decoder, L.netcap.ui.decoderHint) { host.navigate(NetDest.Decoder) }
-        tool(Icons.Outlined.Compare, L.netcap.ui.compare, L.netcap.ui.compareHint) { host.navigate(NetDest.Compare(null, null)) }
-        tool(Icons.Outlined.FolderOpen, L.netcap.ui.sessions, L.netcap.ui.sessionsHint(st.sessionName.ifEmpty { st.sessionId })) { host.navigate(NetDest.Sessions) }
-        tool(Icons.Outlined.Flag, L.netcap.ui.findings, L.netcap.ui.findingsHint(st.findings)) { host.navigate(NetDest.Findings) }
-        tool(Icons.Outlined.Dns, L.netcap.ui.dnsLog, L.netcap.ui.dnsLogHint) { host.navigate(NetDest.Dns) }
-        tool(Icons.Outlined.PrivacyTip, L.netcap.ui.privacy, L.netcap.ui.privacyToolHint) { host.navigate(NetDest.Privacy) }
-        tool(Icons.Outlined.NetworkCheck, L.netcap.ui.conditions,
+        tool(Icons.Rounded.Transform, L.netcap.ui.decoder, L.netcap.ui.decoderHint) { host.navigate(NetDest.Decoder) }
+        tool(Icons.Rounded.Compare, L.netcap.ui.compare, L.netcap.ui.compareHint) { host.navigate(NetDest.Compare(null, null)) }
+        tool(Icons.Rounded.FolderOpen, L.netcap.ui.sessions, L.netcap.ui.sessionsHint(st.sessionName.ifEmpty { st.sessionId })) { host.navigate(NetDest.Sessions) }
+        tool(Icons.Rounded.Flag, L.netcap.ui.findings, L.netcap.ui.findingsHint(st.findings)) { host.navigate(NetDest.Findings) }
+        tool(Icons.Rounded.Dns, L.netcap.ui.dnsLog, L.netcap.ui.dnsLogHint) { host.navigate(NetDest.Dns) }
+        tool(Icons.Rounded.PrivacyTip, L.netcap.ui.privacy, L.netcap.ui.privacyToolHint) { host.navigate(NetDest.Privacy) }
+        tool(Icons.Rounded.NetworkCheck, L.netcap.ui.conditions,
             if (st.conditions == "off") L.netcap.ui.conditionsToolHint else L.netcap.ui.conditionsNow(conditionsLabel(st.conditions))) { host.navigate(NetDest.Conditions) }
-        tool(Icons.Outlined.Lan, L.netcap.ui.hosts, L.netcap.ui.hostsToolHint) { host.navigate(NetDest.Hosts) }
-        tool(Icons.Outlined.IosShare, L.netcap.ui.exportHar, L.netcap.ui.exportHarHint) {
+        tool(Icons.Rounded.Lan, L.netcap.ui.hosts, L.netcap.ui.hostsToolHint) { host.navigate(NetDest.Hosts) }
+        tool(Icons.Rounded.IosShare, L.netcap.ui.exportHar, L.netcap.ui.exportHarHint) {
             runTool(L.netcap.ui.export, "net_export", JSONObject().put("format", "har").put("filter", TrafficUi.filter()))
         }
-        tool(Icons.Outlined.FolderZip, L.netcap.ui.exportFolder, L.netcap.ui.exportFolderHint) {
+        tool(Icons.Rounded.FolderZip, L.netcap.ui.exportFolder, L.netcap.ui.exportFolderHint) {
             runTool(L.netcap.ui.export, "net_export", JSONObject().put("format", "folder").put("filter", TrafficUi.filter()))
         }
-        tool(Icons.Outlined.Security, L.netcap.ui.certAndSettings, L.netcap.ui.certAndSettingsHint) { host.openSettings(false) }
+        tool(Icons.Rounded.Security, L.netcap.ui.certAndSettings, L.netcap.ui.certAndSettingsHint) { host.openSettings(false) }
         NetCard(L.netcap.ui.agentsTitle) { Hint(L.netcap.ui.agentsHint) }
         Spacer(Modifier.height(LIST_BOTTOM))
     }
@@ -218,8 +218,8 @@ internal fun SessionsScreen() {
                         Text(L.netcap.ui.sessionInfo(s.id, s.flows, fmtSize(s.disk)), color = AppColors.textSecondary, fontSize = 12.sp)
                     }
                     if (s.active) Tag(L.netcap.ui.active, AppColors.primary)
-                    IconButton(onClick = { rename = s }) { Icon(Icons.Outlined.Edit, L.netcap.ui.rename, tint = AppColors.textSecondary) }
-                    if (!s.active) IconButton(onClick = { delete = s }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+                    IconButton(onClick = { rename = s }) { Icon(Icons.Rounded.Edit, L.netcap.ui.rename, tint = AppColors.textSecondary) }
+                    if (!s.active) IconButton(onClick = { delete = s }) { Icon(Icons.Rounded.Delete, L.common.delete, tint = AppColors.danger) }
                 }
             }
         }
@@ -260,8 +260,8 @@ private fun ToolTextScreen(title: String, toolName: String, args: JSONObject) {
     val context = androidx.compose.ui.platform.LocalContext.current
     Column(Modifier.fillMaxSize()) {
         NetTopBar(title, onBack = host.back) {
-            IconButton(onClick = { refresh++ }) { Icon(Icons.Outlined.Refresh, L.common.refresh, tint = AppColors.onBackground) }
-            IconButton(onClick = { copyText(context, title, text.orEmpty()) }) { Icon(Icons.Outlined.ContentCopy, L.common.copy, tint = AppColors.onBackground) }
+            IconButton(onClick = { refresh++ }) { Icon(Icons.Rounded.Refresh, L.common.refresh, tint = AppColors.onBackground) }
+            IconButton(onClick = { copyText(context, title, text.orEmpty()) }) { Icon(Icons.Rounded.ContentCopy, L.common.copy, tint = AppColors.onBackground) }
         }
         val t = text
         if (t == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }

@@ -61,18 +61,18 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Computer
-import androidx.compose.material.icons.outlined.DeleteForever
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Computer
+import androidx.compose.material.icons.rounded.DeleteForever
+import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -253,7 +253,7 @@ internal fun LinuxSetupStep(
             LinuxPhase.UNSUPPORTED -> UnsupportedPage(onServerOrPc = onServerOrPc, onSkip = onSkip)
 
             LinuxPhase.PICK -> SetupPage(
-                icon = Icons.Outlined.Terminal,
+                icon = Icons.Rounded.Terminal,
                 title = L.settings.fullScreenLocalToolsInstaller.setUpYourLinuxEnvironment,
                 subtitle = L.settings.fullScreenLocalToolsInstaller.antigemRunsItsTerminalIdeAnd,
                 bottom = {
@@ -287,7 +287,7 @@ internal fun LinuxSetupStep(
             }
 
             LinuxPhase.FINDING -> SetupPage(
-                icon = Icons.Outlined.CloudDownload,
+                icon = Icons.Rounded.CloudDownload,
                 title = L.settings.fullScreenLocalToolsInstaller.findingTheLatestRelease,
                 subtitle = L.settings.fullScreenLocalToolsInstaller.checkingForTheLatestVerifiedArchive,
                 bottom = { SetupTextButton(L.common.cancel, { LocalEnvironmentManager.resetState() }) }
@@ -304,7 +304,7 @@ internal fun LinuxSetupStep(
             LinuxPhase.CONFIRM -> {
                 val info = (state as? LocalInstallerState.AwaitingConfirmation)?.packageInfo
                 SetupPage(
-                    icon = Icons.Outlined.CloudDownload,
+                    icon = Icons.Rounded.CloudDownload,
                     title = L.settings.fullScreenLocalToolsInstaller.readyToInstall,
                     subtitle = L.settings.fullScreenLocalToolsInstaller.reviewTheDetailsAndConfirm,
                     bottom = {
@@ -375,7 +375,7 @@ internal fun LinuxSetupStep(
             LinuxPhase.ERROR -> {
                 val failedMirror = lastMirror
                 SetupPage(
-                    icon = Icons.Outlined.ErrorOutline,
+                    icon = Icons.Rounded.ErrorOutline,
                     tint = AppColors.danger,
                     title = L.settings.fullScreenLocalToolsInstaller.setupDidntFinish,
                     subtitle = when {
@@ -426,12 +426,12 @@ internal fun LinuxSetupStep(
 private fun UnsupportedPage(onServerOrPc: () -> Unit, onSkip: () -> Unit) {
     val abis = remember { android.os.Build.SUPPORTED_ABIS?.joinToString(", ").orEmpty() }
     SetupPage(
-        icon = Icons.Outlined.Memory,
+        icon = Icons.Rounded.Memory,
         tint = AppColors.warning,
         title = L.onboarding.linuxSetup.unsupportedTitle,
         subtitle = L.onboarding.linuxSetup.unsupportedText,
         bottom = {
-            SetupPrimaryButton(L.onboarding.linuxSetup.useServerOrPc, onServerOrPc, icon = Icons.Outlined.Dns)
+            SetupPrimaryButton(L.onboarding.linuxSetup.useServerOrPc, onServerOrPc, icon = Icons.Rounded.Dns)
             SetupTextButton(L.settings.fullScreenLocalToolsInstaller.skipForNow, onSkip)
         }
     ) {
@@ -439,8 +439,8 @@ private fun UnsupportedPage(onServerOrPc: () -> Unit, onSkip: () -> Unit) {
             Text(L.settings.fullScreenLocalToolsInstaller.youCanStillUseAntigem, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
             Spacer(Modifier.height(10.dp))
             listOf(
-                Icons.Outlined.Dns to L.onboarding.linuxSetup.unsupportedServer,
-                Icons.Outlined.Computer to L.onboarding.linuxSetup.unsupportedPc
+                Icons.Rounded.Dns to L.onboarding.linuxSetup.unsupportedServer,
+                Icons.Rounded.Computer to L.onboarding.linuxSetup.unsupportedPc
             ).forEach { (icon, text) ->
                 Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
                     Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
@@ -467,7 +467,7 @@ internal fun ServerOrPcStep(
     val context = LocalContext.current
     var choice by rememberSaveable { mutableStateOf<FirstSetup.Linux?>(null) }
     SetupPage(
-        icon = Icons.Outlined.Dns,
+        icon = Icons.Rounded.Dns,
         title = L.onboarding.linuxSetup.serverTitle,
         subtitle = L.onboarding.linuxSetup.serverSubtitle,
         bottom = {
@@ -485,7 +485,7 @@ internal fun ServerOrPcStep(
     ) {
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             ChoiceCard(
-                icon = Icons.Outlined.Dns,
+                icon = Icons.Rounded.Dns,
                 title = L.onboarding.linuxSetup.serverModeTitle,
                 tag = null,
                 description = L.onboarding.linuxSetup.serverModeText,
@@ -494,7 +494,7 @@ internal fun ServerOrPcStep(
                 modifier = Modifier.staggerIn(2)
             )
             ChoiceCard(
-                icon = Icons.Outlined.Computer,
+                icon = Icons.Rounded.Computer,
                 title = L.settings.dialog.connectToPc,
                 tag = null,
                 description = L.onboarding.linuxSetup.pcText,
@@ -516,7 +516,7 @@ internal fun ServerOrPcStep(
             Spacer(Modifier.height(18.dp))
             SetupCard(Modifier.staggerIn(5), tint = AppColors.warning) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = AppColors.warning, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = AppColors.warning, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(L.onboarding.linuxSetup.noServerTitle, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = AppColors.onBackground)
                 }
@@ -539,7 +539,7 @@ internal fun ServerOrPcStep(
                     border = BorderStroke(1.dp, AppColors.danger.copy(alpha = 0.6f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Outlined.DeleteForever, contentDescription = null, tint = AppColors.danger, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.DeleteForever, contentDescription = null, tint = AppColors.danger, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.onboarding.linuxSetup.uninstall, color = AppColors.danger, fontWeight = FontWeight.SemiBold)
                 }
@@ -606,7 +606,7 @@ private fun InstallingHero() {
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
         )
-        HeroIcon(Icons.Outlined.Terminal, MaterialTheme.colorScheme.primary, size = 72)
+        HeroIcon(Icons.Rounded.Terminal, MaterialTheme.colorScheme.primary, size = 72)
     }
 }
 
@@ -624,7 +624,7 @@ private fun SourcePicker(
     var others by rememberSaveable { mutableStateOf(selected != SourceKind.FULL) }
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         ChoiceCard(
-            icon = Icons.Outlined.CloudDownload,
+            icon = Icons.Rounded.CloudDownload,
             title = L.settings.fullScreenLocalToolsInstaller.fullEnvironment,
             tag = L.onboarding.linuxSetup.recommendedTag(LocalEnvironmentManager.ROOTFS_SIZE_LABEL),
             description = L.settings.fullScreenLocalToolsInstaller.verifiedRootfsWithTheToolsAnd,
@@ -659,7 +659,7 @@ private fun SourcePicker(
         AnimatedVisibility(visible = others, enter = expandVertically(tween(280, easing = EnterEasing)) + fadeIn(), exit = shrinkVertically(tween(200)) + fadeOut()) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 ChoiceCard(
-                    icon = Icons.Outlined.Bolt,
+                    icon = Icons.Rounded.Bolt,
                     title = L.settings.fullScreenLocalToolsInstaller.minimal,
                     tag = "~33 MB",
                     description = L.settings.fullScreenLocalToolsInstaller.cleanTermuxBaseForGetbootstraparchCore(LocalEnvironmentManager.getBootstrapArch()),
@@ -667,7 +667,7 @@ private fun SourcePicker(
                     onClick = { onSelect(SourceKind.MINIMAL) }
                 )
                 ChoiceCard(
-                    icon = Icons.Outlined.Storage,
+                    icon = Icons.Rounded.Storage,
                     title = L.common.ubuntuChrootRoot,
                     tag = L.onboarding.linuxSetup.rootedTag,
                     description = L.settings.fullScreenLocalToolsInstaller.aRealUbuntuInsteadOfAntigems,
@@ -676,7 +676,7 @@ private fun SourcePicker(
                     choice = false
                 )
                 ChoiceCard(
-                    icon = Icons.Outlined.FolderOpen,
+                    icon = Icons.Rounded.FolderOpen,
                     title = L.settings.fullScreenLocalToolsInstaller.fromAZipFile,
                     tag = null,
                     description = L.settings.fullScreenLocalToolsInstaller.aBootstrapBackupOrCustomRootfs,
@@ -740,7 +740,7 @@ private fun MirrorChooser(selected: RootfsMirror, onSelect: (RootfsMirror) -> Un
                     )
                     IconButton(onClick = { runCatching { uriHandler.openUri(LocalEnvironmentManager.rootfsPage(m)) } }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
                         Icon(
-                            Icons.Outlined.OpenInNew,
+                            Icons.Rounded.OpenInNew,
                             contentDescription = L.settings.fullScreenLocalToolsInstaller.openTheLabelDownloadPage(m.label),
                             tint = if (isSelected) accent else AppColors.textSecondary,
                             modifier = Modifier.size(16.dp)
@@ -966,7 +966,7 @@ private fun DeviceInfoLine() {
         else -> null
     }
     Row(Modifier.fillMaxWidth().staggerIn(4), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Outlined.Memory, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(14.dp))
+        Icon(Icons.Rounded.Memory, contentDescription = null, tint = AppColors.textSecondary, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(6.dp))
         Text(hw.arch, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = AppColors.textSecondary)
         listOfNotNull(va, atomics).forEach { (label, color) ->

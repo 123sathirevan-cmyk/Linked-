@@ -7,7 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -113,7 +113,7 @@ fun IncomingShareDialog(
             val tooBig = item.size > MAX_EDITOR_BINARY
             AlertDialog(
                 onDismissRequest = { step = ShareStep.Choose },
-                icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
+                icon = { Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error) },
                 title = { Text(if (tooBig) L.files.incomingShare.tooLargeForTheEditor else L.files.incomingShare.thisMayNotWork, fontWeight = FontWeight.SemiBold) },
                 text = {
                     Text(
@@ -137,7 +137,7 @@ fun IncomingShareDialog(
 
         is ShareStep.Saving -> AlertDialog(
             onDismissRequest = {},
-            icon = { Icon(Icons.Outlined.Download, null, tint = MaterialTheme.colorScheme.primary) },
+            icon = { Icon(Icons.Rounded.Download, null, tint = MaterialTheme.colorScheme.primary) },
             // live region: TalkBack says "Saving 2 of 3" as each file starts
             title = { Text(if (s.total > 1) L.files.incomingShare.savingValueOfTotal(s.index + 1, s.total) else L.files.incomingShare.saving, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) },
             text = {
@@ -157,7 +157,7 @@ fun IncomingShareDialog(
                 onDismissRequest = onDismiss,
                 icon = {
                     Icon(
-                        if (s.failed.isEmpty()) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, null,
+                        if (s.failed.isEmpty()) Icons.Rounded.CheckCircle else Icons.Rounded.ErrorOutline, null,
                         tint = if (s.failed.isEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                     )
                 },
@@ -225,22 +225,22 @@ fun IncomingShareDialog(
                         when {
                             k.isTextual -> {
                                 if (single.size > MAX_EDITOR_TEXT) {
-                                    ShareOption(Icons.Outlined.Code, L.files.incomingShare.openInCodeEditor, "Too large for the editor (${FileKinds.formatSize(single.size)})", enabled = false) {}
+                                    ShareOption(Icons.Rounded.Code, L.files.incomingShare.openInCodeEditor, "Too large for the editor (${FileKinds.formatSize(single.size)})", enabled = false) {}
                                 } else {
-                                    ShareOption(Icons.Outlined.Code, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.editNowSaveItAnywhereLater, recommended = true) { onOpenInEditor(single); onDismiss() }
+                                    ShareOption(Icons.Rounded.Code, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.editNowSaveItAnywhereLater, recommended = true) { onOpenInEditor(single); onDismiss() }
                                 }
                                 if (k == FileKind.MARKDOWN && single.uri != null) {
-                                    ShareOption(Icons.Outlined.Visibility, L.common.preview, L.files.incomingShare.renderedMarkdown) { onPreviewMarkdown(single); onDismiss() }
+                                    ShareOption(Icons.Rounded.Visibility, L.common.preview, L.files.incomingShare.renderedMarkdown) { onPreviewMarkdown(single); onDismiss() }
                                 }
                             }
-                            k == FileKind.IMAGE -> ShareOption(Icons.Outlined.Image, L.files.incomingShare.viewInIde, L.files.incomingShare.imageViewerWithZoom) {
+                            k == FileKind.IMAGE -> ShareOption(Icons.Rounded.Image, L.files.incomingShare.viewInIde, L.files.incomingShare.imageViewerWithZoom) {
                                 if (single.size > MAX_EDITOR_TEXT) step = ShareStep.ConfirmBinary else { onOpenInEditor(single); onDismiss() }
                             }
-                            else -> ShareOption(Icons.Outlined.Code, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.notATextFileMayNot, warn = true) { step = ShareStep.ConfirmBinary }
+                            else -> ShareOption(Icons.Rounded.Code, L.files.incomingShare.openInCodeEditor, L.files.incomingShare.notATextFileMayNot, warn = true) { step = ShareStep.ConfirmBinary }
                         }
                     }
                     ShareOption(
-                        Icons.Outlined.DriveFolderUpload,
+                        Icons.Rounded.DriveFolderUpload,
                         if (single != null) L.files.incomingShare.saveToAFolder else L.files.incomingShare.saveAllToAFolder,
                         L.files.incomingShare.pickAnyFolderLikeAProject,
                         recommended = single == null || !single.kind.isTextual

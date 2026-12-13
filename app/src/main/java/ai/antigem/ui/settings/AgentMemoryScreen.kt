@@ -9,11 +9,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -60,7 +60,7 @@ fun AgentMemoryEntryRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
             Box(
                 Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Outlined.Memory, null, tint = MaterialTheme.colorScheme.primary) }
+            ) { Icon(Icons.Rounded.Memory, null, tint = MaterialTheme.colorScheme.primary) }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(L.settings.agentMemory.agentMemoryHistory, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -196,14 +196,14 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
                         )
                     }
                     IconButton(onClick = { AgentMemory.setListLimit(listLimit - 1) }, enabled = listLimit > 0) {
-                        Icon(Icons.Outlined.Remove, L.settings.agentMemory.fewer)
+                        Icon(Icons.Rounded.Remove, L.settings.agentMemory.fewer)
                     }
                     Text(
                         "$listLimit", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
                         modifier = Modifier.widthIn(min = 26.dp)
                     )
                     IconButton(onClick = { AgentMemory.setListLimit(listLimit + 1) }, enabled = listLimit < AgentMemory.MAX_LIST_LIMIT) {
-                        Icon(Icons.Outlined.Add, L.common.more)
+                        Icon(Icons.Rounded.Add, L.common.more)
                     }
                 }
             }
@@ -256,7 +256,7 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
             }
             if (loading || searching) CircularProgressIndicator(Modifier.padding(end = 12.dp).size(18.dp), strokeWidth = 2.dp)
             FilledTonalButton(onClick = { editing = MemoryBridgeClient.Memory() }) {
-                Icon(Icons.Outlined.Add, null, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Add, null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.common.add)
             }
@@ -265,8 +265,8 @@ fun AgentMemoryScreen(onOpenHistory: (() -> Unit)? = null) {
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
             placeholder = { Text(L.settings.agentMemory.searchMemoriesAndPastChats) },
-            leadingIcon = { Icon(Icons.Outlined.Search, null) },
-            trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { query = "" }) { Icon(Icons.Outlined.Close, L.common.clear) } }) else null,
+            leadingIcon = { Icon(Icons.Rounded.Search, null) },
+            trailingIcon = if (query.isNotEmpty()) ({ IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, L.common.clear) } }) else null,
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(4.dp))

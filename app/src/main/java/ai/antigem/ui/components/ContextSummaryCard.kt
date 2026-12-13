@@ -12,7 +12,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -92,7 +92,7 @@ fun ActiveContextSummaryCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.PsychologyAlt,
+                        imageVector = Icons.Rounded.PsychologyAlt,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(15.dp)
@@ -143,7 +143,7 @@ fun ActiveContextSummaryCard(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = if (copied) Icons.Default.Check else Icons.Outlined.ContentCopy,
+                        imageVector = if (copied) Icons.Default.Check else Icons.Rounded.ContentCopy,
                         contentDescription = L.common.copy,
                         tint = if (copied) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         modifier = Modifier.size(15.dp)
@@ -156,7 +156,7 @@ fun ActiveContextSummaryCard(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Edit,
+                        imageVector = Icons.Rounded.Edit,
                         contentDescription = L.components.contextSummaryCard.editSummary,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         modifier = Modifier.size(15.dp)
@@ -169,7 +169,7 @@ fun ActiveContextSummaryCard(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.DeleteOutline,
+                        imageVector = Icons.Rounded.DeleteOutline,
                         contentDescription = L.components.contextSummaryCard.deleteSummary,
                         tint = MaterialTheme.colorScheme.error.copy(alpha = 0.7f),
                         modifier = Modifier.size(16.dp)
@@ -250,7 +250,7 @@ fun ContextSummarizeAlertBanner(
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Outlined.Compress,
+                    imageVector = Icons.Rounded.Compress,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(18.dp)
@@ -332,7 +332,7 @@ fun ContextSummarizeAlertBanner(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(32.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.AutoAwesome,
+                        imageVector = Icons.Rounded.AutoAwesome,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp)
                     )
@@ -431,7 +431,7 @@ fun EditSummaryDialog(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Outlined.EditNote,
+                        imageVector = Icons.Rounded.EditNote,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(22.dp)

@@ -10,8 +10,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -75,7 +75,7 @@ internal fun AppPickerScreen() {
         )
         NetSearchField(
             q, { q = it }, L.netcap.screen.searchApps, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-            leading = { Icon(Icons.Outlined.Search, null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp)) }
+            leading = { Icon(Icons.Rounded.Search, null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp)) }
         )
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Checkbox(system, { system = it })
@@ -99,7 +99,7 @@ internal fun AppPickerScreen() {
             }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.WarningAmber, null, tint = AppColors.warning, modifier = Modifier.size(15.dp))
+            Icon(Icons.Rounded.WarningAmber, null, tint = AppColors.warning, modifier = Modifier.size(15.dp))
             Spacer(Modifier.width(6.dp))
             Text(L.netcap.screen.bankingWarning, color = AppColors.textSecondary, fontSize = 12.sp)
         }

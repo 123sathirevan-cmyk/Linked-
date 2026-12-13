@@ -13,7 +13,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -224,7 +224,7 @@ fun FileDetailsDialog(
                         if (SafeClipboard.copy(context, "File Path", details.fullPath)) Toast.makeText(context, L.components.fileLinkHandler.pathCopiedToClipboard, Toast.LENGTH_SHORT).show()
                     }
                 ) {
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(L.components.fileLinkHandler.copyPath)
                 }
@@ -242,9 +242,9 @@ fun FileDetailsDialog(
                 ) {
                     Icon(
                         imageVector = when {
-                            details.isMarkdown -> Icons.Outlined.Visibility
-                            opensInIde -> Icons.Outlined.Code
-                            else -> Icons.Outlined.Apps
+                            details.isMarkdown -> Icons.Rounded.Visibility
+                            opensInIde -> Icons.Rounded.Code
+                            else -> Icons.Rounded.Apps
                         },
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
@@ -324,7 +324,7 @@ fun MarkdownDocViewerModal(
                                 if (SafeClipboard.copy(context, "Markdown Content", content)) Toast.makeText(context, L.components.fileLinkHandler.markdownContentCopied, Toast.LENGTH_SHORT).show()
                             }
                         ) {
-                            Icon(Icons.Outlined.ContentCopy, contentDescription = L.components.fileLinkHandler.copyContent)
+                            Icon(Icons.Rounded.ContentCopy, contentDescription = L.components.fileLinkHandler.copyContent)
                         }
                         IconButton(
                             onClick = {
@@ -333,7 +333,7 @@ fun MarkdownDocViewerModal(
                             }
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Edit,
+                                imageVector = Icons.Rounded.Edit,
                                 contentDescription = L.components.fileLinkHandler.editInIde,
                                 tint = ClaudeTerracotta
                             )

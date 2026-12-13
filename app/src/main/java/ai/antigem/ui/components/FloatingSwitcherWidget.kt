@@ -15,30 +15,30 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.ChevronLeft
-import androidx.compose.material.icons.outlined.ChevronRight
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Dashboard
-import androidx.compose.material.icons.outlined.DragIndicator
-import androidx.compose.material.icons.outlined.EditNote
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.Hub
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.Groups
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material.icons.outlined.Widgets
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
+import androidx.compose.material.icons.rounded.ChevronLeft
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.DragIndicator
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Hub
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SwapVert
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -84,16 +84,16 @@ private const val ORIENTATION_HOLD_MS = 500L
 
 /** Icons the collapsed pill can show (Settings → Appearance), by saved id. The first one is the default. */
 val FloatingSwitcherHandleIcons: List<Pair<String, ImageVector>> = listOf(
-    "spark" to Icons.Outlined.AutoAwesome,
-    "grid" to Icons.Outlined.GridView,
-    "apps" to Icons.Outlined.Apps,
-    "dashboard" to Icons.Outlined.Dashboard,
-    "widgets" to Icons.Outlined.Widgets,
-    "layers" to Icons.Outlined.Layers,
-    "hub" to Icons.Outlined.Hub,
-    "drag" to Icons.Outlined.DragIndicator,
+    "spark" to Icons.Rounded.AutoAwesome,
+    "grid" to Icons.Rounded.GridView,
+    "apps" to Icons.Rounded.Apps,
+    "dashboard" to Icons.Rounded.Dashboard,
+    "widgets" to Icons.Rounded.Widgets,
+    "layers" to Icons.Rounded.Layers,
+    "hub" to Icons.Rounded.Hub,
+    "drag" to Icons.Rounded.DragIndicator,
     // the first switcher's pill: an arrow toward where the bar opens (this one is only its sample in the picker)
-    FLOATING_SWITCHER_ARROW_ICON to Icons.Outlined.ChevronLeft
+    FLOATING_SWITCHER_ARROW_ICON to Icons.Rounded.ChevronLeft
 )
 
 /** Handle icon id of the direction arrow, which turns with the pill's corner and the bar's orientation. */
@@ -234,17 +234,17 @@ fun FloatingSwitcherWidget(
     // The pill's icon. The "arrow" choice points toward where the bar opens (away from the anchored corner).
     val pillIcon: ImageVector = handleIconOverride ?: if (handleIcon == FLOATING_SWITCHER_ARROW_ICON) {
         if (isVertical) {
-            if (anchorBottom) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore
+            if (anchorBottom) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore
         } else {
-            if (anchorRight) Icons.Outlined.ChevronLeft else Icons.Outlined.ChevronRight
+            if (anchorRight) Icons.Rounded.ChevronLeft else Icons.Rounded.ChevronRight
         }
     } else floatingSwitcherHandleIcon(handleIcon)
 
     // Directional arrow in the expanded panel: collapse points back to the anchor.
     val collapseArrowIcon: ImageVector = if (isVertical) {
-        if (anchorBottom) Icons.Outlined.ExpandMore else Icons.Outlined.ExpandLess
+        if (anchorBottom) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess
     } else {
-        if (anchorRight) Icons.Outlined.ChevronRight else Icons.Outlined.ChevronLeft
+        if (anchorRight) Icons.Rounded.ChevronRight else Icons.Rounded.ChevronLeft
     }
 
     // The keyboard's final height, not the animated one: the screens lay out with the final height too (the chat's
@@ -425,7 +425,7 @@ fun FloatingSwitcherWidget(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (positionLocked) Icons.Outlined.Lock else Icons.Outlined.LockOpen,
+                        imageVector = if (positionLocked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
                         contentDescription = label,
                         tint = if (positionLocked) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                         modifier = Modifier.size(18.dp)
@@ -451,17 +451,17 @@ fun FloatingSwitcherWidget(
                     else -> false
                 }
                 val iconVector: ImageVector = when (id) {
-                    "chat" -> Icons.Outlined.ChatBubbleOutline
-                    "ide" -> Icons.Outlined.Code
-                    "terminal" -> Icons.Outlined.Terminal
-                    "browser" -> Icons.Outlined.Language
-                    "notes" -> Icons.Outlined.EditNote
-                    "files" -> Icons.Outlined.FolderOpen
-                    "run" -> Icons.Outlined.PlayCircle
-                    "private" -> Icons.Outlined.Shield
-                    "network" -> Icons.Outlined.SwapVert
-                    "teams" -> Icons.Outlined.Groups
-                    else -> Icons.Outlined.ChatBubbleOutline
+                    "chat" -> Icons.Rounded.ChatBubbleOutline
+                    "ide" -> Icons.Rounded.Code
+                    "terminal" -> Icons.Rounded.Terminal
+                    "browser" -> Icons.Rounded.Language
+                    "notes" -> Icons.Rounded.EditNote
+                    "files" -> Icons.Rounded.FolderOpen
+                    "run" -> Icons.Rounded.PlayCircle
+                    "private" -> Icons.Rounded.Shield
+                    "network" -> Icons.Rounded.SwapVert
+                    "teams" -> Icons.Rounded.Groups
+                    else -> Icons.Rounded.ChatBubbleOutline
                 }
                 val contentDesc = when (id) {
                     "chat" -> L.common.chat
@@ -671,7 +671,7 @@ fun FloatingSwitcherWidget(
                                         verticalArrangement = Arrangement.spacedBy(2.dp * hs)
                                     ) {
                                         Icon(
-                                            imageVector = if (expanded) Icons.Outlined.ChevronRight else Icons.Outlined.ChevronLeft,
+                                            imageVector = if (expanded) Icons.Rounded.ChevronRight else Icons.Rounded.ChevronLeft,
                                             contentDescription = when {
                                                 expanded -> L.components.floatingSwitcherWidget.collapseSwitcher
                                                 tapOpensOverview -> L.components.floatingSwitcherWidget.openPageOverview
@@ -682,7 +682,7 @@ fun FloatingSwitcherWidget(
                                         )
                                         if (positionLocked) {
                                             Icon(
-                                                imageVector = Icons.Outlined.Lock,
+                                                imageVector = Icons.Rounded.Lock,
                                                 contentDescription = null,
                                                 tint = ClaudeTerracotta,
                                                 modifier = Modifier.size(10.dp * hs)
@@ -825,7 +825,7 @@ fun FloatingSwitcherWidget(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Lock,
+                                            imageVector = Icons.Rounded.Lock,
                                             contentDescription = null,
                                             tint = Color.White,
                                             modifier = Modifier.size(8.dp)

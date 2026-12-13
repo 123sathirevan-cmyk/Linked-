@@ -16,7 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -93,7 +93,7 @@ fun AgentTimeoutCard(
 
     ClaudeCard(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Timer, null, tint = accent, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Timer, null, tint = accent, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(L.agents.timeout.responseTimeout, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
             if (saving) {

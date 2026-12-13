@@ -21,7 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -60,10 +60,10 @@ private fun ChangeKind.color(): Color = when (this) {
 }
 
 private fun ChangeKind.icon(): ImageVector = when (this) {
-    ChangeKind.NEW -> Icons.Outlined.AutoAwesome
-    ChangeKind.FIXED -> Icons.Outlined.Build
-    ChangeKind.IMPROVED -> Icons.Outlined.Bolt
-    ChangeKind.REMOVED -> Icons.Outlined.RemoveCircleOutline
+    ChangeKind.NEW -> Icons.Rounded.AutoAwesome
+    ChangeKind.FIXED -> Icons.Rounded.Build
+    ChangeKind.IMPROVED -> Icons.Rounded.Bolt
+    ChangeKind.REMOVED -> Icons.Rounded.RemoveCircleOutline
 }
 
 /** Settings → About & Info → What's new: every version, newest first, on a timeline. */
@@ -130,7 +130,7 @@ private fun HeroCard(releases: Int, changes: Int, since: String?, latest: Change
                         .background(Brush.linearGradient(listOf(primary, AppColors.accentAlt))),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Outlined.NewReleases, null, tint = Color.White, modifier = Modifier.size(26.dp))
+                    Icon(Icons.Rounded.NewReleases, null, tint = Color.White, modifier = Modifier.size(26.dp))
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
@@ -263,13 +263,13 @@ private fun VersionCard(
                 }
                 Spacer(Modifier.weight(1f))
                 Icon(
-                    Icons.Outlined.ExpandMore, if (expanded) L.common.collapse else L.common.expand,
+                    Icons.Rounded.ExpandMore, if (expanded) L.common.collapse else L.common.expand,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(22.dp).rotate(chevron)
                 )
             }
             Spacer(Modifier.height(3.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.CalendarToday, null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f), modifier = Modifier.size(12.dp))
+                Icon(Icons.Rounded.CalendarToday, null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f), modifier = Modifier.size(12.dp))
                 Spacer(Modifier.width(5.dp))
                 Text(
                     when {
@@ -349,7 +349,7 @@ private fun OriginMarker(firstDate: String?, railColor: Color) {
                     .background(AppColors.success.copy(alpha = 0.18f)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.Eco, null, tint = AppColors.success, modifier = Modifier.size(12.dp))
+                Icon(Icons.Rounded.Eco, null, tint = AppColors.success, modifier = Modifier.size(12.dp))
             }
         }
         Column(Modifier.padding(top = 8.dp)) {
@@ -378,14 +378,14 @@ internal fun WhatsNewCard(cardBg: Color, cardBorder: BorderStroke, onClick: () -
                         .background(Brush.linearGradient(listOf(primary, AppColors.accentAlt))),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Outlined.NewReleases, null, tint = Color.White, modifier = Modifier.size(19.dp))
+                    Icon(Icons.Rounded.NewReleases, null, tint = Color.White, modifier = Modifier.size(19.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(L.settings.changelog.whatsNewInVVersionname(current.versionName), fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
                     current.dateLabel?.let { Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
-                Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             current.lines.take(2).forEach { line -> ChangeRow(line.text, line.kind) }
             Text(

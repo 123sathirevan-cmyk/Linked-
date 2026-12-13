@@ -9,8 +9,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.WrapText
-import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.automirrored.rounded.WrapText
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -98,7 +98,7 @@ fun ToolOutputDialog(
                         label = { Text(if (wrapLines) L.components.rawPayload.wrapOn else L.components.rawPayload.wrapOff, fontSize = 11.5.sp) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.WrapText,
+                                imageVector = Icons.AutoMirrored.Rounded.WrapText,
                                 contentDescription = L.components.rawPayload.toggleWrap,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -165,7 +165,7 @@ fun ToolOutputDialog(
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
+                            imageVector = Icons.Rounded.ContentCopy,
                             contentDescription = L.common.copy,
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)

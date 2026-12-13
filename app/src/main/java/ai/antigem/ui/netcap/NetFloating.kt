@@ -31,10 +31,10 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.SwapVert
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -483,7 +483,7 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Outlined.SwapVert, null, tint = ring, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.SwapVert, null, tint = ring, modifier = Modifier.size(18.dp))
                     Text(if (count > 9999) "${count / 1000}k" else "$count", color = AppColors.onBackground, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
@@ -573,13 +573,13 @@ object NetFloating : LifecycleOwner, SavedStateRegistryOwner {
                         if (st.capture.paused) L.netcap.ui.resume else L.common.pause, AppColors.primary
                     ) { scope.launch { netTry { NetStore.pauseCapture(!st.capture.paused) } } }
                     PanelAction(Icons.Filled.Stop, L.common.stop, AppColors.danger) { NetcapVpnService.stop() }
-                    PanelAction(Icons.Outlined.DeleteSweep, L.common.clear, AppColors.textSecondary) {
+                    PanelAction(Icons.Rounded.DeleteSweep, L.common.clear, AppColors.textSecondary) {
                         scope.launch {
                             netTry { NetStore.clearAll() }?.let { android.widget.Toast.makeText(context, L.netcap.ui.cleared, android.widget.Toast.LENGTH_SHORT).show() }
                         }
                     }
-                    PanelAction(Icons.Outlined.OpenInNew, L.netcap.ui.openApp, AppColors.primary) { openApp(NetDest.Home) }
-                    PanelAction(Icons.Outlined.VisibilityOff, L.netcap.ui.hideShort, AppColors.textSecondary) { hiddenByUser = true; hide() }
+                    PanelAction(Icons.Rounded.OpenInNew, L.netcap.ui.openApp, AppColors.primary) { openApp(NetDest.Home) }
+                    PanelAction(Icons.Rounded.VisibilityOff, L.netcap.ui.hideShort, AppColors.textSecondary) { hiddenByUser = true; hide() }
                 }
                 Spacer(Modifier.height(4.dp))
                 HorizontalDivider(color = AppColors.border)

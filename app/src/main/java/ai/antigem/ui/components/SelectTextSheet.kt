@@ -17,7 +17,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -73,7 +73,7 @@ fun SelectTextSheet(
                     Text(title, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     IconButton(onClick = {
                         if (SafeClipboard.copy(context, if (plainText) title else "Copied Response", content)) Toast.makeText(context, if (plainText) L.common.copied else L.components.selectText.copiedResponse, Toast.LENGTH_SHORT).show()
-                    }) { Icon(Icons.Outlined.ContentCopy, L.components.selectText.copyAll) }
+                    }) { Icon(Icons.Rounded.ContentCopy, L.components.selectText.copyAll) }
                 }
                 if (!plainText) {
                     Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

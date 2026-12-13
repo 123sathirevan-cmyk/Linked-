@@ -11,8 +11,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -145,8 +145,8 @@ fun WebViewExtensionsScreen(onChanged: () -> Unit) {
                                 }.onFailure { error = L.settings.webViewExtensions.couldNotZipFoldernameMessage(extension.folderName, it.message) }
                                 exporting = null
                             }
-                        }) { Icon(Icons.Outlined.Download, L.settings.webViewExtensions.downloadAsZip) }
-                        IconButton(enabled = !busy, onClick = { removing = extension; deleteData = false }) { Icon(Icons.Outlined.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error) }
+                        }) { Icon(Icons.Rounded.Download, L.settings.webViewExtensions.downloadAsZip) }
+                        IconButton(enabled = !busy, onClick = { removing = extension; deleteData = false }) { Icon(Icons.Rounded.Delete, L.common.remove, tint = MaterialTheme.colorScheme.error) }
                         Switch(checked = extension.isEnabled, enabled = !busy, onCheckedChange = { enabled -> runOperation { manager.setEnabled(extension.id, enabled); null } }, modifier = Modifier.mergedIntoRow())
                     }
                     if (extension.description.isNotBlank()) Text(extension.description, style = MaterialTheme.typography.bodySmall)

@@ -21,31 +21,31 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.FileOpen
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.FilterList
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.PersonAdd
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Upload
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.ContentPaste
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.FileOpen
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Save
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.FilterList
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Upload
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -309,7 +309,7 @@ fun LanguageScreen(onOpenTexts: (String) -> Unit) {
                 SettingsSection.LANGUAGE, L.settings.language.appLanguage, hint = L.settings.language.appLanguageAbout, keywords = "translation locale english",
                 jarvis = "app_language"
             ) {
-                SectionTitle(Icons.Outlined.Translate, L.settings.language.appLanguage, L.settings.language.appLanguageAbout)
+                SectionTitle(Icons.Rounded.Translate, L.settings.language.appLanguage, L.settings.language.appLanguageAbout)
             }
         }
         if (languages.isEmpty()) item(key = "loading", contentType = "loading") {
@@ -346,7 +346,7 @@ fun LanguageScreen(onOpenTexts: (String) -> Unit) {
                     onClick = { creating = true },
                     modifier = Modifier.searchableSetting(SettingsSection.LANGUAGE, L.settings.language.newLanguage, keywords = "create translation own").weight(1f)
                 ) {
-                    Icon(Icons.Outlined.Add, null, Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Add, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(L.settings.language.newLanguage, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
@@ -355,19 +355,19 @@ fun LanguageScreen(onOpenTexts: (String) -> Unit) {
                         onClick = { importMenu = true },
                         modifier = Modifier.searchableSetting(SettingsSection.LANGUAGE, L.settings.language.importLanguage, keywords = "language file clipboard json").fillMaxWidth()
                     ) {
-                        Icon(Icons.Outlined.FileOpen, null, Modifier.size(18.dp))
+                        Icon(Icons.Rounded.FileOpen, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.settings.language.importLanguage, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     DropdownMenu(expanded = importMenu, onDismissRequest = { importMenu = false }) {
                         DropdownMenuItem(
                             text = { Text(L.settings.language.importFromFile) },
-                            leadingIcon = { Icon(Icons.Outlined.FileOpen, null) },
+                            leadingIcon = { Icon(Icons.Rounded.FileOpen, null) },
                             onClick = { importMenu = false; openLauncher.launch(arrayOf("application/json", "text/*", "application/octet-stream")) }
                         )
                         DropdownMenuItem(
                             text = { Text(L.settings.language.importFromClipboard) },
-                            leadingIcon = { Icon(Icons.Outlined.ContentPaste, null) },
+                            leadingIcon = { Icon(Icons.Rounded.ContentPaste, null) },
                             onClick = {
                                 importMenu = false
                                 importText(runCatching { clipboard(context).primaryClip?.getItemAt(0)?.coerceToText(context)?.toString() }.getOrNull())
@@ -408,7 +408,7 @@ fun LanguageScreen(onOpenTexts: (String) -> Unit) {
         item(key = "translate", contentType = "translate") { TranslateWithAiCard() }
         item(key = "note", contentType = "note") {
             Row(verticalAlignment = Alignment.Top, modifier = Modifier.padding(horizontal = 4.dp)) {
-                Icon(Icons.Outlined.Info, null, Modifier.size(16.dp).padding(top = 2.dp), tint = muted)
+                Icon(Icons.Rounded.Info, null, Modifier.size(16.dp).padding(top = 2.dp), tint = muted)
                 Spacer(Modifier.width(8.dp))
                 Text(L.settings.language.shareNote, fontSize = 12.sp, lineHeight = 16.sp, color = muted)
             }
@@ -489,7 +489,7 @@ fun LanguageScreen(onOpenTexts: (String) -> Unit) {
     ready?.let { lang ->
         AlertDialog(
             onDismissRequest = { ready = null },
-            icon = { Icon(Icons.Outlined.CheckCircle, null, tint = ai.antigem.theme.AppColors.success) },
+            icon = { Icon(Icons.Rounded.CheckCircle, null, tint = ai.antigem.theme.AppColors.success) },
             title = { Text(L.settings.language.readyTitle(lang.label), fontWeight = FontWeight.SemiBold) },
             text = { lang.authors.takeIf { it.isNotEmpty() }?.let { a -> Text(L.settings.language.readyThanks(a.joinToString(", ") { it.name }), fontSize = 13.5.sp) } },
             confirmButton = { TextButton(onClick = { ready = null; select(lang.id) }) { Text(L.settings.language.useNow) } },
@@ -636,64 +636,64 @@ private fun LanguageRow(
                             containerColor = ai.antigem.theme.AppColors.info.copy(alpha = 0.16f),
                             contentColor = ai.antigem.theme.AppColors.info
                         )
-                    ) { Icon(Icons.Outlined.Download, L.common.update) }
-                    selected -> Icon(Icons.Outlined.CheckCircle, L.settings.language.onScreen, tint = primary)
+                    ) { Icon(Icons.Rounded.Download, L.common.update) }
+                    selected -> Icon(Icons.Rounded.CheckCircle, L.settings.language.onScreen, tint = primary)
                 }
             }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, L.settings.language.more) }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, L.settings.language.more) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     if (!english) DropdownMenuItem(
                         text = { Text(L.settings.language.aboutLanguage) },
-                        leadingIcon = { Icon(Icons.Outlined.Info, null) },
+                        leadingIcon = { Icon(Icons.Rounded.Info, null) },
                         onClick = { menu = false; onAbout() }
                     )
                     if (update != null) DropdownMenuItem(
                         text = { Text(L.common.update) },
-                        leadingIcon = { Icon(Icons.Outlined.Download, null) },
+                        leadingIcon = { Icon(Icons.Rounded.Download, null) },
                         onClick = { menu = false; onUpdate() }
                     )
                     DropdownMenuItem(
                         text = { Text(if (info.readOnly) L.settings.language.viewTexts else L.settings.language.editTexts) },
-                        leadingIcon = { Icon(if (info.readOnly) Icons.Outlined.Visibility else Icons.Outlined.Edit, null) },
+                        leadingIcon = { Icon(if (info.readOnly) Icons.Rounded.Visibility else Icons.Rounded.Edit, null) },
                         onClick = { menu = false; onOpenTexts() }
                     )
                     if (!english) DropdownMenuItem(
                         text = { Text(L.settings.language.duplicate) },
-                        leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) },
+                        leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
                         onClick = { menu = false; onDuplicate() }
                     )
                     if (!info.readOnly) DropdownMenuItem(
                         text = { Text(L.settings.language.nameAndDetails) },
-                        leadingIcon = { Icon(Icons.Outlined.Translate, null) },
+                        leadingIcon = { Icon(Icons.Rounded.Translate, null) },
                         onClick = { menu = false; onDetails() }
                     )
                     HorizontalDivider()
                     if (!info.readOnly) DropdownMenuItem(
                         text = { Text(L.settings.language.sendToCommunity) },
-                        leadingIcon = { Icon(Icons.Outlined.Upload, null) },
+                        leadingIcon = { Icon(Icons.Rounded.Upload, null) },
                         onClick = { menu = false; onSend() }
                     )
                     DropdownMenuItem(
                         text = { Text(if (english) L.settings.language.saveTemplate else L.settings.language.saveToFile) },
-                        leadingIcon = { Icon(Icons.Outlined.Save, null) },
+                        leadingIcon = { Icon(Icons.Rounded.Save, null) },
                         onClick = { menu = false; onSave() }
                     )
                     DropdownMenuItem(
                         text = { Text(L.settings.language.share) },
-                        leadingIcon = { Icon(Icons.Outlined.Share, null) },
+                        leadingIcon = { Icon(Icons.Rounded.Share, null) },
                         onClick = { menu = false; onShare() }
                     )
                     DropdownMenuItem(
                         text = { Text(L.settings.language.copyJson) },
-                        leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) },
+                        leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
                         onClick = { menu = false; onCopy() }
                     )
                     if (info.origin == LanguageManager.Origin.USER || community) {
                         HorizontalDivider()
                         DropdownMenuItem(
                             text = { Text(if (community) L.common.remove else L.common.delete, color = MaterialTheme.colorScheme.error) },
-                            leadingIcon = { Icon(Icons.Outlined.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                            leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.error) },
                             onClick = { menu = false; onDelete() }
                         )
                     }
@@ -741,11 +741,11 @@ private fun CommunityHeader(
             SettingsSection.LANGUAGE, L.settings.language.getMore, hint = L.settings.language.getMoreAbout,
             keywords = "download community translations"
         ) {
-            SectionTitle(Icons.Outlined.Public, L.settings.language.getMore, L.settings.language.getMoreAbout) {
+            SectionTitle(Icons.Rounded.Public, L.settings.language.getMore, L.settings.language.getMoreAbout) {
                 // the same size while loading, so the title doesn't move
                 Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                     if (loadingList) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                    else IconButton(onClick = { scope.launch { LanguageRepo.refresh() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+                    else IconButton(onClick = { scope.launch { LanguageRepo.refresh() } }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
                 }
             }
         }
@@ -766,7 +766,7 @@ private fun CommunityHeader(
         if (updates > 0) {
             Surface(shape = RoundedCornerShape(12.dp), color = ai.antigem.theme.AppColors.info.copy(alpha = 0.12f)) {
                 Row(Modifier.padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Download, null, tint = ai.antigem.theme.AppColors.info, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Download, null, tint = ai.antigem.theme.AppColors.info, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.settings.language.updatesReady(updates), fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                     TextButton(onClick = onUpdateAll, enabled = LanguageRepo.downloading.isEmpty()) { Text(L.settings.language.updateAll) }
@@ -785,8 +785,8 @@ private fun CommunityHeader(
         if (showSearch) {
             OutlinedTextField(
                 value = query, onValueChange = onQuery, singleLine = true,
-                leadingIcon = { Icon(Icons.Outlined.Search, null) },
-                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Outlined.Close, null) } },
+                leadingIcon = { Icon(Icons.Rounded.Search, null) },
+                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Rounded.Close, null) } },
                 placeholder = { Text(L.settings.language.searchLanguages) },
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -802,12 +802,12 @@ private fun CommunityLinks() {
     val context = LocalContext.current
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = { openUrl(context, LanguageRepo.CONTRIBUTING) }) {
-            Icon(Icons.Outlined.Translate, null, Modifier.size(18.dp))
+            Icon(Icons.Rounded.Translate, null, Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(L.settings.language.addYourLanguage)
         }
         TextButton(onClick = { openUrl(context, LanguageRepo.PAGE) }) {
-            Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(16.dp))
+            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
             Text(L.settings.language.viewOnGitHub)
         }
@@ -867,7 +867,7 @@ private fun PackRow(
             FilledTonalButton(onClick = onDownload, enabled = !busy, contentPadding = PaddingValues(horizontal = 12.dp)) {
                 Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) {
                     if (busy) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
-                    else Icon(Icons.Outlined.CloudDownload, null, Modifier.size(18.dp))
+                    else Icon(Icons.Rounded.CloudDownload, null, Modifier.size(18.dp))
                 }
                 Spacer(Modifier.width(6.dp))
                 Text(L.common.download, fontSize = 13.sp)
@@ -991,8 +991,8 @@ private fun LanguageDetailsSheet(
                     ) {
                         when {
                             busy -> CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
-                            state == LanguageRepo.State.UPDATE -> Icon(Icons.Outlined.Download, null, Modifier.size(18.dp))
-                            else -> Icon(Icons.Outlined.CloudDownload, null, Modifier.size(18.dp))
+                            state == LanguageRepo.State.UPDATE -> Icon(Icons.Rounded.Download, null, Modifier.size(18.dp))
+                            else -> Icon(Icons.Rounded.CloudDownload, null, Modifier.size(18.dp))
                         }
                         Spacer(Modifier.width(8.dp))
                         Text(
@@ -1007,7 +1007,7 @@ private fun LanguageDetailsSheet(
                 }
                 if (info != null && !onScreen) {
                     val use: @Composable RowScope.() -> Unit = {
-                        Icon(Icons.Outlined.CheckCircle, null, Modifier.size(18.dp))
+                        Icon(Icons.Rounded.CheckCircle, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(L.settings.language.use, fontWeight = FontWeight.SemiBold)
                     }
@@ -1017,10 +1017,10 @@ private fun LanguageDetailsSheet(
                 }
                 if (info != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedButton(onClick = { onDuplicate(info.id) }) {
-                        Icon(Icons.Outlined.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.duplicate)
+                        Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.duplicate)
                     }
                     if (info.origin == LanguageManager.Origin.USER) OutlinedButton(onClick = { onSend(info) }) {
-                        Icon(Icons.Outlined.Upload, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.sendToCommunity)
+                        Icon(Icons.Rounded.Upload, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.sendToCommunity)
                     }
                 }
             }
@@ -1036,14 +1036,14 @@ private fun LanguageDetailsSheet(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (pack != null) {
                         TextButton(onClick = { openUrl(context, LanguageRepo.PROBLEM_FORM + "&title=" + android.net.Uri.encode("Translation problem: ${pack.label}")) }) {
-                            Icon(Icons.Outlined.Flag, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.reportProblem)
+                            Icon(Icons.Rounded.Flag, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.reportProblem)
                         }
                         TextButton(onClick = { openUrl(context, pack.pageUrl) }) {
-                            Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.viewFile)
+                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.viewFile)
                         }
                     }
                     if (info != null && info.origin == LanguageManager.Origin.REPO) TextButton(onClick = { onRemove(info) }) {
-                        Icon(Icons.Outlined.Delete, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
+                        Icon(Icons.Rounded.Delete, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
                         Spacer(Modifier.width(6.dp))
                         Text(L.common.remove, color = MaterialTheme.colorScheme.error)
                     }
@@ -1076,7 +1076,7 @@ private fun AuthorRow(a: LanguageManager.Author) {
                 val sub = listOfNotNull(a.role.takeIf { it.isNotBlank() }, a.github.takeIf { it.isNotBlank() }?.let { "@$it" }).joinToString("  ·  ")
                 if (sub.isNotBlank()) Text(sub, fontSize = 12.sp, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (link != null) Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(16.dp), tint = muted)
+            if (link != null) Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(16.dp), tint = muted)
         }
     }
 }
@@ -1096,7 +1096,7 @@ private fun SendToCommunityDialog(
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.Upload, null) },
+        icon = { Icon(Icons.Rounded.Upload, null) },
         title = { Text(L.settings.language.sendTitle(info.label), fontWeight = FontWeight.SemiBold) },
         text = {
             Column(Modifier.bouncyVerticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1114,12 +1114,12 @@ private fun SendToCommunityDialog(
                 basedOn?.let { Text(L.settings.language.sendBasedOn(it), fontSize = 12.5.sp, lineHeight = 17.sp, color = muted) }
                 Text(L.settings.language.sendStep1, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(onClick = onSave) { Icon(Icons.Outlined.Save, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.saveToFile) }
-                    OutlinedButton(onClick = onShare) { Icon(Icons.Outlined.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.share) }
+                    FilledTonalButton(onClick = onSave) { Icon(Icons.Rounded.Save, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.saveToFile) }
+                    OutlinedButton(onClick = onShare) { Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.share) }
                 }
                 Text(L.settings.language.sendStep2, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 FilledTonalButton(onClick = onOpenForm) {
-                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.openForm)
+                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.language.openForm)
                 }
                 Text(L.settings.language.sendGit(info.code), fontSize = 12.sp, lineHeight = 16.sp, color = muted)
             }
@@ -1151,7 +1151,7 @@ private fun AiReplyCard() {
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.AutoAwesome, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(L.settings.language.aiReplies, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -1218,7 +1218,7 @@ private fun TranslateWithAiCard() {
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Translate, null, tint = ai.antigem.theme.AppColors.accentTeal, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.Translate, null, tint = ai.antigem.theme.AppColors.accentTeal, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(L.settings.language.translateWithAi, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -1228,7 +1228,7 @@ private fun TranslateWithAiCard() {
             FilledTonalButton(onClick = {
                 if (SafeClipboard.copy(context, "prompt", L.settings.language.aiPrompt)) toast(context, L.settings.language.promptCopied)
             }) {
-                Icon(Icons.Outlined.ContentCopy, null, Modifier.size(18.dp))
+                Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.settings.language.copyPrompt)
             }
@@ -1325,7 +1325,7 @@ private fun LanguageInfoDialog(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     OutlinedTextField(a.name, { a.name = it.take(80) }, singleLine = true, modifier = Modifier.weight(1f),
                                         label = { Text(L.common.name) })
-                                    IconButton(onClick = { authors.removeAt(i) }) { Icon(Icons.Outlined.Close, L.common.remove) }
+                                    IconButton(onClick = { authors.removeAt(i) }) { Icon(Icons.Rounded.Close, L.common.remove) }
                                 }
                                 OutlinedTextField(a.github, { a.github = it.trim().removePrefix("@").take(39) }, singleLine = true,
                                     modifier = Modifier.fillMaxWidth().padding(end = 6.dp),
@@ -1337,7 +1337,7 @@ private fun LanguageInfoDialog(
                         }
                     }
                     TextButton(onClick = { authors.add(AuthorDraft()) }) {
-                        Icon(Icons.Outlined.PersonAdd, null, Modifier.size(18.dp))
+                        Icon(Icons.Rounded.PersonAdd, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.settings.language.addPerson)
                     }
@@ -1532,7 +1532,7 @@ fun LanguageTextsScreen(id: String, onOpen: (String) -> Unit) {
                 if (editable) Text(L.settings.languageTexts.placeholdersNote, fontSize = 11.5.sp, lineHeight = 15.sp, color = muted)
                 OutlinedTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
-                    leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                    leadingIcon = { Icon(Icons.Rounded.Search, null) },
                     placeholder = { Text(L.settings.languageTexts.search) },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -1553,7 +1553,7 @@ fun LanguageTextsScreen(id: String, onOpen: (String) -> Unit) {
                         AssistChip(
                             onClick = { areaMenu = true },
                             label = { Text(area ?: L.settings.languageTexts.allParts, fontSize = 12.sp, maxLines = 1) },
-                            leadingIcon = { Icon(Icons.Outlined.FilterList, null, Modifier.size(16.dp)) }
+                            leadingIcon = { Icon(Icons.Rounded.FilterList, null, Modifier.size(16.dp)) }
                         )
                         DropdownMenu(expanded = areaMenu, onDismissRequest = { areaMenu = false }) {
                             DropdownMenuItem(text = { Text(L.settings.languageTexts.allParts) }, onClick = { area = null; areaMenu = false })

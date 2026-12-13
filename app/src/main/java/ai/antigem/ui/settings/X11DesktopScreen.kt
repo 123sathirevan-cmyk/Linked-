@@ -11,7 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -110,7 +110,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                     app == null -> {
                         Hint(L.settings.x11Desktop.antigemsOwnBuildOfTermuxX11)
                         Button(enabled = !busy, onClick = X11DesktopManager::installApp) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.downloadInstall)
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.downloadInstall)
                         }
                     }
                     state.appOk -> {
@@ -130,7 +130,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                             fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error
                         )
                         Button(enabled = !busy, onClick = { X11DesktopManager.uninstallApp(context) }) {
-                            Icon(Icons.Outlined.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.uninstallTermuxX11)
+                            Icon(Icons.Rounded.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.uninstallTermuxX11)
                         }
                     }
                 }
@@ -168,7 +168,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
             }
             if (!state.companionOk) {
                 Button(enabled = !busy, onClick = X11DesktopManager::installCompanion) {
-                    Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installNeededcompanion(state.neededCompanion))
+                    Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installNeededcompanion(state.neededCompanion))
                 }
             } else {
                 OutlinedButton(enabled = !busy, onClick = X11DesktopManager::installCompanion) { Text(L.common.reinstall) }
@@ -198,7 +198,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                 )
                 if (!state.desktopOk) {
                     Button(enabled = !busy, onClick = X11DesktopManager::installDesktop) {
-                        Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installLabel(state.desktop.label))
+                        Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.installLabel(state.desktop.label))
                     }
                 }
                 TaskOutput(state, Task.DESKTOP)
@@ -213,14 +213,14 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                         else "The X server is running on display :0. Programs started from the terminal with DISPLAY=:0 show up on the desktop.")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(enabled = !busy, onClick = { X11DesktopManager.open(context) }) {
-                            Icon(Icons.Outlined.DesktopWindows, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.openDesktop)
+                            Icon(Icons.Rounded.DesktopWindows, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.openDesktop)
                         }
                         OutlinedButton(enabled = !busy, onClick = { X11DesktopManager.stop(context) }) { Text(L.common.stop) }
                     }
                 } else {
                     if (!state.canStart) Hint(L.settings.x11Desktop.finishTheStepsAboveFirst)
                     Button(enabled = !busy && state.canStart, onClick = { X11DesktopManager.start(context) }) {
-                        Icon(Icons.Outlined.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.startLabel(state.desktop.label))
+                        Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.startLabel(state.desktop.label))
                     }
                 }
                 TaskOutput(state, Task.START)
@@ -262,7 +262,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                         enabled = !busy && state.desktopOk,
                         onClick = X11DesktopManager::installBrowser
                     ) {
-                        Icon(Icons.Outlined.Download, null, Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Download, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(L.settings.x11Desktop.installLabel(state.browser.label))
                     }
@@ -314,7 +314,7 @@ private fun IntroCard(running: Boolean, cardBg: Color, cardBorder: BorderStroke)
     Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.DesktopWindows, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                Icon(Icons.Rounded.DesktopWindows, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(L.settings.x11Desktop.linuxDesktop, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).semantics { heading() })
                 if (running) Pill(L.common.running, QuotaGreen)
@@ -372,7 +372,7 @@ private fun ManualSetupCard(desktop: Desktop, cardBg: Color, cardBorder: BorderS
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f)) { Mono(command) }
                         IconButton(onClick = { SafeClipboard.copy(context, "Command", command) }) {
-                            Icon(Icons.Outlined.ContentCopy, L.common.copy, Modifier.size(18.dp))
+                            Icon(Icons.Rounded.ContentCopy, L.common.copy, Modifier.size(18.dp))
                         }
                     }
                 }

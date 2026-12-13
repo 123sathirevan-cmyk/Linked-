@@ -11,7 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -118,11 +118,11 @@ internal fun ScriptsTab() {
         if (list == null) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }; return@Box }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp, 6.dp, 12.dp, LIST_BOTTOM), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { NewRowButton(L.netcap.ui.newScript) { creating = true } }
-            if (list.isEmpty()) item { EmptyState(Icons.Outlined.Code, L.netcap.ui.noScripts, L.netcap.ui.noScriptsHint) }
+            if (list.isEmpty()) item { EmptyState(Icons.Rounded.Code, L.netcap.ui.noScripts, L.netcap.ui.noScriptsHint) }
             items(list, key = { it.name }) { s ->
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(AppColors.card).padding(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.Code, null, tint = if (s.enabled) AppColors.primary else AppColors.textSecondary, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Code, null, tint = if (s.enabled) AppColors.primary else AppColors.textSecondary, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(s.name + if (s.session) " · " + L.netcap.ui.thisSession else "", color = AppColors.onBackground, fontSize = 14.sp, fontWeight = FontWeight.Medium)
@@ -139,19 +139,19 @@ internal fun ScriptsTab() {
                     if (s.error.isNotEmpty()) Text(s.error, color = AppColors.danger, fontFamily = Mono, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                     Hint(L.netcap.ui.scriptCounts(s.calls, s.fails, s.skipped), Modifier.padding(top = 4.dp))
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        AssistChip(onClick = { host.openInIde(s.file) }, label = { Text(L.common.edit) }, leadingIcon = { Icon(Icons.Outlined.Edit, null, Modifier.size(16.dp)) })
-                        AssistChip(onClick = { host.navigate(NetDest.ScriptLogs(s.name)) }, label = { Text(L.netcap.ui.logs) }, leadingIcon = { Icon(Icons.Outlined.Subject, null, Modifier.size(16.dp)) })
+                        AssistChip(onClick = { host.openInIde(s.file) }, label = { Text(L.common.edit) }, leadingIcon = { Icon(Icons.Rounded.Edit, null, Modifier.size(16.dp)) })
+                        AssistChip(onClick = { host.navigate(NetDest.ScriptLogs(s.name)) }, label = { Text(L.netcap.ui.logs) }, leadingIcon = { Icon(Icons.Rounded.Subject, null, Modifier.size(16.dp)) })
                         AssistChip(onClick = {
                             scope.launch { netTry { host.navigate(NetDest.Text(L.netcap.ui.testScript(s.name), NetcapApi.tool("net_script", JSONObject().put("action", "test").put("name", s.name).put("limit", 10)))) } }
-                        }, label = { Text(L.netcap.ui.test) }, leadingIcon = { Icon(Icons.Outlined.Science, null, Modifier.size(16.dp)) })
+                        }, label = { Text(L.netcap.ui.test) }, leadingIcon = { Icon(Icons.Rounded.Science, null, Modifier.size(16.dp)) })
                         s.commands.forEach { c ->
                             AssistChip(onClick = {
                                 scope.launch { netTry { host.navigate(NetDest.Text("${s.name}.$c", NetcapApi.tool("net_script", JSONObject().put("action", "call").put("name", "${s.name}.$c")))) } }
-                            }, label = { Text(c) }, leadingIcon = { Icon(Icons.Outlined.PlayArrow, null, Modifier.size(16.dp)) })
+                            }, label = { Text(c) }, leadingIcon = { Icon(Icons.Rounded.PlayArrow, null, Modifier.size(16.dp)) })
                         }
                         AssistChip(onClick = {
                             scope.launch { netTry { NetcapApi.post("/v1/ui/scripts/remove", JSONObject().put("name", s.name)); refresh++ } }
-                        }, label = { Text(L.common.remove, color = AppColors.danger) }, leadingIcon = { Icon(Icons.Outlined.Delete, null, Modifier.size(16.dp), tint = AppColors.danger) })
+                        }, label = { Text(L.common.remove, color = AppColors.danger) }, leadingIcon = { Icon(Icons.Rounded.Delete, null, Modifier.size(16.dp), tint = AppColors.danger) })
                     }
                 }
             }
@@ -217,9 +217,9 @@ internal fun ScriptLogsScreen(name: String) {
     }
     Column(Modifier.fillMaxSize()) {
         NetTopBar(L.netcap.ui.logsOf(name), onBack = host.back) {
-            IconButton(onClick = { copyText(context, "log", lines.joinToString("\n")) }) { Icon(Icons.Outlined.ContentCopy, L.common.copy, tint = AppColors.onBackground) }
+            IconButton(onClick = { copyText(context, "log", lines.joinToString("\n")) }) { Icon(Icons.Rounded.ContentCopy, L.common.copy, tint = AppColors.onBackground) }
         }
-        if (lines.isEmpty()) { EmptyState(Icons.Outlined.Subject, L.netcap.ui.noLogs); return@Column }
+        if (lines.isEmpty()) { EmptyState(Icons.Rounded.Subject, L.netcap.ui.noLogs); return@Column }
         SelectionContainer(Modifier.weight(1f).padding(horizontal = 8.dp).clip(RoundedCornerShape(10.dp)).background(AppColors.codeBg)) {
             LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(8.dp)) {
                 items(lines.size) { i ->

@@ -22,9 +22,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.SwapHoriz
-import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -168,7 +168,7 @@ fun EditGroupsAction(editing: Boolean, accent: Color, onToggle: () -> Unit) {
     IconButton(onClick = onToggle, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(38.dp)) {
         Box(Modifier.size(32.dp).clip(CircleShape).background(bg), contentAlignment = Alignment.Center) {
             Icon(
-                if (editing) Icons.Filled.Check else Icons.Outlined.Edit,
+                if (editing) Icons.Filled.Check else Icons.Rounded.Edit,
                 contentDescription = if (editing) L.models.quotaGroupUi.doneEditingGroups else L.models.quotaGroupUi.editQuotaGroups,
                 tint = accent,
                 modifier = Modifier.size(18.dp)
@@ -187,7 +187,7 @@ fun EditGroupsBanner(accent: Color, modifier: Modifier = Modifier, onDone: () ->
         border = BorderStroke(1.dp, accent.copy(alpha = 0.3f))
     ) {
         Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Tune, null, tint = accent, modifier = Modifier.size(18.dp))
+            Icon(Icons.Rounded.Tune, null, tint = accent, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(L.models.quotaGroupUi.editQuotaGroups, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -223,7 +223,7 @@ fun GroupMoveButton(
             border = BorderStroke(1.dp, accent.copy(alpha = 0.28f))
         ) {
             Row(Modifier.padding(start = 8.dp, end = 4.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.SwapHoriz, null, tint = accent, modifier = Modifier.size(14.dp))
+                Icon(Icons.Rounded.SwapHoriz, null, tint = accent, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(5.dp))
                 Text(current?.title ?: L.models.quotaGroupUi.noGroup, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = accent, maxLines = 1)
                 if (isMoved) Text("  · moved", fontSize = 10.5.sp, color = muted.copy(alpha = 0.5f))

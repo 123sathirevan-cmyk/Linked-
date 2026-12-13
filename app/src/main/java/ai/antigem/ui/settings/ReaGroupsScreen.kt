@@ -8,9 +8,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -112,7 +112,7 @@ private fun GroupList(
             Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.Category, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                        Icon(Icons.Rounded.Category, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(10.dp))
                         Text(L.settings.reaGroups.toolGroups, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     }
@@ -125,7 +125,7 @@ private fun GroupList(
                         Button(modifier = Modifier.searchableSetting(
                             SettingsSection.REA_GROUPS, L.settings.reaGroups.newGroup, hint = L.settings.reaGroups.eachReaMcpServerLetsThe, keywords = "create add tool group"
                         ), enabled = state.groups.isNotEmpty() || state.filesReady, onClick = { onDialog(GroupDialog.Create) }) {
-                            Icon(Icons.Outlined.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.reaGroups.newGroup)
+                            Icon(Icons.Rounded.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(L.settings.reaGroups.newGroup)
                         }
                         OutlinedButton(modifier = Modifier.searchableSetting(SettingsSection.REA_GROUPS, L.settings.reaGroups.refreshTools, keywords = "reload tool list"),
                             enabled = !state.busy && state.usable, onClick = ReaManager::refreshTools) { Text(L.settings.reaGroups.refreshTools) }
@@ -273,7 +273,7 @@ private fun GroupEditor(
             Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, L.settings.reaGroups.backToGroups) }
+                        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, L.settings.reaGroups.backToGroups) }
                         Column(Modifier.weight(1f)) {
                             Text(group.name, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             Text(
@@ -281,13 +281,13 @@ private fun GroupEditor(
                                 fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                             )
                         }
-                        IconButton(onClick = onEditInfo) { Icon(Icons.Outlined.Edit, L.common.rename) }
+                        IconButton(onClick = onEditInfo) { Icon(Icons.Rounded.Edit, L.common.rename) }
                     }
                     if (group.description.isNotBlank()) Hint(group.description)
                     OutlinedTextField(
                         value = query, onValueChange = { query = it }, singleLine = true,
                         placeholder = { Text(L.settings.reaGroups.searchTools) },
-                        leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                        leadingIcon = { Icon(Icons.Rounded.Search, null) },
                         modifier = Modifier.fillMaxWidth()
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

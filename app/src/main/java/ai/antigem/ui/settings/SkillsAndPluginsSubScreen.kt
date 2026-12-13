@@ -13,7 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -154,7 +154,7 @@ fun SkillsAndPluginsSubScreen(
                     onClick = { selectedTab = 0 },
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(Icons.Outlined.Psychology, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Psychology, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text("Skills (${skills.size})", fontSize = 13.sp, fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal)
                         }
                     }
@@ -164,7 +164,7 @@ fun SkillsAndPluginsSubScreen(
                     onClick = { selectedTab = 1 },
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(Icons.Outlined.Extension, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Extension, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text("Plugins (${installedPlugins.size})", fontSize = 13.sp, fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal)
                         }
                     }
@@ -175,7 +175,7 @@ fun SkillsAndPluginsSubScreen(
                     modifier = Modifier.searchableSetting(SettingsSection.SKILLS_PLUGINS, L.settings.skillsAndPlugins.store, keywords = "google official plugins catalog marketplace"),
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(Icons.Outlined.Storefront, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Storefront, contentDescription = null, modifier = Modifier.size(16.dp))
                             Text(L.settings.skillsAndPlugins.store, fontSize = 13.sp, fontWeight = if (selectedTab == 2) FontWeight.Bold else FontWeight.Normal)
                         }
                     }
@@ -443,7 +443,7 @@ private fun SkillItemCard(
                             modifier = Modifier.size(22.dp)
                         )
                     } else {
-                        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = categoryColor, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = categoryColor, modifier = Modifier.size(18.dp))
                     }
 
                     Column(modifier = Modifier.weight(1f).padding(end = 6.dp)) {
@@ -700,7 +700,7 @@ private fun InstalledPluginCard(
                             .background(GeminiBlue.copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Outlined.Extension, contentDescription = null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Extension, contentDescription = null, tint = GeminiBlue, modifier = Modifier.size(20.dp))
                     }
                 }
 
@@ -781,7 +781,7 @@ private fun InstalledPluginCard(
                         )
                     } else {
                         Icon(
-                            Icons.Outlined.Delete,
+                            Icons.Rounded.Delete,
                             contentDescription = L.settings.skillsAndPlugins.deletePlugin2,
                             tint = MaterialTheme.colorScheme.error.copy(alpha = 0.8f),
                             modifier = Modifier.size(18.dp)
@@ -811,7 +811,7 @@ private fun InstalledPluginCard(
                             AssistChip(
                                 onClick = { onSkillClick(s.name) },
                                 label = { Text("/${s.name}", fontSize = 11.sp, fontFamily = FontFamily.Monospace) },
-                                leadingIcon = { Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(12.dp)) },
+                                leadingIcon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(12.dp)) },
                                 shape = RoundedCornerShape(6.dp)
                             )
                         }

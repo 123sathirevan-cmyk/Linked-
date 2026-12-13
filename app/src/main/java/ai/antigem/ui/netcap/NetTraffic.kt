@@ -15,9 +15,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -120,10 +122,10 @@ private fun FilterBar() {
             onValueChange = { ui.search = it },
             placeholder = L.netcap.ui.filterHint,
             mono = ui.search.contains(':'),
-            leading = { Icon(Icons.Outlined.FilterList, null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp)) },
+            leading = { Icon(Icons.Rounded.FilterList, null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp)) },
             trailing = {
                 Icon(
-                    Icons.Outlined.HelpOutline, L.netcap.ui.filterHelp, tint = AppColors.textSecondary,
+                    Icons.Rounded.HelpOutline, L.netcap.ui.filterHelp, tint = AppColors.textSecondary,
                     modifier = Modifier.padding(start = 6.dp).size(18.dp).clip(CircleShape).clickable { ui.showFilterHelp = true }
                 )
             },
@@ -133,7 +135,7 @@ private fun FilterBar() {
         BadgedBox(badge = { if (frozen && held > 0) Badge { Text(if (held > 999) "999+" else "$held") } }) {
             IconButton(onClick = { NetStore.setFrozen(!frozen) }) {
                 Icon(
-                    if (frozen) Icons.Outlined.PlayCircle else Icons.Outlined.PauseCircle,
+                    if (frozen) Icons.Rounded.PlayCircle else Icons.Rounded.PauseCircle,
                     if (frozen) L.netcap.ui.liveResume else L.netcap.ui.liveFreeze,
                     tint = if (frozen) AppColors.warning else AppColors.onBackground
                 )
@@ -151,20 +153,20 @@ private fun GroupMenu() {
     Box {
         IconButton(onClick = { open = true }) {
             Icon(
-                when (ui.group) { GroupMode.LIST -> Icons.Outlined.ViewList; GroupMode.HOST -> Icons.Outlined.Dns; GroupMode.APP -> Icons.Outlined.Apps },
+                when (ui.group) { GroupMode.LIST -> Icons.Rounded.ViewList; GroupMode.HOST -> Icons.Rounded.Dns; GroupMode.APP -> Icons.Rounded.Apps },
                 L.netcap.ui.viewAs, tint = AppColors.onBackground
             )
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             Text(L.netcap.ui.viewAs, color = AppColors.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
             listOf(GroupMode.LIST to L.netcap.ui.viewList, GroupMode.HOST to L.netcap.ui.viewHosts, GroupMode.APP to L.netcap.ui.viewApps).forEach { (m, label) ->
-                DropdownMenuItem(text = { Text(label) }, trailingIcon = { if (ui.group == m) Icon(Icons.Outlined.Check, null) },
+                DropdownMenuItem(text = { Text(label) }, trailingIcon = { if (ui.group == m) Icon(Icons.Rounded.Check, null) },
                     onClick = { ui.group = m; ui.scope = null; open = false })
             }
             HorizontalDivider()
             Text(L.netcap.ui.sortBy, color = AppColors.textSecondary, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
             listOf("newest" to L.netcap.ui.sortNewest, "oldest" to L.netcap.ui.sortOldest, "slowest" to L.netcap.ui.sortSlowest, "largest" to L.netcap.ui.sortLargest).forEach { (s, label) ->
-                DropdownMenuItem(text = { Text(label) }, trailingIcon = { if (sort == s) Icon(Icons.Outlined.Check, null) },
+                DropdownMenuItem(text = { Text(label) }, trailingIcon = { if (sort == s) Icon(Icons.Rounded.Check, null) },
                     onClick = { NetStore.setSort(s); open = false })
             }
         }
@@ -187,7 +189,7 @@ private fun ChipRow() {
                 }.padding(5.dp)
             )
         }
-        ToggleChip(L.netcap.ui.chipPinned, ui.pinnedOnly, Icons.Outlined.PushPin) { ui.pinnedOnly = !ui.pinnedOnly }
+        ToggleChip(L.netcap.ui.chipPinned, ui.pinnedOnly, Icons.Rounded.PushPin) { ui.pinnedOnly = !ui.pinnedOnly }
         ToggleChip(L.netcap.ui.chipErrors, ui.errorsOnly, color = AppColors.danger) { ui.errorsOnly = !ui.errorsOnly }
         listOf("2xx" to AppColors.success, "3xx" to AppColors.info, "4xx" to AppColors.warning, "5xx" to AppColors.danger).forEach { (s, c) ->
             ToggleChip(s, s in ui.status, color = c) { toggle(ui.status, s) }
@@ -196,7 +198,7 @@ private fun ChipRow() {
             "media" to L.netcap.ui.chipMedia, "font" to L.netcap.ui.chipFonts, "ws" to "WebSocket", "grpc" to "gRPC", "tcp" to "TCP").forEach { (t, label) ->
             ToggleChip(label, t in ui.types) { toggle(ui.types, t) }
         }
-        ToggleChip(L.netcap.ui.chipModified, ui.modifiedOnly, Icons.Outlined.EditNote, color = AppColors.accentIndigo) { ui.modifiedOnly = !ui.modifiedOnly }
+        ToggleChip(L.netcap.ui.chipModified, ui.modifiedOnly, Icons.Rounded.EditNote, color = AppColors.accentIndigo) { ui.modifiedOnly = !ui.modifiedOnly }
     }
 }
 
@@ -208,7 +210,7 @@ private fun ScopeLine(mode: GroupMode, key: String) {
             .background(AppColors.fill).clickable { TrafficUi.scope = null }.padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.AutoMirrored.Outlined.ArrowBack, L.common.back, tint = AppColors.textSecondary, modifier = Modifier.size(16.dp))
+        Icon(Icons.AutoMirrored.Rounded.ArrowBack, L.common.back, tint = AppColors.textSecondary, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(8.dp))
         if (mode == GroupMode.APP) { AppIcon(key, 18.dp); Spacer(Modifier.width(6.dp)) }
         Text(
@@ -248,9 +250,9 @@ private fun FlowList() {
     if (rows.isEmpty()) {
         when {
             loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            TrafficUi.filter().isNotEmpty() -> EmptyState(Icons.Outlined.SearchOff, L.netcap.ui.noMatch, L.netcap.ui.noMatchHint)
-            !ai.antigem.data.netcap.NetcapManager.state.collectAsState().value.capturing -> EmptyState(Icons.Outlined.Wifi, L.netcap.ui.emptyTitle, L.netcap.ui.emptyHint)
-            else -> EmptyState(Icons.Outlined.HourglassEmpty, L.netcap.ui.waiting, if (connected) null else L.netcap.ui.connecting)
+            TrafficUi.filter().isNotEmpty() -> EmptyState(Icons.Rounded.SearchOff, L.netcap.ui.noMatch, L.netcap.ui.noMatchHint)
+            !ai.antigem.data.netcap.NetcapManager.state.collectAsState().value.capturing -> EmptyState(Icons.Rounded.Wifi, L.netcap.ui.emptyTitle, L.netcap.ui.emptyHint)
+            else -> EmptyState(Icons.Rounded.HourglassEmpty, L.netcap.ui.waiting, if (connected) null else L.netcap.ui.connecting)
         }
         return
     }
@@ -282,7 +284,7 @@ private fun FlowList() {
                 onClick = { ui.follow = true; scope.launch { listState.animateScrollToItem(0) } },
                 containerColor = AppColors.card, contentColor = AppColors.onBackground,
                 modifier = Modifier.align(Alignment.TopCenter).padding(top = 6.dp)
-            ) { Icon(Icons.Outlined.ArrowUpward, L.netcap.ui.toTop, Modifier.size(18.dp)) }
+            ) { Icon(Icons.Rounded.ArrowUpward, L.netcap.ui.toTop, Modifier.size(18.dp)) }
         }
     }
     menuFor?.let { r -> RowActionsSheet(r) { menuFor = null } }
@@ -306,7 +308,7 @@ internal fun FlowRowItem(r: NetRow, selected: Boolean, onClick: () -> Unit, onLo
                 AppIcon(r.app, 30.dp)
                 if (selected) {
                     Box(Modifier.size(30.dp).clip(RoundedCornerShape(8.dp)).background(AppColors.primary.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Check, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -405,13 +407,13 @@ private fun StatusBadge(r: NetRow) {
 @Composable
 private fun RowFlags(r: NetRow) {
     val icons = ArrayList<Pair<ImageVector, Color>>(3)
-    if ("mocked" in r.flags) icons += Icons.Outlined.TheaterComedy to AppColors.accentPink
-    else if ("edited" in r.flags) icons += Icons.Outlined.PauseCircle to AppColors.warning // changed at a breakpoint
-    else if ("modified" in r.flags || "mapped" in r.flags || r.flags.any { it.startsWith("script:") }) icons += Icons.Outlined.EditNote to AppColors.accentIndigo
-    if ("hosts" in r.flags) icons += Icons.Outlined.Dns to AppColors.info // sent to another IP by Hosts
-    if (r.resentFrom > 0 || "sent" in r.flags) icons += Icons.Outlined.Replay to AppColors.info
-    if (r.tls == "passthrough" || r.tls == "untrusted") icons += Icons.Outlined.LockOpen to AppColors.textSecondary
-    if (r.messages > 0) icons += Icons.Outlined.Forum to AppColors.accentIndigo
+    if ("mocked" in r.flags) icons += Icons.Rounded.TheaterComedy to AppColors.accentPink
+    else if ("edited" in r.flags) icons += Icons.Rounded.PauseCircle to AppColors.warning // changed at a breakpoint
+    else if ("modified" in r.flags || "mapped" in r.flags || r.flags.any { it.startsWith("script:") }) icons += Icons.Rounded.EditNote to AppColors.accentIndigo
+    if ("hosts" in r.flags) icons += Icons.Rounded.Dns to AppColors.info // sent to another IP by Hosts
+    if (r.resentFrom > 0 || "sent" in r.flags) icons += Icons.Rounded.Replay to AppColors.info
+    if (r.tls == "passthrough" || r.tls == "untrusted") icons += Icons.Rounded.LockOpen to AppColors.textSecondary
+    if (r.messages > 0) icons += Icons.Rounded.Forum to AppColors.accentIndigo
     icons.forEach { (ic, c) -> Icon(ic, null, tint = c, modifier = Modifier.padding(start = 3.dp).size(13.dp)) }
 }
 
@@ -430,7 +432,7 @@ private fun GroupList(mode: GroupMode) {
     }
     val g = groups
     if (g == null) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }; return }
-    if (g.isEmpty()) { EmptyState(Icons.Outlined.Dns, L.netcap.ui.emptyTitle); return }
+    if (g.isEmpty()) { EmptyState(Icons.Rounded.Dns, L.netcap.ui.emptyTitle); return }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LIST_BOTTOM)) {
         items(g, key = { it.key }) { gr ->
             Row(
@@ -439,7 +441,7 @@ private fun GroupList(mode: GroupMode) {
             ) {
                 if (mode == GroupMode.APP) AppIcon(gr.key, 30.dp) else
                     Box(Modifier.size(30.dp).clip(RoundedCornerShape(8.dp)).background(AppColors.fill), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Language, null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Language, null, tint = AppColors.textSecondary, modifier = Modifier.size(18.dp))
                     }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
@@ -472,14 +474,14 @@ private fun SelectionBar() {
     ) {
         IconButton(onClick = { ui.selected.clear() }) { Icon(Icons.Filled.Close, L.common.cancel, tint = AppColors.onBackground) }
         Text(L.netcap.ui.selected(ui.selected.size), color = AppColors.onBackground, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-        IconButton(onClick = { ui.selected.clear(); ui.selected.addAll(rows.map { it.id }) }) { Icon(Icons.Outlined.SelectAll, L.common.selectAll, tint = AppColors.onBackground) }
+        IconButton(onClick = { ui.selected.clear(); ui.selected.addAll(rows.map { it.id }) }) { Icon(Icons.Rounded.SelectAll, L.common.selectAll, tint = AppColors.onBackground) }
         IconButton(onClick = {
             val ids = ui.selected.toList()
             scope.launch { netTry { NetStore.mark(ids, pinned = !rows.filter { it.id in ids }.all { it.pinned }) } }
-        }) { Icon(Icons.Outlined.PushPin, L.netcap.ui.pin, tint = AppColors.onBackground) }
+        }) { Icon(Icons.Rounded.PushPin, L.netcap.ui.pin, tint = AppColors.onBackground) }
         if (ui.selected.size == 2) {
             IconButton(onClick = { val (a, b) = ui.selected.sorted(); ui.selected.clear(); host.navigate(NetDest.Compare(a, b)) }) {
-                Icon(Icons.Outlined.Compare, L.netcap.ui.compare, tint = AppColors.onBackground)
+                Icon(Icons.Rounded.Compare, L.netcap.ui.compare, tint = AppColors.onBackground)
             }
         }
         IconButton(onClick = {
@@ -490,13 +492,13 @@ private fun SelectionBar() {
                     host.navigate(NetDest.Text(L.netcap.ui.export, text))
                 }
             }
-        }) { Icon(Icons.Outlined.IosShare, L.netcap.ui.exportHar, tint = AppColors.onBackground) }
+        }) { Icon(Icons.Rounded.IosShare, L.netcap.ui.exportHar, tint = AppColors.onBackground) }
         IconButton(onClick = {
             val ids = ui.selected.sorted()
             host.askAi(L.netcap.ui.askAiMany(ids.joinToString(", ") { "f$it" }))
             ui.selected.clear()
-        }) { Icon(Icons.Outlined.AutoAwesome, L.netcap.ui.askAi, tint = AppColors.onBackground) }
-        IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+        }) { Icon(Icons.Rounded.AutoAwesome, L.netcap.ui.askAi, tint = AppColors.onBackground) }
+        IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Rounded.Delete, L.common.delete, tint = AppColors.danger) }
     }
     if (confirmDelete) {
         AlertDialog(
@@ -536,7 +538,7 @@ internal fun RowActionsSheet(r: NetRow, onDismiss: () -> Unit) {
                         Modifier.size(26.dp).clip(CircleShape).background(markColor(c)!!)
                             .clickable { scope.launch { netTry { NetStore.mark(listOf(r.id), color = if (r.color == c) "" else c) } }; onDismiss() },
                         contentAlignment = Alignment.Center
-                    ) { if (r.color == c) Icon(Icons.Outlined.Check, null, tint = Color.White, modifier = Modifier.size(16.dp)) }
+                    ) { if (r.color == c) Icon(Icons.Rounded.Check, null, tint = Color.White, modifier = Modifier.size(16.dp)) }
                 }
                 if (r.color.isNotEmpty()) {
                     TextButton(onClick = { scope.launch { netTry { NetStore.mark(listOf(r.id), color = "") } }; onDismiss() }) { Text(L.netcap.ui.noColor) }
@@ -556,52 +558,52 @@ internal fun RowActionsSheet(r: NetRow, onDismiss: () -> Unit) {
                     Text(text, color = color, fontSize = 14.5.sp)
                 }
             }
-            item(Icons.Outlined.OpenInNew, L.common.open) { host.navigate(NetDest.Detail(r.id)) }
-            item(Icons.Outlined.Replay, L.netcap.ui.resend, enabled = http) {
+            item(Icons.Rounded.OpenInNew, L.common.open) { host.navigate(NetDest.Detail(r.id)) }
+            item(Icons.Rounded.Replay, L.netcap.ui.resend, enabled = http) {
                 val res = NetcapApi.post("/v1/ui/send", JSONObject().put("from", "f${r.id}"))
                 sentToast(res)
             }
-            item(Icons.Outlined.EditNote, L.netcap.ui.editAndSend, enabled = http) { host.navigate(NetDest.Composer(r.id)) }
-            item(Icons.Outlined.Repeat, L.netcap.ui.repeat, enabled = http, close = false) { repeat = true }
+            item(Icons.Rounded.EditNote, L.netcap.ui.editAndSend, enabled = http) { host.navigate(NetDest.Composer(r.id)) }
+            item(Icons.Rounded.Repeat, L.netcap.ui.repeat, enabled = http, close = false) { repeat = true }
             item(if (r.pinned) Icons.Filled.PushPin else Icons.Outlined.PushPin, if (r.pinned) L.netcap.ui.unpin else L.netcap.ui.pin) {
                 NetStore.mark(listOf(r.id), pinned = !r.pinned)
             }
-            item(Icons.Outlined.StickyNote2, L.netcap.ui.note, close = false) { note = true }
+            item(Icons.Rounded.StickyNote2, L.netcap.ui.note, close = false) { note = true }
             HorizontalDivider(color = AppColors.border)
-            item(Icons.Outlined.Link, L.netcap.ui.copyUrl) { copyText(context, "URL", r.url) }
+            item(Icons.Rounded.Link, L.netcap.ui.copyUrl) { copyText(context, "URL", r.url) }
             // the request as a command, every header and the body as sent (a big body is read from a file)
-            item(Icons.Outlined.Terminal, L.netcap.ui.copyCurl, enabled = http) { copyFlowCode(context, r.id, "curl") }
-            item(Icons.Outlined.Code, L.netcap.ui.copyPython, enabled = http) { copyFlowCode(context, r.id, "python") }
-            item(Icons.Outlined.Download, L.netcap.ui.saveToDownloads, close = false) { save = true }
-            item(Icons.Outlined.Api, L.netcap.api.saveToApis, enabled = http, close = false) { toApis = true }
-            item(Icons.Outlined.Description, L.netcap.ui.copyRaw, enabled = http) {
+            item(Icons.Rounded.Terminal, L.netcap.ui.copyCurl, enabled = http) { copyFlowCode(context, r.id, "curl") }
+            item(Icons.Rounded.Code, L.netcap.ui.copyPython, enabled = http) { copyFlowCode(context, r.id, "python") }
+            item(Icons.Rounded.Download, L.netcap.ui.saveToDownloads, close = false) { save = true }
+            item(Icons.Rounded.Api, L.netcap.api.saveToApis, enabled = http, close = false) { toApis = true }
+            item(Icons.Rounded.Description, L.netcap.ui.copyRaw, enabled = http) {
                 copyText(context, "HTTP", NetcapApi.get("/v1/ui/raw", mapOf("id" to r.id, "side" to "req")).optString("text"))
             }
             HorizontalDivider(color = AppColors.border)
-            item(Icons.Outlined.PauseCircle, L.netcap.ui.breakHere, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "breakpoint"))) }
-            item(Icons.Outlined.TheaterComedy, L.netcap.ui.mockThis, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "mock"))) }
-            item(Icons.Outlined.DriveFileMove, L.netcap.ui.mapLocal, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "map_local"))) }
-            item(Icons.Outlined.AltRoute, L.netcap.ui.mapRemote, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "map_remote"))) }
-            item(Icons.Outlined.AutoFixHigh, L.netcap.ui.rewriteThis, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "rewrite"))) }
-            item(Icons.Outlined.Block, L.netcap.ui.blockHost(r.host), color = AppColors.danger) {
+            item(Icons.Rounded.PauseCircle, L.netcap.ui.breakHere, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "breakpoint"))) }
+            item(Icons.Rounded.TheaterComedy, L.netcap.ui.mockThis, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "mock"))) }
+            item(Icons.Rounded.DriveFileMove, L.netcap.ui.mapLocal, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "map_local"))) }
+            item(Icons.Rounded.AltRoute, L.netcap.ui.mapRemote, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "map_remote"))) }
+            item(Icons.Rounded.AutoFixHigh, L.netcap.ui.rewriteThis, enabled = http) { host.navigate(NetDest.RuleEdit(ruleFrom(r, "rewrite"))) }
+            item(Icons.Rounded.Block, L.netcap.ui.blockHost(r.host), color = AppColors.danger) {
                 NetcapApi.post("/v1/ui/rules", JSONObject().put("rule", JSONObject().put("name", L.netcap.ui.blockHost(r.host))
                     .put("match", "host:${r.host}").put("action", JSONObject().put("type", "block"))))
                 AppToastHelper.showToast(L.netcap.ui.ruleAdded)
             }
-            item(Icons.Outlined.LockOpen, L.netcap.ui.dontDecrypt(r.host)) {
+            item(Icons.Rounded.LockOpen, L.netcap.ui.dontDecrypt(r.host)) {
                 NetcapApi.post("/v1/ui/rules", JSONObject().put("rule", JSONObject().put("name", L.netcap.ui.dontDecrypt(r.host))
                     .put("match", "host:${r.host}").put("action", JSONObject().put("type", "passthrough"))))
                 AppToastHelper.showToast(L.netcap.ui.ruleAdded)
             }
-            item(Icons.Outlined.VisibilityOff, L.netcap.ui.hideHost(r.host)) {
+            item(Icons.Rounded.VisibilityOff, L.netcap.ui.hideHost(r.host)) {
                 NetcapApi.post("/v1/ui/rules", JSONObject().put("rule", JSONObject().put("name", L.netcap.ui.hideHost(r.host))
                     .put("match", "host:${r.host}").put("action", JSONObject().put("type", "ignore"))))
                 AppToastHelper.showToast(L.netcap.ui.ruleAdded)
             }
             HorizontalDivider(color = AppColors.border)
-            item(Icons.Outlined.Compare, L.netcap.ui.compareWith) { host.navigate(NetDest.Compare(r.id, null)) }
-            item(Icons.Outlined.AutoAwesome, L.netcap.ui.askAi) { host.askAi(L.netcap.ui.askAiOne("f${r.id}", r.title())) }
-            item(Icons.Outlined.Delete, L.common.delete, color = AppColors.danger) { NetStore.delete(listOf(r.id)) }
+            item(Icons.Rounded.Compare, L.netcap.ui.compareWith) { host.navigate(NetDest.Compare(r.id, null)) }
+            item(Icons.Rounded.AutoAwesome, L.netcap.ui.askAi) { host.askAi(L.netcap.ui.askAiOne("f${r.id}", r.title())) }
+            item(Icons.Rounded.Delete, L.common.delete, color = AppColors.danger) { NetStore.delete(listOf(r.id)) }
         }
     }
     if (repeat) RepeatDialog(r) { repeat = false; onDismiss() }

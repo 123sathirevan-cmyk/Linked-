@@ -24,8 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -114,7 +114,7 @@ internal fun ChrootFoldersEditor(user: String, binds: List<ChrootBind>, onChange
             onClick = { adding = true; source = ""; target = ""; targetEdited = false; readOnly = false; pickError = null },
             shape = RoundedCornerShape(10.dp), modifier = Modifier.padding(top = 6.dp)
         ) {
-            Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
+            Icon(Icons.Rounded.Add, null, Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))
             Text(L.settings.chrootFoldersEditor.addAFolder)
         }
@@ -133,7 +133,7 @@ internal fun ChrootFoldersEditor(user: String, binds: List<ChrootBind>, onChange
                 AssistChip(onClick = { choose("/storage/emulated/0/DCIM") }, label = { Text(L.settings.chrootFoldersEditor.dcim) })
                 AssistChip(onClick = { choose("/storage/emulated/0/Pictures") }, label = { Text(L.settings.chrootFoldersEditor.pictures) })
                 AssistChip(onClick = { picker.launch(null) }, label = { Text(L.settings.chrootFoldersEditor.browse) },
-                    leadingIcon = { Icon(Icons.Outlined.FolderOpen, null, Modifier.size(16.dp)) })
+                    leadingIcon = { Icon(Icons.Rounded.FolderOpen, null, Modifier.size(16.dp)) })
             }
             // Android's own folders, at the same place inside Ubuntu (the system ones read-only)
             Row(verticalAlignment = Alignment.CenterVertically) {

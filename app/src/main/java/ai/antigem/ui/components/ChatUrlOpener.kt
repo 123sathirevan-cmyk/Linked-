@@ -16,8 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.OpenInBrowser
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -105,7 +105,7 @@ fun ChatLinkOpenSheet(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Language,
+                        imageVector = Icons.Rounded.Language,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp)
@@ -131,7 +131,7 @@ fun ChatLinkOpenSheet(
             Spacer(Modifier.height(14.dp))
 
             ChatLinkChoiceCard(
-                icon = Icons.Outlined.Language,
+                icon = Icons.Rounded.Language,
                 title = L.chat.linkOpener.builtInBrowser,
                 subtitle = L.chat.linkOpener.builtInBrowserDesc,
                 recommended = true,
@@ -139,7 +139,7 @@ fun ChatLinkOpenSheet(
             )
 
             ChatLinkChoiceCard(
-                icon = Icons.Outlined.OpenInBrowser,
+                icon = Icons.Rounded.OpenInBrowser,
                 title = L.chat.linkOpener.externalBrowser,
                 subtitle = L.chat.linkOpener.externalBrowserDesc,
                 recommended = false,

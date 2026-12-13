@@ -7,7 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -71,7 +71,7 @@ fun ChatTelemetryDialog(
                 // Title
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Outlined.Analytics,
+                        imageVector = Icons.Rounded.Analytics,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(22.dp)
@@ -114,14 +114,14 @@ fun ChatTelemetryDialog(
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.inputTokens,
                             value = numberFormat.format(totalPromptTokens),
-                            icon = Icons.Outlined.ArrowDownward,
+                            icon = Icons.Rounded.ArrowDownward,
                             iconColor = inputColor,
                             modifier = Modifier.weight(1f)
                         )
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.outputTokens,
                             value = numberFormat.format(totalOutputTokens),
-                            icon = Icons.Outlined.ArrowUpward,
+                            icon = Icons.Rounded.ArrowUpward,
                             iconColor = outputColor,
                             modifier = Modifier.weight(1f)
                         )
@@ -134,14 +134,14 @@ fun ChatTelemetryDialog(
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.cacheReadHits,
                             value = if (totalCachedTokens > 0) "${numberFormat.format(totalCachedTokens)} ($cacheEfficiencyPct%)" else "0",
-                            icon = Icons.Outlined.FlashOn,
+                            icon = Icons.Rounded.FlashOn,
                             iconColor = cacheColor,
                             modifier = Modifier.weight(1f)
                         )
                         TelemetryMetricCard(
                             title = L.components.chatTelemetry.totalConsumption,
                             value = numberFormat.format(totalCombinedTokens),
-                            icon = Icons.Outlined.Functions,
+                            icon = Icons.Rounded.Functions,
                             iconColor = ClaudeTerracotta,
                             modifier = Modifier.weight(1f)
                         )
@@ -188,7 +188,7 @@ fun ChatTelemetryDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Psychology,
+                                imageVector = Icons.Rounded.Psychology,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(20.dp)

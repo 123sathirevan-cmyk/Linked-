@@ -53,9 +53,9 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -141,7 +141,7 @@ import ai.antigem.ui.components.CodeBlockExpansionCache
 import ai.antigem.ui.bubble.FloatingChatActivity
 import android.app.Activity
 import ai.antigem.ui.drawer.ArtifactsDrawerContent
-import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.window.DialogProperties
@@ -2283,7 +2283,7 @@ fun ChatScreen(
                             DropdownMenu(expanded = titleMenuOpen, onDismissRequest = { titleMenuOpen = false }) {
                                 DropdownMenuItem(
                                     text = { Text(L.common.addToHomeScreen) },
-                                    leadingIcon = { Icon(Icons.Outlined.AppShortcut, null, modifier = Modifier.size(18.dp)) },
+                                    leadingIcon = { Icon(Icons.Rounded.AppShortcut, null, modifier = Modifier.size(18.dp)) },
                                     onClick = {
                                         titleMenuOpen = false
                                         currentConv?.let { ai.antigem.data.homescreen.HomeShortcuts.pinChat(context, it.id, it.agent, displayedChatTitle) }
@@ -2496,13 +2496,13 @@ fun ChatScreen(
                                     Icon(
                                         imageVector = when (id) {
                                             "more" -> Icons.Default.MoreVert
-                                            "run" -> Icons.Outlined.PlayCircle
-                                            "ide" -> Icons.Outlined.Code
-                                            "terminal" -> Icons.Outlined.Terminal
-                                            "browser" -> Icons.Outlined.Language
-                                            "notes" -> Icons.Outlined.EditNote
-                                            "files" -> Icons.Outlined.FolderOpen
-                                            else -> Icons.Outlined.AddComment
+                                            "run" -> Icons.Rounded.PlayCircle
+                                            "ide" -> Icons.Rounded.Code
+                                            "terminal" -> Icons.Rounded.Terminal
+                                            "browser" -> Icons.Rounded.Language
+                                            "notes" -> Icons.Rounded.EditNote
+                                            "files" -> Icons.Rounded.FolderOpen
+                                            else -> Icons.Rounded.AddComment
                                         },
                                         contentDescription = when (id) {
                                             "ide" -> L.chat.screen.openIde
@@ -2574,7 +2574,7 @@ fun ChatScreen(
                             }
                             IconButton(onClick = onOpenFullScreen) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
                                     contentDescription = L.chat.screen.openFullScreen,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
                                 )
@@ -2583,7 +2583,7 @@ fun ChatScreen(
                         if (isDevModeEnabled) {
                             IconButton(onClick = { showChatTelemetryDialog = true }) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Analytics,
+                                    imageVector = Icons.Rounded.Analytics,
                                     contentDescription = L.chat.screen.chatTelemetryTokens,
                                     tint = ClaudeTerracotta
                                 )
@@ -4277,7 +4277,7 @@ fun ChatScreen(
                                 }
                                 .padding(horizontal = 6.dp, vertical = 6.dp)
                         ) {
-                            Icon(androidx.compose.material.icons.Icons.Outlined.History, null, tint = ai.antigem.theme.AppColors.info, modifier = Modifier.size(18.dp))
+                            Icon(androidx.compose.material.icons.Icons.Rounded.History, null, tint = ai.antigem.theme.AppColors.info, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(L.chat.screen.putFilesBackTooUseThis, fontSize = 13.5.sp, color = ai.antigem.theme.AppColors.info)
                         }
@@ -4901,9 +4901,9 @@ fun ChatToastBanner(
         ChatToastType.INFO -> ClaudeTerracotta
     }
     val icon = when (toast.type) {
-        ChatToastType.SUCCESS -> Icons.Outlined.CheckCircle
-        ChatToastType.ERROR -> Icons.Outlined.ErrorOutline
-        ChatToastType.INFO -> Icons.Outlined.Info
+        ChatToastType.SUCCESS -> Icons.Rounded.CheckCircle
+        ChatToastType.ERROR -> Icons.Rounded.ErrorOutline
+        ChatToastType.INFO -> Icons.Rounded.Info
     }
     val textColor = ai.antigem.theme.AppColors.onBackground
 
@@ -4944,7 +4944,7 @@ fun ChatToastBanner(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Close,
+                    imageVector = Icons.Rounded.Close,
                     contentDescription = L.common.dismiss,
                     tint = textColor.copy(alpha = 0.6f),
                     modifier = Modifier.size(16.dp)

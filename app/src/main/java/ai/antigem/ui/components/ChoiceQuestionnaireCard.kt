@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -62,7 +62,7 @@ fun ChoiceQuestionnaireCard(
             Column(modifier = Modifier.padding(14.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
+                        imageVector = Icons.AutoMirrored.Rounded.HelpOutline,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(16.dp)
@@ -349,7 +349,7 @@ fun ChoiceQuestionnaireCard(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(34.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.Send,
+                                imageVector = Icons.AutoMirrored.Rounded.Send,
                                 contentDescription = null,
                                 modifier = Modifier.size(12.dp)
                             )
@@ -388,7 +388,7 @@ private fun QuestionBlockView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Outlined.ChatBubbleOutline,
+                imageVector = Icons.Rounded.ChatBubbleOutline,
                 contentDescription = null,
                 tint = ai.antigem.theme.AppColors.textSecondary,
                 modifier = Modifier.size(16.dp)
@@ -748,7 +748,7 @@ private fun QuestionPanelStatusRow(toolCall: ToolCall, questionnaire: ChoiceQues
     ) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.Top) {
             Icon(
-                if (waiting) Icons.AutoMirrored.Outlined.HelpOutline else Icons.Default.CheckCircle,
+                if (waiting) Icons.AutoMirrored.Rounded.HelpOutline else Icons.Default.CheckCircle,
                 contentDescription = null,
                 tint = tint,
                 modifier = Modifier.size(17.dp)

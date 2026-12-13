@@ -36,9 +36,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.Backspace
-import androidx.compose.material.icons.automirrored.outlined.StickyNote2
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.automirrored.rounded.StickyNote2
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -238,13 +238,13 @@ internal fun isOnThisPhone(context: Context, uri: Uri): Boolean {
 }
 
 internal fun typeIcon(type: SpaceItemType): ImageVector = when (type) {
-    SpaceItemType.LOGIN -> Icons.Outlined.Password
-    SpaceItemType.API_KEY -> Icons.Outlined.VpnKey
-    SpaceItemType.NOTE -> Icons.AutoMirrored.Outlined.StickyNote2
-    SpaceItemType.SSH_KEY -> Icons.Outlined.Terminal
-    SpaceItemType.SERVER -> Icons.Outlined.Dns
-    SpaceItemType.CARD -> Icons.Outlined.CreditCard
-    SpaceItemType.WIFI -> Icons.Outlined.Wifi
+    SpaceItemType.LOGIN -> Icons.Rounded.Password
+    SpaceItemType.API_KEY -> Icons.Rounded.VpnKey
+    SpaceItemType.NOTE -> Icons.AutoMirrored.Rounded.StickyNote2
+    SpaceItemType.SSH_KEY -> Icons.Rounded.Terminal
+    SpaceItemType.SERVER -> Icons.Rounded.Dns
+    SpaceItemType.CARD -> Icons.Rounded.CreditCard
+    SpaceItemType.WIFI -> Icons.Rounded.Wifi
 }
 
 internal fun typeColor(type: SpaceItemType): Color = when (type) {
@@ -374,7 +374,7 @@ internal fun SecretField(
                 trailingExtra?.invoke()
                 IconButton(onClick = { shown = !shown }) {
                     Icon(
-                        if (shown) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                        if (shown) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
                         contentDescription = if (shown) L.privateSpace.common.hideValue else L.privateSpace.common.showValue
                     )
                 }
@@ -460,12 +460,12 @@ internal fun PinPad(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             when {
-                onFingerprint != null -> PinIconKey(Icons.Outlined.Fingerprint, L.privateSpace.lock.useFingerprint, enabled, pinCell(0, 3), onFingerprint)
-                onSubmit != null -> PinIconKey(Icons.Outlined.Check, L.common.done, enabled && entered >= PasswordTools.PIN_MIN, pinCell(0, 3), onSubmit)
+                onFingerprint != null -> PinIconKey(Icons.Rounded.Fingerprint, L.privateSpace.lock.useFingerprint, enabled, pinCell(0, 3), onFingerprint)
+                onSubmit != null -> PinIconKey(Icons.Rounded.Check, L.common.done, enabled && entered >= PasswordTools.PIN_MIN, pinCell(0, 3), onSubmit)
                 else -> Spacer(Modifier.padding(pinCell(0, 3)).size(PIN_KEY_SIZE))
             }
             PinKey("0", enabled, pinCell(1, 3)) { onDigit('0') }
-            PinIconKey(Icons.AutoMirrored.Outlined.Backspace, L.privateSpace.lock.deleteDigit, enabled && entered > 0, pinCell(2, 3), onBackspace)
+            PinIconKey(Icons.AutoMirrored.Rounded.Backspace, L.privateSpace.lock.deleteDigit, enabled && entered > 0, pinCell(2, 3), onBackspace)
         }
     }
 }
@@ -547,7 +547,7 @@ internal fun InfoCard(icon: ImageVector, text: String, color: Color = MaterialTh
             Text(text, fontSize = 13.sp, modifier = Modifier.weight(1f))
             if (onDismiss != null) {
                 IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Outlined.Close, contentDescription = L.common.dismiss, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Close, contentDescription = L.common.dismiss, modifier = Modifier.size(18.dp))
                 }
             }
         }

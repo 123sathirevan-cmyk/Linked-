@@ -52,21 +52,21 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ViewList
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.AutoAwesomeMosaic
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.EditNote
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.Groups
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.automirrored.rounded.ViewList
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesomeMosaic
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SwapVert
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -142,7 +142,7 @@ import kotlinx.coroutines.withContext
 import ai.antigem.i18n.L
 
 /** Icon of the overview pill (the second floating pill that only opens the page overview). */
-val PageOverviewPillIcon: ImageVector get() = Icons.Outlined.AutoAwesomeMosaic
+val PageOverviewPillIcon: ImageVector get() = Icons.Rounded.AutoAwesomeMosaic
 
 /**
  * Pictures of the pages for the page overview. Hidden pages aren't drawn at all (they sit off screen), so a page is
@@ -271,16 +271,16 @@ class PageChangeState(initial: AppViewMode, private val onLeave: (AppViewMode) -
 private data class OverviewPage(val id: String, val mode: AppViewMode, val label: String, val icon: ImageVector)
 
 private fun overviewPage(id: String): OverviewPage? = when (id.lowercase()) {
-    "chat" -> OverviewPage("chat", AppViewMode.CHAT, L.common.chat, Icons.Outlined.ChatBubbleOutline)
-    "ide" -> OverviewPage("ide", AppViewMode.IDE, "IDE", Icons.Outlined.Code)
-    "terminal" -> OverviewPage("terminal", AppViewMode.TERMINAL, L.common.terminal, Icons.Outlined.Terminal)
-    "browser" -> OverviewPage("browser", AppViewMode.BROWSER, L.common.browser, Icons.Outlined.Language)
-    "notes" -> OverviewPage("notes", AppViewMode.NOTES, L.common.notes, Icons.Outlined.EditNote)
-    "files" -> OverviewPage("files", AppViewMode.FILES, L.common.files, Icons.Outlined.FolderOpen)
-    "run" -> OverviewPage("run", AppViewMode.RUN, L.common.run, Icons.Outlined.PlayCircle)
-    "private" -> OverviewPage("private", AppViewMode.PRIVATE_SPACE, L.privateSpace.title, Icons.Outlined.Shield)
-    "network" -> OverviewPage("network", AppViewMode.NETWORK, L.netcap.ui.title, Icons.Outlined.SwapVert)
-    "teams" -> OverviewPage("teams", AppViewMode.TEAMS, L.common.teams, Icons.Outlined.Groups)
+    "chat" -> OverviewPage("chat", AppViewMode.CHAT, L.common.chat, Icons.Rounded.ChatBubbleOutline)
+    "ide" -> OverviewPage("ide", AppViewMode.IDE, "IDE", Icons.Rounded.Code)
+    "terminal" -> OverviewPage("terminal", AppViewMode.TERMINAL, L.common.terminal, Icons.Rounded.Terminal)
+    "browser" -> OverviewPage("browser", AppViewMode.BROWSER, L.common.browser, Icons.Rounded.Language)
+    "notes" -> OverviewPage("notes", AppViewMode.NOTES, L.common.notes, Icons.Rounded.EditNote)
+    "files" -> OverviewPage("files", AppViewMode.FILES, L.common.files, Icons.Rounded.FolderOpen)
+    "run" -> OverviewPage("run", AppViewMode.RUN, L.common.run, Icons.Rounded.PlayCircle)
+    "private" -> OverviewPage("private", AppViewMode.PRIVATE_SPACE, L.privateSpace.title, Icons.Rounded.Shield)
+    "network" -> OverviewPage("network", AppViewMode.NETWORK, L.netcap.ui.title, Icons.Rounded.SwapVert)
+    "teams" -> OverviewPage("teams", AppViewMode.TEAMS, L.common.teams, Icons.Rounded.Groups)
     else -> null
 }
 
@@ -288,9 +288,9 @@ private data class PageStatus(val text: String, val live: Boolean = false)
 
 /** The overview's layouts (the header's switch and Settings → Appearance): id, name, icon. The first is the default. */
 private val OverviewLayouts: List<Triple<String, String, ImageVector>> get() = listOf(
-    Triple("LARGE", L.components.pageOverview.largeCards, Icons.Outlined.GridView),
-    Triple("FIT", L.components.pageOverview.fitScreen, Icons.Outlined.Apps),
-    Triple("LIST", L.common.list, Icons.AutoMirrored.Outlined.ViewList)
+    Triple("LARGE", L.components.pageOverview.largeCards, Icons.Rounded.GridView),
+    Triple("FIT", L.components.pageOverview.fitScreen, Icons.Rounded.Apps),
+    Triple("LIST", L.common.list, Icons.AutoMirrored.Rounded.ViewList)
 )
 
 private fun knownOverviewLayout(layout: String): String =
@@ -384,7 +384,7 @@ fun PageOverview(
                     )
                     IconButton(onClick = onDismiss) {
                         Icon(
-                            imageVector = Icons.Outlined.Close,
+                            imageVector = Icons.Rounded.Close,
                             contentDescription = L.components.pageOverview.closePageOverview,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
                         )

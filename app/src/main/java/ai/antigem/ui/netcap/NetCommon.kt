@@ -12,18 +12,18 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Css
-import androidx.compose.material.icons.outlined.DataObject
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.FontDownload
-import androidx.compose.material.icons.outlined.Html
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.Javascript
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Css
+import androidx.compose.material.icons.rounded.DataObject
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.FontDownload
+import androidx.compose.material.icons.rounded.Html
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Javascript
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -120,17 +120,17 @@ internal val Mono = FontFamily.Monospace
 
 /** A content type as an icon for the list ({} for JSON, an image for images…); null for unknown types. */
 internal fun typeIcon(type: String): ImageVector? = when (type) {
-    "json" -> Icons.Outlined.DataObject
-    "html" -> Icons.Outlined.Html
-    "js" -> Icons.Outlined.Javascript
-    "css" -> Icons.Outlined.Css
-    "xml" -> Icons.Outlined.Code
-    "image" -> Icons.Outlined.Image
-    "media" -> Icons.Outlined.Movie
-    "font" -> Icons.Outlined.FontDownload
-    "form" -> Icons.Outlined.TextFields
-    "text" -> Icons.Outlined.Description
-    "proto", "grpc", "binary" -> Icons.Outlined.Memory
+    "json" -> Icons.Rounded.DataObject
+    "html" -> Icons.Rounded.Html
+    "js" -> Icons.Rounded.Javascript
+    "css" -> Icons.Rounded.Css
+    "xml" -> Icons.Rounded.Code
+    "image" -> Icons.Rounded.Image
+    "media" -> Icons.Rounded.Movie
+    "font" -> Icons.Rounded.FontDownload
+    "form" -> Icons.Rounded.TextFields
+    "text" -> Icons.Rounded.Description
+    "proto", "grpc", "binary" -> Icons.Rounded.Memory
     else -> null
 }
 
@@ -184,7 +184,7 @@ internal fun AppIcon(pkg: String, size: Dp = 28.dp) {
         Box(
             Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(AppColors.fill),
             contentAlignment = Alignment.Center
-        ) { Icon(Icons.Outlined.Apps, null, tint = AppColors.textSecondary, modifier = Modifier.size(size * 0.6f)) }
+        ) { Icon(Icons.Rounded.Apps, null, tint = AppColors.textSecondary, modifier = Modifier.size(size * 0.6f)) }
     }
 }
 

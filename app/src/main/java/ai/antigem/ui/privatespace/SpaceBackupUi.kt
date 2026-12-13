@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MergeType
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.automirrored.rounded.MergeType
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -88,7 +88,7 @@ internal fun ExportBackupFlow(onDismiss: () -> Unit, onMessage: (String) -> Unit
 
     SpaceAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(Icons.Outlined.Backup, null) },
+        icon = { Icon(Icons.Rounded.Backup, null) },
         title = { Text(L.privateSpace.backup.createTitle) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -148,7 +148,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
     when {
         notABackup -> SpaceAlertDialog(
             onDismissRequest = onDismiss,
-            icon = { Icon(Icons.Outlined.ErrorOutline, null) },
+            icon = { Icon(Icons.Rounded.ErrorOutline, null) },
             title = { Text(L.privateSpace.backup.notABackupTitle) },
             text = { Text(L.privateSpace.backup.notABackupText) },
             confirmButton = { TextButton(onClick = onDismiss) { Text(L.common.ok) } }
@@ -172,7 +172,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
                 PrivateSpace.discardBackup(o)
                 onDismiss()
             },
-            icon = { Icon(Icons.Outlined.SettingsBackupRestore, null) },
+            icon = { Icon(Icons.Rounded.SettingsBackupRestore, null) },
             title = { Text(L.privateSpace.backup.openedTitle) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -183,7 +183,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )
                     ChoiceRow(
-                        icon = Icons.AutoMirrored.Outlined.MergeType,
+                        icon = Icons.AutoMirrored.Rounded.MergeType,
                         title = L.privateSpace.backup.merge,
                         subtitle = L.privateSpace.backup.mergeHint,
                         onClick = {
@@ -193,7 +193,7 @@ internal fun RestoreBackupFlow(adopt: Boolean, onDismiss: () -> Unit, onMessage:
                         }
                     )
                     ChoiceRow(
-                        icon = Icons.Outlined.SwapHoriz,
+                        icon = Icons.Rounded.SwapHoriz,
                         title = L.privateSpace.backup.replace,
                         subtitle = L.privateSpace.backup.replaceHint,
                         danger = true,
@@ -272,7 +272,7 @@ private fun OpenBackupDialog(file: SpaceBackupFile, onDismiss: () -> Unit, onOpe
 
     SpaceAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(Icons.Outlined.Lock, null) },
+        icon = { Icon(Icons.Rounded.Lock, null) },
         title = { Text(L.privateSpace.backup.openTitle) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

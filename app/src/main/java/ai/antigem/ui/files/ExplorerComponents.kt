@@ -16,8 +16,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -98,7 +98,7 @@ internal fun EntryIcon(entry: ExplorerEntry, size: Dp, thumbnails: Boolean, corn
     ) {
         val fallback: @Composable () -> Unit = {
             Icon(
-                imageVector = if (kind == FileKind.FOLDER && entry.childCount > 0) Icons.Outlined.Folder else FileKinds.icon(kind, entry.name),
+                imageVector = if (kind == FileKind.FOLDER && entry.childCount > 0) Icons.Rounded.Folder else FileKinds.icon(kind, entry.name),
                 contentDescription = null,
                 tint = tint,
                 modifier = Modifier.size(size * 0.52f)
@@ -133,7 +133,7 @@ internal fun EntryIcon(entry: ExplorerEntry, size: Dp, thumbnails: Boolean, corn
                     .background(MaterialTheme.colorScheme.surface),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Outlined.Link, contentDescription = L.files.explorerComponents.link, tint = tint, modifier = Modifier.size(size * 0.26f))
+                Icon(Icons.Rounded.Link, contentDescription = L.files.explorerComponents.link, tint = tint, modifier = Modifier.size(size * 0.26f))
             }
         }
     }
@@ -144,7 +144,7 @@ private fun SelectionMark(selected: Boolean) {
     val scale by animateFloatAsState(if (selected) 1f else 0.85f, label = "sel")
     if (selected) {
         Box(Modifier.size(24.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.Check, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp * scale))
+            Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp * scale))
         }
     } else {
         Surface(shape = CircleShape, color = Color.Transparent, border = BorderStroke(1.6.dp, MaterialTheme.colorScheme.outline), modifier = Modifier.size(22.dp)) {}
@@ -223,7 +223,7 @@ internal fun EntryRow(
             Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { SelectionMark(selected) }
         } else {
             IconButton(onClick = onMore) {
-                Icon(Icons.Outlined.MoreVert, contentDescription = L.files.explorerComponents.moreForName(entry.name), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.Rounded.MoreVert, contentDescription = L.files.explorerComponents.moreForName(entry.name), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -301,9 +301,9 @@ internal fun crumbsFor(path: String, home: String): List<Crumb> {
     val clean = path.trimEnd('/').ifBlank { "/" }
     val storage = listOf("/storage/emulated/0", "/sdcard").firstOrNull { clean == it || clean.startsWith("$it/") }
     val (root, rootPath) = when {
-        home.isNotBlank() && (clean == home || clean.startsWith("$home/")) -> Crumb(L.common.home, home, Icons.Outlined.Home) to home
-        storage != null -> Crumb(L.files.explorerComponents.internalStorage, storage, Icons.Outlined.PhoneAndroid) to storage
-        else -> Crumb(L.common.root, "/", Icons.Outlined.Storage) to "/"
+        home.isNotBlank() && (clean == home || clean.startsWith("$home/")) -> Crumb(L.common.home, home, Icons.Rounded.Home) to home
+        storage != null -> Crumb(L.files.explorerComponents.internalStorage, storage, Icons.Rounded.PhoneAndroid) to storage
+        else -> Crumb(L.common.root, "/", Icons.Rounded.Storage) to "/"
     }
     val rest = clean.removePrefix(rootPath).trim('/').split('/').filter { it.isNotBlank() }
     val crumbs = mutableListOf(root)
@@ -337,7 +337,7 @@ internal fun BreadcrumbBar(
             modifier = Modifier.size(36.dp)
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.SdStorage, contentDescription = L.files.explorerComponents.places, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
+                Icon(Icons.Rounded.SdStorage, contentDescription = L.files.explorerComponents.places, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
             }
         }
         Spacer(Modifier.width(8.dp))
@@ -378,7 +378,7 @@ internal fun BreadcrumbBar(
                     }
                     if (!last) {
                         Icon(
-                            Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                            Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                             null,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.outline

@@ -1,15 +1,15 @@
 package ai.antigem.ui.claude
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.NoteAdd
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.EditNote
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.Terminal
-import androidx.compose.material.icons.outlined.TravelExplore
+import androidx.compose.material.icons.automirrored.rounded.NoteAdd
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.TravelExplore
 import androidx.compose.ui.graphics.vector.ImageVector
 import ai.antigem.data.agent.claude.ClaudeChatBackend
 import ai.antigem.data.agent.claude.ClaudeTranscript
@@ -34,7 +34,7 @@ fun claudeApprovalItems(pending: List<ClaudeTranscript.PendingPermission>, backe
             ApprovalItem(
                 key = p.toolUseId,
                 agent = AgentKind.CLAUDE,
-                icon = Icons.Outlined.Checklist,
+                icon = Icons.Rounded.Checklist,
                 title = L.claude.permission.reviewThePlan,
                 subtitle = L.claude.permission.planMode,
                 markdown = (p.input["plan"] as? JsonPrimitive)?.contentOrNull.orEmpty().ifBlank { L.claude.permission.emptyPlan },
@@ -66,15 +66,15 @@ fun claudeApprovalItems(pending: List<ClaudeTranscript.PendingPermission>, backe
     }
 
 private fun toolTitle(name: String): Pair<ImageVector, String> = when {
-    name == "Bash" -> Icons.Outlined.Terminal to L.common.runACommand
-    name == "Write" -> Icons.AutoMirrored.Outlined.NoteAdd to L.claude.permission.createAFile
-    name == "Edit" || name == "MultiEdit" -> Icons.Outlined.EditNote to L.claude.permission.editAFile
-    name == "NotebookEdit" -> Icons.Outlined.EditNote to L.claude.permission.editANotebook
-    name == "WebFetch" -> Icons.Outlined.Language to L.claude.permission.fetchAWebPage
-    name == "WebSearch" -> Icons.Outlined.TravelExplore to L.common.searchTheWeb
-    name == "Read" || name == "Glob" || name == "Grep" || name == "LS" -> Icons.Outlined.FolderOpen to L.claude.permission.readOutsideTheProject
-    name.startsWith("mcp__") -> Icons.Outlined.Extension to L.claude.permission.useName(name.substringAfterLast("__"))
-    else -> Icons.Outlined.Shield to L.claude.permission.allowName(name)
+    name == "Bash" -> Icons.Rounded.Terminal to L.common.runACommand
+    name == "Write" -> Icons.AutoMirrored.Rounded.NoteAdd to L.claude.permission.createAFile
+    name == "Edit" || name == "MultiEdit" -> Icons.Rounded.EditNote to L.claude.permission.editAFile
+    name == "NotebookEdit" -> Icons.Rounded.EditNote to L.claude.permission.editANotebook
+    name == "WebFetch" -> Icons.Rounded.Language to L.claude.permission.fetchAWebPage
+    name == "WebSearch" -> Icons.Rounded.TravelExplore to L.common.searchTheWeb
+    name == "Read" || name == "Glob" || name == "Grep" || name == "LS" -> Icons.Rounded.FolderOpen to L.claude.permission.readOutsideTheProject
+    name.startsWith("mcp__") -> Icons.Rounded.Extension to L.claude.permission.useName(name.substringAfterLast("__"))
+    else -> Icons.Rounded.Shield to L.claude.permission.allowName(name)
 }
 
 private fun toolTarget(name: String, input: JsonObject, blockedPath: String?): String? = when (name) {

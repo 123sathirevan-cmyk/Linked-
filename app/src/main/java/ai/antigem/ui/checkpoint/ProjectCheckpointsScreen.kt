@@ -9,17 +9,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
-import androidx.compose.material.icons.automirrored.outlined.Undo
-import androidx.compose.material.icons.outlined.AllInclusive
-import androidx.compose.material.icons.outlined.CleaningServices
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.PowerSettingsNew
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.PlaylistAddCheck
+import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.AllInclusive
+import androidx.compose.material.icons.rounded.CleaningServices
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -87,7 +87,7 @@ fun ProjectCheckpointsScreen() {
             )
             loadError?.let {
                 Spacer(Modifier.height(12.dp))
-                Notice(Icons.Outlined.WarningAmber, AppColors.danger, it)
+                Notice(Icons.Rounded.WarningAmber, AppColors.danger, it)
                 TextButton(onClick = { refresh++ }) { Text(L.common.tryAgain) }
             }
 
@@ -108,9 +108,9 @@ fun ProjectCheckpointsScreen() {
                         color = if (value == CheckpointSettings.MODE_OFF) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
                         selected = mode == value,
                         icon = when (value) {
-                            CheckpointSettings.MODE_OFF -> Icons.Outlined.PowerSettingsNew
-                            CheckpointSettings.MODE_SELECTED -> Icons.AutoMirrored.Outlined.PlaylistAddCheck
-                            else -> Icons.Outlined.AllInclusive
+                            CheckpointSettings.MODE_OFF -> Icons.Rounded.PowerSettingsNew
+                            CheckpointSettings.MODE_SELECTED -> Icons.AutoMirrored.Rounded.PlaylistAddCheck
+                            else -> Icons.Rounded.AllInclusive
                         },
                         onClick = {
                             if (s != null && mode != value) scope.launch {
@@ -194,7 +194,7 @@ fun ProjectCheckpointsScreen() {
                         L.checkpoint.projectCheckpoints.theCopiesLiveWithTheBridge
                     ).forEach { t ->
                         Row(verticalAlignment = Alignment.Top) {
-                            Icon(Icons.Outlined.Info, null, tint = muted, modifier = Modifier.size(14.dp).padding(top = 2.dp))
+                            Icon(Icons.Rounded.Info, null, tint = muted, modifier = Modifier.size(14.dp).padding(top = 2.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(t, fontSize = 12.sp, lineHeight = 16.sp)
                         }
@@ -294,7 +294,7 @@ private fun ProjectCard(
         Column(Modifier.padding(start = 14.dp, end = 10.dp, top = 12.dp, bottom = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.toggleRowSemantics(switchOn, onToggle, enabled = mode != CheckpointSettings.MODE_OFF && p.exists)) {
                 Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Folder, null, tint = color, modifier = Modifier.size(19.dp))
+                    Icon(Icons.Rounded.Folder, null, tint = color, modifier = Modifier.size(19.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
@@ -323,13 +323,13 @@ private fun ProjectCard(
             if (p.hasData) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     TextButton(onClick = onHistory) {
-                        Icon(Icons.Outlined.History, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.history)
+                        Icon(Icons.Rounded.History, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.history)
                     }
                     TextButton(onClick = onClean) {
-                        Icon(Icons.Outlined.CleaningServices, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.cleanOld)
+                        Icon(Icons.Rounded.CleaningServices, null, Modifier.size(16.dp)); Spacer(Modifier.width(5.dp)); Text(L.checkpoint.projectCheckpoints.cleanOld)
                     }
                     TextButton(onClick = onDeleteAll) {
-                        Icon(Icons.Outlined.DeleteOutline, null, Modifier.size(16.dp), tint = AppColors.danger); Spacer(Modifier.width(5.dp))
+                        Icon(Icons.Rounded.DeleteOutline, null, Modifier.size(16.dp), tint = AppColors.danger); Spacer(Modifier.width(5.dp))
                         Text(L.checkpoint.projectCheckpoints.deleteAll, color = AppColors.danger)
                     }
                 }
@@ -378,15 +378,15 @@ private fun CheckpointHistory(project: CheckpointProjectInfo, onBack: () -> Unit
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, L.common.back) }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, L.common.back) }
             Column(Modifier.weight(1f)) {
                 Text(project.name, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text("${items?.size ?: project.count} checkpoints · ${formatBytes(project.sizeBytes)}", fontSize = 12.sp, color = muted)
             }
-            IconButton(onClick = onClean) { Icon(Icons.Outlined.CleaningServices, L.checkpoint.projectCheckpoints.cleanOld) }
-            IconButton(onClick = onDeleteAll) { Icon(Icons.Outlined.DeleteOutline, L.checkpoint.projectCheckpoints.deleteAll, tint = AppColors.danger) }
+            IconButton(onClick = onClean) { Icon(Icons.Rounded.CleaningServices, L.checkpoint.projectCheckpoints.cleanOld) }
+            IconButton(onClick = onDeleteAll) { Icon(Icons.Rounded.DeleteOutline, L.checkpoint.projectCheckpoints.deleteAll, tint = AppColors.danger) }
         }
-        error?.let { Box(Modifier.padding(16.dp)) { Notice(Icons.Outlined.WarningAmber, AppColors.danger, it) } }
+        error?.let { Box(Modifier.padding(16.dp)) { Notice(Icons.Rounded.WarningAmber, AppColors.danger, it) } }
         val list = items
         if (list == null && error == null) {
             Box(Modifier.fillMaxWidth().padding(30.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp) }
@@ -418,7 +418,7 @@ private fun HistoryRow(cp: CheckpointSummary, onClick: () -> Unit) {
     Surface(onClick = onClick, shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(color.copy(alpha = 0.13f)), contentAlignment = Alignment.Center) {
-                Icon(if (cp.isPreRestore) Icons.AutoMirrored.Outlined.Undo else Icons.Outlined.History, null, tint = color, modifier = Modifier.size(18.dp))
+                Icon(if (cp.isPreRestore) Icons.AutoMirrored.Rounded.Undo else Icons.Rounded.History, null, tint = color, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
@@ -450,7 +450,7 @@ fun TrackProjectDialog(state: CheckpointProjectState, onAnswer: (String?) -> Uni
         onDismissRequest = { onAnswer(null) },
         shape = RoundedCornerShape(16.dp),
         containerColor = MaterialTheme.colorScheme.surface,
-        icon = { Icon(Icons.Outlined.History, null, tint = MaterialTheme.colorScheme.primary) },
+        icon = { Icon(Icons.Rounded.History, null, tint = MaterialTheme.colorScheme.primary) },
         title = { Text(L.checkpoint.projectCheckpoints.keepCheckpointsForName(name), fontWeight = FontWeight.Bold, fontSize = 18.sp) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -459,7 +459,7 @@ fun TrackProjectDialog(state: CheckpointProjectState, onAnswer: (String?) -> Uni
                     fontSize = 14.sp, lineHeight = 20.sp
                 )
                 if (!state.isGit) {
-                    Notice(Icons.Outlined.WarningAmber, AppColors.warning,
+                    Notice(Icons.Rounded.WarningAmber, AppColors.warning,
                         L.checkpoint.projectCheckpoints.thisFolderIsNotAGit)
                 }
                 Text(L.checkpoint.projectCheckpoints.youCanChangeThisAnyTime, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)

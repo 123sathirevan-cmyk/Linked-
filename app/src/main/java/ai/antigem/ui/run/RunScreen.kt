@@ -21,7 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -502,7 +502,7 @@ private fun FolderRow(
             modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
         ) {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.FolderOpen, null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.FolderOpen, null, tint = ClaudeTerracotta, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -536,7 +536,7 @@ private fun FolderRow(
             }
             if (choices.isNotEmpty()) HorizontalDivider()
             DropdownMenuItem(
-                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 text = { Text(L.run.screen.browse) },
                 onClick = { menu = false; onBrowse() }
             )
@@ -579,9 +579,9 @@ private fun CommandRow(
             Box {
                 IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, L.common.more, tint = AppColors.editorMuted) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(leadingIcon = { Icon(Icons.Outlined.Edit, null) }, text = { Text(L.common.edit) }, onClick = { menu = false; onEdit() })
-                    DropdownMenuItem(leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, text = { Text(L.run.screen.duplicate) }, onClick = { menu = false; onDuplicate() })
-                    DropdownMenuItem(leadingIcon = { Icon(Icons.Outlined.Delete, null) }, text = { Text(L.common.delete) }, onClick = { menu = false; confirmDelete = true })
+                    DropdownMenuItem(leadingIcon = { Icon(Icons.Rounded.Edit, null) }, text = { Text(L.common.edit) }, onClick = { menu = false; onEdit() })
+                    DropdownMenuItem(leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) }, text = { Text(L.run.screen.duplicate) }, onClick = { menu = false; onDuplicate() })
+                    DropdownMenuItem(leadingIcon = { Icon(Icons.Rounded.Delete, null) }, text = { Text(L.common.delete) }, onClick = { menu = false; confirmDelete = true })
                 }
             }
         }
@@ -622,7 +622,7 @@ private fun TemplateRow(t: RunTemplate, onRun: () -> Unit, onAdd: (() -> Unit)?)
                 }
             }
             if (onAdd != null) {
-                IconButton(onClick = onAdd) { Icon(Icons.Outlined.BookmarkAdd, L.run.screen.saveToThisProject, tint = AppColors.editorMuted) }
+                IconButton(onClick = onAdd) { Icon(Icons.Rounded.BookmarkAdd, L.run.screen.saveToThisProject, tint = AppColors.editorMuted) }
             }
         }
     }
@@ -800,7 +800,7 @@ private fun RunsView(
                 }
             } else {
                 IconButton(onClick = { onSendToChat(selected) }) {
-                    Icon(Icons.Outlined.ForwardToInbox, L.run.screen.sendOutputToChat, tint = if (selected.status == RunStatus.FAILED) ClaudeTerracotta else AppColors.editorMuted)
+                    Icon(Icons.Rounded.ForwardToInbox, L.run.screen.sendOutputToChat, tint = if (selected.status == RunStatus.FAILED) ClaudeTerracotta else AppColors.editorMuted)
                 }
             }
             IconButton(onClick = { RunManager.restart(context, selected.id) }) {
@@ -814,7 +814,7 @@ private fun RunsView(
                 modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
             ) {
                 Row(Modifier.padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.ForwardToInbox, null, tint = AppColors.danger, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Rounded.ForwardToInbox, null, tint = AppColors.danger, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.run.screen.failedSendTheOutputToThe, fontSize = 12.sp, color = AppColors.danger)
                 }

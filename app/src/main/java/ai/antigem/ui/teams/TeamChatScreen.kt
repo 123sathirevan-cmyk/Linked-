@@ -25,9 +25,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Send
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.DropdownMenu
@@ -77,7 +77,7 @@ fun TeamChatPage(chatId: String, isVisible: Boolean, onBack: () -> Unit) {
     var confirmDelete by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
         TeamsTopBar(title = chat.title, onBack = onBack) {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = L.teams.teamChat.more) }
+            IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, contentDescription = L.teams.teamChat.more) }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(L.teams.teamChat.membersHere) }, onClick = { menu = false; people = true })
                 val muted = chat.mutedUntil > System.currentTimeMillis()
@@ -190,7 +190,7 @@ fun TeamChatContent(chatId: String, isVisible: Boolean, modifier: Modifier = Mod
             LazyRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 items(queued.size) { i ->
                     AssistChip(onClick = { ChatEngine.dropQueued(chatId, i) }, label = { Text(queued[i].take(40), maxLines = 1) },
-                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = L.teams.teamChat.removeFromTheQueue, modifier = Modifier.size(16.dp)) })
+                        trailingIcon = { Icon(Icons.Rounded.Close, contentDescription = L.teams.teamChat.removeFromTheQueue, modifier = Modifier.size(16.dp)) })
                 }
             }
         }
@@ -208,7 +208,7 @@ fun TeamChatContent(chatId: String, isVisible: Boolean, modifier: Modifier = Mod
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(L.teams.teamChat.replyingToSpeakernameValue(speakerName(r), r.text.take(50)), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f),
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                IconButton(onClick = { replyTo = null }) { Icon(Icons.Outlined.Close, contentDescription = L.teams.teamChat.cancelReply) }
+                IconButton(onClick = { replyTo = null }) { Icon(Icons.Rounded.Close, contentDescription = L.teams.teamChat.cancelReply) }
             }
         }
         Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -218,7 +218,7 @@ fun TeamChatContent(chatId: String, isVisible: Boolean, modifier: Modifier = Mod
                 ChatEngine.postUser(chatId, text.trim(), replyTo?.seq)
                 text = ""
                 replyTo = null
-            }) { Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = L.teams.teamChat.send) }
+            }) { Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = L.teams.teamChat.send) }
         }
     }
 }

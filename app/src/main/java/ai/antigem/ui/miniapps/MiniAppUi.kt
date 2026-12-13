@@ -27,8 +27,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -211,7 +211,7 @@ private fun PermissionDialog(d: NativeDialog.Permissions) {
                     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (info.dangerous || name in danger) Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp).padding(end = 4.dp))
+                                if (info.dangerous || name in danger) Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp).padding(end = 4.dp))
                                 Text(info.title, style = MaterialTheme.typography.titleSmall)
                             }
                             if (info.detail.isNotBlank()) Text(info.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -254,7 +254,7 @@ private fun PermissionDialog(d: NativeDialog.Permissions) {
 private fun McpCallDialog(d: NativeDialog.McpCall) {
     AlertDialog(
         onDismissRequest = { d.result.complete(null) },
-        icon = { Icon(Icons.Outlined.WarningAmber, null, tint = if (MiniAppMcpAccess.isSensitive(d.server)) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) },
+        icon = { Icon(Icons.Rounded.WarningAmber, null, tint = if (MiniAppMcpAccess.isSensitive(d.server)) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) },
         title = { ai.antigem.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.nameWantsToUseTool(d.app.name, d.tool)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -292,7 +292,7 @@ fun TypedConfirmDialog(app: MiniApp, name: String, onResult: (Boolean) -> Unit) 
     val what = if (hidden) L.miniapps.miniAppUi.loginsKeysTokensAndSettingsOf else L.miniapps.miniAppUi.photosDocumentsDownloadsOtherAppsExports
     AlertDialog(
         onDismissRequest = { onResult(false) },
-        icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
+        icon = { Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
         title = { Text(L.miniapps.miniAppUi.giveNameAccessToScope(app.name, scope)) },
         text = {
             Column {
@@ -330,7 +330,7 @@ fun ConsoleSheet(appId: String, onEval: (String, (String) -> Unit) -> Unit, onDe
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(L.miniapps.miniAppUi.console, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 TextButton(onClick = onDevtools) { Text("DevTools") }
-                IconButton(onClick = { MiniAppConsole.clear(appId) }) { Icon(Icons.Outlined.DeleteSweep, L.common.clear) }
+                IconButton(onClick = { MiniAppConsole.clear(appId) }) { Icon(Icons.Rounded.DeleteSweep, L.common.clear) }
             }
             HorizontalDivider()
             LazyColumn(state = list, modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp, max = 460.dp)) {
@@ -623,7 +623,7 @@ private fun McpTypedConfirmDialog(app: MiniApp, name: String, onResult: (Boolean
     val ok = typed.trim().equals(MiniAppPermissions.DANGER_PHRASE, ignoreCase = true)
     AlertDialog(
         onDismissRequest = { onResult(false) },
-        icon = { Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
+        icon = { Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp)) },
         title = { ai.antigem.ui.components.FilterObscuredTouches(); Text(L.miniapps.miniAppUi.letNameUseWhat(app.name, what)) },
         text = {
             Column {

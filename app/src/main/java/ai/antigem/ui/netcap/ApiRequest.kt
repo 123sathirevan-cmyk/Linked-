@@ -18,7 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -154,28 +154,28 @@ internal fun ApiRequestScreen(id: String?, parent: String?, prefill: JSONObject?
                 contentPadding = PaddingValues(horizontal = 14.dp), modifier = Modifier.padding(end = 2.dp)
             ) {
                 if (sending) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
-                else Icon(Icons.Outlined.Send, null, Modifier.size(16.dp))
+                else Icon(Icons.Rounded.Send, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.netcap.api.send)
             }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, L.common.more, tint = AppColors.onBackground) }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, L.common.more, tint = AppColors.onBackground) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(L.netcap.api.rename) }, leadingIcon = { Icon(Icons.Outlined.DriveFileRenameOutline, null) },
+                    DropdownMenuItem(text = { Text(L.netcap.api.rename) }, leadingIcon = { Icon(Icons.Rounded.DriveFileRenameOutline, null) },
                         onClick = { menu = false; askName = true })
-                    if (itemId != null) DropdownMenuItem(text = { Text(L.netcap.api.duplicate) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, onClick = {
+                    if (itemId != null) DropdownMenuItem(text = { Text(L.netcap.api.duplicate) }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) }, onClick = {
                         menu = false
                         scope.launch { netTry { ApiClient.duplicate(itemId!!) }?.let { ApiUi.reload(); host.navigate(NetDest.ApiRequest(it, null)) } }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.copyCurl) }, leadingIcon = { Icon(Icons.Outlined.Terminal, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.copyCurl) }, leadingIcon = { Icon(Icons.Rounded.Terminal, null) }, onClick = {
                         menu = false
                         scope.launch { copyApiCode(context, itemId, d, resultKey, "curl") }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.copyPython) }, leadingIcon = { Icon(Icons.Outlined.Code, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.copyPython) }, leadingIcon = { Icon(Icons.Rounded.Code, null) }, onClick = {
                         menu = false
                         scope.launch { copyApiCode(context, itemId, d, resultKey, "python") }
                     })
-                    if (itemId != null) DropdownMenuItem(text = { Text(L.common.delete, color = AppColors.danger) }, leadingIcon = { Icon(Icons.Outlined.Delete, null, tint = AppColors.danger) }, onClick = {
+                    if (itemId != null) DropdownMenuItem(text = { Text(L.common.delete, color = AppColors.danger) }, leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = AppColors.danger) }, onClick = {
                         menu = false
                         scope.launch { netTry { ApiClient.delete(itemId!!) }?.let { ApiUi.reload(); host.back() } }
                     })
@@ -359,13 +359,13 @@ internal fun ApiRowsEditor(
                 }
                 if (files) {
                     IconButton(onClick = { r.type = if (r.type == "file") "text" else "file"; if (r.type == "file" && r.file.isEmpty()) onPickFile?.invoke(r) }) {
-                        Icon(if (r.type == "file") Icons.Outlined.AttachFile else Icons.Outlined.TextFields, L.netcap.api.textOrFile,
+                        Icon(if (r.type == "file") Icons.Rounded.AttachFile else Icons.Rounded.TextFields, L.netcap.api.textOrFile,
                             tint = if (r.type == "file") AppColors.primary else AppColors.textSecondary)
                     }
                 }
                 if (secrets) {
                     IconButton(onClick = { r.secret = !r.secret }) {
-                        Icon(if (r.secret) Icons.Outlined.Lock else Icons.Outlined.LockOpen, L.netcap.api.secret,
+                        Icon(if (r.secret) Icons.Rounded.Lock else Icons.Rounded.LockOpen, L.netcap.api.secret,
                             tint = if (r.secret) AppColors.warning else AppColors.textSecondary)
                     }
                 }
@@ -441,7 +441,7 @@ private fun ApiBodyTab(d: ApiDraft) {
                             val p = withContext(Dispatchers.Default) { prettyMaybe(t) }
                             if (p != t) d.bodyRaw = p
                         }
-                    }) { Icon(Icons.Outlined.DataObject, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.netcap.ui.formatJson) }
+                    }) { Icon(Icons.Rounded.DataObject, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(L.netcap.ui.formatJson) }
                     else OutlinedTextField(d.bodyContentType, { d.bodyContentType = it.trim() }, singleLine = true, label = { Text("Content-Type") },
                         placeholder = { Text("text/plain") }, modifier = Modifier.weight(1f).padding(horizontal = 6.dp))
                     Spacer(Modifier.weight(if (d.bodyMode == "json") 1f else 0.01f))
@@ -458,7 +458,7 @@ private fun ApiBodyTab(d: ApiDraft) {
             "file" -> Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Hint(L.netcap.api.fileBodyHint)
                 OutlinedButton(onClick = { pickFor = null; picker.launch(arrayOf("*/*")) }) {
-                    Icon(Icons.Outlined.AttachFile, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.pickFile)
+                    Icon(Icons.Rounded.AttachFile, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.netcap.api.pickFile)
                 }
                 if (d.bodyFile.isNotEmpty()) {
                     val f = remember(d.bodyFile) { File(d.bodyFile) }
@@ -498,7 +498,7 @@ internal fun ApiAuthEditor(d: ApiDraft, folder: Boolean) {
                 textStyle = TextStyle(fontFamily = Mono, fontSize = 13.sp),
                 visualTransformation = if (secret && !show && !v.contains("{{")) androidx.compose.ui.text.input.PasswordVisualTransformation() else vars,
                 trailingIcon = if (secret) {
-                    { IconButton(onClick = { show = !show }) { Icon(if (show) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, null) } }
+                    { IconButton(onClick = { show = !show }) { Icon(if (show) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, null) } }
                 } else null
             )
         }
@@ -594,7 +594,7 @@ private fun ApiResponseTab(r: ApiClient.SendResult?, sending: Boolean) {
     val host = LocalNetHost.current
     if (r == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            if (sending) CircularProgressIndicator() else EmptyState(Icons.Outlined.Send, L.netcap.api.sendToSee)
+            if (sending) CircularProgressIndicator() else EmptyState(Icons.Rounded.Send, L.netcap.api.sendToSee)
         }
         return
     }
@@ -633,7 +633,7 @@ private fun ApiResponseTab(r: ApiClient.SendResult?, sending: Boolean) {
                     if (r.tests.isEmpty()) item { Hint(L.netcap.api.noTests) }
                     itemsIndexed(r.tests) { _, t ->
                         Row(verticalAlignment = Alignment.Top) {
-                            Icon(if (t.ok) Icons.Outlined.CheckCircle else Icons.Outlined.Cancel, null,
+                            Icon(if (t.ok) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel, null,
                                 tint = if (t.ok) AppColors.success else AppColors.danger, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Column {

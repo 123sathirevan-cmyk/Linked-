@@ -16,14 +16,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Compress
-import androidx.compose.material.icons.outlined.DataUsage
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.rounded.Compress
+import androidx.compose.material.icons.rounded.DataUsage
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -128,7 +128,7 @@ fun LocalControlsStrip(backend: LocalChatBackend) {
                 val f = (used.toFloat() / ctx).coerceIn(0f, 1f)
                 ControlChip(
                     text = "${short(used)} / ${short(ctx)} · ${(f * 100).toInt()}%",
-                    icon = Icons.Outlined.DataUsage,
+                    icon = Icons.Rounded.DataUsage,
                     color = levelColor(f, settings.compactAtPercent / 100f),
                     highlighted = f >= settings.compactAtPercent / 100f - 0.1f,
                     onClick = { contextSheet = true }
@@ -137,20 +137,20 @@ fun LocalControlsStrip(backend: LocalChatBackend) {
             if (messages.size > 1) {
                 ControlChip(
                     text = L.local.chatUi.compact,
-                    icon = Icons.Outlined.Compress,
+                    icon = Icons.Rounded.Compress,
                     onClick = if (streaming) null else ({ confirmCompact = true })
                 )
             }
             if (model?.thinking == true) {
                 ControlChip(
                     text = if (settings.thinking) L.local.chatUi.thinking else L.local.chatUi.noThinking,
-                    icon = Icons.Outlined.Lightbulb,
+                    icon = Icons.Rounded.Lightbulb,
                     color = if (settings.thinking) LocalAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                     highlighted = settings.thinking,
                     onClick = { backend.prefs.update { it.copy(thinking = !it.thinking) } }
                 )
             }
-            ControlChip(text = L.local.chatUi.settings, icon = Icons.Outlined.Tune, onClick = { settingsSheet = true })
+            ControlChip(text = L.local.chatUi.settings, icon = Icons.Rounded.Tune, onClick = { settingsSheet = true })
             ai.antigem.ui.chat.PromptsChip()
         }
     }
@@ -176,7 +176,7 @@ fun LocalControlsStrip(backend: LocalChatBackend) {
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = LocalAccent)
             ) {
-                androidx.compose.material3.Icon(Icons.Outlined.Compress, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.local.chatUi.compactNow)
+                androidx.compose.material3.Icon(Icons.Rounded.Compress, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.local.chatUi.compactNow)
             }
             if (model != null) {
                 Spacer(Modifier.height(14.dp))
@@ -192,7 +192,7 @@ fun LocalControlsStrip(backend: LocalChatBackend) {
     if (confirmCompact) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmCompact = false },
-            icon = { androidx.compose.material3.Icon(Icons.Outlined.Compress, null, tint = LocalAccent) },
+            icon = { androidx.compose.material3.Icon(Icons.Rounded.Compress, null, tint = LocalAccent) },
             title = { Text(L.local.chatUi.compactThisChat) },
             text = {
                 Text(
@@ -359,7 +359,7 @@ fun LocalChatSettingsPanel(prefs: LocalAgentPreferences, model: LocalLlmModel?, 
                 Note(if (custom) L.local.chatUi.customTemperatureTopKOrTop else L.local.chatUi.temperatureTopKAndTopP)
             }
             androidx.compose.material3.Icon(
-                if (advanced) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null,
+                if (advanced) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
             )
         }
@@ -418,7 +418,7 @@ fun LocalModelSheet(backend: LocalChatBackend, onOpenSettings: () -> Unit, onDis
                 ).joinToString(" · "),
                 color = LocalAccent,
                 selected = m.id == selected,
-                icon = Icons.Outlined.Memory,
+                icon = Icons.Rounded.Memory,
                 onClick = { backend.selectModel(m.id); onDismiss() }
             )
         }
@@ -438,7 +438,7 @@ fun LocalModelSheet(backend: LocalChatBackend, onOpenSettings: () -> Unit, onDis
         }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = { onDismiss(); onOpenSettings() }, shape = RoundedCornerShape(12.dp)) {
-            androidx.compose.material3.Icon(Icons.Outlined.Download, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.local.chatUi.downloadModels)
+            androidx.compose.material3.Icon(Icons.Rounded.Download, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)); Text(L.local.chatUi.downloadModels)
         }
     }
 }

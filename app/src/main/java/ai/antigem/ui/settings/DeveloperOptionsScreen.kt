@@ -27,11 +27,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.NewReleases
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.automirrored.outlined.Subject
-import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.rounded.Memory
+import androidx.compose.material.icons.rounded.NewReleases
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.automirrored.rounded.Subject
+import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -140,7 +140,7 @@ internal fun DeveloperOptionsScreen(
 
         // updates
         DevCard(cardBg, cardBorder) {
-            DevCardTitle(Icons.Outlined.NewReleases, L.settings.developer.updates)
+            DevCardTitle(Icons.Rounded.NewReleases, L.settings.developer.updates)
             SearchableSetting(
                 SettingsSection.DEVELOPER, L.settings.developer.alwaysBeta, hint = L.settings.developer.alwaysBetaHint,
                 keywords = "beta preview testing stable channel"
@@ -154,17 +154,17 @@ internal fun DeveloperOptionsScreen(
         // debugging pages (rows that open a page: found in search by the page itself)
         SettingsRowGroup(
             listOf(
-                SettingsRowItem(Icons.Outlined.Speed, c.success, SettingsSection.DIAGNOSTICS.title,
+                SettingsRowItem(Icons.Rounded.Speed, c.success, SettingsSection.DIAGNOSTICS.title,
                     if (hudOn) L.settings.dialog.hudOn else null, if (hudOn) QuotaGreen else null) { onNavigate(SettingsSection.DIAGNOSTICS) },
-                SettingsRowItem(Icons.AutoMirrored.Outlined.Subject, c.accentIndigo, SettingsSection.DEV_LOGS.title) { onNavigate(SettingsSection.DEV_LOGS) },
-                SettingsRowItem(Icons.Outlined.Memory, c.accentTeal, SettingsSection.DEV_RUNTIME.title) { onNavigate(SettingsSection.DEV_RUNTIME) },
+                SettingsRowItem(Icons.AutoMirrored.Rounded.Subject, c.accentIndigo, SettingsSection.DEV_LOGS.title) { onNavigate(SettingsSection.DEV_LOGS) },
+                SettingsRowItem(Icons.Rounded.Memory, c.accentTeal, SettingsSection.DEV_RUNTIME.title) { onNavigate(SettingsSection.DEV_RUNTIME) },
             ),
             cardBg
         )
 
         // tools
         DevCard(cardBg, cardBorder) {
-            DevCardTitle(Icons.Outlined.Build, L.settings.developer.tools)
+            DevCardTitle(Icons.Rounded.Build, L.settings.developer.tools)
             SearchableSetting(
                 SettingsSection.DEVELOPER, L.settings.developer.perfMeter, hint = L.settings.developer.perfMeterHint,
                 keywords = "cpu process manager memory ram performance task overlay"

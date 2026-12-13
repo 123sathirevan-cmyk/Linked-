@@ -7,12 +7,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Login
+import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.PowerSettingsNew
-import androidx.compose.material.icons.outlined.SmartToy
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.SmartToy
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -86,7 +86,7 @@ fun DrawerEngineWarmingUpView(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Outlined.SmartToy,
+                imageVector = Icons.Rounded.SmartToy,
                 contentDescription = null,
                 tint = ClaudeTerracotta,
                 modifier = Modifier.size(22.dp)
@@ -421,7 +421,7 @@ fun NewChatSignInPromptCard(
             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Outlined.Login,
+                imageVector = Icons.AutoMirrored.Rounded.Login,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp)
             )
@@ -550,7 +550,7 @@ fun ServerStoppedPromptCard(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Outlined.PowerSettingsNew,
+                imageVector = Icons.Rounded.PowerSettingsNew,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                 modifier = Modifier.size(28.dp)

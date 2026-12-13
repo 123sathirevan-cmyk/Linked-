@@ -13,11 +13,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.WrapText
+import androidx.compose.material.icons.automirrored.rounded.WrapText
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -69,7 +69,7 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     if (!info.present) {
-        Box(modifier.fillMaxSize()) { EmptyState(Icons.Outlined.Inbox, L.netcap.ui.noBody) }
+        Box(modifier.fillMaxSize()) { EmptyState(Icons.Rounded.Inbox, L.netcap.ui.noBody) }
         return
     }
     val modes = buildList {
@@ -108,23 +108,23 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
             }
             if (mode == BodyMode.PRETTY || mode == BodyMode.TEXT) {
                 IconButton(onClick = { findOpen = !findOpen; if (!findOpen) { find = ""; matches = emptyList() } }) {
-                    Icon(Icons.Outlined.Search, L.common.search, tint = if (findOpen) AppColors.primary else AppColors.onBackground)
+                    Icon(Icons.Rounded.Search, L.common.search, tint = if (findOpen) AppColors.primary else AppColors.onBackground)
                 }
                 IconButton(onClick = { DetailUi.wrap = !DetailUi.wrap }) {
-                    Icon(Icons.AutoMirrored.Outlined.WrapText, L.netcap.ui.wrap, tint = if (wrap) AppColors.primary else AppColors.onBackground)
+                    Icon(Icons.AutoMirrored.Rounded.WrapText, L.netcap.ui.wrap, tint = if (wrap) AppColors.primary else AppColors.onBackground)
                 }
                 IconButton(onClick = {
                     DetailUi.select = !DetailUi.select
                     AppToastHelper.showToast(if (DetailUi.select) L.netcap.ui.selectOn else L.netcap.ui.selectOff)
                 }) {
-                    Icon(Icons.Outlined.SelectAll, L.netcap.ui.selectText, tint = if (DetailUi.select) AppColors.primary else AppColors.onBackground)
+                    Icon(Icons.Rounded.SelectAll, L.netcap.ui.selectText, tint = if (DetailUi.select) AppColors.primary else AppColors.onBackground)
                 }
             }
             var menu by remember { mutableStateOf(false) }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, L.common.more, tint = AppColors.onBackground) }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, L.common.more, tint = AppColors.onBackground) }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text(L.netcap.ui.openInIde) }, leadingIcon = { Icon(Icons.Outlined.Code, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.openInIde) }, leadingIcon = { Icon(Icons.Rounded.Code, null) }, onClick = {
                         menu = false
                         scope.launch {
                             netTry {
@@ -133,7 +133,7 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
                             }
                         }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.copyBody) }, leadingIcon = { Icon(Icons.Outlined.ContentCopy, null) }, enabled = info.text, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.copyBody) }, leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) }, enabled = info.text, onClick = {
                         menu = false
                         scope.launch {
                             netTry {
@@ -148,7 +148,7 @@ internal fun BodyView(flowId: Long, side: String, info: NetBodyInfo, modifier: M
                             }
                         }
                     })
-                    DropdownMenuItem(text = { Text(L.netcap.ui.saveBody) }, leadingIcon = { Icon(Icons.Outlined.Download, null) }, onClick = {
+                    DropdownMenuItem(text = { Text(L.netcap.ui.saveBody) }, leadingIcon = { Icon(Icons.Rounded.Download, null) }, onClick = {
                         menu = false
                         scope.launch {
                             netTry {
@@ -523,7 +523,7 @@ internal fun HeadersView(headers: List<Pair<String, String>>, emptyText: String,
         if (headers.size > 8) {
             NetSearchField(q, { q = it }, L.netcap.ui.findHeader, Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp))
         }
-        if (headers.isEmpty()) { EmptyState(Icons.Outlined.Notes, emptyText); return@Column }
+        if (headers.isEmpty()) { EmptyState(Icons.Rounded.Notes, emptyText); return@Column }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -549,7 +549,7 @@ internal fun HeadersView(headers: List<Pair<String, String>>, emptyText: String,
 @Composable
 internal fun PairsView(pairs: List<Pair<String, String>>, emptyText: String) {
     val context = LocalContext.current
-    if (pairs.isEmpty()) { EmptyState(Icons.Outlined.Notes, emptyText); return }
+    if (pairs.isEmpty()) { EmptyState(Icons.Rounded.Notes, emptyText); return }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 6.dp)) {
         items(pairs.size) { i ->
             val (k, v) = pairs[i]

@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -208,7 +208,7 @@ fun AgyAccountsCard(
                                     onConfirm = { AgyAccounts.delete(acc.email) { err -> if (err != null) failed(err) } }
                                 )
                             }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(34.dp)) {
-                                Icon(Icons.Outlined.Delete, contentDescription = L.agents.agyAccountsUi.deleteSavedCopy, tint = subtle, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Rounded.Delete, contentDescription = L.agents.agyAccountsUi.deleteSavedCopy, tint = subtle, modifier = Modifier.size(18.dp))
                             }
                         }
                     }

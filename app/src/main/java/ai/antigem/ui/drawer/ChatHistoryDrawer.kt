@@ -31,36 +31,36 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import kotlinx.coroutines.delay
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.AddComment
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.AddComment
 import androidx.compose.material.icons.automirrored.filled.CallSplit
-import androidx.compose.material.icons.automirrored.outlined.Login
+import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.outlined.AppShortcut
-import androidx.compose.material.icons.outlined.Archive
-import androidx.compose.material.icons.outlined.Unarchive
-import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.rounded.AppShortcut
+import androidx.compose.material.icons.rounded.Archive
+import androidx.compose.material.icons.rounded.Unarchive
+import androidx.compose.material.icons.rounded.PushPin
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.Public
 import ai.antigem.ui.components.AppToastHelper
 import ai.antigem.ui.components.ChatToastType
 import android.widget.Toast
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -81,11 +81,11 @@ import coil.request.ImageRequest
 import ai.antigem.data.remote.AgyHubClient
 import ai.antigem.domain.model.Conversation
 import androidx.compose.foundation.border
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.Description
 import ai.antigem.theme.ClaudeTerracotta
 import ai.antigem.theme.GeminiBlue
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.Share
 import ai.antigem.ui.components.ConversationExportHelper
 import ai.antigem.ui.components.ConversationShareHelper
 import ai.antigem.ui.components.DrawerEngineWarmingUpView
@@ -687,7 +687,7 @@ fun ChatHistoryDrawer(
                 }
 
                 // New chat (the same as the chat's own new-chat button; closes the sidebar)
-                HeaderIcon(Icons.Outlined.AddComment, L.chat.screen.newChat, active = false, onClick = onNewChat)
+                HeaderIcon(Icons.Rounded.AddComment, L.chat.screen.newChat, active = false, onClick = onNewChat)
 
                 // ⋮: search, workspace grouping, archive. Tinted while grouping or the archive is on (both hidden in it)
                 Box {
@@ -718,12 +718,12 @@ fun ChatHistoryDrawer(
                             isSearchActive = true
                         }
                         MenuItem(
-                            if (groupByWorkspace) Icons.Default.Folder else Icons.Outlined.FolderOpen,
+                            if (groupByWorkspace) Icons.Default.Folder else Icons.Rounded.FolderOpen,
                             if (groupByWorkspace) L.drawer.chatHistoryDrawer.disableWorkspaceGrouping else L.drawer.chatHistoryDrawer.groupByWorkspace,
                             active = groupByWorkspace
                         ) { onToggleGroupByWorkspace(!groupByWorkspace) }
                         MenuItem(
-                            Icons.Outlined.Archive,
+                            Icons.Rounded.Archive,
                             if (showArchived) L.drawer.chatHistoryDrawer.showChats else L.drawer.chatHistoryDrawer.showArchivedChats,
                             active = showArchived
                         ) { onToggleShowArchived(!showArchived) }
@@ -888,7 +888,7 @@ fun ChatHistoryDrawer(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Archive,
+                        imageVector = Icons.Rounded.Archive,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(15.dp)
@@ -1085,8 +1085,8 @@ fun ChatHistoryDrawer(
                                         ) {
                                             Icon(
                                                 imageVector = when (groupName) {
-                                                    PINNED_GROUP -> Icons.Outlined.PushPin
-                                                    "General" -> Icons.Outlined.Public
+                                                    PINNED_GROUP -> Icons.Rounded.PushPin
+                                                    "General" -> Icons.Rounded.Public
                                                     else -> Icons.Default.Folder
                                                 },
                                                 contentDescription = null,
@@ -1238,7 +1238,7 @@ fun ChatHistoryDrawer(
                     modifier = Modifier.padding(end = 4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Settings,
+                        imageVector = Icons.Rounded.Settings,
                         contentDescription = L.common.settings,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                         modifier = Modifier.padding(8.dp).size(20.dp)
@@ -1254,7 +1254,7 @@ fun ChatHistoryDrawer(
                         modifier = Modifier.padding(end = 4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Palette,
+                            imageVector = Icons.Rounded.Palette,
                             contentDescription = L.common.themes,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                             modifier = Modifier.padding(8.dp).size(20.dp)
@@ -1271,7 +1271,7 @@ fun ChatHistoryDrawer(
                     modifier = Modifier.padding(end = 4.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Apps,
+                        imageVector = Icons.Rounded.Apps,
                         contentDescription = L.drawer.chatHistoryDrawer.miniApps,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                         modifier = Modifier.padding(8.dp).size(20.dp)
@@ -1404,7 +1404,7 @@ fun ChatHistoryDrawer(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).height(32.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Outlined.Login,
+                                    imageVector = Icons.AutoMirrored.Rounded.Login,
                                     contentDescription = L.drawer.chatHistoryDrawer.signIn,
                                     modifier = Modifier.size(15.dp)
                                 )
@@ -1545,7 +1545,7 @@ private fun DateSectionHeader(section: DateSection, first: Boolean) {
     ) {
         if (section == DateSection.PINNED) {
             Icon(
-                imageVector = Icons.Outlined.PushPin,
+                imageVector = Icons.Rounded.PushPin,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.size(13.dp)
@@ -1706,7 +1706,7 @@ private fun ChatHistoryItemRow(
                     member != null -> ai.antigem.ui.teams.MemberFace(member, 19.dp)
                     isJarvis -> ai.antigem.ui.jarvis.JarvisBotIcon(19.dp, ai.antigem.ui.jarvis.Cyan.copy(alpha = if (isSelected) 1f else 0.85f))
                     conv.isCloud -> Icon(
-                        imageVector = Icons.Outlined.Cloud,
+                        imageVector = Icons.Rounded.Cloud,
                         contentDescription = L.drawer.chatHistoryDrawer.cloudChat,
                         tint = GeminiBlue.copy(alpha = if (isSelected) 1f else 0.85f),
                         modifier = Modifier.size(17.dp)
@@ -1787,7 +1787,7 @@ private fun ChatHistoryItemRow(
 
                 if (isPinned) {
                     Icon(
-                        imageVector = Icons.Outlined.PushPin,
+                        imageVector = Icons.Rounded.PushPin,
                         contentDescription = L.drawer.chatHistoryDrawer.pinned,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                         modifier = Modifier.size(12.dp)
@@ -1927,14 +1927,14 @@ internal fun chatActionGroups(
         }
     // organize · share and export · more · delete
     val organize = buildList {
-        if (onTogglePin != null) add(action(Icons.Outlined.PushPin, if (isPinned) L.drawer.chatHistoryDrawer.unpin else L.drawer.chatHistoryDrawer.pinToTop) {
+        if (onTogglePin != null) add(action(Icons.Rounded.PushPin, if (isPinned) L.drawer.chatHistoryDrawer.unpin else L.drawer.chatHistoryDrawer.pinToTop) {
             onTogglePin()
             AppToastHelper.showToast(if (isPinned) L.drawer.chatHistoryDrawer.chatUnpinned else L.drawer.chatHistoryDrawer.chatPinned, ChatToastType.SUCCESS)
         })
         // every agent: AGY renames go to the daemon annotations
-        if (claudeActions != null) add(action(Icons.Outlined.Edit, L.common.rename, run = onRename))
+        if (claudeActions != null) add(action(Icons.Rounded.Edit, L.common.rename, run = onRename))
         if (claudeActions != null && !conv.readOnly) add(action(
-            if (conv.archived) Icons.Outlined.Unarchive else Icons.Outlined.Archive,
+            if (conv.archived) Icons.Rounded.Unarchive else Icons.Rounded.Archive,
             if (conv.archived) L.drawer.chatHistoryDrawer.unarchive else L.drawer.chatHistoryDrawer.archive
         ) {
             claudeActions.archive(conv.id, !conv.archived)
@@ -1942,7 +1942,7 @@ internal fun chatActionGroups(
         })
     }
     val share = buildList {
-        add(action(Icons.Outlined.Share, L.common.share, ClaudeTerracotta) {
+        add(action(Icons.Rounded.Share, L.common.share, ClaudeTerracotta) {
             AppToastHelper.showToast(L.drawer.chatHistoryDrawer.preparingAntigemShare, ChatToastType.INFO)
             scope.launch(Dispatchers.IO) {
                 ConversationShareHelper.shareConversation(
@@ -1954,7 +1954,7 @@ internal fun chatActionGroups(
                 )
             }
         })
-        add(action(Icons.Outlined.Description, L.drawer.chatHistoryDrawer.exportMarkdownMd, GeminiBlue) {
+        add(action(Icons.Rounded.Description, L.drawer.chatHistoryDrawer.exportMarkdownMd, GeminiBlue) {
             AppToastHelper.showToast(L.drawer.chatHistoryDrawer.exportingMarkdown, ChatToastType.INFO)
             scope.launch(Dispatchers.IO) {
                 ConversationExportHelper.exportConversation(
@@ -1967,7 +1967,7 @@ internal fun chatActionGroups(
                 )
             }
         })
-        add(action(Icons.Outlined.Code, L.drawer.chatHistoryDrawer.exportStandaloneHtml, ai.antigem.theme.AppColors.success) {
+        add(action(Icons.Rounded.Code, L.drawer.chatHistoryDrawer.exportStandaloneHtml, ai.antigem.theme.AppColors.success) {
             AppToastHelper.showToast(L.drawer.chatHistoryDrawer.exportingHtml, ChatToastType.INFO)
             scope.launch(Dispatchers.IO) {
                 ConversationExportHelper.exportConversation(
@@ -1981,7 +1981,7 @@ internal fun chatActionGroups(
             }
         })
         // an icon on the home screen that opens this chat (Settings → Home screen has widgets too)
-        if (!conv.readOnly && conv.parentConversationId == null) add(action(Icons.Outlined.AppShortcut, L.common.addToHomeScreen) {
+        if (!conv.readOnly && conv.parentConversationId == null) add(action(Icons.Rounded.AppShortcut, L.common.addToHomeScreen) {
             ai.antigem.data.homescreen.HomeShortcuts.pinChat(context, conv.id, conv.agent, conv.title)
         })
     }
@@ -1989,12 +1989,12 @@ internal fun chatActionGroups(
         if (!conv.readOnly) add(action(Icons.AutoMirrored.Filled.CallSplit, L.drawer.chatHistoryDrawer.forkConversation, ClaudeTerracotta) {
             onForkConversation(conv.id)
         })
-        if (isClaudeConv && claudeActions != null && !conv.readOnly) add(action(Icons.Outlined.Refresh, L.drawer.chatHistoryDrawer.restartChat) {
+        if (isClaudeConv && claudeActions != null && !conv.readOnly) add(action(Icons.Rounded.Refresh, L.drawer.chatHistoryDrawer.restartChat) {
             claudeActions.restart(conv.id) { msg ->
                 scope.launch { android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show() }
             }
         })
-        add(action(Icons.Outlined.ContentCopy, L.drawer.chatHistoryDrawer.copyConversationId) {
+        add(action(Icons.Rounded.ContentCopy, L.drawer.chatHistoryDrawer.copyConversationId) {
             if (SafeClipboard.copy(context, "Conversation ID", conv.id)) AppToastHelper.showToast(L.drawer.chatHistoryDrawer.conversationIdCopied, ChatToastType.SUCCESS)
         })
     }
@@ -2557,7 +2557,7 @@ fun SearchChatsDialog(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ChatBubbleOutline,
+                                imageVector = Icons.Rounded.ChatBubbleOutline,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                 modifier = Modifier.size(40.dp)

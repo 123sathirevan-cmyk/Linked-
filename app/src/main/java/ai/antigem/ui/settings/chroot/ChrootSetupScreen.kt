@@ -45,15 +45,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.Inventory2
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Storage
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -250,7 +250,7 @@ fun ChrootSetupScreen(
                 InstallProgress(state.step, state.progress, state.detail, state.done, state.error, state.result != null, logs)
             } else {
                 // ---------------- the phone
-                ChrootSection(L.common.thisPhone, L.settings.chrootSetup.rootTheMountToolsAndFree, Icons.Outlined.Search) {
+                ChrootSection(L.common.thisPhone, L.settings.chrootSetup.rootTheMountToolsAndFree, Icons.Rounded.Search) {
                     when {
                         checking -> Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = ClaudeTerracotta)
@@ -280,7 +280,7 @@ fun ChrootSetupScreen(
                 // ---------------- installs already on the phone
                 val foundList = found.orEmpty()
                 if (foundList.isNotEmpty()) {
-                    ChrootSection(L.settings.chrootSetup.foundOnThisPhone, L.settings.chrootSetup.useAnInstallThatIsAlready, Icons.Outlined.Storage) {
+                    ChrootSection(L.settings.chrootSetup.foundOnThisPhone, L.settings.chrootSetup.useAnInstallThatIsAlready, Icons.Rounded.Storage) {
                         foundList.forEach { f ->
                             val known = installs.firstOrNull { it.path == f.path }
                             Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
@@ -333,7 +333,7 @@ fun ChrootSetupScreen(
                 }
 
                 // ---------------- source
-                ChrootSection(L.settings.chrootSetup.source, L.settings.chrootSetup.whereTheUbuntuRootfsComesFrom, Icons.Outlined.Cloud) {
+                ChrootSection(L.settings.chrootSetup.source, L.settings.chrootSetup.whereTheUbuntuRootfsComesFrom, Icons.Rounded.Cloud) {
                     ChrootRadioRow(
                         L.settings.chrootSetup.antigemUbuntuPrebuilt,
                         L.settings.chrootSetup.ubuntu2404WithSudoGit,
@@ -359,7 +359,7 @@ fun ChrootSetupScreen(
                     }
                     if (source == SourceChoice.FILE) {
                         OutlinedButton(onClick = { filePicker.launch(arrayOf("*/*")) }, shape = RoundedCornerShape(10.dp)) {
-                            Icon(Icons.Outlined.FolderOpen, null, Modifier.size(16.dp))
+                            Icon(Icons.Rounded.FolderOpen, null, Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(if (fileUri == null) L.settings.chrootSetup.chooseAFile else fileName.ifBlank { L.settings.chrootSetup.chosen }, fontSize = 12.5.sp)
                         }
@@ -367,7 +367,7 @@ fun ChrootSetupScreen(
                 }
 
                 // ---------------- location
-                ChrootSection(L.common.location, L.settings.chrootSetup.theRootfsNeedsLinuxPermissionsSo, Icons.Outlined.Storage) {
+                ChrootSection(L.common.location, L.settings.chrootSetup.theRootfsNeedsLinuxPermissionsSo, Icons.Rounded.Storage) {
                     ChrootRadioRow("${ChrootManager.BASE_DIR}/<name>", L.settings.chrootSetup.staysWhenAntigemIsUninstalledOr,
                         location == LocationChoice.DEFAULT, tag = "recommended") { location = LocationChoice.DEFAULT }
                     ChrootRadioRow(L.settings.chrootSetup.antigemsAppStorage, L.settings.chrootSetup.removedTogetherWithTheAppUninstall,
@@ -388,7 +388,7 @@ fun ChrootSetupScreen(
                 }
 
                 // ---------------- user
-                ChrootSection(L.common.user, L.settings.chrootSetup.theNormalUserTheBridgeThe, Icons.Outlined.Person) {
+                ChrootSection(L.common.user, L.settings.chrootSetup.theNormalUserTheBridgeThe, Icons.Rounded.Person) {
                     if (source == SourceChoice.FILE) ChrootNote(L.settings.chrootSetup.restoringAnAntigemBackupKeepsThe, AppColors.info)
                     OutlinedTextField(user, { user = it.trim().lowercase() }, label = { Text(L.settings.chrootSetup.userName) }, singleLine = true,
                         isError = !ChrootManager.isUserName(user), modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp))
@@ -399,7 +399,7 @@ fun ChrootSetupScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         trailingIcon = {
                             IconButton(onClick = { showPassword = !showPassword }) {
-                                Icon(if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, null)
+                                Icon(if (showPassword) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, null)
                             }
                         },
                         modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp)
@@ -410,7 +410,7 @@ fun ChrootSetupScreen(
                 }
 
                 // ---------------- options
-                ChrootSection(L.common.options, L.settings.chrootSetup.allOfTheseCanBeChanged, Icons.Outlined.Settings) {
+                ChrootSection(L.common.options, L.settings.chrootSetup.allOfTheseCanBeChanged, Icons.Rounded.Settings) {
                     ChrootSwitchRow(L.settings.chrootSetup.phoneStorageAtSdcard, L.settings.chrootSetup.yourFilesDownloadDcimInsideThe, mountSdcard) { mountSdcard = it }
                     if (mountSdcard) ChrootSwitchRow(L.settings.chrootSetup.readOnly, L.settings.chrootSetup.programsInTheChrootCanRead, sdcardRo) { sdcardRo = it }
                     if (mountSdcard) ChrootSwitchRow(L.settings.chrootSetup.usbDrivesAndSdCardsStorage,
@@ -436,7 +436,7 @@ fun ChrootSetupScreen(
                 }
 
                 // ---------------- packages
-                ChrootSection(L.settings.chrootSetup.packages, L.settings.chrootSetup.installedWithAptRightAfterThe, Icons.Outlined.Inventory2) {
+                ChrootSection(L.settings.chrootSetup.packages, L.settings.chrootSetup.installedWithAptRightAfterThe, Icons.Rounded.Inventory2) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp).toggleRowSemantics(true, null, role = Role.Checkbox, enabled = false)) {
                         Checkbox(true, null, enabled = false, modifier = Modifier.mergedIntoRow())
                         Column(Modifier.weight(1f)) {
@@ -587,7 +587,7 @@ private fun InstallProgress(
     ChrootSection(
         when { finished -> L.settings.chrootSetup.ubuntuChrootIsReady; error != null -> L.settings.chrootSetup.installationStopped; else -> L.common.installing },
         if (finished) L.settings.chrootSetup.theBridgeAndTheTerminalUse else null,
-        if (finished) Icons.Filled.CheckCircle else if (error != null) Icons.Filled.Error else Icons.Outlined.Inventory2,
+        if (finished) Icons.Filled.CheckCircle else if (error != null) Icons.Filled.Error else Icons.Rounded.Inventory2,
         tint = if (finished) AppColors.success else if (error != null) AppColors.danger else ClaudeTerracotta
     ) {
         ChrootInstallStep.entries.forEach { s ->

@@ -9,7 +9,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -113,16 +113,16 @@ internal fun SpaceSettingsScreen(onBack: () -> Unit, showMessage: (String) -> Un
             )
 
             SettingsHeader(L.privateSpace.settings.backupSection)
-            ActionRow(Icons.Outlined.Backup, L.privateSpace.settings.createBackup, L.privateSpace.settings.createBackupHint) { exporting = true }
-            ActionRow(Icons.Outlined.SettingsBackupRestore, L.privateSpace.settings.restoreBackup, L.privateSpace.settings.restoreBackupHint) { restoring = true }
+            ActionRow(Icons.Rounded.Backup, L.privateSpace.settings.createBackup, L.privateSpace.settings.createBackupHint) { exporting = true }
+            ActionRow(Icons.Rounded.SettingsBackupRestore, L.privateSpace.settings.restoreBackup, L.privateSpace.settings.restoreBackupHint) { restoring = true }
 
             SettingsHeader(L.privateSpace.settings.passwordSection)
-            ActionRow(Icons.Outlined.Password, L.privateSpace.settings.changePassword, L.privateSpace.settings.changePasswordHint) { sub = SettingsSub.ChangePassword }
-            ActionRow(Icons.Outlined.Key, L.privateSpace.settings.newRecovery, L.privateSpace.settings.newRecoveryHint) { askRecoveryPassword = true }
-            ActionRow(Icons.Outlined.Autorenew, L.privateSpace.gen.title, L.privateSpace.settings.generatorHint) { showGenerator = true }
+            ActionRow(Icons.Rounded.Password, L.privateSpace.settings.changePassword, L.privateSpace.settings.changePasswordHint) { sub = SettingsSub.ChangePassword }
+            ActionRow(Icons.Rounded.Key, L.privateSpace.settings.newRecovery, L.privateSpace.settings.newRecoveryHint) { askRecoveryPassword = true }
+            ActionRow(Icons.Rounded.Autorenew, L.privateSpace.gen.title, L.privateSpace.settings.generatorHint) { showGenerator = true }
 
             SettingsHeader(L.privateSpace.settings.aboutSection)
-            ActionRow(Icons.Outlined.Shield, L.privateSpace.settings.howProtected, null) { showHow = !showHow }
+            ActionRow(Icons.Rounded.Shield, L.privateSpace.settings.howProtected, null) { showHow = !showHow }
             if (showHow) {
                 Surface(shape = RoundedCornerShape(12.dp), color = ClaudeTerracotta.copy(alpha = 0.08f), modifier = Modifier.fillMaxWidth()) {
                     Text(L.privateSpace.settings.howProtectedText, fontSize = 13.sp, modifier = Modifier.padding(14.dp))
@@ -130,7 +130,7 @@ internal fun SpaceSettingsScreen(onBack: () -> Unit, showMessage: (String) -> Un
             }
 
             SettingsHeader(L.privateSpace.settings.dangerSection)
-            ActionRow(Icons.Outlined.DeleteForever, L.privateSpace.settings.deleteSpace, L.privateSpace.settings.deleteSpaceHint, danger = true) { askDeletePassword = true }
+            ActionRow(Icons.Rounded.DeleteForever, L.privateSpace.settings.deleteSpace, L.privateSpace.settings.deleteSpaceHint, danger = true) { askDeletePassword = true }
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -254,7 +254,7 @@ private fun PasswordPromptDialog(
 
     SpaceAlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        icon = { Icon(if (danger) Icons.Outlined.WarningAmber else Icons.Outlined.Lock, null, tint = if (danger) MaterialTheme.colorScheme.error else LocalContentColor.current) },
+        icon = { Icon(if (danger) Icons.Rounded.WarningAmber else Icons.Rounded.Lock, null, tint = if (danger) MaterialTheme.colorScheme.error else LocalContentColor.current) },
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

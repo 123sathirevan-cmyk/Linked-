@@ -19,10 +19,10 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.OpenInFull
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -123,17 +123,17 @@ fun StemBlockView(kind: StemKind, code: String, modifier: Modifier = Modifier) {
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Outlined.Science, null, tint = ClaudeTerracotta, modifier = Modifier.size(15.dp))
+                Icon(Icons.Rounded.Science, null, tint = ClaudeTerracotta, modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(kind.label, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = ClaudeTerracotta, letterSpacing = 0.5.sp)
                 Spacer(Modifier.weight(1f))
                 StemTabs(selectedTab) { selectedTab = it }
                 Spacer(Modifier.width(4.dp))
                 if (kind == StemKind.MATTER && selectedTab == 0) {
-                    StemIconButton(Icons.Outlined.RestartAlt, L.common.restart) { restartKey++ }
+                    StemIconButton(Icons.Rounded.RestartAlt, L.common.restart) { restartKey++ }
                 }
-                StemIconButton(if (isCopied) Icons.Default.Check else Icons.Outlined.ContentCopy, L.common.copy, if (isCopied) QuotaGreen else null) { copy() }
-                StemIconButton(Icons.Outlined.OpenInFull, L.components.codeBlock.fullscreen) { isFullscreen = true }
+                StemIconButton(if (isCopied) Icons.Default.Check else Icons.Rounded.ContentCopy, L.common.copy, if (isCopied) QuotaGreen else null) { copy() }
+                StemIconButton(Icons.Rounded.OpenInFull, L.components.codeBlock.fullscreen) { isFullscreen = true }
             }
             HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
             if (selectedTab == 0) {
@@ -643,8 +643,8 @@ private fun StemFullscreenDialog(kind: StemKind, code: String, html: String?, on
                     Text(kind.component.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     StemTabs(selectedTab) { selectedTab = it }
                     Spacer(Modifier.width(4.dp))
-                    if (selectedTab == 0) StemIconButton(Icons.Outlined.RestartAlt, L.common.reload) { restartKey++ }
-                    StemIconButton(Icons.Outlined.ContentCopy, L.common.copy) { onCopy() }
+                    if (selectedTab == 0) StemIconButton(Icons.Rounded.RestartAlt, L.common.reload) { restartKey++ }
+                    StemIconButton(Icons.Rounded.ContentCopy, L.common.copy) { onCopy() }
                 }
                 HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
                 if (selectedTab == 0) {

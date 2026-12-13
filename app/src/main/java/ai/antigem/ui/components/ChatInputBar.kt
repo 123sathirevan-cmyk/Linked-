@@ -34,16 +34,16 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
+import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.ImageNotSupported
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.ImageNotSupported
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.HeadsetMic
@@ -808,7 +808,7 @@ fun ChatInputBar(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Close,
+                                imageVector = Icons.Rounded.Close,
                                 contentDescription = L.components.chatInputBar.cancelRecording,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                                 modifier = Modifier.size(18.dp)
@@ -1172,7 +1172,7 @@ fun ChatInputBar(
                                                 )
                                             } else {
                                                 Icon(
-                                                    imageVector = Icons.AutoMirrored.Outlined.InsertDriveFile,
+                                                    imageVector = Icons.AutoMirrored.Rounded.InsertDriveFile,
                                                     contentDescription = null,
                                                     tint = ClaudeTerracotta,
                                                     modifier = Modifier.size(20.dp).padding(start = 4.dp)
@@ -1222,7 +1222,7 @@ fun ChatInputBar(
                                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp).padding(end = 4.dp)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Outlined.Close,
+                                                imageVector = Icons.Rounded.Close,
                                                 contentDescription = L.components.a11y.removeName(att.name),
                                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                                                 modifier = Modifier.size(13.dp)
@@ -1247,7 +1247,7 @@ fun ChatInputBar(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ImageNotSupported,
+                                imageVector = Icons.Rounded.ImageNotSupported,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(14.dp)
@@ -1279,7 +1279,7 @@ fun ChatInputBar(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Add,
+                                    imageVector = Icons.Rounded.Add,
                                     contentDescription = L.components.chatInputBar.addAttachments,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                                     modifier = Modifier.size(19.dp)
@@ -1312,7 +1312,7 @@ fun ChatInputBar(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.AutoAwesome,
+                                        imageVector = Icons.Rounded.AutoAwesome,
                                         contentDescription = null,
                                         tint = familyColor,
                                         modifier = Modifier.size(13.dp)

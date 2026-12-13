@@ -29,19 +29,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.outlined.Login
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Devices
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.OpenInBrowser
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.Login
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.OpenInBrowser
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -116,10 +116,10 @@ private val QUICK get() = listOf(
 private fun toast(msg: String, ok: Boolean = true) = AppToastHelper.showToast(msg, if (ok) ChatToastType.SUCCESS else ChatToastType.ERROR)
 
 private fun methodIcon(m: OpenCodeAuth.Method): ImageVector = when {
-    m.isKey -> Icons.Outlined.Key
-    m.isExternal -> Icons.Outlined.Link
-    m.looksLikeDeviceCode -> Icons.Outlined.Devices
-    else -> Icons.Outlined.OpenInBrowser
+    m.isKey -> Icons.Rounded.Key
+    m.isExternal -> Icons.Rounded.Link
+    m.looksLikeDeviceCode -> Icons.Rounded.Devices
+    else -> Icons.Rounded.OpenInBrowser
 }
 
 private fun methodHint(m: OpenCodeAuth.Method, remote: Boolean): String = when {
@@ -164,7 +164,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
                 )
             }
             if (loading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = OpenCodeAccent)
-            else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            else IconButton(onClick = { scope.launch { reload() } }) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
         }
         error?.let { Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp)) }
 
@@ -184,7 +184,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
                 val cred = creds.firstOrNull { it.id == conn.id }
                 val active = cred?.active ?: (integ.connections.size == 1)
                 Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (active) Icons.Outlined.CheckCircle else Icons.AutoMirrored.Outlined.Login, null,
+                    Icon(if (active) Icons.Rounded.CheckCircle else Icons.AutoMirrored.Rounded.Login, null,
                         tint = if (active) OpenCodeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f), modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(8.dp))
                     Column(Modifier.weight(1f)) {
@@ -236,7 +236,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
                     row.forEach { (id, title, hint) ->
                         val integ = byId.getValue(id)
                         ai.antigem.ui.settings.McpPresetTile(
-                            name = title, subtitle = hint, icon = Icons.AutoMirrored.Outlined.Login, accent = OpenCodeAccent,
+                            name = title, subtitle = hint, icon = Icons.AutoMirrored.Rounded.Login, accent = OpenCodeAccent,
                             added = integ.connected, addedLabel = L.opencode.providers.connectedTapToAddAnother,
                             modifier = Modifier.weight(1f).fillMaxHeight()
                         ) { signingIn = integ }
@@ -253,7 +253,7 @@ fun OpenCodeProvidersPage(backend: OpenCodeChatBackend) {
             colors = ButtonDefaults.buttonColors(containerColor = OpenCodeAccent, contentColor = Color.White),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Icon(Icons.Outlined.Search, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
+            Icon(Icons.Rounded.Search, null, Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
             Text(L.opencode.providers.allValueProviders(integrations.size.takeIf { it > 0 } ?: ""))
         }
     }
@@ -308,7 +308,7 @@ private fun ModelsCard(backend: OpenCodeChatBackend) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    if (open) Icons.Outlined.KeyboardArrowDown else Icons.AutoMirrored.Outlined.KeyboardArrowRight, null,
+                    if (open) Icons.Rounded.KeyboardArrowDown else Icons.AutoMirrored.Rounded.KeyboardArrowRight, null,
                     tint = dim, modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(6.dp))
@@ -331,7 +331,7 @@ private fun ModelsCard(backend: OpenCodeChatBackend) {
                     if (models.size > 12) {
                         OutlinedTextField(
                             value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(12.dp),
-                            leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(18.dp)) },
+                            leadingIcon = { Icon(Icons.Rounded.Search, null, Modifier.size(18.dp)) },
                             placeholder = { Text(L.opencode.providers.searchModelscountModels(models.size), fontSize = 13.sp) },
                             modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
                         )
@@ -376,7 +376,7 @@ private fun AllProvidersSheet(list: List<OpenCodeAuth.Integration>, onDismiss: (
             Spacer(Modifier.height(10.dp))
             OutlinedTextField(
                 value = query, onValueChange = { query = it }, singleLine = true, shape = RoundedCornerShape(14.dp),
-                leadingIcon = { Icon(Icons.Outlined.Search, null) }, placeholder = { Text(L.opencode.providers.searchListcountProviders(list.size)) },
+                leadingIcon = { Icon(Icons.Rounded.Search, null) }, placeholder = { Text(L.opencode.providers.searchListcountProviders(list.size)) },
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(8.dp))
@@ -519,7 +519,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                                 IconButton(onClick = {
                                     ai.antigem.data.security.SecretClipboard.copy(context, "Code", code)
                                     toast(L.opencode.providers.codeCopied)
-                                }) { Icon(Icons.Outlined.ContentCopy, L.opencode.providers.copyCode, tint = OpenCodeAccent) }
+                                }) { Icon(Icons.Rounded.ContentCopy, L.opencode.providers.copyCode, tint = OpenCodeAccent) }
                             }
                         }
                         Spacer(Modifier.height(10.dp))
@@ -537,7 +537,7 @@ private fun ProviderSignInSheet(backend: OpenCodeChatBackend, integ: OpenCodeAut
                         colors = ButtonDefaults.buttonColors(containerColor = OpenCodeAccent, contentColor = Color.White),
                         modifier = Modifier.fillMaxWidth().height(48.dp)
                     ) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp))
+                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(17.dp)); Spacer(Modifier.width(6.dp))
                         Text(if (code != null) L.opencode.providers.copyCodeOpenSignInPage else L.opencode.providers.openSignInPage)
                     }
                     Spacer(Modifier.height(10.dp))

@@ -12,8 +12,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
@@ -46,7 +46,7 @@ fun UserConfirmHost() {
         confirmButton = {
             TextButton(onClick = { UserConfirm.answer(r, true) }) {
                 // fixed icons: a language can't make the buttons look swapped
-                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.Check, null, tint = MaterialTheme.colorScheme.error,
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(androidx.compose.ui.unit.Dp(16f)))
                 androidx.compose.foundation.layout.Spacer(Modifier.width(androidx.compose.ui.unit.Dp(4f)))
                 Text(r.confirmLabel, color = MaterialTheme.colorScheme.error)
@@ -54,7 +54,7 @@ fun UserConfirmHost() {
         },
         dismissButton = {
             TextButton(onClick = { UserConfirm.answer(r, false) }) {
-                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.Close, null, modifier = Modifier.size(androidx.compose.ui.unit.Dp(16f)))
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.Close, null, modifier = Modifier.size(androidx.compose.ui.unit.Dp(16f)))
                 androidx.compose.foundation.layout.Spacer(Modifier.width(androidx.compose.ui.unit.Dp(4f)))
                 Text(L.components.userConfirmHost.dontAllow)
             }

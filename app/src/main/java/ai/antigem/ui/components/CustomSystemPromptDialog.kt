@@ -11,9 +11,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Psychology
-import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -162,7 +162,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Outlined.Psychology,
+                            imageVector = Icons.Rounded.Psychology,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(24.dp)
@@ -184,7 +184,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = Icons.Rounded.ContentCopy,
                                 contentDescription = L.components.customSystemPromptDialog.copyPrompt,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
@@ -292,7 +292,7 @@ Available slash commands: /goal, /schedule, /browser, /plan, /grill-me, /teamwor
                     if (selectedTab == 1 && promptText.isNotBlank()) {
                         TextButton(onClick = { promptText = "" }) {
                             Icon(
-                                imageVector = Icons.Outlined.RestartAlt,
+                                imageVector = Icons.Rounded.RestartAlt,
                                 contentDescription = L.common.clear,
                                 modifier = Modifier.size(16.dp),
                                 tint = MaterialTheme.colorScheme.error

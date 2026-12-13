@@ -34,15 +34,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.SkipNext
-import androidx.compose.material.icons.outlined.SkipPrevious
-import androidx.compose.material.icons.outlined.Stop
-import androidx.compose.material.icons.outlined.VerticalAlignCenter
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.VerticalAlignCenter
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -127,7 +127,7 @@ fun ReadAloudSpeedChip(
                     trailingIcon = if (selected) {
                         {
                             Icon(
-                                imageVector = Icons.Outlined.Check,
+                                imageVector = Icons.Rounded.Check,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(16.dp)
@@ -165,7 +165,7 @@ fun MessageReadAloudControls(
             modifier = modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
         ) {
             Icon(
-                imageVector = Icons.Outlined.PlayArrow,
+                imageVector = Icons.Rounded.PlayArrow,
                 contentDescription = L.components.readAloud.readAloud,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                 modifier = Modifier.size(17.dp)
@@ -201,7 +201,7 @@ fun MessageReadAloudControls(
                         )
                     } else {
                         Icon(
-                            imageVector = if (state.isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                            imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                             contentDescription = if (state.isPlaying) L.common.pause else L.components.readAloud.resume,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(if (state.isPlaying) 16.dp else 17.dp)
@@ -214,7 +214,7 @@ fun MessageReadAloudControls(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(26.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Stop,
+                        imageVector = Icons.Rounded.Stop,
                         contentDescription = L.common.stop,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
                         modifier = Modifier.size(16.dp)
@@ -320,7 +320,7 @@ fun ChatReadAloudBar(
                     Spacer(modifier = Modifier.width(2.dp))
 
                     Icon(
-                        imageVector = Icons.Outlined.KeyboardArrowUp,
+                        imageVector = Icons.Rounded.KeyboardArrowUp,
                         contentDescription = L.components.readAloud.openReader,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier.size(16.dp)
@@ -347,7 +347,7 @@ fun ChatReadAloudBar(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)
                 ) {
                     Icon(
-                        imageVector = if (state.isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                        imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                         contentDescription = if (state.isPlaying) L.common.pause else L.components.readAloud.resume,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(if (state.isPlaying) 18.dp else 19.dp)
@@ -359,7 +359,7 @@ fun ChatReadAloudBar(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(30.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Stop,
+                        imageVector = Icons.Rounded.Stop,
                         contentDescription = L.common.stop,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
@@ -481,7 +481,7 @@ private fun ReadAloudReaderOverlay(
                 ) {
                     IconButton(onClick = onDismiss) {
                         Icon(
-                            imageVector = Icons.Outlined.KeyboardArrowDown,
+                            imageVector = Icons.Rounded.KeyboardArrowDown,
                             contentDescription = L.components.readAloud.collapseReader,
                             tint = MaterialTheme.colorScheme.onSurface
                         )
@@ -534,7 +534,7 @@ private fun ReadAloudReaderOverlay(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.VerticalAlignCenter,
+                                imageVector = Icons.Rounded.VerticalAlignCenter,
                                 contentDescription = null,
                                 tint = if (autoScrollEnabled) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(14.dp)
@@ -663,7 +663,7 @@ private fun ReadAloudReaderOverlay(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (offscreenDirection < 0) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
+                                    imageVector = if (offscreenDirection < 0) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                                     contentDescription = null,
                                     tint = ClaudeTerracotta,
                                     modifier = Modifier.size(16.dp)
@@ -707,7 +707,7 @@ private fun ReadAloudReaderOverlay(
                             enabled = canPrev
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.SkipPrevious,
+                                imageVector = Icons.Rounded.SkipPrevious,
                                 contentDescription = L.components.readAloud.previousSentence,
                                 tint = if (canPrev) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                 modifier = Modifier.size(26.dp)
@@ -737,7 +737,7 @@ private fun ReadAloudReaderOverlay(
                                     )
                                 } else {
                                     Icon(
-                                        imageVector = if (state.isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
+                                        imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                                         contentDescription = if (state.isPlaying) L.common.pause else L.components.readAloud.resume,
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp)
@@ -755,7 +755,7 @@ private fun ReadAloudReaderOverlay(
                             enabled = canNext
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.SkipNext,
+                                imageVector = Icons.Rounded.SkipNext,
                                 contentDescription = L.components.readAloud.nextSentence,
                                 tint = if (canNext) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
                                 modifier = Modifier.size(26.dp)
@@ -770,7 +770,7 @@ private fun ReadAloudReaderOverlay(
                         }
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Stop,
+                            imageVector = Icons.Rounded.Stop,
                             contentDescription = L.common.stop,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(24.dp)

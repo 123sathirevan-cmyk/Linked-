@@ -19,9 +19,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -188,7 +188,7 @@ fun SetupWithAiDialog(source: String, agent: AgentKind, reason: String?, onDismi
         ) {
             Column(Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.AutoAwesome, null, tint = accent, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Rounded.AutoAwesome, null, tint = accent, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.settings.setupWithAi.setUpWithAi, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 }
@@ -243,7 +243,7 @@ fun SetupWithAiDialog(source: String, agent: AgentKind, reason: String?, onDismi
                             androidx.compose.material3.IconButton(onClick = {
                                 if (copyText(context, prompt)) copied = true
                             }, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
-                                Icon(if (copied) Icons.Outlined.Check else Icons.Outlined.ContentCopy, L.common.copy, tint = accent, modifier = Modifier.size(18.dp))
+                                Icon(if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy, L.common.copy, tint = accent, modifier = Modifier.size(18.dp))
                             }
                         }
                     }
@@ -257,7 +257,7 @@ fun SetupWithAiDialog(source: String, agent: AgentKind, reason: String?, onDismi
                         onClick = { if (copyText(context, prompt)) copied = true },
                         colors = ButtonDefaults.buttonColors(containerColor = accent)
                     ) {
-                        Icon(if (copied) Icons.Outlined.Check else Icons.Outlined.ContentCopy, null, Modifier.size(16.dp), tint = Color.White)
+                        Icon(if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy, null, Modifier.size(16.dp), tint = Color.White)
                         Spacer(Modifier.width(6.dp))
                         Text(if (copied) L.common.copied else L.settings.setupWithAi.copyPrompt)
                     }
@@ -273,7 +273,7 @@ private fun copyText(context: Context, text: String): Boolean = SafeClipboard.co
 @Composable
 fun SetupWithAiLink(accent: Color, onClick: () -> Unit) {
     TextButton(onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 0.dp)) {
-        Icon(Icons.Outlined.AutoAwesome, null, tint = accent, modifier = Modifier.size(16.dp))
+        Icon(Icons.Rounded.AutoAwesome, null, tint = accent, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(6.dp))
         Text(L.settings.setupWithAi.setUpWithAi, fontSize = 12.5.sp, color = accent)
     }

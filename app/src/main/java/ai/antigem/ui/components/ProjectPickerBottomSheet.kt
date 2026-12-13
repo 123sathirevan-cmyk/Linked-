@@ -18,11 +18,11 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.FolderSpecial
-import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.FolderSpecial
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -114,7 +114,7 @@ fun ProjectPickerDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.FolderSpecial,
+                                imageVector = Icons.Rounded.FolderSpecial,
                                 contentDescription = null,
                                 tint = ClaudeTerracotta,
                                 modifier = Modifier.size(22.dp)
@@ -157,7 +157,7 @@ fun ProjectPickerDialog(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Close,
+                                imageVector = Icons.Rounded.Close,
                                 contentDescription = L.common.close,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                                 modifier = Modifier.size(18.dp)
@@ -209,7 +209,7 @@ fun ProjectPickerDialog(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Outlined.Public,
+                                        imageVector = Icons.Rounded.Public,
                                         contentDescription = null,
                                         tint = if (isSelected) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
@@ -255,7 +255,7 @@ fun ProjectPickerDialog(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Check,
+                                            imageVector = Icons.Rounded.Check,
                                             // the row already says "Selected"
                                             contentDescription = null,
                                             tint = Color.White,
@@ -350,7 +350,7 @@ fun ProjectPickerDialog(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Outlined.Check,
+                                            imageVector = Icons.Rounded.Check,
                                             // the row already says "Selected"
                                             contentDescription = null,
                                             tint = Color.White,
@@ -379,7 +379,7 @@ fun ProjectPickerDialog(
                         border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.6f))
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.CloudDownload,
+                            imageVector = Icons.Rounded.CloudDownload,
                             contentDescription = null,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(18.dp)

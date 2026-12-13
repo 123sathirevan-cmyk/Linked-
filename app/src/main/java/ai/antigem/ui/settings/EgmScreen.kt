@@ -10,16 +10,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Psychology
-import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -61,7 +61,7 @@ fun EgmEntryRow(onClick: () -> Unit, modifier: Modifier = Modifier) {
             Box(
                 Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Outlined.Psychology, null, tint = MaterialTheme.colorScheme.tertiary) }
+            ) { Icon(Icons.Rounded.Psychology, null, tint = MaterialTheme.colorScheme.tertiary) }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(L.settings.egm.egmElephantGoldfish, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -157,14 +157,14 @@ fun EgmScreen(cardBg: Color, cardBorder: BorderStroke) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     when {
                         state.version == null -> Button(enabled = !busy, onClick = EgmManager::install) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.installEgm)
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.installEgm)
                         }
                         switching -> Button(enabled = !busy, onClick = EgmManager::install) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                             Text(if (settings.source == EgmManager.Source.MAIN) L.settings.egm.installTheDevelopmentVersion else L.settings.egm.installTheNewestRelease)
                         }
                         state.hasUpdate -> Button(enabled = !busy, onClick = EgmManager::install) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                             Text(if (state.installedSource == EgmManager.Source.MAIN) L.settings.egm.updateToMainLatestcommit(state.latestCommit) else L.settings.egm.updateToVLatest(state.latest))
                         }
                         else -> OutlinedButton(enabled = !busy, onClick = EgmManager::install) { Text(L.common.reinstall) }
@@ -306,7 +306,7 @@ fun EgmScreen(cardBg: Color, cardBorder: BorderStroke) {
                     onClick = { confirmRemove = true },
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Icon(Icons.Outlined.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.removeEgm)
+                    Icon(Icons.Rounded.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.egm.removeEgm)
                 }
             }
         }
@@ -357,10 +357,10 @@ private fun EgmGuideCard(cardBg: Color, cardBorder: BorderStroke, artifactDir: S
     Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.fillMaxWidth().clickable { open = !open }, verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.AutoMirrored.Outlined.MenuBook, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.AutoMirrored.Rounded.MenuBook, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(10.dp))
                 Text(L.settings.egm.howToUseEgm, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (open) L.settings.egm.hideTheGuide else L.settings.egm.showTheGuide)
+                Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, if (open) L.settings.egm.hideTheGuide else L.settings.egm.showTheGuide)
             }
             if (!open) {
                 Hint(L.settings.egm.whichCommandToUseWhenWith)
@@ -444,9 +444,9 @@ private fun EgmStepper(title: String, text: String, value: Int, min: Int, max: I
             Text(title, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
             Text(text, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
         }
-        IconButton(enabled = value > min, onClick = { onChange(value - 1) }) { Icon(Icons.Outlined.Remove, L.settings.egm.less, Modifier.size(18.dp)) }
+        IconButton(enabled = value > min, onClick = { onChange(value - 1) }) { Icon(Icons.Rounded.Remove, L.settings.egm.less, Modifier.size(18.dp)) }
         Text("$value", fontSize = 15.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 20.dp))
-        IconButton(enabled = value < max, onClick = { onChange(value + 1) }) { Icon(Icons.Outlined.Add, L.common.more, Modifier.size(18.dp)) }
+        IconButton(enabled = value < max, onClick = { onChange(value + 1) }) { Icon(Icons.Rounded.Add, L.common.more, Modifier.size(18.dp)) }
     }
 }
 
@@ -481,7 +481,7 @@ private fun EgmTemplateRow(title: String, changed: Boolean, onClick: () -> Unit)
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Edit, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.Rounded.Edit, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(10.dp))
             Text(title, fontSize = 13.5.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
             Pill(if (changed) L.settings.egm.changed else L.common.default, if (changed) Amber else QuotaGreen)

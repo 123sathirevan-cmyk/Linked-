@@ -39,9 +39,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -185,7 +185,7 @@ private fun LanguagePickerContent(onDone: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.width(36.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)))
             Spacer(Modifier.height(16.dp))
-            HeroIcon(Icons.Outlined.Translate, MaterialTheme.colorScheme.primary, size = 56)
+            HeroIcon(Icons.Rounded.Translate, MaterialTheme.colorScheme.primary, size = 56)
             Spacer(Modifier.height(10.dp))
             Text(
                 L.onboarding.languagePicker.title,
@@ -209,7 +209,7 @@ private fun LanguagePickerContent(onDone: () -> Unit) {
                     onValueChange = { query = it },
                     singleLine = true,
                     placeholder = { Text(L.common.search) },
-                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -300,7 +300,7 @@ private fun LanguageRow(title: String, subtitle: String, selected: Boolean, busy
                     selected -> Box(Modifier.size(24.dp).clip(CircleShape).background(accent), contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(15.dp))
                     }
-                    download -> Icon(Icons.Outlined.CloudDownload, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
+                    download -> Icon(Icons.Rounded.CloudDownload, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
                 }
             }
         }

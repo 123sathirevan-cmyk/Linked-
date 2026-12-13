@@ -4,9 +4,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -52,9 +52,9 @@ fun ReaTerminalDialog(session: LocalPtySession, state: ReaManager.State, onDismi
                 }
                 when {
                     state.busy -> CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AppColors.info)
-                    message != null && state.isError -> Icon(Icons.Outlined.ErrorOutline, null, tint = AppColors.danger, modifier = Modifier.size(20.dp))
-                    message != null -> Icon(Icons.Outlined.CheckCircle, null, tint = AppColors.success, modifier = Modifier.size(20.dp))
-                    else -> Icon(Icons.Outlined.Terminal, null, tint = AppColors.editorMuted, modifier = Modifier.size(20.dp))
+                    message != null && state.isError -> Icon(Icons.Rounded.ErrorOutline, null, tint = AppColors.danger, modifier = Modifier.size(20.dp))
+                    message != null -> Icon(Icons.Rounded.CheckCircle, null, tint = AppColors.success, modifier = Modifier.size(20.dp))
+                    else -> Icon(Icons.Rounded.Terminal, null, tint = AppColors.editorMuted, modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {

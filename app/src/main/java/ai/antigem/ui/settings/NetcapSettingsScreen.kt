@@ -27,7 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -137,7 +137,7 @@ internal fun NetcapSettingsScreen(cardBg: Color, cardBorder: BorderStroke) {
                     Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
                         .background((if (featureOn) QuotaGreen else dim).copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
-                ) { Icon(Icons.Outlined.NetworkCheck, null, tint = if (featureOn) QuotaGreen else dim, modifier = Modifier.size(24.dp)) }
+                ) { Icon(Icons.Rounded.NetworkCheck, null, tint = if (featureOn) QuotaGreen else dim, modifier = Modifier.size(24.dp)) }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(L.netcap.preset.title, fontSize = 16.sp, fontWeight = FontWeight.Bold)
@@ -176,7 +176,7 @@ internal fun NetcapSettingsScreen(cardBg: Color, cardBorder: BorderStroke) {
                                 )
                             }
                             Button(onClick = { scope.launch { NetcapManager.ensureStarted(context) } }) {
-                                Icon(Icons.Outlined.Download, null, Modifier.size(18.dp))
+                                Icon(Icons.Rounded.Download, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(T.downloadButton(mb(NetcapManager.downloadSize)))
                             }
@@ -273,7 +273,7 @@ internal fun NetcapSettingsScreen(cardBg: Color, cardBorder: BorderStroke) {
                 Text(T.pickAppsHint, fontSize = 12.sp, color = dim)
                 OutlinedTextField(
                     value = query, onValueChange = { query = it }, singleLine = true,
-                    placeholder = { Text(T.searchApps) }, leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                    placeholder = { Text(T.searchApps) }, leadingIcon = { Icon(Icons.Rounded.Search, null) },
                     modifier = Modifier.fillMaxWidth()
                 )
                 Row(Modifier.toggleRowSemantics(showSystem, { showSystem = it }, role = Role.Checkbox), verticalAlignment = Alignment.CenterVertically) {
@@ -362,7 +362,7 @@ internal fun NetcapSettingsScreen(cardBg: Color, cardBorder: BorderStroke) {
                 } else Text(T.vpnNote, fontSize = 12.sp, color = dim)
                 Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.error.copy(alpha = 0.08f)) {
                     Row(Modifier.padding(10.dp)) {
-                        Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(T.bankingWarning, fontSize = 12.sp)
                     }
@@ -502,7 +502,7 @@ internal fun NetcapSettingsScreen(cardBg: Color, cardBorder: BorderStroke) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(proxyCmd, fontSize = 11.5.sp, fontFamily = FontFamily.Monospace, modifier = Modifier.weight(1f))
                     IconButton(onClick = { clipboard.setText(AnnotatedString(proxyCmd)) }) {
-                        Icon(Icons.Outlined.ContentCopy, L.common.copy)
+                        Icon(Icons.Rounded.ContentCopy, L.common.copy)
                     }
                 }
             }

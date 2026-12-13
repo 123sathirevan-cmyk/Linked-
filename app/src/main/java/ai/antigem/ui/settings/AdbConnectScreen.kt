@@ -17,7 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -148,20 +148,20 @@ private fun AdbSection(cardBg: Color, cardBorder: BorderStroke) {
                         Mono(state.adbBroken!!)
                         Hint(L.settings.adbConnect.usuallyALibraryItNeedsSuch)
                         Button(onClick = AdbConnectManager::installAdb) {
-                            Icon(Icons.Outlined.Build, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.repairAdb)
+                            Icon(Icons.Rounded.Build, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.repairAdb)
                         }
                     }
                     !state.installing && AdbConnectManager.inChroot -> {
                         // the Ubuntu chroot is the phone's runtime: its agents use Ubuntu's adb
                         Hint("adb isn't installed in the Ubuntu chroot yet. This installs Ubuntu's adb and fastboot packages: they run as your user, no sudo needed (also for USB / OTG devices).")
                         Button(onClick = AdbConnectManager::installAdb) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.installAdbAndFastboot)
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.installAdbAndFastboot)
                         }
                     }
                     !state.installing -> {
                         Hint("adb isn't installed in the terminal yet. This installs the android-tools package (adb, fastboot).")
                         Button(onClick = AdbConnectManager::installAdb) {
-                            Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.installAndroidTools)
+                            Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.installAndroidTools)
                         }
                     }
                 }
@@ -306,7 +306,7 @@ private fun AdbSection(cardBg: Color, cardBorder: BorderStroke) {
                             Text(device.serial, fontFamily = FontFamily.Monospace, fontSize = 12.5.sp, modifier = Modifier.weight(1f))
                             Pill(device.state, if (device.state == "device") QuotaGreen else Amber)
                             IconButton(onClick = { AdbConnectManager.disconnect(device.serial) }) {
-                                Icon(Icons.Outlined.LinkOff, L.common.disconnect, Modifier.size(18.dp))
+                                Icon(Icons.Rounded.LinkOff, L.common.disconnect, Modifier.size(18.dp))
                             }
                         }
                     }
@@ -340,12 +340,12 @@ private fun ShizukuSection(cardBg: Color, cardBorder: BorderStroke) {
     // a Shizuku service started by another app (e.g. FolkPatch's built-in one) works without the Shizuku app
     val serviceWithoutApp = !status.installed && status.running
     val (icon, tint, title, subtitle) = when {
-        !status.installed && !status.running -> Quad(Icons.Outlined.Download, Amber, L.settings.adbConnect.shizukuNotInstalled, L.settings.adbConnect.installItBelowToGetStarted)
-        status.appOff -> Quad(Icons.Outlined.PowerSettingsNew, Amber, L.settings.adbConnect.shizukuAppOff, L.settings.adbConnect.shizukuAppOffHint)
-        !status.running -> Quad(Icons.Outlined.PowerSettingsNew, Amber, L.settings.adbConnect.shizukuNotRunning, L.settings.adbConnect.startItInTheShizukuApp)
-        status.tooOld -> Quad(Icons.Outlined.ErrorOutline, MaterialTheme.colorScheme.error, L.settings.adbConnect.shizukuTooOld, L.settings.adbConnect.updateShizukuV11OrNewer)
-        !status.granted -> Quad(Icons.Outlined.Lock, Amber, L.settings.adbConnect.permissionNeeded, L.settings.adbConnect.allowAntigemBelow)
-        else -> Quad(Icons.Outlined.PhonelinkSetup, QuotaGreen, L.common.ready, L.settings.adbConnect.commandsRunAsUserlabelShizukuVersion(status.userLabel, status.version))
+        !status.installed && !status.running -> Quad(Icons.Rounded.Download, Amber, L.settings.adbConnect.shizukuNotInstalled, L.settings.adbConnect.installItBelowToGetStarted)
+        status.appOff -> Quad(Icons.Rounded.PowerSettingsNew, Amber, L.settings.adbConnect.shizukuAppOff, L.settings.adbConnect.shizukuAppOffHint)
+        !status.running -> Quad(Icons.Rounded.PowerSettingsNew, Amber, L.settings.adbConnect.shizukuNotRunning, L.settings.adbConnect.startItInTheShizukuApp)
+        status.tooOld -> Quad(Icons.Rounded.ErrorOutline, MaterialTheme.colorScheme.error, L.settings.adbConnect.shizukuTooOld, L.settings.adbConnect.updateShizukuV11OrNewer)
+        !status.granted -> Quad(Icons.Rounded.Lock, Amber, L.settings.adbConnect.permissionNeeded, L.settings.adbConnect.allowAntigemBelow)
+        else -> Quad(Icons.Rounded.PhonelinkSetup, QuotaGreen, L.common.ready, L.settings.adbConnect.commandsRunAsUserlabelShizukuVersion(status.userLabel, status.version))
     }
     HeaderCard(icon, tint, title, subtitle, cardBg, cardBorder) { ShizukuShell.refresh() }
 
@@ -359,7 +359,7 @@ private fun ShizukuSection(cardBg: Color, cardBorder: BorderStroke) {
             Hint(L.settings.adbConnect.shizukuIsAFreeAppThat)
             if (serviceWithoutApp) Hint(L.settings.adbConnect.shizukuServiceWithoutApp)
             else if (!status.installed) Button(onClick = { ShizukuShell.openShizuku(context) }) {
-                Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.getShizuku)
+                Icon(Icons.Rounded.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.adbConnect.getShizuku)
             }
         }
     }
@@ -397,11 +397,11 @@ private fun RootSection(cardBg: Color, cardBorder: BorderStroke) {
     val scope = rememberCoroutineScope()
     val state by RootShell.state.collectAsState()
     val (icon, tint, title, subtitle) = when (state.check) {
-        RootShell.Check.GRANTED -> Quad(Icons.Outlined.PhonelinkSetup, QuotaGreen, L.settings.adbConnect.rootGranted, L.settings.adbConnect.commandsRunAsRootThroughSu)
-        RootShell.Check.CHECKING -> Quad(Icons.Outlined.Sync, MaterialTheme.colorScheme.primary, L.common.checking, L.settings.adbConnect.answerYourRootManagersPrompt)
-        RootShell.Check.DENIED -> Quad(Icons.Outlined.Block, MaterialTheme.colorScheme.error, L.settings.adbConnect.rootDenied, L.settings.adbConnect.allowAntigemInYourRootManager)
-        RootShell.Check.NO_SU -> Quad(Icons.Outlined.ErrorOutline, MaterialTheme.colorScheme.error, L.settings.adbConnect.noSu, L.settings.adbConnect.thisPhoneIsntRooted)
-        RootShell.Check.UNKNOWN -> Quad(Icons.Outlined.Lock, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), L.settings.adbConnect.notChecked, L.settings.adbConnect.checkRootBelow)
+        RootShell.Check.GRANTED -> Quad(Icons.Rounded.PhonelinkSetup, QuotaGreen, L.settings.adbConnect.rootGranted, L.settings.adbConnect.commandsRunAsRootThroughSu)
+        RootShell.Check.CHECKING -> Quad(Icons.Rounded.Sync, MaterialTheme.colorScheme.primary, L.common.checking, L.settings.adbConnect.answerYourRootManagersPrompt)
+        RootShell.Check.DENIED -> Quad(Icons.Rounded.Block, MaterialTheme.colorScheme.error, L.settings.adbConnect.rootDenied, L.settings.adbConnect.allowAntigemInYourRootManager)
+        RootShell.Check.NO_SU -> Quad(Icons.Rounded.ErrorOutline, MaterialTheme.colorScheme.error, L.settings.adbConnect.noSu, L.settings.adbConnect.thisPhoneIsntRooted)
+        RootShell.Check.UNKNOWN -> Quad(Icons.Rounded.Lock, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), L.settings.adbConnect.notChecked, L.settings.adbConnect.checkRootBelow)
     }
     HeaderCard(icon, tint, title, subtitle, cardBg, cardBorder, refreshing = state.check == RootShell.Check.CHECKING) {
         scope.launch { RootShell.check() }
@@ -409,7 +409,7 @@ private fun RootSection(cardBg: Color, cardBorder: BorderStroke) {
 
     Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.error.copy(alpha = 0.08f)) {
         Row(Modifier.padding(14.dp)) {
-            Icon(Icons.Outlined.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
+            Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
             Text(L.settings.adbConnect.rootGivesTheAgentsFullControl,
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f))
@@ -494,7 +494,7 @@ private fun HeaderCard(
                 Text(subtitle, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
             }
             if (refreshing) CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp), strokeWidth = 2.dp)
-            else IconButton(onClick = onRefresh) { Icon(Icons.Outlined.Refresh, L.common.refresh) }
+            else IconButton(onClick = onRefresh) { Icon(Icons.Rounded.Refresh, L.common.refresh) }
         }
     }
 }
@@ -503,11 +503,11 @@ private fun HeaderCard(
 private fun StatusCard(state: AdbConnectManager.State, cardBg: Color, cardBorder: BorderStroke) {
     val connected = state.connectedDevice
     val (icon, tint, title, subtitle) = when {
-        state.adbBroken != null -> Quad(Icons.Outlined.ErrorOutline, MaterialTheme.colorScheme.error, L.settings.adbConnect.adbCantStart, L.settings.adbConnect.tapRepairAdbBelow)
-        state.adbInstalled == false -> Quad(Icons.Outlined.Download, Amber, L.settings.adbConnect.adbNotInstalled, L.settings.adbConnect.installItBelowToGetStarted)
-        connected != null -> Quad(Icons.Outlined.PhonelinkSetup, QuotaGreen, L.settings.adbConnect.connected, connected.serial)
-        state.busy != null -> Quad(Icons.Outlined.Sync, MaterialTheme.colorScheme.primary, L.common.connecting, state.busy)
-        else -> Quad(Icons.Outlined.PhonelinkErase, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), L.settings.adbConnect.notConnected,
+        state.adbBroken != null -> Quad(Icons.Rounded.ErrorOutline, MaterialTheme.colorScheme.error, L.settings.adbConnect.adbCantStart, L.settings.adbConnect.tapRepairAdbBelow)
+        state.adbInstalled == false -> Quad(Icons.Rounded.Download, Amber, L.settings.adbConnect.adbNotInstalled, L.settings.adbConnect.installItBelowToGetStarted)
+        connected != null -> Quad(Icons.Rounded.PhonelinkSetup, QuotaGreen, L.settings.adbConnect.connected, connected.serial)
+        state.busy != null -> Quad(Icons.Rounded.Sync, MaterialTheme.colorScheme.primary, L.common.connecting, state.busy)
+        else -> Quad(Icons.Rounded.PhonelinkErase, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), L.settings.adbConnect.notConnected,
             if (state.pairedOnce) L.settings.adbConnect.turnOnWirelessDebuggingToConnect else L.settings.adbConnect.pairOnceThenConnect)
     }
     Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
@@ -522,7 +522,7 @@ private fun StatusCard(state: AdbConnectManager.State, cardBg: Color, cardBorder
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
             }
             if (state.refreshing) CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp), strokeWidth = 2.dp)
-            else IconButton(onClick = { AdbConnectManager.refreshAndConnect(quiet = false) }) { Icon(Icons.Outlined.Refresh, L.settings.adbConnect.refreshAndConnect) }
+            else IconButton(onClick = { AdbConnectManager.refreshAndConnect(quiet = false) }) { Icon(Icons.Rounded.Refresh, L.settings.adbConnect.refreshAndConnect) }
         }
     }
 }
@@ -626,7 +626,7 @@ private fun ManualPairing(enabled: Boolean) {
 internal fun CheckRow(label: String, on: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
-            if (on) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked, null,
+            if (on) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, null,
             tint = if (on) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f), modifier = Modifier.size(18.dp)
         )
         Spacer(Modifier.width(8.dp))

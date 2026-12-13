@@ -53,10 +53,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.AddToHomeScreen
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -752,7 +751,7 @@ fun BrowserScreen(
                         )
 
                         BrowserBarIconButton(
-                            icon = if (isHomePage) Icons.Rounded.Home else Icons.Outlined.Home,
+                            icon = if (isHomePage) Icons.Rounded.Home else Icons.Rounded.Home,
                             contentDescription = L.common.home,
                             tint = if (isHomePage) ClaudeTerracotta else null,
                             onClick = {
@@ -1708,7 +1707,7 @@ private fun SearchHistoryOverlay(
                             )
                         }
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = L.browser.screen.go,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                             modifier = Modifier
@@ -1777,7 +1776,7 @@ private fun SearchHistoryOverlay(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.History,
+                                    imageVector = Icons.Rounded.History,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                                     modifier = Modifier.size(18.dp)
@@ -1811,7 +1810,7 @@ private fun SearchHistoryOverlay(
                                     modifier = Modifier.size(26.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                         contentDescription = L.browser.screen.insert,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                         modifier = Modifier
@@ -2426,7 +2425,7 @@ private fun TabCardView(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        imageVector = if (tab.url.startsWith("https://")) Icons.Default.Lock else Icons.Outlined.Language,
+                        imageVector = if (tab.url.startsWith("https://")) Icons.Default.Lock else Icons.Rounded.Language,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
                         tint = if (tab.url.startsWith("https://")) ai.antigem.theme.AppColors.success else MaterialTheme.colorScheme.onSurfaceVariant
@@ -2453,7 +2452,7 @@ private fun TabCardView(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.SmartToy,
+                            imageVector = Icons.Rounded.SmartToy,
                             contentDescription = L.browser.screen.lockedByAi,
                             tint = ClaudeTerracotta,
                             modifier = Modifier.size(12.dp)
@@ -2505,7 +2504,7 @@ private fun TabCardView(
                         modifier = Modifier.padding(8.dp)
                     ) {
                         Icon(
-                            imageVector = if (tab.url.isBlank() || tab.url == "about:blank") Icons.Outlined.Home else Icons.Outlined.Language,
+                            imageVector = if (tab.url.isBlank() || tab.url == "about:blank") Icons.Rounded.Home else Icons.Rounded.Language,
                             contentDescription = null,
                             tint = ClaudeTerracotta.copy(alpha = 0.5f),
                             modifier = Modifier.size(36.dp)
@@ -2589,7 +2588,7 @@ fun BrowserDiagnosticOverlay(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (isStalled) Icons.Outlined.HourglassEmpty else Icons.Outlined.WarningAmber,
+                        imageVector = if (isStalled) Icons.Rounded.HourglassEmpty else Icons.Rounded.WarningAmber,
                         contentDescription = null,
                         tint = ClaudeTerracotta,
                         modifier = Modifier.size(28.dp)
@@ -2798,7 +2797,7 @@ private fun BrowserAiLockOverlay(busy: Boolean, onScreen: Boolean, onUnlock: () 
             ) {
                 if (!busy) {
                     Icon(
-                        imageVector = Icons.Outlined.Lock,
+                        imageVector = Icons.Rounded.Lock,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(15.dp)

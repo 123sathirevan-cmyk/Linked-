@@ -14,7 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -157,13 +157,13 @@ internal fun SaveFlowDialog(r: NetRow, session: String = "", onDismiss: () -> Un
                         Text(text, color = AppColors.onBackground, fontSize = 14.sp)
                     }
                 }
-                opt(Icons.Outlined.Upload, L.netcap.ui.saveRequest, http) { saveFlowPart(context, r.id, "request", session) }
-                opt(Icons.Outlined.Download, L.netcap.ui.saveResponse, http && r.status > 0) { saveFlowPart(context, r.id, "response", session) }
-                opt(Icons.Outlined.Description, L.netcap.ui.saveRequestBody, http && r.reqSize > 0) { saveFlowPart(context, r.id, "request_body", session) }
-                opt(Icons.Outlined.Description, L.netcap.ui.saveResponseBody, r.resSize > 0) { saveFlowPart(context, r.id, "response_body", session) }
-                opt(Icons.Outlined.DataObject, L.netcap.ui.saveHar, http) { saveFlowPart(context, r.id, "har", session) }
-                opt(Icons.Outlined.Terminal, L.netcap.ui.saveCurlScript, http) { saveFlowCode(context, r.id, "curl", session) }
-                opt(Icons.Outlined.Code, L.netcap.ui.savePythonScript, http) { saveFlowCode(context, r.id, "python", session) }
+                opt(Icons.Rounded.Upload, L.netcap.ui.saveRequest, http) { saveFlowPart(context, r.id, "request", session) }
+                opt(Icons.Rounded.Download, L.netcap.ui.saveResponse, http && r.status > 0) { saveFlowPart(context, r.id, "response", session) }
+                opt(Icons.Rounded.Description, L.netcap.ui.saveRequestBody, http && r.reqSize > 0) { saveFlowPart(context, r.id, "request_body", session) }
+                opt(Icons.Rounded.Description, L.netcap.ui.saveResponseBody, r.resSize > 0) { saveFlowPart(context, r.id, "response_body", session) }
+                opt(Icons.Rounded.DataObject, L.netcap.ui.saveHar, http) { saveFlowPart(context, r.id, "har", session) }
+                opt(Icons.Rounded.Terminal, L.netcap.ui.saveCurlScript, http) { saveFlowCode(context, r.id, "curl", session) }
+                opt(Icons.Rounded.Code, L.netcap.ui.savePythonScript, http) { saveFlowCode(context, r.id, "python", session) }
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp))
             }
         },
@@ -222,7 +222,7 @@ internal fun EditsCard(flowId: Long) {
                     }
                 }
             }) {
-                Icon(Icons.Outlined.Rule, null, Modifier.size(16.dp))
+                Icon(Icons.Rounded.Rule, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(L.netcap.ui.saveAsRule)
             }
@@ -259,7 +259,7 @@ internal fun HostsScreen() {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Hint(L.netcap.ui.hostsHint) }
             item { NewRowButton(L.netcap.ui.addHost) { editing = -1 to HostEntry("", "", true) } }
-            if (l.isEmpty()) item { EmptyState(Icons.Outlined.Dns, L.netcap.ui.noHosts) }
+            if (l.isEmpty()) item { EmptyState(Icons.Rounded.Dns, L.netcap.ui.noHosts) }
             items(l.size) { i ->
                 val e = l[i]
                 Row(
@@ -272,7 +272,7 @@ internal fun HostsScreen() {
                         Text("→ ${e.ip}", color = AppColors.textSecondary, fontFamily = Mono, fontSize = 12.5.sp)
                     }
                     Switch(e.on, { on -> save(l.toMutableList().also { it[i] = e.copy(on = on) }) })
-                    IconButton(onClick = { save(l.toMutableList().also { it.removeAt(i) }) }) { Icon(Icons.Outlined.Delete, L.common.delete, tint = AppColors.danger) }
+                    IconButton(onClick = { save(l.toMutableList().also { it.removeAt(i) }) }) { Icon(Icons.Rounded.Delete, L.common.delete, tint = AppColors.danger) }
                 }
             }
         }
@@ -442,7 +442,7 @@ internal fun PrivacyScreen() {
                 }
             }
             val apps = report?.optJSONArray("apps").objects()
-            if (report != null && apps.isEmpty()) item { EmptyState(Icons.Outlined.Shield, L.netcap.ui.privacyNothing) }
+            if (report != null && apps.isEmpty()) item { EmptyState(Icons.Rounded.Shield, L.netcap.ui.privacyNothing) }
             items(apps, key = { it.optString("app") }) { a -> PrivacyApp(a) }
             item { Spacer(Modifier.height(LIST_BOTTOM)) }
         }
@@ -516,10 +516,10 @@ internal fun ApiFlowMenu(r: NetRow, session: String, onDismiss: () -> Unit) {
                 Text(text, color = AppColors.onBackground, fontSize = 14.5.sp)
             }
         }
-        item(Icons.Outlined.Link, L.netcap.ui.copyUrl) { copyText(context, "URL", r.url) }
-        item(Icons.Outlined.Terminal, L.netcap.ui.copyCurl) { copyFlowCode(context, r.id, "curl", session) }
-        item(Icons.Outlined.Code, L.netcap.ui.copyPython) { copyFlowCode(context, r.id, "python", session) }
-        item(Icons.Outlined.Download, L.netcap.ui.saveToDownloads, close = false) { save = true }
+        item(Icons.Rounded.Link, L.netcap.ui.copyUrl) { copyText(context, "URL", r.url) }
+        item(Icons.Rounded.Terminal, L.netcap.ui.copyCurl) { copyFlowCode(context, r.id, "curl", session) }
+        item(Icons.Rounded.Code, L.netcap.ui.copyPython) { copyFlowCode(context, r.id, "python", session) }
+        item(Icons.Rounded.Download, L.netcap.ui.saveToDownloads, close = false) { save = true }
         Spacer(Modifier.height(24.dp))
     }
 }

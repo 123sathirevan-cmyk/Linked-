@@ -22,20 +22,20 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.material.icons.automirrored.filled.CallSplit
-import androidx.compose.material.icons.outlined.SmartToy
-import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.rounded.SmartToy
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.AccountTree
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.DataUsage
-import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Speed
-import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.rounded.AccountTree
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.DataUsage
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -173,7 +173,7 @@ fun ClaudeControlsStrip(
             ControlChip(
                 // "Default" shows the level the process really runs when the CLI reported it
                 text = "Effort · ${effortLabel(effort)}" + if (effort == null && appliedEffort != null) " (${effortLabel(appliedEffort)})" else "",
-                icon = Icons.Outlined.Speed,
+                icon = Icons.Rounded.Speed,
                 color = if (effort != null) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                 highlighted = effort != null,
                 onClick = { effortMenu = true }
@@ -186,7 +186,7 @@ fun ClaudeControlsStrip(
         // thinking
         ControlChip(
             text = if (thinking) L.common.thinking else L.claude.chatControls.noThinking,
-            icon = Icons.Outlined.Lightbulb,
+            icon = Icons.Rounded.Lightbulb,
             color = if (thinking) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             highlighted = thinking,
             onClick = { backend.setThinking(!thinking) }
@@ -198,7 +198,7 @@ fun ClaudeControlsStrip(
             val warm = !c.compacted && c.ttlMs > 0 && left > 0
             ControlChip(
                 text = if (warm) L.claude.chatControls.cacheValueM(((left + 59_999) / 60_000)) else L.claude.chatControls.cacheCold,
-                icon = Icons.Outlined.Timer,
+                icon = Icons.Rounded.Timer,
                 color = if (warm) QuotaGreen else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                 onClick = { showCache = true }
             )
@@ -210,7 +210,7 @@ fun ClaudeControlsStrip(
             val pct = ctx.percentage
             ControlChip(
                 text = "Context ${pct.toInt()}%",
-                icon = Icons.Outlined.DataUsage,
+                icon = Icons.Rounded.DataUsage,
                 color = usageColor(pct / 100.0),
                 onClick = { showContext = true }
             )
@@ -218,7 +218,7 @@ fun ClaudeControlsStrip(
 
         // plan usage (live), only for Claude's own models
         limits["five_hour"]?.takeIf { !custom }?.let { w ->
-            ControlChip(text = "5h ${(w.utilization * 100).toInt()}%", icon = Icons.Outlined.Bolt, color = usageColor(w.utilization))
+            ControlChip(text = "5h ${(w.utilization * 100).toInt()}%", icon = Icons.Rounded.Bolt, color = usageColor(w.utilization))
         }
 
         // the user's prompts (last: rarely used): tap for the list, long press for the arrows
@@ -547,7 +547,7 @@ fun ClaudeModelSheet(
             Surface(shape = RoundedCornerShape(14.dp), color = cardColor, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.toggleRowSemantics(thinking, { backend.setThinking(it) })) {
-                        Icon(Icons.Outlined.Lightbulb, null, tint = if (thinking) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                        Icon(Icons.Rounded.Lightbulb, null, tint = if (thinking) ClaudeAccent else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                             Text(L.common.thinking, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -558,7 +558,7 @@ fun ClaudeModelSheet(
                     if (info?.supportsFastMode == true) {
                         HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                         Row(Modifier.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Outlined.Bolt, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.Bolt, null, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(L.claude.chatControls.fastModeValue(fast.replaceFirstChar { it.uppercase() }), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
@@ -753,7 +753,7 @@ fun ReadOnlySubagentNote(agentType: String?, modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.AccountTree, null, tint = ClaudeAccent, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.AccountTree, null, tint = ClaudeAccent, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
             Text(
                 text = L.claude.chatControls.valueReadOnlyItWorkedFor((agentType?.takeIf { it.isNotBlank() }?.let { "$it subagent" } ?: L.claude.chatControls.subagent)),
@@ -896,7 +896,7 @@ private fun SubagentTreeRow(row: SubagentTreeItem, onClick: () -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    if (nested) Icons.AutoMirrored.Filled.CallSplit else Icons.Outlined.SmartToy, null,
+                    if (nested) Icons.AutoMirrored.Filled.CallSplit else Icons.Rounded.SmartToy, null,
                     tint = if (nested) MaterialTheme.colorScheme.onSurfaceVariant else ClaudeAccent,
                     modifier = Modifier.size(16.dp)
                 )
@@ -937,7 +937,7 @@ private fun SubagentTreeRow(row: SubagentTreeItem, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(8.dp))
         Text(subagentAge(a.updatedAt), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f))
-        Icon(Icons.Outlined.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+        Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
     }
 }
 

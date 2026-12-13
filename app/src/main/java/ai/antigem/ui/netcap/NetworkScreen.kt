@@ -29,7 +29,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -296,7 +296,7 @@ private fun NetHome(tab: NetTab, onTab: (NetTab) -> Unit, engineState: NetcapMan
             // the small window now (bubble or picture-in-picture), without pressing Back
             if (engineState.capturing) {
                 IconButton(onClick = { host.minimize(true) }) {
-                    Icon(Icons.Outlined.PictureInPictureAlt, L.netcap.ui.openSmallWindow, tint = AppColors.onBackground)
+                    Icon(Icons.Rounded.PictureInPictureAlt, L.netcap.ui.openSmallWindow, tint = AppColors.onBackground)
                 }
             }
             HomeMenu()
@@ -336,7 +336,7 @@ private fun AppsButton() {
             .clickable { host.navigate(NetDest.AppPicker) }.padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Outlined.Apps, null, tint = AppColors.primary, modifier = Modifier.size(16.dp))
+        Icon(Icons.Rounded.Apps, null, tint = AppColors.primary, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(5.dp))
         Text(
             when (apps.size) { 0 -> L.netcap.ui.chooseAppsShort; 1 -> L.netcap.ui.oneApp; else -> L.netcap.ui.appsCount(apps.size) },
@@ -406,16 +406,16 @@ private fun HomeMenu() {
     var open by remember { mutableStateOf(false) }
     var confirmClear by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, L.common.more, tint = AppColors.onBackground) }
+        IconButton(onClick = { open = true }) { Icon(Icons.Rounded.MoreVert, L.common.more, tint = AppColors.onBackground) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(text = { Text(L.netcap.ui.sessions) }, leadingIcon = { Icon(Icons.Outlined.FolderOpen, null) },
+            DropdownMenuItem(text = { Text(L.netcap.ui.sessions) }, leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
                 onClick = { open = false; host.navigate(NetDest.Sessions) })
-            DropdownMenuItem(text = { Text(L.netcap.ui.newSession) }, leadingIcon = { Icon(Icons.Outlined.CreateNewFolder, null) },
+            DropdownMenuItem(text = { Text(L.netcap.ui.newSession) }, leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) },
                 onClick = {
                     open = false
                     scope.launch { netTry { ai.antigem.data.netcap.NetcapApi.post("/v1/ui/sessions", JSONObject().put("action", "new")) }; NetStore.reload() }
                 })
-            DropdownMenuItem(text = { Text(L.netcap.ui.clearList) }, leadingIcon = { Icon(Icons.Outlined.DeleteSweep, null) },
+            DropdownMenuItem(text = { Text(L.netcap.ui.clearList) }, leadingIcon = { Icon(Icons.Rounded.DeleteSweep, null) },
                 onClick = { open = false; confirmClear = true })
             // only whether to show one: the bubble when AntiGem may draw over other apps, else picture-in-picture
             val context = LocalContext.current
@@ -433,10 +433,10 @@ private fun HomeMenu() {
                         )
                     }
                 },
-                leadingIcon = { Icon(Icons.Outlined.BubbleChart, null) },
+                leadingIcon = { Icon(Icons.Rounded.BubbleChart, null) },
                 trailingIcon = { Checkbox(checked = NetFloating.enabledState(), onCheckedChange = null) },
                 onClick = { NetFloating.toggleEnabled(); open = false })
-            DropdownMenuItem(text = { Text(L.netcap.ui.certAndSettings) }, leadingIcon = { Icon(Icons.Outlined.Settings, null) },
+            DropdownMenuItem(text = { Text(L.netcap.ui.certAndSettings) }, leadingIcon = { Icon(Icons.Rounded.Settings, null) },
                 onClick = { open = false; host.openSettings(false) })
         }
     }
@@ -509,12 +509,12 @@ private fun TabsRow(tab: NetTab, onTab: (NetTab) -> Unit, paused: Int, rules: In
                 NetTab.TOOLS -> L.netcap.ui.tabTools
             }
             val icon = when (t) {
-                NetTab.TRAFFIC -> Icons.Outlined.SwapVert
-                NetTab.PAUSED -> Icons.Outlined.PauseCircle
-                NetTab.RULES -> Icons.Outlined.Rule
-                NetTab.SCRIPTS -> Icons.Outlined.Code
-                NetTab.APIS -> Icons.Outlined.Api
-                NetTab.TOOLS -> Icons.Outlined.Handyman
+                NetTab.TRAFFIC -> Icons.Rounded.SwapVert
+                NetTab.PAUSED -> Icons.Rounded.PauseCircle
+                NetTab.RULES -> Icons.Rounded.Rule
+                NetTab.SCRIPTS -> Icons.Rounded.Code
+                NetTab.APIS -> Icons.Rounded.Api
+                NetTab.TOOLS -> Icons.Rounded.Handyman
             }
             ToggleChip(
                 label, tab == t, icon,
@@ -531,7 +531,7 @@ internal fun TextScreen(title: String, text: String) {
     val context = LocalContext.current
     Column(Modifier.fillMaxSize()) {
         NetTopBar(title, onBack = host.back) {
-            IconButton(onClick = { copyText(context, title, text) }) { Icon(Icons.Outlined.ContentCopy, L.common.copy, tint = AppColors.onBackground) }
+            IconButton(onClick = { copyText(context, title, text) }) { Icon(Icons.Rounded.ContentCopy, L.common.copy, tint = AppColors.onBackground) }
         }
         MonoTextBlock(text, Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 4.dp))
     }

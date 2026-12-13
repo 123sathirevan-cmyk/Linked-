@@ -5,10 +5,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -58,7 +58,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(14.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.PhotoCamera,
+                icon = Icons.Rounded.PhotoCamera,
                 iconColor = ClaudeTerracotta,
                 title = L.components.attachmentSelectorBottom.cameraPhoto,
                 subtitle = L.components.attachmentSelectorBottom.takeAPhotoWithYourCamera,
@@ -71,7 +71,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.Image,
+                icon = Icons.Rounded.Image,
                 iconColor = ClaudeTerracotta,
                 title = L.components.attachmentSelectorBottom.photoImage,
                 subtitle = L.components.attachmentSelectorBottom.theModelSeesTheImageDirectly,
@@ -84,7 +84,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.Description,
+                icon = Icons.Rounded.Description,
                 iconColor = GeminiBlue,
                 title = L.components.attachmentSelectorBottom.documentFile,
                 subtitle = L.components.attachmentSelectorBottom.copiedFromYourPhoneToThe,
@@ -97,7 +97,7 @@ fun AttachmentSelectorBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             AttachmentOptionRow(
-                icon = Icons.Outlined.Folder,
+                icon = Icons.Rounded.Folder,
                 iconColor = ClaudeTerracotta,
                 title = L.components.attachmentSelectorBottom.fromFiles,
                 subtitle = L.components.attachmentSelectorBottom.attachAnyFileAnySizeNothing,

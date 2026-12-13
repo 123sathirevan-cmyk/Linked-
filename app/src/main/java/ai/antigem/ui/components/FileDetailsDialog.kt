@@ -9,7 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -180,7 +180,7 @@ fun FileDetailsDialog(
 
                 // Detail Items
                 DetailRow(
-                    icon = Icons.Outlined.Category,
+                    icon = Icons.Rounded.Category,
                     label = L.components.fileDetails.type,
                     value = typeName
                 )
@@ -188,7 +188,7 @@ fun FileDetailsDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 DetailRow(
-                    icon = Icons.Outlined.FolderOpen,
+                    icon = Icons.Rounded.FolderOpen,
                     label = L.common.location,
                     value = path,
                     isMonospace = true,
@@ -203,7 +203,7 @@ fun FileDetailsDialog(
 
                 val parentPath = remember(path) { File(path).parent ?: "/" }
                 DetailRow(
-                    icon = Icons.Outlined.DriveFileMove,
+                    icon = Icons.Rounded.DriveFileMove,
                     label = L.components.fileDetails.parentDirectory,
                     value = parentPath,
                     isMonospace = true
@@ -221,7 +221,7 @@ fun FileDetailsDialog(
                     }
                 }
                 DetailRow(
-                    icon = Icons.Outlined.DataUsage,
+                    icon = Icons.Rounded.DataUsage,
                     label = L.common.size,
                     value = sizeText
                 )
@@ -229,7 +229,7 @@ fun FileDetailsDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 DetailRow(
-                    icon = Icons.Outlined.Security,
+                    icon = Icons.Rounded.Security,
                     label = L.common.permissions,
                     value = permissionsInfo,
                     isMonospace = true
@@ -239,7 +239,7 @@ fun FileDetailsDialog(
                     Spacer(modifier = Modifier.height(10.dp))
                     val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm:ss a", Locale.getDefault()) }
                     DetailRow(
-                        icon = Icons.Outlined.Schedule,
+                        icon = Icons.Rounded.Schedule,
                         label = L.components.fileDetails.lastModified,
                         value = dateFormat.format(Date(resolvedModTime))
                     )

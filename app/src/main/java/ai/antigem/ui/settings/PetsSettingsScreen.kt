@@ -41,8 +41,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -340,7 +340,7 @@ fun PetsSettingsScreen(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(warn.copy(alpha = 0.12f)).padding(10.dp),
                             verticalAlignment = Alignment.Top
                         ) {
-                            Icon(Icons.Outlined.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(L.pets.settings.alwaysWarning(s.idleFps), fontSize = 12.5.sp, lineHeight = 17.sp)
                         }
@@ -420,7 +420,7 @@ private fun OutsideCard(s: PetSettings, cardColor: Color, update: ((PetSettings)
                         .padding(start = 10.dp, end = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Outlined.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(L.pets.settings.needsOverlay, fontSize = 12.5.sp, lineHeight = 17.sp, modifier = Modifier.weight(1f))
                     TextButton(onClick = openOverlaySettings) { Text(L.common.allow) }
@@ -490,7 +490,7 @@ private fun PetCard(
         Box(Modifier.fillMaxWidth().height(110.dp)) {
             PetPreview(kind, look, zoom = 1.05f, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 0.dp), live = visible, startDelayMs = startDelayMs)
             IconButton(onClick = onEdit, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).align(Alignment.TopEnd).size(36.dp)) {
-                Icon(Icons.Outlined.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+                Icon(Icons.Rounded.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
             }
             if (selected) {
                 Icon(
@@ -880,7 +880,7 @@ private fun PackCard(
         Box(Modifier.fillMaxWidth().height(110.dp)) {
             PackThumb(info.thumb, info.pixelArt, Modifier.align(Alignment.Center).size(84.dp))
             IconButton(onClick = onEdit, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).align(Alignment.TopEnd).size(36.dp)) {
-                Icon(Icons.Outlined.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
+                Icon(Icons.Rounded.Settings, contentDescription = L.pets.settings.customize, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(19.dp))
             }
             if (selected) {
                 Icon(

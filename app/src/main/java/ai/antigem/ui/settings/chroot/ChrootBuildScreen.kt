@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -114,7 +114,7 @@ fun ChrootBuildScreen(onClose: () -> Unit) {
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = chrootColumnSpacing
         ) {
-            ChrootSection(L.settings.chrootBuild.theChrootBuild, L.settings.chrootBuild.thisIsTheNormalBuildOf, Icons.Outlined.Storage, AppColors.success) {
+            ChrootSection(L.settings.chrootBuild.theChrootBuild, L.settings.chrootBuild.thisIsTheNormalBuildOf, Icons.Rounded.Storage, AppColors.success) {
                 Text(
                     L.settings.chrootBuild.onARootedPhoneAgentsCan,
                     fontSize = 12.5.sp, lineHeight = 17.sp, color = AppColors.onBackground

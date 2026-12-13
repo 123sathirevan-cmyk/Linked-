@@ -16,19 +16,19 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Undo
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.FolderCopy
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.RemoveCircleOutline
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.rounded.AddCircleOutline
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.FolderCopy
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.RemoveCircleOutline
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -131,7 +131,7 @@ fun CheckpointRestoreSheet(
                 SheetState.Loading -> Busy(L.checkpoint.restore.comparingTheProjectWithThisCheckpoint)
                 SheetState.Working -> Busy(L.checkpoint.restore.restoring)
                 is SheetState.Failed -> {
-                    Notice(Icons.Outlined.ErrorOutline, AppColors.danger, s.message, live = true)
+                    Notice(Icons.Rounded.ErrorOutline, AppColors.danger, s.message, live = true)
                     Spacer(Modifier.height(12.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         TextButton(onClick = onDismiss) { Text(L.common.close) }
@@ -144,10 +144,10 @@ fun CheckpointRestoreSheet(
                     PreviewBody(projectPath, checkpoint, pv, files = mode.files)
                     if (agentBusy) {
                         Spacer(Modifier.height(10.dp))
-                        Notice(Icons.Outlined.WarningAmber, AppColors.danger, L.checkpoint.restore.theAgentIsStillWorkingIn)
+                        Notice(Icons.Rounded.WarningAmber, AppColors.danger, L.checkpoint.restore.theAgentIsStillWorkingIn)
                     } else if (otherRunningChats > 0) {
                         Spacer(Modifier.height(10.dp))
-                        Notice(Icons.Outlined.WarningAmber, AppColors.warning,
+                        Notice(Icons.Rounded.WarningAmber, AppColors.warning,
                             L.checkpoint.restore.otherChatsStillRunning(otherRunningChats))
                     }
                     if (onRestoreChat != null) {
@@ -162,9 +162,9 @@ fun CheckpointRestoreSheet(
                                     color = accent,
                                     selected = m == mode,
                                     icon = when (m) {
-                                        RestoreMode.CHAT_AND_FILES -> Icons.Outlined.History
-                                        RestoreMode.FILES -> Icons.Outlined.FolderCopy
-                                        RestoreMode.CHAT -> Icons.Outlined.ChatBubbleOutline
+                                        RestoreMode.CHAT_AND_FILES -> Icons.Rounded.History
+                                        RestoreMode.FILES -> Icons.Rounded.FolderCopy
+                                        RestoreMode.CHAT -> Icons.Rounded.ChatBubbleOutline
                                     },
                                     onClick = { mode = m }
                                 )
@@ -213,7 +213,7 @@ fun CheckpointRestoreSheet(
                 is SheetState.Done -> DoneBody(s, projectPath, onDismiss, onUndone = { state = SheetState.Undone }, onUndoing = { state = SheetState.Working },
                     onUndoFailed = { state = SheetState.Failed(it) })
                 SheetState.Undone -> {
-                    Notice(Icons.Outlined.CheckCircle, AppColors.success, L.checkpoint.restore.restoreUndoneTheFilesAreAs, live = true)
+                    Notice(Icons.Rounded.CheckCircle, AppColors.success, L.checkpoint.restore.restoreUndoneTheFilesAreAs, live = true)
                     Spacer(Modifier.height(14.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         Button(onClick = onDismiss) { Text(L.common.done) }
@@ -230,7 +230,7 @@ private fun SheetHeader(cp: CheckpointSummary, fromChat: Boolean) {
     val color = agent?.accent() ?: MaterialTheme.colorScheme.primary
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(42.dp).clip(RoundedCornerShape(13.dp)).background(color.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.History, null, tint = color, modifier = Modifier.size(22.dp))
+            Icon(Icons.Rounded.History, null, tint = color, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -282,17 +282,17 @@ internal fun Notice(icon: ImageVector, color: Color, text: String, live: Boolean
 private fun PreviewBody(projectPath: String, cp: CheckpointSummary, pv: CheckpointPreview, files: Boolean) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     if (!files) {
-        Notice(Icons.Outlined.Info, AppColors.info,
+        Notice(Icons.Rounded.Info, AppColors.info,
             if (pv.files.isNotEmpty()) L.checkpoint.restore.filesStayAsTheyAreNow(pv.files.size) else L.checkpoint.restore.filesStayAsTheyAreNow2)
         return
     }
     if (pv.files.isEmpty()) {
-        Notice(Icons.Outlined.CheckCircle, AppColors.success, L.checkpoint.restore.noFileChangesTheProjectsFiles)
+        Notice(Icons.Rounded.CheckCircle, AppColors.success, L.checkpoint.restore.noFileChangesTheProjectsFiles)
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (pv.modified > 0) CountChip(Icons.Outlined.Edit, AppColors.warning, L.checkpoint.restore.countChanged(pv.modified))
-            if (pv.recreated > 0) CountChip(Icons.Outlined.AddCircleOutline, AppColors.success, L.checkpoint.restore.recreatedComeBack(pv.recreated))
-            if (pv.deleted > 0) CountChip(Icons.Outlined.RemoveCircleOutline, AppColors.danger, L.checkpoint.restore.countRemoved(pv.deleted))
+            if (pv.modified > 0) CountChip(Icons.Rounded.Edit, AppColors.warning, L.checkpoint.restore.countChanged(pv.modified))
+            if (pv.recreated > 0) CountChip(Icons.Rounded.AddCircleOutline, AppColors.success, L.checkpoint.restore.recreatedComeBack(pv.recreated))
+            if (pv.deleted > 0) CountChip(Icons.Rounded.RemoveCircleOutline, AppColors.danger, L.checkpoint.restore.countRemoved(pv.deleted))
         }
         Spacer(Modifier.height(10.dp))
         Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
@@ -311,7 +311,7 @@ private fun PreviewBody(projectPath: String, cp: CheckpointSummary, pv: Checkpoi
         Spacer(Modifier.height(10.dp))
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             shown.forEach { w ->
-                Notice(Icons.Outlined.WarningAmber, if (w.kind == "other_chats" || w.kind == "mid_turn" || w.kind == "late") AppColors.warning else AppColors.info, w.text)
+                Notice(Icons.Rounded.WarningAmber, if (w.kind == "other_chats" || w.kind == "mid_turn" || w.kind == "late") AppColors.warning else AppColors.info, w.text)
             }
             if (pv.laterChats.isNotEmpty()) {
                 Column(Modifier.padding(start = 6.dp)) {
@@ -329,7 +329,7 @@ private fun PreviewBody(projectPath: String, cp: CheckpointSummary, pv: Checkpoi
     pv.warnings.firstOrNull { it.kind == "outside" }?.let {
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.Top) {
-            Icon(Icons.Outlined.Info, null, tint = muted, modifier = Modifier.size(14.dp).padding(top = 2.dp))
+            Icon(Icons.Rounded.Info, null, tint = muted, modifier = Modifier.size(14.dp).padding(top = 2.dp))
             Spacer(Modifier.width(6.dp))
             Text(it.text, fontSize = 11.5.sp, lineHeight = 15.sp, color = muted)
         }
@@ -354,9 +354,9 @@ private fun FileRow(projectPath: String, checkpointId: String, f: CheckpointFile
     var diff by remember { mutableStateOf<String?>(null) }
     var diffError by remember { mutableStateOf<String?>(null) }
     val (icon, color, label) = when (f.change) {
-        "deleted" -> Triple(Icons.Outlined.RemoveCircleOutline, AppColors.danger, "removed")
-        "recreated" -> Triple(Icons.Outlined.AddCircleOutline, AppColors.success, L.checkpoint.restore.comesBack)
-        else -> Triple(Icons.Outlined.Edit, AppColors.warning, "changed")
+        "deleted" -> Triple(Icons.Rounded.RemoveCircleOutline, AppColors.danger, "removed")
+        "recreated" -> Triple(Icons.Rounded.AddCircleOutline, AppColors.success, L.checkpoint.restore.comesBack)
+        else -> Triple(Icons.Rounded.Edit, AppColors.warning, "changed")
     }
     LaunchedEffect(open) {
         if (open && diff == null && !f.binary) {
@@ -387,7 +387,7 @@ private fun FileRow(projectPath: String, checkpointId: String, f: CheckpointFile
                 if (f.removed > 0) Text("−${f.removed}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = AppColors.danger, fontFamily = FontFamily.Monospace)
             }
             Spacer(Modifier.width(6.dp))
-            Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+            Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
         }
         AnimatedVisibility(visible = open, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
@@ -447,7 +447,7 @@ private fun DoneBody(
     )
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(56.dp).clip(CircleShape).background(AppColors.success.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.CheckCircle, null, tint = AppColors.success, modifier = Modifier.size(32.dp))
+            Icon(Icons.Rounded.CheckCircle, null, tint = AppColors.success, modifier = Modifier.size(32.dp))
         }
         Spacer(Modifier.height(10.dp))
         Text(
@@ -465,7 +465,7 @@ private fun DoneBody(
     }
     if (r.errors.isNotEmpty()) {
         Spacer(Modifier.height(10.dp))
-        Notice(Icons.Outlined.ErrorOutline, AppColors.danger, r.errors.take(8).joinToString("\n") + if (r.errors.size > 8) "\n… ${r.errors.size - 8} more" else "")
+        Notice(Icons.Rounded.ErrorOutline, AppColors.danger, r.errors.take(8).joinToString("\n") + if (r.errors.size > 8) "\n… ${r.errors.size - 8} more" else "")
     }
     Spacer(Modifier.height(16.dp))
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -477,7 +477,7 @@ private fun DoneBody(
                     ProjectCheckpoints.restore(projectPath, undo).fold({ onUndone() }, { onUndoFailed(it.message ?: L.checkpoint.restore.couldNotUndo) })
                 }
             }) {
-                Icon(Icons.AutoMirrored.Outlined.Undo, null, modifier = Modifier.size(17.dp))
+                Icon(Icons.AutoMirrored.Rounded.Undo, null, modifier = Modifier.size(17.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(if (s.mode.chat) L.checkpoint.restore.undoFiles else L.checkpoint.restore.undoRestore)
             }

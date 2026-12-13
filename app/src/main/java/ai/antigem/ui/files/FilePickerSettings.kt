@@ -15,11 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.FolderShared
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.FolderShared
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -77,7 +77,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
     }
 
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Section(Icons.Outlined.FolderShared, L.files.filePickerSettings.systemFilePicker) {
+        Section(Icons.Rounded.FolderShared, L.files.filePickerSettings.systemFilePicker) {
             Hint(
                 L.files.filePickerSettings.otherAppsCanOpenAndSave
             )
@@ -97,7 +97,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
         }
 
         SearchableSetting(SettingsSection.FILE_PICKER, L.files.filePickerSettings.antigemHome, hint = L.files.filePickerSettings.theHomeFolderOfAntigemsOwn, keywords = "folder files open") {
-            Section(Icons.Outlined.Home, L.files.filePickerSettings.antigemHome) {
+            Section(Icons.Rounded.Home, L.files.filePickerSettings.antigemHome) {
                 Hint(L.files.filePickerSettings.theHomeFolderOfAntigemsOwn)
                 Spacer(Modifier.height(6.dp))
                 PathText(homeDir.absolutePath)
@@ -110,7 +110,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
                         onClick = { open(AntiGemDocumentsProvider.ROOT_HOME, "${AntiGemDocumentsProvider.ROOT_HOME}:") },
                         enabled = enabled
                     ) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, modifier = Modifier.size(16.dp))
+                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(L.files.filePickerSettings.openInFiles)
                     }
@@ -120,7 +120,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
 
         if (chroot != null) {
             val home = AntiGemDocumentsProvider.chrootHome(chroot.user.ifBlank { "ubuntu" })
-            Section(Icons.Outlined.Terminal, L.common.ubuntuChroot) {
+            Section(Icons.Rounded.Terminal, L.common.ubuntuChroot) {
                 Hint(
                     "Ubuntu's home folder, read and written through the chroot's IDE bridge as your Ubuntu user. " +
                         "It works while the chroot runs (with \"Keep running\", also when AntiGem is closed); otherwise the " +
@@ -140,14 +140,14 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
                     onClick = { open(AntiGemDocumentsProvider.ROOT_CHROOT, "${AntiGemDocumentsProvider.ROOT_CHROOT}:$home") },
                     enabled = enabled && chrootShown
                 ) {
-                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, modifier = Modifier.size(16.dp))
+                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(L.files.filePickerSettings.openInFiles)
                 }
             }
         }
 
-        Section(Icons.Outlined.Info, L.files.filePickerSettings.whereToFindIt) {
+        Section(Icons.Rounded.Info, L.files.filePickerSettings.whereToFindIt) {
             Hint(
                 L.files.filePickerSettings.inAnyAppTapOpenAttach
             )

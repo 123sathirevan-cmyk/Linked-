@@ -42,20 +42,20 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.outlined.OpenInFull
-import androidx.compose.material.icons.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.PriorityHigh
-import androidx.compose.material.icons.outlined.Report
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Warning
-import androidx.compose.material.icons.outlined.ZoomIn
-import androidx.compose.material.icons.outlined.ZoomOut
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.PriorityHigh
+import androidx.compose.material.icons.rounded.Report
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.ZoomIn
+import androidx.compose.material.icons.rounded.ZoomOut
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.window.Dialog
@@ -583,35 +583,35 @@ fun MarkdownAlertView(
             lightBg = ai.antigem.theme.AppColors.infoContainer,
             darkBg = ai.antigem.theme.AppColors.info.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.note,
-            icon = Icons.Outlined.Info
+            icon = Icons.Rounded.Info
         )
         AlertType.TIP -> AlertStyle(
             accentColor = ai.antigem.theme.AppColors.success,
             lightBg = ai.antigem.theme.AppColors.successContainer,
             darkBg = ai.antigem.theme.AppColors.success.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.tip,
-            icon = Icons.Outlined.Lightbulb
+            icon = Icons.Rounded.Lightbulb
         )
         AlertType.IMPORTANT -> AlertStyle(
             accentColor = ai.antigem.theme.AppColors.accentAlt,
             lightBg = ai.antigem.theme.AppColors.fill,
             darkBg = ai.antigem.theme.AppColors.accentAlt.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.important,
-            icon = Icons.Outlined.PriorityHigh
+            icon = Icons.Rounded.PriorityHigh
         )
         AlertType.WARNING -> AlertStyle(
             accentColor = ai.antigem.theme.AppColors.warning,
             lightBg = ai.antigem.theme.AppColors.warningContainer,
             darkBg = ai.antigem.theme.AppColors.warning.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.warning,
-            icon = Icons.Outlined.Warning
+            icon = Icons.Rounded.Warning
         )
         AlertType.CAUTION -> AlertStyle(
             accentColor = ai.antigem.theme.AppColors.danger,
             lightBg = ai.antigem.theme.AppColors.dangerContainer,
             darkBg = ai.antigem.theme.AppColors.danger.copy(alpha = 0.13f),
             defaultTitle = L.components.markdown.caution,
-            icon = Icons.Outlined.Report
+            icon = Icons.Rounded.Report
         )
     }
 
@@ -946,7 +946,7 @@ fun MermaidDiagramView(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.AutoAwesome,
+                    imageVector = Icons.Rounded.AutoAwesome,
                     contentDescription = null,
                     tint = ClaudeTerracotta,
                     modifier = Modifier.size(15.dp)
@@ -1021,7 +1021,7 @@ fun MermaidDiagramView(
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.Outlined.ContentCopy,
+                            imageVector = Icons.Rounded.ContentCopy,
                             contentDescription = L.common.copy,
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                             modifier = Modifier.size(15.dp)
@@ -1036,7 +1036,7 @@ fun MermaidDiagramView(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.OpenInFull,
+                        imageVector = Icons.Rounded.OpenInFull,
                         contentDescription = L.components.codeBlock.fullscreen,
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                         modifier = Modifier.size(15.dp)
@@ -1216,7 +1216,7 @@ fun MermaidFullscreenDialog(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ZoomOut,
+                                imageVector = Icons.Rounded.ZoomOut,
                                 contentDescription = L.components.markdown.zoomOut,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                 modifier = Modifier.size(18.dp)
@@ -1228,7 +1228,7 @@ fun MermaidFullscreenDialog(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ZoomIn,
+                                imageVector = Icons.Rounded.ZoomIn,
                                 contentDescription = L.components.markdown.zoomIn,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                 modifier = Modifier.size(18.dp)
@@ -1242,7 +1242,7 @@ fun MermaidFullscreenDialog(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.RestartAlt,
+                                imageVector = Icons.Rounded.RestartAlt,
                                 contentDescription = L.components.markdown.resetZoom,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                 modifier = Modifier.size(18.dp)
@@ -1271,7 +1271,7 @@ fun MermaidFullscreenDialog(
                             )
                         } else {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = Icons.Rounded.ContentCopy,
                                 contentDescription = L.common.copy,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                                 modifier = Modifier.size(18.dp)
@@ -1620,7 +1620,7 @@ fun AgentErrorCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.ErrorOutline,
+                    imageVector = Icons.Rounded.ErrorOutline,
                     contentDescription = L.components.markdown.error,
                     tint = errorColor,
                     modifier = Modifier.size(18.dp)
@@ -1665,7 +1665,7 @@ fun AgentErrorCard(
                     modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.ContentCopy,
+                        imageVector = Icons.Rounded.ContentCopy,
                         contentDescription = L.components.markdown.copyErrorDetails,
                         tint = errorColor.copy(alpha = 0.7f),
                         modifier = Modifier.size(14.dp)
@@ -2097,7 +2097,7 @@ fun YouTubeVideoView(
                         modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.OpenInNew,
+                            imageVector = Icons.Rounded.OpenInNew,
                             contentDescription = L.components.markdown.openInYoutube,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                             modifier = Modifier.size(16.dp)

@@ -9,9 +9,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.CloudDownload
-import androidx.compose.material.icons.outlined.Warning
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -99,7 +99,7 @@ fun StemRenderingScreen() {
                         .padding(10.dp),
                     verticalAlignment = Alignment.Top
                 ) {
-                    Icon(Icons.Outlined.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Warning, null, tint = warn, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
                         L.settings.stemRendering.heavyOnThePhoneEachDiagram,
@@ -138,7 +138,7 @@ fun StemRenderingScreen() {
                             }
                         } else {
                             Button(onClick = { RenderBundle.download(context) }) {
-                                Icon(Icons.Outlined.CloudDownload, null, modifier = Modifier.size(18.dp))
+                                Icon(Icons.Rounded.CloudDownload, null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(if (s is RenderBundle.Status.Failed) L.common.tryAgain else L.settings.stemRendering.downloadBundle)
                             }
@@ -238,7 +238,7 @@ fun StemRenderingScreen() {
             onClick = { showGuide = true },
             modifier = Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.settings.stemRendering.guideSyntaxAndLiveExamples, keywords = "help docs how").fillMaxWidth()
         ) {
-            Icon(Icons.AutoMirrored.Outlined.MenuBook, null, modifier = Modifier.size(18.dp))
+            Icon(Icons.AutoMirrored.Rounded.MenuBook, null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(L.settings.stemRendering.guideSyntaxAndLiveExamples)
         }

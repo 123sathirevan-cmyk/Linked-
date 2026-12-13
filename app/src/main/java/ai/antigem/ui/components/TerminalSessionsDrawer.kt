@@ -31,12 +31,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Keyboard
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.StopCircle
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Keyboard
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.StopCircle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -354,7 +354,7 @@ fun TerminalSessionsDrawer(
                     Row(modifier = Modifier.fillMaxWidth().height(48.dp)) {
                         if (onOpenSettings != null) {
                             DrawerButton(
-                                icon = Icons.Outlined.Settings,
+                                icon = Icons.Rounded.Settings,
                                 contentDescription = L.components.terminalSessionsDrawer.terminalSettings,
                                 modifier = Modifier.weight(1f),
                                 onClick = {
@@ -364,7 +364,7 @@ fun TerminalSessionsDrawer(
                             )
                         }
                         DrawerButton(
-                            icon = Icons.Outlined.Keyboard,
+                            icon = Icons.Rounded.Keyboard,
                             contentDescription = L.components.terminalSessionsDrawer.keyboard,
                             modifier = Modifier.weight(1f),
                             onClick = {
@@ -373,7 +373,7 @@ fun TerminalSessionsDrawer(
                             }
                         )
                         DrawerButton(
-                            icon = Icons.Outlined.Add,
+                            icon = Icons.Rounded.Add,
                             contentDescription = L.components.terminalSessionsDrawer.newSession,
                             modifier = Modifier.weight(1f),
                             enabled = canCreateSession,
@@ -388,7 +388,7 @@ fun TerminalSessionsDrawer(
                             }
                         )
                         DrawerButton(
-                            icon = Icons.Outlined.StopCircle,
+                            icon = Icons.Rounded.StopCircle,
                             contentDescription = L.components.terminalSessionsDrawer.closeAllSessions,
                             modifier = Modifier.weight(1f),
                             enabled = sessions.isNotEmpty(),
@@ -416,7 +416,7 @@ fun TerminalSessionsDrawer(
             containerColor = AppColors.editorBg,
             icon = {
                 Icon(
-                    imageVector = Icons.Outlined.StopCircle,
+                    imageVector = Icons.Rounded.StopCircle,
                     contentDescription = null,
                     tint = AppColors.danger,
                     modifier = Modifier.size(26.dp)
@@ -498,7 +498,7 @@ private fun DrawerSessionRow(
         )
         IconButton(onClick = onRename, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
             Icon(
-                imageVector = Icons.Outlined.Edit,
+                imageVector = Icons.Rounded.Edit,
                 contentDescription = L.components.terminalSessionsDrawer.renameSessionName(title),
                 tint = AppColors.editorText.copy(alpha = 0.75f),
                 modifier = Modifier.size(18.dp)
@@ -507,7 +507,7 @@ private fun DrawerSessionRow(
         // asks first (the terminal's "Close Tab?" dialog)
         IconButton(onClick = onClose, modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(36.dp)) {
             Icon(
-                imageVector = Icons.Outlined.Delete,
+                imageVector = Icons.Rounded.Delete,
                 contentDescription = L.components.terminalSessionsDrawer.closeSessionName(title),
                 tint = AppColors.danger.copy(alpha = 0.85f),
                 modifier = Modifier.size(18.dp)

@@ -30,10 +30,10 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.OpenInFull
-import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -326,7 +326,7 @@ fun CodeBlock(
                 ) {
                     // one button that shows where a tap goes: the eye opens the preview, </> goes back to the code
                     Icon(
-                        imageVector = if (selectedTab == 1) Icons.Outlined.Code else Icons.Outlined.Visibility,
+                        imageVector = if (selectedTab == 1) Icons.Rounded.Code else Icons.Rounded.Visibility,
                         contentDescription = if (selectedTab == 1) L.components.codeBlock.showCode else L.components.codeBlock.showPreview,
                         tint = if (selectedTab == 1) ClaudeTerracotta else AppColors.codeText.copy(alpha = 0.7f),
                         modifier = Modifier.size(15.dp)
@@ -357,7 +357,7 @@ fun CodeBlock(
                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.OpenInFull,
+                    imageVector = Icons.Rounded.OpenInFull,
                     contentDescription = L.components.codeBlock.fullscreen,
                     tint = AppColors.codeText.copy(alpha = 0.7f),
                     modifier = Modifier.size(14.dp)
@@ -398,7 +398,7 @@ fun CodeBlock(
                     )
                 } else {
                     Icon(
-                        imageVector = Icons.Outlined.ContentCopy,
+                        imageVector = Icons.Rounded.ContentCopy,
                         contentDescription = L.components.codeBlock.copyCode,
                         tint = AppColors.codeText.copy(alpha = 0.7f),
                         modifier = Modifier.size(15.dp)
@@ -588,7 +588,7 @@ fun CodeBlock(
                                 ) {
                                     // one button that shows where a tap goes: the eye opens the preview, </> goes back to the code
                                     Icon(
-                                        imageVector = if (selectedTab == 1) Icons.Outlined.Code else Icons.Outlined.Visibility,
+                                        imageVector = if (selectedTab == 1) Icons.Rounded.Code else Icons.Rounded.Visibility,
                                         contentDescription = if (selectedTab == 1) L.components.codeBlock.showCode else L.components.codeBlock.showPreview,
                                         tint = if (selectedTab == 1) ClaudeTerracotta else MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -618,7 +618,7 @@ fun CodeBlock(
                                 }
                             ) {
                                 Icon(
-                                    imageVector = if (modalCopied) Icons.Default.Check else Icons.Outlined.ContentCopy,
+                                    imageVector = if (modalCopied) Icons.Default.Check else Icons.Rounded.ContentCopy,
                                     contentDescription = L.components.codeBlock.copyCode,
                                     tint = if (modalCopied) QuotaGreen else MaterialTheme.colorScheme.onSurface
                                 )
