@@ -11619,7 +11619,12 @@
     "opencode.settings.timeoutSecondsTag": " · {seconds}s timeout",
     "claude.providers.responseTimeoutHint": "Sets API_TIMEOUT_MS for new and restarted Claude chats. Custom providers without their own timeout inherit this value.",
     "codex.providers.responseTimeoutHint": "Default stream idle timeout for custom providers that leave theirs blank. Built-in ChatGPT/OpenAI chats always use Codex's own 5-minute limit.",
-    "dsh.providers.responseTimeoutHint": "Default stream idle timeout for built-in API providers (OpenRouter, NVIDIA, OpenAI…) and custom providers without their own limit. Applies on the next idle restart."
+    "dsh.providers.responseTimeoutHint": "Default stream idle timeout for built-in API providers (OpenRouter, NVIDIA, OpenAI…) and custom providers without their own limit. Applies on the next idle restart.",
+    "voice.agyVoiceCallUi.bluetooth": "Bluetooth",
+    "voice.agyVoiceCallUi.headphones": "Headphones",
+    "voice.agyVoiceCallUi.audioOutput": "Audio output",
+    "voice.agyVoiceCallUi.audioOutputValue": "Audio output, {output}",
+    "voice.agyVoiceCallUi.couldntSwitchAudioOutput": "Couldn't switch audio output"
   },
   "notes": {
     "settings.language.aiOff": "Segmented button: the agent picks its reply language",
