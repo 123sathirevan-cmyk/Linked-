@@ -1977,6 +1977,7 @@ private fun ThemesSubScreen(
 // ==========================================
 // SUB-SCREEN 1: APPEARANCE
 // ==========================================
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppearanceSubScreen(
     chatFontScale: Float,
@@ -2274,7 +2275,7 @@ private fun AppearanceSubScreen(
                         )
                     )
                 }
-                // Fold after: how many steps in a row fold into a pill (1+ = every run, even a single step)
+                // Both 0+ and 1+ fold single-step runs.
                 if (groupAgentSteps) {
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
@@ -2283,14 +2284,15 @@ private fun AppearanceSubScreen(
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Row(
+                    FlowRow(
                         modifier = Modifier.searchableSetting(
                             SettingsSection.APPEARANCE, L.settings.dialog.foldAfterStepsInARow,
                             keywords = "group agent minimum pill", jarvis = "group_steps_min"
                         ).fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        (1..6).forEach { n ->
+                        (0..6).forEach { n ->
                             val isSelected = groupStepsMin == n
                             Surface(
                                 modifier = Modifier
